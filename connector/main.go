@@ -26,6 +26,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -33,7 +34,7 @@ import (
 )
 
 const (
-	version     = "1.0.0"
+	version     = "1.1.0"
 	defaultPort = 8766
 	pageURL     = "https://jkusa87-art.github.io/debloat-pro/?tryb=tv"
 	toolsURL    = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
@@ -111,6 +112,7 @@ func main() {
 	mux.HandleFunc("/v1/shell", api(handleShell))
 	mux.HandleFunc("/v1/reboot", api(handleReboot))
 	mux.HandleFunc("/v1/mdns", api(handleMdns))
+	mux.HandleFunc("/v1/scan", api(handleScan))
 
 	srv := &http.Server{Handler: guard(mux), ReadHeaderTimeout: 10 * time.Second}
 	say("Gotowe: http://127.0.0.1:%d – wróć do strony Debloat Pro. / Ready – go back to the page.", port)
@@ -571,4 +573,180 @@ func openBrowser(u string) {
 		c = exec.Command("xdg-open", u)
 	}
 	_ = c.Start()
+}
+
+/* ---------------- wyszukiwanie urządzeń w sieci ---------------- */
+
+type found struct {
+	Addr   string `json:"addr"`
+	IP     string `json:"ip"`
+	Name   string `json:"name"`
+	Source string `json:"source"`
+	State  string `json:"state,omitempty"`
+}
+
+// localSubnets zwraca prywatne sieci IPv4 komputera (maks. /24 wokół własnego adresu).
+func localSubnets() []net.IP {
+	var out []net.IP
+	ifs, _ := net.Interfaces()
+	for _, i := range ifs {
+		if i.Flags&net.FlagUp == 0 || i.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+		n := strings.ToLower(i.Name)
+		if strings.Contains(n, "vmware") || strings.Contains(n, "virtualbox") || strings.Contains(n, "vethernet") || strings.Contains(n, "wsl") || strings.Contains(n, "docker") {
+			continue
+		}
+		addrs, _ := i.Addrs()
+		for _, a := range addrs {
+			ipn, ok := a.(*net.IPNet)
+			if !ok {
+				continue
+			}
+			ip := ipn.IP.To4()
+			if ip == nil || !ip.IsPrivate() {
+				continue
+			}
+			out = append(out, ip)
+		}
+	}
+	return out
+}
+
+func castName(ip string) string {
+	cl := &http.Client{Timeout: 1500 * time.Millisecond}
+	resp, err := cl.Get("http://" + ip + ":8008/setup/eureka_info?params=name,device_info")
+	if err != nil {
+		return ""
+	}
+	defer resp.Body.Close()
+	var v struct {
+		Name       string `json:"name"`
+		DeviceInfo struct {
+			Manufacturer string `json:"manufacturer"`
+			ModelName    string `json:"model_name"`
+		} `json:"device_info"`
+	}
+	if json.NewDecoder(io.LimitReader(resp.Body, 64<<10)).Decode(&v) != nil {
+		return ""
+	}
+	n := v.Name
+	if m := strings.TrimSpace(v.DeviceInfo.Manufacturer + " " + v.DeviceInfo.ModelName); m != "" && !strings.Contains(n, m) {
+		if n != "" {
+			n += " – "
+		}
+		n += m
+	}
+	return n
+}
+
+func hostName(ip string) string {
+	ctx, cancel := context.WithTimeout(context.Background(), 1500*time.Millisecond)
+	defer cancel()
+	names, err := net.DefaultResolver.LookupAddr(ctx, ip)
+	if err != nil || len(names) == 0 {
+		return ""
+	}
+	return strings.TrimSuffix(names[0], ".")
+}
+
+var reMdns = regexp.MustCompile(`^(\S+)\s+(_adb-tls-(?:connect|pairing)|_adb)\._tcp\.?\s+(\d+\.\d+\.\d+\.\d+):(\d+)`)
+
+func handleScan(r *http.Request, b map[string]any) (int, any) {
+	say("Szukam urządzeń z ADB w sieci lokalnej… / Scanning the local network…")
+	var mu sync.Mutex
+	res := map[string]*found{}
+	add := func(f *found) {
+		mu.Lock()
+		defer mu.Unlock()
+		if old, ok := res[f.Addr]; ok {
+			if old.Name == "" {
+				old.Name = f.Name
+			}
+			return
+		}
+		res[f.Addr] = f
+	}
+	// 1) już połączone
+	if list, err := listDevices(); err == nil {
+		for _, d := range list {
+			if d.Wifi {
+				ip := d.Serial
+				if h, _, err := net.SplitHostPort(d.Serial); err == nil {
+					ip = h
+				}
+				add(&found{Addr: d.Serial, IP: ip, Name: strings.ReplaceAll(d.Info["model"], "_", " "), Source: "connected", State: d.State})
+			}
+		}
+	}
+	var wg sync.WaitGroup
+	// 2) mDNS (Android 11+, Debugowanie bezprzewodowe)
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		out, _ := runAdb(8*time.Second, "mdns", "services")
+		for _, ln := range strings.Split(out, "\n") {
+			m := reMdns.FindStringSubmatch(strings.TrimSpace(ln))
+			if m == nil {
+				continue
+			}
+			src := "mdns"
+			if strings.Contains(m[2], "pairing") {
+				src = "pairing"
+			}
+			add(&found{Addr: m[3] + ":" + m[4], IP: m[3], Name: m[1], Source: src})
+		}
+	}()
+	// 3) port 5555 w sieciach /24 komputera
+	own := map[string]bool{}
+	var targets []string
+	seen := map[string]bool{}
+	for _, ip := range localSubnets() {
+		own[ip.String()] = true
+		base := fmt.Sprintf("%d.%d.%d.", ip[0], ip[1], ip[2])
+		if seen[base] {
+			continue
+		}
+		seen[base] = true
+		for h := 1; h < 255; h++ {
+			targets = append(targets, base+strconv.Itoa(h))
+		}
+	}
+	jobs := make(chan string)
+	for w := 0; w < 128; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for ip := range jobs {
+				if own[ip] {
+					continue
+				}
+				c, err := net.DialTimeout("tcp", ip+":5555", 700*time.Millisecond)
+				if err != nil {
+					continue
+				}
+				c.Close()
+				name := castName(ip)
+				if name == "" {
+					name = hostName(ip)
+				}
+				add(&found{Addr: ip + ":5555", IP: ip, Name: name, Source: "port"})
+			}
+		}()
+	}
+	for _, t := range targets {
+		jobs <- t
+	}
+	close(jobs)
+	wg.Wait()
+	list := make([]*found, 0, len(res))
+	for _, f := range res {
+		if f.Name == "" && f.Source != "pairing" {
+			f.Name = castName(f.IP)
+		}
+		list = append(list, f)
+	}
+	sort.Slice(list, func(i, j int) bool { return list[i].Addr < list[j].Addr })
+	say("Znaleziono: %d", len(list))
+	return 200, map[string]any{"devices": list, "subnets": len(seen)}
 }
