@@ -182,6 +182,9 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .tvbox b{position:absolute;inset:14px 0 auto;text-align:center;font-size:32px;font-weight:800;color:var(--acc)}
 .tvbox small{position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:var(--mute)}
 .devcard.tv{grid-template-columns:150px minmax(0,1fr)}
+.found{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg)}
+.found .nm{font-weight:700}.found .mono{color:var(--mute)}
+.found .btn{min-height:40px;padding:6px 14px}
 .field{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
 .field input{min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:min(100%,230px)}
@@ -202,9 +205,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="connector/DebloatProConnector.zip" download data-t="bDlCon">Pobierz Connector (Windows, ZIP)</a><button class="btn" id="bConChk" data-t="bConChk">Sprawdź ponownie</button></p>
     <p class="cstat" id="cStat"><i></i><span id="cStatTxt"></span></p></div>
     <div class="card"><h3 style="font-size:19px" data-t="tvConnH">Połączenie z telewizorem</h3>
-      <div class="field"><div><label for="tvIp" data-t="tvIpL">Adres IP telewizora</label><input id="tvIp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.50"></div>
+      <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="bFind" disabled data-t="bFind">Szukaj telewizorów w sieci</button><span id="findMsg" class="lead" style="margin:0;font-size:15px"></span></p>
+      <div id="tvFound"></div>
+      <details class="brand" id="manualBox"><summary data-t="manS">Wpisz adres ręcznie</summary><div>
+      <div class="field" style="margin-top:0"><div><label for="tvIp" data-t="tvIpL">Adres IP telewizora</label><input id="tvIp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.50"></div>
         <button class="btn pri" id="bConnTv" disabled data-t="bConnTv">Połącz z telewizorem</button><button class="btn" id="bDiscTv" disabled data-t="bDisc2">Rozłącz</button></div>
-      <p class="lead" style="margin:10px 0 0;font-size:15px" data-t="tvIpH">Sam adres (port 5555 zostanie dodany) albo adres z portem z ekranu Debugowania bezprzewodowego, np. 192.168.1.50:37017. Na telewizorze pojawi się <b>„Zezwolić na debugowanie?”</b> – zaznacz <b>„Zawsze zezwalaj z tego komputera”</b> i wybierz <b>OK</b> pilotem.</p>
+      <p class="lead" style="margin:10px 0 0;font-size:15px" data-t="tvIpH2">Adres znajdziesz na telewizorze: Ustawienia → Sieć i Internet → Twoja sieć → Adres IP.</p></div></details>
+      <p class="lead" style="margin:10px 0 0;font-size:15px" data-t="tvIpH">Telewizor musi być włączony i w tej samej sieci. Po kliknięciu <b>Połącz</b> na telewizorze pojawi się <b>„Zezwolić na debugowanie?”</b> – zaznacz <b>„Zawsze zezwalaj z tego komputera”</b> i wybierz <b>OK</b> pilotem.</p>
       <details class="brand"><summary data-t="pairS">Android 11+: parowanie kodem (Debugowanie bezprzewodowe)</summary><div>
         <p style="margin:0" data-t="pairH">Na telewizorze: <b class="path">Opcje programisty → Debugowanie bezprzewodowe → Sparuj urządzenie za pomocą kodu</b>. Przepisz adres z portem i 6-cyfrowy kod. Po sparowaniu połącz się adresem z głównego ekranu Debugowania bezprzewodowego (port jest inny niż przy parowaniu).</p>
         <div class="field"><div><label for="pairAddr" data-t="pairAL">Adres i port parowania</label><input id="pairAddr" autocomplete="off" spellcheck="false" placeholder="192.168.1.50:41234"></div>
@@ -371,7 +378,8 @@ h2tv:'Start the Connector and connect to the TV',
 l2tv:'A browser can’t connect to a TV over the network by itself, so a small Windows program is needed: <b>Debloat Pro Connector</b>. It downloads the official ADB from Google, connects to the TV and shares it only with this page – only on this computer (127.0.0.1). Nothing to install, no ads, no data collection.',
 cTv:'<li>Download <b>Debloat Pro Connector</b> (ZIP) and unzip it anywhere.</li><li>Run <b>DebloatProConnector.exe</b>. If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b> (the program has no paid code-signing certificate). On first run it downloads ADB from Google (about 7 MB). Keep its window open.</li><li>If Chrome asks whether this site may access <b>other apps and services on this device</b> (or your local network), click <b>Allow</b>.</li>',
 bDlCon:'Download Connector (Windows, ZIP)',bConChk:'Check again',tvConnH:'Connect to the TV',tvIpL:'TV IP address',bConnTv:'Connect to TV',bDisc2:'Disconnect',
-tvIpH:'Just the address (port 5555 is added) or the address with port from the Wireless debugging screen, e.g. 192.168.1.50:37017. The TV will ask <b>“Allow debugging?”</b> – tick <b>“Always allow from this computer”</b> and choose <b>OK</b> with the remote.',
+bFind:'Find TVs on the network',manS:'Type the address by hand',tvIpH2:'You’ll find the address on the TV: Settings → Network & Internet → your network → IP address. Port 5555 is added automatically.',
+tvIpH:'The TV must be on and on the same network. After you click <b>Connect</b>, the TV will ask <b>“Allow debugging?”</b> – tick <b>“Always allow from this computer”</b> and choose <b>OK</b> with the remote.',
 pairS:'Android 11+: pairing code (Wireless debugging)',
 pairH:'On the TV: <b class="path">Developer options → Wireless debugging → Pair device with pairing code</b>. Copy the address with port and the 6-digit code. After pairing, connect using the address from the main Wireless debugging screen (its port differs from the pairing port).',
 pairAL:'Pairing address and port',pairCL:'Code',bPair:'Pair',toRm2:'to remove',
@@ -750,7 +758,7 @@ async function checkCon(quiet){
   if(!ok)conInfo=null;
   $('cStat').className='cstat '+(ok?'on':'off');
   $('cStatTxt').textContent=ok?tr('Connector działa','Connector is running')+' ('+conInfo.version+', ADB '+conInfo.adbVersion+')':tr('Connector nie działa – pobierz go i uruchom DebloatProConnector.exe. Jeśli działa, a strona go nie widzi, zezwól Chrome na dostęp do aplikacji na tym urządzeniu (ikona po lewej stronie paska adresu).','Connector is not running – download it and run DebloatProConnector.exe. If it is running but the page can’t see it, allow Chrome to access apps on this device (icon on the left of the address bar).');
-  setConn();return ok;
+  setConn();if(ok&&isTv()&&!adb&&!busy&&!autoFound){autoFound=true;findTv()}return ok;
 }
 function conPoll(){clearInterval(conTimer);if(isTv())conTimer=setInterval(()=>{if(!conInfo&&!document.hidden)checkCon(true)},4000)}
 async function connectTv(){
@@ -773,7 +781,7 @@ async function connectTv(){
     const a=new NetAdb(serial);
     const pr=(await a.shell('getprop ro.product.manufacturer;getprop ro.product.model',30)).trim().split('\n');
     a.model=((pr[0]||'')+' '+(pr[1]||'')).trim();
-    adb=a;busy=false;setConn('on');$('tvMsg').textContent=tr('Połączono z ','Connected to ')+a.model+' ('+serial+'). '+tr('Przejdź do skanowania.','Go on to scanning.');
+    adb=a;busy=false;setConn('on');renderSpec();$('tvMsg').textContent=tr('Połączono z ','Connected to ')+a.model+' ('+serial+'). '+tr('Przejdź do skanowania.','Go on to scanning.');
     log(tr('Połączono przez Wi-Fi: ','Connected over Wi-Fi: ')+a.model+' ('+serial+')');
   }catch(e){busy=false;setConn('off');$('tvMsg').innerHTML='<span class="err">'+esc(e.name==='AbortError'?tr('Brak odpowiedzi od Connectora.','No response from the Connector.'):(e.message||e))+'</span>';}
 }
@@ -788,6 +796,21 @@ async function pairTv(){
   busy=false;setConn();
 }
 
+let foundList=[],autoFound=false;
+async function findTv(){
+  busy=true;setConn();$('findMsg').textContent=tr('Szukam… (do kilkunastu sekund)','Searching… (up to several seconds)');
+  try{const r=await capi('/v1/scan',{},90000);if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));foundList=r.devices||[];
+    $('findMsg').textContent=foundList.length?tr('Znaleziono: ','Found: ')+foundList.length:tr('Nic nie znaleziono. Sprawdź, czy telewizor jest włączony, ma włączone debugowanie i jest w tej samej sieci – albo wpisz adres ręcznie.','Nothing found. Check that the TV is on, debugging is enabled and it is on the same network – or type the address by hand.');
+    if(!foundList.length)$('manualBox').open=true;
+  }catch(e){$('findMsg').innerHTML='<span class="err">'+esc(e.name==='AbortError'?tr('Brak odpowiedzi od Connectora.','No response from the Connector.'):(e.message||e))+'</span>'}
+  busy=false;renderFound();setConn();
+}
+function renderFound(){
+  const src={port:tr('ADB w sieci (port 5555)','ADB on the network (port 5555)'),mdns:tr('Debugowanie bezprzewodowe','Wireless debugging'),pairing:tr('czeka na parowanie kodem','waiting for code pairing'),connected:tr('już połączony z komputerem','already connected to this computer')};
+  $('tvFound').innerHTML=foundList.map(f=>'<div class="found"><span><span class="nm">'+esc(f.name||tr('Urządzenie z Androidem','Android device'))+'</span> <span class="mono">'+esc(f.addr)+'</span><br><small>'+esc(src[f.source]||f.source)+(f.state&&f.state!=='device'?' · '+esc(f.state):'')+'</small></span>'+
+    (f.source==='pairing'?'<button class="btn" data-pair="'+esc(f.addr)+'">'+tr('Sparuj','Pair')+'</button>':'<button class="btn pri" data-addr="'+esc(f.addr)+'"'+(adb||busy?' disabled':'')+'>'+tr('Połącz','Connect')+'</button>')+'</div>').join('');
+}
+
 /* ===== Interfejs ===== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -800,7 +823,7 @@ const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
 function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
-  $('bConnTv').disabled=on||busy||!conInfo;$('bPair').disabled=busy||!conInfo;
+  $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();updSum()}
 function onLost(e){adb=null;setConn('lost');const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
 function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')&&p.startsWith(r[0].slice(0,-1)))return [p,r[1],r[2],r[3],r[4],r[5],r[6]]}return null}
@@ -926,6 +949,10 @@ $('bRest').onclick=()=>adb&&showRemoved().catch(e=>log(tr('Błąd: ','Error: ')+
 $('bConnect').onclick=connect;
 $('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
 $('bScan').onclick=doScan;
+$('tvFound').addEventListener('click',e=>{const t=e.target;
+  if(t.dataset.addr){$('tvIp').value=t.dataset.addr.replace(/:5555$/,'');connectTv()}
+  else if(t.dataset.pair){$('pairAddr').value=t.dataset.pair;const d=$('pairAddr').closest('details');d.open=true;$('manualBox').open=true;$('pairCode').focus()}});
+$('bFind').onclick=findTv;
 $('bConnTv').onclick=connectTv;$('bPair').onclick=pairTv;$('bConChk').onclick=()=>checkCon();
 $('tvIp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('bConnTv').disabled)connectTv()});
 $('bDiscTv').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close();if(a.net)capi('/v1/disconnect',{serial:a.serial}).catch(()=>{})}scan=null;renderSpec();setConn('off');$('tvMsg').textContent=tr('Rozłączono.','Disconnected.')};
