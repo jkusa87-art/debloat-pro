@@ -179,14 +179,33 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;bo
 </div></section>
 
 <style>
-.devcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
-.phone{width:120px;height:220px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
+.devcard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.phone{width:150px;height:270px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
 .phone::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:var(--ink)}
 .phone b{position:absolute;inset:auto 0 40%;text-align:center;font-size:34px;font-weight:800;color:var(--acc)}
 .phone small{position:absolute;inset:auto 0 28%;text-align:center;font-size:12px;color:var(--mute)}
 dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
 dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .err{color:var(--acc);font-weight:600}
+/* okno „Zezwolić na debugowanie USB?” na obrazku – znika po połączeniu */
+.adbdlg{position:absolute;inset:22px 6px 8px;border-radius:14px;background:rgb(0 0 0/.55);display:flex;align-items:center;padding:0 5px;z-index:1}
+.adbdlg>div{background:light-dark(#fff,#2f2b27);color:var(--ink);border-radius:12px;padding:9px 8px 7px;font-size:10px;line-height:1.3;box-shadow:0 4px 14px rgb(0 0 0/.35);width:100%;text-align:left}
+.adbdlg p{margin:0}
+.adbdlg .dt{font-weight:800;font-size:11.5px;margin-bottom:4px}
+.adbdlg .dk{color:var(--mute);font-size:8.5px;margin-bottom:6px}
+.adbdlg .dc{display:flex;gap:5px;align-items:flex-start;font-weight:600;margin-bottom:7px}
+.adbdlg .dc i{flex:none;width:12px;height:12px;border-radius:3px;background:#1a73e8;color:#fff;font-style:normal;font-size:9px;line-height:12px;text-align:center;font-weight:800}
+.adbdlg .db{display:flex;justify-content:flex-end;gap:10px;font-weight:700;color:#1a73e8;align-items:center}
+.adbdlg .ok,.adbdlg .dc i{animation:adbp 1.6s ease-in-out infinite}
+.adbdlg .ok{padding:3px 7px;border-radius:6px}
+@keyframes adbp{0%,100%{box-shadow:0 0 0 0 rgb(230 57 70/.0)}50%{box-shadow:0 0 0 4px rgb(230 57 70/.75)}}
+@media (prefers-reduced-motion:reduce){.adbdlg .ok,.adbdlg .dc i{animation:none;box-shadow:0 0 0 3px rgb(230 57 70/.75)}}
+html.conn .adbdlg{display:none}
+.tvbox .adbdlg{inset:6px;border-radius:5px;padding:0 14px}
+.tvbox .adbdlg>div{padding:6px 8px 5px;font-size:8.5px;border-radius:8px}
+.tvbox .adbdlg .dt{font-size:9.5px;margin-bottom:3px}.tvbox .adbdlg .dc{margin-bottom:4px}
+.tvbox .adbdlg .dc i{width:10px;height:10px;line-height:10px;font-size:8px}
+.tvbox .adbdlg .ok{outline:2px solid #1a73e8;outline-offset:0}
 </style>
 <section id="krok2" class="m-phone"><div class="wrap">
   <p class="kicker" data-step="krok2"></p>
@@ -195,7 +214,7 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
     <div class="act">
 <div class="card"><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p>
 <p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
-<div class="card devcard" style="margin-top:16px"><div class="phone"><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
+<div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
       <dl class="spec" id="spec"></dl></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
@@ -211,11 +230,11 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 </div></section>
 
 <style>
-.tvbox{width:150px;height:96px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a);margin-bottom:22px}
+.tvbox{width:200px;height:122px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a);margin-bottom:22px}
 .tvbox::after{content:"";position:absolute;left:50%;bottom:-17px;width:50px;height:10px;margin-left:-25px;border-radius:0 0 6px 6px;background:var(--ink)}
 .tvbox b{position:absolute;inset:14px 0 auto;text-align:center;font-size:32px;font-weight:800;color:var(--acc)}
 .tvbox small{position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:var(--mute)}
-.devcard.tv{grid-template-columns:150px minmax(0,1fr)}
+.devcard.tv{grid-template-columns:200px minmax(0,1fr)}
 .found{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;margin-top:10px;background:var(--bg)}
 .found .nm{font-weight:700}.found .mono{color:var(--mute)}
 .found .btn{min-height:40px;padding:6px 14px}
@@ -246,7 +265,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <div><label for="pairCode" data-t="pairCL">Kod</label><input id="pairCode" class="short" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456"></div>
           <button class="btn" id="bPair" disabled data-t="bPair">Sparuj</button></div></div></details>
 <p id="tvMsg" class="lead" style="margin:12px 0 0"></p></div>
-<div class="card devcard tv" style="margin-top:16px"><div class="tvbox"><b id="pCountTv">–</b><small data-t="toRm2">do usunięcia</small></div>
+<div class="card devcard tv" style="margin-top:16px"><div class="tvbox"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgTtv">Zezwolić na debugowanie?</p><p class="dc"><i>✓</i><span data-t="dlgC2">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN2">Anuluj</span><span class="ok">OK</span></p></div></div><b id="pCountTv">–</b><small data-t="toRm2">do usunięcia</small></div>
     <dl class="spec" id="specTv"></dl></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
@@ -504,7 +523,7 @@ bPjStore:'Open in Play Store',bPjCheck:'Check',pjDisL:'Also disable the stock la
 h2:'Connect the phone',
 l2:'Works in Chrome, Edge or Opera on a computer. The app talks to the phone directly over USB – no need to install ADB.',
 conn:'<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b> and pick the phone in the browser dialog.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>',
-bConnect:'Connect phone',bDisc:'Disconnect',toRm:'to remove',
+bConnect:'Connect phone',dlgT:'Allow USB debugging?',dlgK:'The computer\'s RSA key fingerprint is:<br>3A:9F:51:…:E4:C2',dlgC:'Always allow from this computer',dlgC2:'Always allow from this computer',dlgN:'Cancel',dlgN2:'Cancel',dlgY:'Allow',dlgTtv:'Allow debugging?',bDisc:'Disconnect',toRm:'to remove',
 h3:'Scan and choose what to remove',
 l3:'Scanning only reads data – it changes nothing on the device. The app reads the model, Android version, memory and the list of all packages (<span class="mono">pm list packages</span>) and matches it against a database of known apps. Only what is actually on the device is shown. Untick anything you want to keep.',
 bScan:'Scan phone',bAllSafe:'Select safe only',bNone:'Deselect all',
@@ -1226,7 +1245,7 @@ const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
 const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed'),k:tr('krytyczne','critical'),x:'🔒 '+tr('zablokowane','locked')});
 const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
-function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
+function setConn(st){if(st)connState=st;const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();if(typeof aBtns==='function')aBtns();updSum();updateSteps()}
