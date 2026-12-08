@@ -967,6 +967,15 @@ document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.datas
   applyLang();conPoll()});
 document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
 
+function busyHelp(){return '<span id="busyFix" style="display:block;margin-top:10px"></span><span style="display:block;margin-top:8px;color:var(--ink);font-weight:400">'+tr('Ręcznie: naciśnij <b>Win+R</b>, wpisz <span class="mono">cmd</span> i w oknie wpisz <span class="mono">taskkill /IM adb.exe /F</span>. Potem odłącz i podłącz kabel i kliknij <b>Połącz z telefonem</b>.','Manually: press <b>Win+R</b>, type <span class="mono">cmd</span> and run <span class="mono">taskkill /IM adb.exe /F</span>. Then replug the cable and click <b>Connect phone</b>.')+'</span>'}
+async function busyCon(){
+  let h;try{h=await capi('/v1/hello',null,1500)}catch(e){return}
+  if(!h||h.status!==200||!$('busyFix'))return;
+  $('busyFix').innerHTML='<button class="btn pri" id="bRelease">'+tr('Zwolnij telefon (zatrzymaj ADB)','Release the phone (stop ADB)')+'</button>';
+  $('bRelease').onclick=async()=>{const b=$('bRelease');b.disabled=true;
+    let r;try{r=await capi('/v1/release',{},20000)}catch(e){r=null}
+    $('busyFix').innerHTML=r&&r.status===200&&('out' in r)?'<span style="color:var(--ok)">'+tr('✔ Zwolniono. Odłącz i podłącz kabel, potem kliknij „Połącz z telefonem”.','✔ Released. Replug the cable, then click “Connect phone”.')+'</span>':'<span>'+tr('Twoja wersja Connectora tego nie potrafi – zamknij jego okno i użyj polecenia poniżej (albo pobierz nowy Connector w trybie Telewizor).','Your Connector version cannot do this – close its window and use the command below (or download the new Connector in TV mode).')+'</span>'};
+}
 async function connect(){
   if(!navigator.usb){$('connMsg').innerHTML='<span class="err">'+tr('Ta przeglądarka nie obsługuje WebUSB. Otwórz tę stronę w Chrome, Edge lub Operze na komputerze.','This browser does not support WebUSB. Open this page in Chrome, Edge or Opera on a computer.')+'</span>';return}
   let dev;try{dev=await navigator.usb.requestDevice({filters:[{classCode:255,subclassCode:66,protocolCode:1}]})}catch(e){$('connMsg').textContent=tr('Nie wybrano urządzenia. Jeśli lista była pusta: sprawdź kabel i czy debugowanie USB jest włączone.','No device selected. If the list was empty: check the cable and that USB debugging is on.');return}
@@ -974,7 +983,8 @@ async function connect(){
   const a=new Adb(dev);
   try{await a.open(t=>{$('connMsg').textContent=t})}
   catch(e){busy=false;await a.close();setConn('off');
-    $('connMsg').innerHTML='<span class="err">'+(e.message==='BUSY'?tr('Telefon jest zajęty przez inny program (najczęściej adb.exe). Zamknij go (w wierszu poleceń: adb kill-server), odłącz i podłącz kabel i spróbuj ponownie.','The phone is busy with another program (usually adb.exe). Close it (in a terminal: adb kill-server), replug the cable and try again.'):esc(e.message||e))+'</span>';return}
+    $('connMsg').innerHTML='<span class="err">'+(e.message==='BUSY'?tr('Telefon jest zajęty przez inny program – najczęściej serwer ADB (adb.exe), np. uruchomiony przez Debloat Pro Connector, Android Studio lub scrcpy.','The phone is busy with another program – usually the ADB server (adb.exe), e.g. started by Debloat Pro Connector, Android Studio or scrcpy.')+'</span>'+busyHelp():esc(e.message||e)+'</span>');
+    if(e.message==='BUSY')busyCon();return}
   const g=k=>(a.banner.match(new RegExp(k+'=([^;]*)'))||[])[1]||'';a.model=g('ro.product.model');
   adb=a;busy=false;setConn('on');$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
   log(tr('Połączono: ','Connected: ')+a.model+' ('+dev.serialNumber+')');
