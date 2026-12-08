@@ -15,6 +15,8 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 - blokada reklam w całym systemie przez Prywatny DNS (AdGuard), szybsze animacje, optymalizacja aplikacji,
 - wszystko jest odwracalne (`pm uninstall -k --user 0`, przywracanie przez `cmd package install-existing`),
 - darmowe, bez reklam, bez zbierania danych – komunikacja odbywa się tylko między przeglądarką a telefonem,
+- **tryb Telewizor (Wi-Fi)** – Android TV i Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast) przez Debloat Pro Connector, z parowaniem kodem (Android 11+), bazą bloatware telewizorów i ustawianiem launchera Projectivy (odwracalnie),
+- **aplikacje Google i domyślne** (telefon) – Telefon, Kontakty, Wiadomości, Chrome i Zdjęcia Google: przywracanie, instalacja przez Sklep Play na telefonie, ustawianie jako domyślne,
 - język polski i angielski.
 
 ## Jak używać
@@ -23,6 +25,14 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 2. Podłącz telefon kablem z transmisją danych. Jeśli masz zainstalowane ADB, zamknij je: `adb kill-server`.
 3. Otwórz stronę w Chrome/Edge, kliknij **Połącz z telefonem** i zezwól na debugowanie na telefonie.
 4. Zeskanuj, odznacz to, co chcesz zostawić, i kliknij **Usuń zaznaczone i zastosuj**.
+
+### Telewizor (Wi-Fi)
+
+1. Na telewizorze włącz **Opcje programisty → Debugowanie USB** (Google TV: także Debugowanie bezprzewodowe).
+2. Pobierz [Debloat Pro Connector](https://jkusa87-art.github.io/debloat-pro/connector/DebloatProConnector.zip), rozpakuj i uruchom `DebloatProConnector.exe`.
+3. Na stronie przełącz na **Telewizor (Wi-Fi)**, wpisz adres IP telewizora i zaakceptuj debugowanie pilotem.
+
+Connector (kod w `connector/`, Go, bez zależności) pobiera oficjalne Platform-Tools od Google, nasłuchuje tylko na `127.0.0.1:8766` i odpowiada wyłącznie tej stronie (kontrola Origin/Host, CORS, Private Network Access).
 
 Wersja offline: pobierz `index.html`, `serwer.ps1` i `Uruchom.bat` i uruchom `Uruchom.bat` (Windows).
 
