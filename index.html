@@ -273,7 +273,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .item .nm{font-weight:700}
 .item .ds{grid-column:2/4;color:var(--mute);font-size:15px}
 .tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
-.tag.s{color:var(--ok)}.tag.c{color:var(--warn)}.tag.u{color:var(--mute)}
+.tag.s{color:var(--ok)}.tag.c{color:var(--warn)}.tag.u{color:var(--mute)}.tag.k{color:#fff;background:var(--acc);border-color:var(--acc)}.tag.x{color:var(--mute);border-style:dashed}
+.cat.c-crit{border-color:var(--acc)}.cat.c-crit h3{color:var(--acc)}.item.locked{opacity:.65;cursor:not-allowed}
+dialog.dlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:14px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog.dlg::backdrop{background:#0009}
+dialog.dlg .dh{padding:18px 22px;font-size:20px;font-weight:800;margin:0}
+dialog.dlg.crit .dh{background:var(--acc);color:#fff}dialog.dlg.unk .dh{background:var(--warn);color:#fff}
+dialog.dlg .db{padding:16px 22px}dialog.dlg .db p{margin:0 0 10px;line-height:1.5}
+dialog.dlg ul{max-height:160px;overflow:auto;margin:0 0 12px;padding:10px 10px 10px 28px;background:var(--bg);border-radius:8px;font-size:13px}
+dialog.dlg .df{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding:0 22px 18px}
+dialog.dlg textarea{width:100%;min-height:80px;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius:8px;padding:10px;font-size:12px;white-space:pre-wrap;margin:8px 0 0}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 14px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .opts label{display:block;font-weight:700;margin-bottom:6px}
@@ -291,6 +301,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <input type="search" id="q">
     <button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Zaznacz tylko bezpieczne</button><button class="btn" id="bNone" disabled data-t="bNone">Odznacz wszystko</button></div>
 <div id="cats"></div>
+<div class="toolbar" style="margin-top:12px"><button class="btn" id="bRep" disabled data-t="bRep">Wyślij raport (dobrowolnie)</button></div>
+<dialog class="dlg" id="wDlg"><p class="dh" id="wT"></p><div class="db"><div id="wB"></div><ul id="wL"></ul>
+<label class="chk" id="wAckL"><input type="checkbox" id="wAck"><span id="wAckT"></span></label></div>
+<div class="df"><button class="btn" id="wNo"></button><button class="btn pri" id="wGo"></button></div></dialog>
+<dialog class="dlg" id="rDlg"><p class="dh" id="rT"></p><div class="db"><div id="rB"></div>
+<textarea id="rNote"></textarea><pre id="rPrev"></pre><p id="rMsg" class="lead" style="margin:8px 0 0"></p></div>
+<div class="df"><button class="btn" id="rClose"></button><button class="btn" id="rDl"></button><button class="btn" id="rCopy"></button><button class="btn pri" id="rGh"></button></div></dialog>
 <div class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:12px" data-t="sysH">Ustawienia systemu</h3>
     <div class="opts">
       <div><label for="oDns" data-t="dnsL">Blokada reklam (Prywatny DNS)</label><select id="oDns">
@@ -307,7 +324,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="l3">Skanowanie tylko odczytuje dane – nic w urządzeniu nie zmienia. Aplikacja pobiera model, wersję Androida, pamięć oraz listę wszystkich pakietów (<span class="mono">pm list packages</span>) i porównuje ją z bazą znanych aplikacji. Pokazuje tylko to, co faktycznie jest w urządzeniu. Odznacz wszystko, czego chcesz zostawić.</p>
-<p class="legend" data-t="legend"><span><span class="tag s">bezpieczne</span> zaznaczone domyślnie – nie wpływa na działanie urządzenia</span><span><span class="tag c">ostrożnie</span> odznaczone – usuń, jeśli z tego nie korzystasz</span><span><span class="tag u">nieopisane</span> brak w bazie – na własną odpowiedzialność</span></p>
+<p class="legend" data-t="legend"><span><span class="tag s">bezpieczne</span> zaznaczone domyślnie – nie wpływa na działanie urządzenia</span><span><span class="tag c">ostrożnie</span> odznaczone – usuń, jeśli z tego nie korzystasz</span><span><span class="tag u">nieopisane</span> brak w bazie – przed zaznaczeniem pojawi się ostrzeżenie</span><span><span class="tag k">krytyczne</span> mogą uszkodzić urządzenie – zaznaczenie wymaga potwierdzenia ryzyka</span><span><span class="tag x">🔒 zablokowane</span> niezbędne do działania – nie da się ich usunąć</span></p>
+<p class="lead" data-t="repInfo"><b>Raport (dobrowolny).</b> Strona sama niczego nie wysyła. Jeśli chcesz pomóc rozbudować bazę, kliknij „Wyślij raport” pod listą: zobaczysz dokładnie, co zostanie wysłane – tylko model, wersję Androida i nazwy pakietów systemowych spoza bazy. Bez Twoich aplikacji, numeru seryjnego, adresu IP i konta.</p>
     </aside>
   </div>
 </div></section>
@@ -458,7 +476,9 @@ bConnect:'Connect phone',bDisc:'Disconnect',toRm:'to remove',
 h3:'Scan and choose what to remove',
 l3:'Scanning only reads data – it changes nothing on the device. The app reads the model, Android version, memory and the list of all packages (<span class="mono">pm list packages</span>) and matches it against a database of known apps. Only what is actually on the device is shown. Untick anything you want to keep.',
 bScan:'Scan phone',bAllSafe:'Select safe only',bNone:'Deselect all',
-legend:'<span><span class="tag s">safe</span> selected by default – does not affect how the device works</span><span><span class="tag c">caution</span> not selected – remove if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – at your own risk</span>',
+legend:'<span><span class="tag s">safe</span> selected by default – does not affect how the device works</span><span><span class="tag c">caution</span> not selected – remove if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – a warning appears before selecting</span><span><span class="tag k">critical</span> may break the device – selecting requires confirming the risk</span><span><span class="tag x">🔒 locked</span> required for the device to work – cannot be removed</span>',
+repInfo:'<b>Report (voluntary).</b> The page sends nothing by itself. If you want to help grow the database, click “Send report” below the list: you will see exactly what is sent – only the model, Android version and names of system packages not in the database. None of your apps, no serial number, IP address or account.',
+bRep:'Send report (voluntary)',
 sysH:'System settings',dnsL:'Ad blocking (Private DNS)',dns1:'AdGuard – ads and trackers',dns2:'AdGuard Family – also adult content',nochg:'No change',dnsOff:'Turn Private DNS off',
 dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'Animations',an1:'Faster (0.5×)',nochg2:'No change',an2:'Standard (1×)',an3:'Off',
 dnsNa:'Private DNS needs Android 9 or newer – on this device set up ad blocking in your router (e.g. AdGuard Home).',
@@ -487,7 +507,9 @@ const CATS={
  tv:['Telewizor: rekomendacje, wygaszacze, dodatki producenta','Rzędy „polecanych” treści, wygaszacze, analityka i dodatki producenta telewizora. Część z nich jest potrzebna – czytaj opisy.','TV: recommendations, screensavers, maker add-ons','“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.'],
  carrier:['Aplikacje operatorów','Dodatki sieci komórkowych z telefonów kupionych u operatora.','Carrier apps','Carrier add-ons on phones bought from a mobile operator.'],
  debug:['Narzędzia diagnostyczne','Loggery i narzędzia testowe, które niepotrzebnie działają w tle.','Diagnostic tools','Loggers and test tools needlessly running in the background.'],
- other:['Pozostałe pakiety (nieopisane)','Wszystko inne, czego nie ma w bazie. Usuwaj tylko, jeśli wiesz, co robisz.','Other packages (undescribed)','Everything else not in the database. Remove only if you know what you are doing.']
+ crit:['Krytyczne – mogą uszkodzić urządzenie','Elementy systemu odpowiedzialne m.in. za obraz, tuner i kanały, pilota, Wi-Fi, ustawienia i aktualizacje. Usunięcie może sprawić, że urządzenie przestanie działać poprawnie albo nie uruchomi się do końca. Zaznaczenie wymaga potwierdzenia.','Critical – may break the device','System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.'],
+ other:['Pozostałe pakiety (nieopisane)','Wszystko inne, czego nie ma w bazie. Usuwaj tylko, jeśli wiesz, co robisz.','Other packages (undescribed)','Everything else not in the database. Remove only if you know what you are doing.'],
+ lock:['Zablokowane – nie da się usunąć','Bez tych pakietów urządzenie nie uruchomi się albo stracisz z nim kontakt: launcher, Sklep Play i usługi Google, ustawienia, instalator, obsługa pilota, wejścia TV, klawiatura. Strona nie pozwala ich usunąć.','Locked – cannot be removed','Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.']
 };
 const DB=[
 /* Xiaomi */
@@ -722,6 +744,8 @@ const PROTECT=new Set(['android','com.android.systemui','com.android.settings','
  'com.google.android.tvlauncher','com.google.android.apps.tv.launcherx','com.google.android.leanbacklauncher','com.google.android.tv.remote.service','com.google.android.tungsten.setupwraith','com.google.android.apps.tv.oobe','com.spocky.projengmenu',
  'com.sony.dtv.tvlaunchercustomizer','com.sony.dtv.demomode','com.sony.dtv.b2b.hotelmode','com.sony.rvu',
  'com.tcl.suspension','com.tcl.ttvs','com.tcl.tv','com.tcl.tvinput','com.tcl.tcl_bt_rcu_service','com.tcl.autopair']);
+const CRIT=/^(com\.android\.(providers\.|bluetooth|inputdevices|externalstorage|defcontainer|keychain|networkstack|wifi|server\.|se$|nfc|ims|mtp|certinstaller|captiveportallogin|pacprocessor|proxyhandler|webview|tv\.|systemui|managedprovisioning|emergency|cellbroadcast|phone|telephony|stk)|com\.google\.android\.(webview|ext\.|gsf|onetimeinitializer|configupdater|backuptransport|tv\.frameworkpackagestubs|sss)|android\.ext\.|com\.mediatek\.|mtktvapi\.|com\.(amlogic|droidlogic|realtek|rtk|novatek|qualcomm|qti|mstar|hisilicon|hisense)\.|vendor\.|org\.droidtv\.(?!.*(market|nettvapps|nettvbrowser|contentexplorer|dlna|eum$))|com\.sony\.dtv\.|com\.tcl\.|com\.mitv\.|com\.xiaomi\.mitv\.|com\.android\.tv)/;
+const isCrit=p=>CRIT.test(p);
 const isProtected=p=>PROTECT.has(p)||(mode==='tv'&&(/inputmethod|\.tvinput|tvsettings|droidlogic|\.tv\.settings/.test(p)));
 
 /* ===== ADB przez WebUSB ===== */
@@ -912,7 +936,7 @@ let adb=null,scan=null,sel=new Set(),busy=false,connState='off';
 const logLines=[];
 function log(t){logLines.push(t);$('log').textContent=logLines.join('\n');$('log').scrollTop=1e9}
 const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
-const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed')});
+const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed'),k:tr('krytyczne','critical'),x:'🔒 '+tr('zablokowane','locked')});
 const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
 function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
@@ -981,18 +1005,19 @@ async function doScan(){
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));
     renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
-  busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=!scan;
+  busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=!scan;
 }
-function items(){const out=[];for(const p of scan.inst){if(isProtected(p))continue;const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push([p,'','other','','u'])}return out}
+function items(){const out=[];for(const p of scan.inst){if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
+const itemMap=()=>new Map(items().map(i=>[i[0],i]));
 function visible(cat){const q=$('q').value.trim().toLowerCase();return items().filter(i=>i[2]===cat&&(!q||i[0].toLowerCase().includes(q)||nm(i).toLowerCase().includes(q)))}
 function render(){
   const q=$('q').value.trim(),R=RISK();
   const html=Object.keys(CATS).map(k=>{
-    const its=visible(k).sort((a,b)=>(a[4]===b[4]?0:a[4]==='s'?-1:b[4]==='s'?1:a[4]==='c'?-1:1)||nm(a).localeCompare(nm(b)));
+    const its=visible(k).sort((a,b)=>(a[4]===b[4]?0:a[4]==='s'?-1:b[4]==='s'?1:a[4]==='c'?-1:1)||nm(a).localeCompare(nm(b))),lk=k==='lock';
     if(!its.length)return '';
     const n=its.filter(i=>sel.has(i[0])).length,c=CATS[k];
-    return '<details class="cat"'+(k!=='other'||q?' open':'')+'><summary><input type="checkbox" data-cat="'+k+'"'+(n===its.length?' checked':'')+' aria-label="'+tr('Zaznacz kategorię','Select category')+'"><h3>'+esc(tr(c[0],c[2]))+'</h3><span class="cnt">'+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p>'+
-     its.map(i=>'<label class="item"><input type="checkbox" data-p="'+esc(i[0])+'"'+(sel.has(i[0])?' checked':'')+'><span><span class="nm">'+esc(nm(i)||i[0])+'</span> '+(nm(i)?'<span class="mono" style="color:var(--mute)">'+esc(i[0])+'</span>':'')+(scan.dis.has(i[0])?' <span class="tag u">'+tr('wyłączona','disabled')+'</span>':'')+'</span><span class="tag '+i[4]+'">'+R[i[4]]+'</span>'+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</label>').join('')+'</details>';
+    return '<details class="cat c-'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><input type="checkbox" data-cat="'+k+'"'+(lk?' disabled':'')+(n===its.length&&!lk?' checked':'')+' aria-label="'+tr('Zaznacz kategorię','Select category')+'"><h3>'+esc(tr(c[0],c[2]))+'</h3><span class="cnt">'+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p>'+
+     its.map(i=>'<label class="item'+(lk?' locked':'')+'"><input type="checkbox" '+(lk?'disabled':'data-p="'+esc(i[0])+'"'+(sel.has(i[0])?' checked':''))+'><span><span class="nm">'+esc(nm(i)||i[0])+'</span> '+(nm(i)?'<span class="mono" style="color:var(--mute)">'+esc(i[0])+'</span>':'')+(scan.dis.has(i[0])?' <span class="tag u">'+tr('wyłączona','disabled')+'</span>':'')+'</span><span class="tag '+i[4]+'">'+R[i[4]]+'</span>'+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</label>').join('')+'</details>';
   }).join('');
   $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();
 }
@@ -1000,16 +1025,72 @@ function keepOpen(){const op=[...document.querySelectorAll('#cats details')].fil
   if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.querySelector('[data-cat]').dataset.cat))}
 function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
   $('sumTxt').textContent=scan?tr('Plus wybrane ustawienia systemu. Odznacz w kroku 3 to, czego chcesz zostawić.','Plus the chosen system settings. Untick in step 3 anything you want to keep.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
-$('cats').addEventListener('change',e=>{const t=e.target;if(t.dataset.p){t.checked?sel.add(t.dataset.p):sel.delete(t.dataset.p);keepOpen()}});
-$('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();
-  const v=visible(c),all=v.every(i=>sel.has(i[0]));v.forEach(i=>all?sel.delete(i[0]):sel.add(i[0]));keepOpen()});
+async function want(list){
+  list=list.filter(i=>i[4]!=='x'&&!sel.has(i[0]));
+  const k=list.filter(i=>i[4]==='k'),u=list.filter(i=>i[4]==='u');let ok=list.filter(i=>i[4]!=='k'&&i[4]!=='u');
+  if(k.length&&await warnDlg(k,'k'))ok=ok.concat(k);
+  if(u.length&&await warnDlg(u,'u'))ok=ok.concat(u);
+  ok.forEach(i=>sel.add(i[0]));keepOpen();
+}
+$('cats').addEventListener('change',e=>{const t=e.target,p=t.dataset.p;if(!p)return;
+  if(!t.checked){sel.delete(p);keepOpen();return}
+  const i=itemMap().get(p);if(i&&(i[4]==='k'||i[4]==='u')){t.checked=false;want([i])}else{sel.add(p);keepOpen()}});
+$('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();if(c==='lock')return;
+  const v=visible(c).filter(i=>i[4]!=='x'),all=v.every(i=>sel.has(i[0]));if(all){v.forEach(i=>sel.delete(i[0]));keepOpen()}else want(v)});
+function warnDlg(list,kind,final){return new Promise(res=>{
+  const d=$('wDlg'),crit=kind==='k';d.className='dlg '+(crit?'crit':'unk');
+  $('wT').textContent='⚠ '+(final?tr('Ostatnie ostrzeżenie przed usunięciem','Final warning before removal'):crit?tr('Uwaga: to może uszkodzić urządzenie','Warning: this may break the device'):tr('Nieznane pakiety – zachowaj ostrożność','Unknown packages – be careful'));
+  $('wB').innerHTML=crit?tr('<p>Te pakiety są <b>krytyczne dla działania '+(isTv()?'telewizora':'telefonu')+'</b>. Ich usunięcie może spowodować m.in.: brak obrazu lub kanałów, niedziałający pilot, utratę Wi-Fi, błędy ustawień, a nawet zawieszanie się na logo przy starcie.</p><p>Jeśli urządzenie przestanie się uruchamiać, <b>przywrócenie przez tę stronę może być niemożliwe</b> – pomoże tylko przywrócenie ustawień fabrycznych (wszystkie dane i aplikacje zostaną usunięte).</p><p><b>Robisz to na własną odpowiedzialność.</b></p>','<p>These packages are <b>critical for the '+(isTv()?'TV':'phone')+'</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>'):tr('<p>Tych pakietów <b>nie ma w naszej bazie</b> – nie wiemy na pewno, do czego służą. Mogą być zbędne, ale mogą też odpowiadać za ważne funkcje urządzenia.</p><p>Usuwaj je pojedynczo i po każdym razie sprawdź, czy wszystko działa. Każdą usuniętą aplikację da się przywrócić w kroku 6, dopóki urządzenie się uruchamia.</p>','<p>These packages are <b>not in our database</b> – we do not know for sure what they do. They may be unnecessary, but they may also handle important functions.</p><p>Remove them one at a time and check that everything works after each. Any removed app can be restored in step 6 as long as the device boots.</p>');
+  $('wL').innerHTML=list.map(i=>'<li class="mono">'+esc(i[0])+'</li>').join('');
+  const ack=$('wAck'),go=$('wGo');ack.checked=false;$('wAckL').hidden=!crit;go.disabled=crit;
+  $('wAckT').textContent=tr('Rozumiem, że '+(isTv()?'telewizor':'telefon')+' może przestać działać, i robię to na własną odpowiedzialność.','I understand the '+(isTv()?'TV':'phone')+' may stop working and I do this at my own risk.');
+  go.textContent=final?tr('Usuń mimo to','Remove anyway'):tr('Zaznacz na własną odpowiedzialność','Select at my own risk');$('wNo').textContent=tr('Anuluj','Cancel');
+  ack.onchange=()=>go.disabled=!ack.checked;
+  const end=v=>{d.close();res(v)};go.onclick=()=>end(true);$('wNo').onclick=()=>end(false);d.oncancel=e=>{e.preventDefault();end(false)};
+  d.showModal();
+})}
 $('q').addEventListener('input',()=>scan&&render());
 $('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));keepOpen()};
 $('bNone').onclick=()=>{sel=new Set();keepOpen()};
+function buildReport(){
+  const p=scan.props,im=items(),g=r=>im.filter(i=>i[4]===r);
+  const un=g('u').map(i=>i[0]).sort(),kr=g('k').map(i=>i[0]).sort();
+  const gone=[...scan.all].filter(x=>!scan.inst.has(x)).sort();
+  const L=(t,a)=>'\n## '+t+' ('+a.length+')\n'+(a.length?a.map(x=>'- '+x+(scan.dis.has(x)?' [wyłączona]':'')).join('\n'):'- brak');
+  const note=$('rNote').value.trim();
+  return '# Debloat Pro – raport urządzenia\n'+
+   '- Tryb: '+(isTv()?'telewizor (Wi-Fi)':'telefon (USB)')+'\n'+
+   '- Producent / marka: '+(p['ro.product.manufacturer']||'?')+' / '+(p['ro.product.brand']||'?')+'\n'+
+   '- Model: '+(p['ro.product.model']||'?')+(p['ro.product.marketname']?' ('+p['ro.product.marketname']+')':'')+'\n'+
+   '- Urządzenie: '+(p['ro.product.device']||'?')+'\n'+
+   '- Android: '+(p['ro.build.version.release']||'?')+' (SDK '+(p['ro.build.version.sdk']||'?')+')\n'+
+   '- Oprogramowanie: '+(p['ro.build.display.id']||'?')+'\n'+
+   '- Pakiety: '+scan.inst.size+' zainstalowanych, '+scan.sys.size+' systemowych'+
+   L('Pakiety systemowe nieopisane',un)+L('Pakiety uznane za krytyczne (heurystyka)',kr)+L('Pakiety systemowe usunięte lub odinstalowane dla użytkownika',gone)+
+   '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n';
+}
+function repUpd(){$('rPrev').textContent=buildReport()}
+$('bRep').onclick=()=>{
+  $('rT').textContent=tr('Raport dla twórcy strony (dobrowolny)','Report for the page author (voluntary)');
+  $('rB').innerHTML=tr('<p>Raport pomoże dopisać do bazy pakiety Twojego urządzenia. Zawiera <b>tylko</b> to, co widzisz poniżej: model, wersję Androida i nazwy pakietów systemowych. <b>Nie zawiera</b> Twoich aplikacji, numeru seryjnego, adresu IP ani konta Google.</p><p>Opcjonalnie napisz, co usunąłeś i czy coś przestało działać – to najcenniejsza informacja.</p>','<p>The report helps add your device’s packages to the database. It contains <b>only</b> what you see below: model, Android version and names of system packages. It does <b>not</b> contain your apps, serial number, IP address or Google account.</p><p>Optionally write what you removed and whether anything stopped working – that is the most valuable information.</p>');
+  $('rNote').placeholder=tr('Np. usunąłem Alexę i Philips App Gallery – wszystko działa. Po usunięciu X przestał działać…','E.g. removed Alexa and Philips App Gallery – everything works. After removing X, … stopped working');
+  $('rGh').textContent=tr('Otwórz zgłoszenie na GitHubie','Open a GitHub issue');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
+  repUpd();$('rDlg').showModal();
+};
+$('rNote').addEventListener('input',repUpd);
+$('rClose').onclick=()=>$('rDlg').close();
+const repTitle=()=>{const p=scan.props;return 'Raport: '+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
+$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildReport());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
+$('rDl').onclick=()=>{const p=scan.props,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildReport()],{type:'text/plain'}));a.download=('debloat-raport-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('rGh').onclick=async()=>{const body=buildReport();let b=body;
+  if(encodeURIComponent(body).length>6000){try{await navigator.clipboard.writeText(body)}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
+  window.open('https://github.com/jkusa87-art/debloat-pro/issues/new?title='+encodeURIComponent(repTitle())+'&body='+encodeURIComponent(b),'_blank','noopener')};
 
 let armed=false;
 async function run(){
-  const pk=[...sel].filter(p=>scan.inst.has(p));
+  const im=itemMap(),pk=[...sel].filter(p=>scan.inst.has(p)&&!isProtected(p)).sort((a,b)=>((im.get(a)||[])[4]==='k')-((im.get(b)||[])[4]==='k'));
+  const kk=pk.map(p=>im.get(p)).filter(i=>i&&i[4]==='k');
+  if(kk.length&&!armed){if(!await warnDlg(kk,'k',true))return;armed=true}
   if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+pk.length+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply')},5000);return}
   armed=false;$('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply');busy=true;setConn();$('bRun').disabled=true;
   const dns=$('oDns').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
