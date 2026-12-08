@@ -23,6 +23,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -30,11 +31,12 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
 const (
-	version     = "1.1.0"
+	version     = "1.2.0"
 	defaultPort = 8766
 	pageURL     = "https://jkusa87-art.github.io/debloat-pro/?tryb=tv"
 	toolsURL    = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
@@ -113,6 +115,8 @@ func main() {
 	mux.HandleFunc("/v1/reboot", api(handleReboot))
 	mux.HandleFunc("/v1/mdns", api(handleMdns))
 	mux.HandleFunc("/v1/scan", api(handleScan))
+	mux.HandleFunc("/v1/release", api(handleRelease))
+	go releaseOnExit()
 
 	srv := &http.Server{Handler: guard(mux), ReadHeaderTimeout: 10 * time.Second}
 	say("Gotowe: http://127.0.0.1:%d – wróć do strony Debloat Pro. / Ready – go back to the page.", port)
@@ -169,6 +173,10 @@ func guard(next http.Handler) http.Handler {
 }
 
 func handleRoot(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	fmt.Fprintf(w, `<!doctype html><meta charset="utf-8"><title>Debloat Pro Connector</title>
 <body style="font:16px system-ui;padding:40px;max-width:640px">
@@ -325,6 +333,24 @@ func handleDisconnect(r *http.Request, b map[string]any) (int, any) {
 	out, _ := runAdb(15*time.Second, "disconnect", s)
 	say("Rozłączono %s", s)
 	return 200, map[string]any{"out": strings.TrimSpace(out)}
+}
+
+// handleRelease zatrzymuje serwer ADB, żeby zwolnić telefon podłączony kablem
+// (strona łączy się z telefonem przez WebUSB, a serwer ADB go blokuje).
+func handleRelease(r *http.Request, b map[string]any) (int, any) {
+	out, _ := runAdb(15*time.Second, "kill-server")
+	say("Zatrzymano serwer ADB – telefon na kablu jest wolny / ADB server stopped – USB phone released")
+	return 200, map[string]any{"out": strings.TrimSpace(out)}
+}
+
+// releaseOnExit zatrzymuje serwer ADB przy zamykaniu okna Connectora,
+// żeby nie blokował telefonów podłączonych później kablem.
+func releaseOnExit() {
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
+	<-c
+	runAdb(4*time.Second, "kill-server")
+	os.Exit(0)
 }
 
 func handleShell(r *http.Request, b map[string]any) (int, any) {
