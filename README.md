@@ -43,4 +43,4 @@ A professional service tool, not another “cleaner”. It connects to the phone
 ## Ikony aplikacji
 Ikony konturowe pochodzą z projektu [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) (licencja Apache 2.0). Prawdziwe ikony strona odczytuje z aplikacji na podłączonym urządzeniu i nigdzie ich nie wysyła.
 
-Ikony ze Sklepu Play (64 px, `icons/<pakiet>.webp`) pobiera raz w tygodniu GitHub Action `Ikony ze Sklepu Play` (`tools/play_icons.py`) dla pakietów z bazy strony i z pliku `icons/extra.txt`. Kolejność na stronie: ikona z urządzenia → ze Sklepu Play → Lawnicons → pierwsza litera nazwy.
+Ikony ze Sklepu Play (64 px, `icons/<pakiet>.webp`) pobiera raz w tygodniu GitHub Action `Ikony ze Sklepu Play` (`tools/play_icons.py`) dla pakietów z bazy strony i z pliku `icons/extra.txt`. Kolejność na stronie: ikona z urządzenia → ze Sklepu Play → Lawnicons → pierwsza litera nazwy. Ikony aplikacji należą do ich twórców i służą tu wyłącznie do rozpoznania aplikacji na liście.
