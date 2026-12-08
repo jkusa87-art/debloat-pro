@@ -26,6 +26,7 @@ button,select,input{font:inherit;font-size:16px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+html[data-mode=tv] .m-phone,html:not([data-mode=tv]) .m-tv{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -46,6 +47,7 @@ header p{margin:4px 0 0;color:light-dark(#cfcac3,#5f5a54);max-width:60ch}
 .lang{display:inline-flex;border:1.5px solid currentColor;border-radius:99px;overflow:hidden}
 .lang button{border:0;background:none;color:inherit;font-weight:700;font-size:14px;padding:8px 12px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+#modeSw button[aria-pressed=true]{background:var(--acc);color:#fff}
 nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
 nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
 nav.steps a{flex:none;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
@@ -53,13 +55,16 @@ nav.steps a:hover{background:var(--panel)}
 </style>
 <header><div class="wrap">
   <div><h1>Debloat <small>Pro</small> <span class="by">for Android by Paker</span></h1>
-  <p class="sub" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
-  <p data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div>
-  <div class="hr"><span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button></span>
+  <p class="sub m-phone" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
+  <p class="sub m-tv" data-t="subTv">Odchudź telewizor z Androidem przez Wi-Fi (ADB) – bez kabla</p>
+  <p class="m-tv" data-t="tagTv">Ta sama strona dla telewizorów z Android TV i Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Łączy się z telewizorem przez sieć domową za pomocą małego programu Debloat Pro Connector na Windows, usuwa reklamy, śledzenie i zbędne aplikacje, i może ustawić lekki launcher Projectivy zamiast ekranu z reklamami. Wszystko jest odwracalne.</p>
+  <p class="m-phone" data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div>
+  <div class="hr"><span class="lang" role="group" aria-label="Urządzenie / Device" id="modeSw"><button data-mode="phone" aria-pressed="true" data-t="mPhone">Telefon (USB)</button><button data-mode="tv" aria-pressed="false" data-t="mTv">Telewizor (Wi-Fi)</button></span>
+  <span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button></span>
   <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
 </div></header>
 <nav class="steps"><div class="wrap">
-  <a href="#krok1" data-t="n1">1. Debugowanie USB</a><a href="#krok2" data-t="n2">2. Połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krok5" data-t="n5">5. Przywracanie</a>
+  <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krok5" data-t="n6">6. Przywracanie</a>
 </div></nav>
 
 <style>
@@ -74,7 +79,7 @@ details.brand summary{cursor:pointer;padding:14px 18px;font-weight:700;min-heigh
 details.brand>div{padding:0 18px 16px}
 b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;border-radius:4px}
 </style>
-<section id="krok1"><div class="wrap">
+<section id="krok1" class="m-phone"><div class="wrap">
   <h2><span class="num">1</span><span data-t="h1">Włącz debugowanie USB w telefonie</span></h2>
   <p class="lead" data-t="l1">Debugowanie USB pozwala komputerowi wydawać telefonowi polecenia (ADB). Najpierw odblokowujesz ukryte „Opcje programisty”, potem włączasz w nich debugowanie.</p>
   <div class="card"><ol class="how" data-t="gen">
@@ -109,6 +114,41 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;bo
   </ol></div></details>
 </div></section>
 
+<section id="krok1tv" class="m-tv"><div class="wrap">
+  <h2><span class="num">1</span><span data-t="h1tv">Włącz debugowanie na telewizorze</span></h2>
+  <p class="lead" data-t="l1tv">Telewizor musi mieć włączone Opcje programisty i debugowanie, a komputer z Windows musi być w tej samej sieci domowej (Wi-Fi albo kabel). Kabel USB nie jest potrzebny.</p>
+  <div class="card"><ol class="how" data-t="genTv">
+    <li>Otwórz <b class="path">Ustawienia → System → Informacje</b> (starsze: <b class="path">Ustawienia → Preferencje urządzenia → Informacje</b>).</li>
+    <li>Zaznacz <b>Kompilacja</b> (Google TV: <b>Kompilacja systemu Android TV OS</b>) i naciśnij <b>OK na pilocie 7 razy</b>, aż pojawi się „Jesteś programistą”.</li>
+    <li>Wróć i wejdź w <b class="path">Opcje programisty</b> → włącz <b>Debugowanie USB</b> (na niektórych urządzeniach: <b>Debugowanie sieciowe</b>). Mimo nazwy działa ono także przez sieć.</li>
+    <li>Sprawdź adres IP telewizora: <b class="path">Ustawienia → Sieć i Internet → Twoja sieć → Adres IP</b>. Najlepiej zarezerwuj ten adres w routerze, żeby się nie zmieniał.</li>
+  </ol></div>
+  <details class="brand"><summary>Philips (Android TV / Google TV)</summary><div><ol class="how" data-t="tvPh">
+    <li>Android TV (modele ok. 2016–2021, Android 7–10): <b class="path">Ustawienia → Wszystkie ustawienia → Ustawienia ogólne → Ustawienia Androida</b> (w części modeli od razu <b class="path">Ustawienia Androida</b>) <b class="path">→ Preferencje urządzenia → Informacje</b> → 7× <b>Kompilacja</b>.</li>
+    <li>Wróć do <b class="path">Preferencje urządzenia → Opcje programisty</b> → <b>Debugowanie USB</b>. Telewizor nasłuchuje wtedy na porcie <b>5555</b> – w kroku 2 wpisz sam adres IP.</li>
+    <li>Philips z Google TV (od 2022): jak w sekcji Google TV poniżej.</li>
+  </ol></div></details>
+  <details class="brand"><summary>Sony Bravia</summary><div><ol class="how" data-t="tvSo">
+    <li>Android TV (do 2020): <b class="path">Ustawienia → Preferencje urządzenia → Informacje</b> → 7× <b>Kompilacja</b>, potem <b class="path">Preferencje urządzenia → Opcje programisty → Debugowanie USB</b>.</li>
+    <li>Google TV (od 2021): <b class="path">Ustawienia → System → Informacje</b> → 7× <b>Kompilacja systemu Android TV OS</b>, potem <b class="path">System → Opcje programisty → Debugowanie USB</b>.</li>
+    <li>Nie usuwaj trybu demo ani trybu hotelowego Sony – po ich usunięciu przestają działać ustawienia. Debloat Pro ukrywa je na liście.</li>
+  </ol></div></details>
+  <details class="brand"><summary data-t="tvGs">Google TV: TCL, Hisense, Chromecast z Google TV, Google TV Streamer</summary><div><ol class="how" data-t="tvGt">
+    <li><b class="path">Ustawienia → System → Informacje</b> → 7× <b>Kompilacja systemu Android TV OS</b>.</li>
+    <li><b class="path">Ustawienia → System → Opcje programisty</b> → <b>Debugowanie USB</b>.</li>
+    <li>Android 11 i nowsze: jeśli połączenie na port 5555 nie działa, włącz <b>Debugowanie bezprzewodowe</b>, wybierz <b>Sparuj urządzenie za pomocą kodu</b> i użyj parowania w kroku 2.</li>
+  </ol></div></details>
+  <details class="brand"><summary>Xiaomi Mi TV, Mi Box (PatchWall / Android TV)</summary><div><ol class="how" data-t="tvXi">
+    <li><b class="path">Ustawienia → Preferencje urządzenia → Informacje</b> → 7× <b>Kompilacja</b> (na Mi TV z PatchWall ustawienia otworzysz też przyciskiem menu na pilocie).</li>
+    <li><b class="path">Preferencje urządzenia → Opcje programisty</b> → <b>Debugowanie USB</b>.</li>
+    <li>Nowsze Mi TV z Google TV: jak w sekcji Google TV.</li>
+  </ol></div></details>
+  <details class="brand"><summary data-t="tvNvS">Nvidia Shield i inne przystawki</summary><div><ol class="how" data-t="tvNv">
+    <li><b class="path">Ustawienia → Preferencje urządzenia → Informacje</b> → 7× <b>Kompilacja</b>.</li>
+    <li><b class="path">Preferencje urządzenia → Opcje programisty</b> → <b>Debugowanie sieciowe</b> (Shield pokazuje adres IP i port) albo <b>Debugowanie USB</b>.</li>
+  </ol></div></details>
+</div></section>
+
 <style>
 .devcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
 .phone{width:120px;height:220px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
@@ -119,7 +159,7 @@ dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margi
 dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .err{color:var(--acc);font-weight:600}
 </style>
-<section id="krok2"><div class="wrap">
+<section id="krok2" class="m-phone"><div class="wrap">
   <h2><span class="num">2</span><span data-t="h2">Podłącz telefon</span></h2>
   <p class="lead" data-t="l2">Działa w Chrome, Edge lub Operze na komputerze. Aplikacja rozmawia z telefonem bezpośrednio przez USB – nie trzeba instalować ADB.</p>
   <div class="grid2">
@@ -134,6 +174,46 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
     <div class="card devcard"><div class="phone"><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
       <dl class="spec" id="spec"></dl></div>
   </div>
+</div></section>
+
+<style>
+.tvbox{width:150px;height:96px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a);margin-bottom:22px}
+.tvbox::after{content:"";position:absolute;left:50%;bottom:-17px;width:50px;height:10px;margin-left:-25px;border-radius:0 0 6px 6px;background:var(--ink)}
+.tvbox b{position:absolute;inset:14px 0 auto;text-align:center;font-size:32px;font-weight:800;color:var(--acc)}
+.tvbox small{position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:var(--mute)}
+.devcard.tv{grid-template-columns:150px minmax(0,1fr)}
+.field{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.field input{min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:min(100%,230px)}
+.field input.short{width:120px}
+.cstat{display:flex;gap:10px;align-items:center;font-weight:700;margin:14px 0 0}
+.cstat i{width:12px;height:12px;border-radius:50%;background:#888;flex:none}.cstat.on i{background:#4cc35f}.cstat.off i{background:var(--acc)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+</style>
+<section id="krok2tv" class="m-tv"><div class="wrap">
+  <h2><span class="num">2</span><span data-t="h2tv">Uruchom Connector i połącz się z telewizorem</span></h2>
+  <p class="lead" data-t="l2tv">Przeglądarka nie potrafi sama połączyć się z telewizorem przez sieć, dlatego potrzebny jest mały program <b>Debloat Pro Connector</b> dla Windows. Pobiera oficjalne ADB od Google, łączy się z telewizorem i udostępnia go wyłącznie tej stronie – tylko na tym komputerze (127.0.0.1). Bez instalacji, bez reklam, bez zbierania danych.</p>
+  <div class="grid2">
+    <div class="card"><ol class="how" data-t="cTv">
+      <li>Pobierz <b>Debloat Pro Connector</b> (ZIP) i rozpakuj go w dowolnym folderze.</li>
+      <li>Uruchom <b>DebloatProConnector.exe</b>. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b> (program nie ma płatnego podpisu cyfrowego). Przy pierwszym uruchomieniu pobierze ADB od Google (ok. 7 MB). Nie zamykaj jego okna.</li>
+      <li>Jeśli Chrome zapyta, czy ta strona może mieć dostęp do <b>innych aplikacji i usług na tym urządzeniu</b> (lub do sieci lokalnej), kliknij <b>Zezwól</b>.</li>
+    </ol>
+    <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="connector/DebloatProConnector.zip" download data-t="bDlCon">Pobierz Connector (Windows, ZIP)</a><button class="btn" id="bConChk" data-t="bConChk">Sprawdź ponownie</button></p>
+    <p class="cstat" id="cStat"><i></i><span id="cStatTxt"></span></p></div>
+    <div class="card"><h3 style="font-size:19px" data-t="tvConnH">Połączenie z telewizorem</h3>
+      <div class="field"><div><label for="tvIp" data-t="tvIpL">Adres IP telewizora</label><input id="tvIp" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.50"></div>
+        <button class="btn pri" id="bConnTv" disabled data-t="bConnTv">Połącz z telewizorem</button><button class="btn" id="bDiscTv" disabled data-t="bDisc2">Rozłącz</button></div>
+      <p class="lead" style="margin:10px 0 0;font-size:15px" data-t="tvIpH">Sam adres (port 5555 zostanie dodany) albo adres z portem z ekranu Debugowania bezprzewodowego, np. 192.168.1.50:37017. Na telewizorze pojawi się <b>„Zezwolić na debugowanie?”</b> – zaznacz <b>„Zawsze zezwalaj z tego komputera”</b> i wybierz <b>OK</b> pilotem.</p>
+      <details class="brand"><summary data-t="pairS">Android 11+: parowanie kodem (Debugowanie bezprzewodowe)</summary><div>
+        <p style="margin:0" data-t="pairH">Na telewizorze: <b class="path">Opcje programisty → Debugowanie bezprzewodowe → Sparuj urządzenie za pomocą kodu</b>. Przepisz adres z portem i 6-cyfrowy kod. Po sparowaniu połącz się adresem z głównego ekranu Debugowania bezprzewodowego (port jest inny niż przy parowaniu).</p>
+        <div class="field"><div><label for="pairAddr" data-t="pairAL">Adres i port parowania</label><input id="pairAddr" autocomplete="off" spellcheck="false" placeholder="192.168.1.50:41234"></div>
+          <div><label for="pairCode" data-t="pairCL">Kod</label><input id="pairCode" class="short" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="123456"></div>
+          <button class="btn" id="bPair" disabled data-t="bPair">Sparuj</button></div></div></details>
+      <p id="tvMsg" class="lead" style="margin:12px 0 0"></p></div>
+  </div>
+  <div class="card devcard tv" style="margin-top:16px"><div class="tvbox"><b id="pCountTv">–</b><small data-t="toRm2">do usunięcia</small></div>
+    <dl class="spec" id="specTv"></dl></div>
 </div></section>
 
 <style>
@@ -173,7 +253,7 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
         <option value="dns.adguard-dns.com" data-t="dns1">AdGuard – reklamy i śledzenie</option>
         <option value="family.adguard-dns.com" data-t="dns2">AdGuard Family – też treści dla dorosłych</option>
         <option value="" data-t="nochg">Bez zmian</option><option value="off" data-t="dnsOff">Wyłącz Prywatny DNS</option></select>
-        <div class="hint" data-t="dnsH">Blokuje reklamy w całym systemie i aplikacjach, bez instalowania niczego.</div></div>
+        <div class="hint" data-t="dnsH">Blokuje reklamy w całym systemie i aplikacjach, bez instalowania niczego.</div><div class="hint err" id="dnsNa" hidden data-t="dnsNa">Prywatny DNS wymaga Androida 9 lub nowszego – na tym urządzeniu ustaw blokadę reklam w routerze (np. AdGuard Home).</div></div>
       <div><label for="oAnim" data-t="animL">Animacje</label><select id="oAnim">
         <option value="0.5" data-t="an1">Szybsze (0,5×)</option><option value="" data-t="nochg2">Bez zmian</option><option value="1" data-t="an2">Standardowe (1×)</option><option value="0" data-t="an3">Wyłączone</option></select>
         <div class="hint" data-t="animH">Krótsze animacje – telefon sprawia wrażenie dużo szybszego.</div></div>
@@ -200,24 +280,71 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   </div>
 </div></section>
 
+<style>
+.gapp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:14px 18px;border-top:1px solid var(--line);align-items:start}
+.gapp:first-child{border-top:0}
+.gapp input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
+.gapp .st{grid-column:2/4;font-size:14px;color:var(--mute)}
+.gapp .ac{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}
+.gapp .ac .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.st b.ok{color:var(--ok)}.st b.no{color:var(--acc)}.st b.wa{color:var(--warn)}
+</style>
+<section id="krokG" class="m-phone"><div class="wrap">
+  <h2><span class="num">5</span><span data-t="hG">Aplikacje Google i aplikacje domyślne</span></h2>
+  <p class="lead" data-t="lG">Zaznacz, które aplikacje Google mają być w telefonie i ustawione jako domyślne. Jeśli aplikacja systemowa została wcześniej usunięta lub wyłączona, wraca od razu bez internetu. Jeśli jej nie ma, na telefonie otworzy się jej strona w Sklepie Play (z kontem Google zapisanym w telefonie) – wystarczy stuknąć <b>Zainstaluj</b> albo <b>Aktualizuj</b>, a potem kliknąć <b>Zainstaluj i ustaw jako domyślne</b> ponownie.</p>
+  <div class="grid2">
+    <div class="card" style="padding:0" id="gList"></div>
+    <div class="card"><dl class="spec" id="gSpec"></dl>
+      <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bGChk" disabled data-t="bGChk">Sprawdź</button><button class="btn pri" id="bGApply" disabled data-t="bGApply">Zainstaluj i ustaw jako domyślne</button></p>
+      <p id="gMsg" class="lead" style="margin:12px 0 0"></p>
+      <ol class="how" style="margin-top:12px;font-size:15px" data-t="gPhotos">
+        <li><b>Zdjęcia Google – kopia zapasowa:</b> przycisk „Kopia zapasowa” przy Zdjęciach otwiera aplikację na telefonie. Stuknij <b>zdjęcie profilu</b> (prawy górny róg) → <b>Ustawienia Zdjęć</b> → <b>Kopia zapasowa</b> → włącz <b>Kopia zapasowa</b>, a w <b>Jakość kopii zapasowej</b> wybierz <b>Oszczędzanie miejsca</b> (mniejsza jakość, więcej miejsca na koncie).</li>
+        <li>Tych dwóch ustawień Zdjęć nie da się zmienić przez ADB – są zapisane w prywatnych danych aplikacji.</li>
+        <li>Xiaomi / Redmi / POCO: jeśli ustawianie domyślnych nie działa, włącz w Opcjach programisty <b>Debugowanie USB (ustawienia zabezpieczeń)</b>.</li>
+      </ol></div>
+  </div>
+</div></section>
+
+<section id="krokL" class="m-tv"><div class="wrap">
+  <h2><span class="num">5</span><span data-t="hL">Launcher bez reklam (Projectivy)</span></h2>
+  <p class="lead" data-t="lL">Fabryczny ekran główny Android TV / Google TV pokazuje reklamy, „polecane” treści i zajmuje dużo pamięci. <b>Projectivy Launcher</b> to darmowy, lekki ekran główny ze Sklepu Play. Ustawienie go jest odwracalne – poprzedni launcher jest zapisywany w dzienniku i w tej przeglądarce, a przycisk „Przywróć poprzedni launcher” cofa zmianę.</p>
+  <div class="grid2">
+    <div class="card"><dl class="spec" id="homeSpec"></dl>
+      <ol class="how" style="margin-top:14px" data-t="pjHow">
+        <li>Kliknij <b>Otwórz w Sklepie Play</b> – na telewizorze otworzy się strona Projectivy Launcher. Wybierz pilotem <b>Zainstaluj</b>.</li>
+        <li>Kliknij <b>Sprawdź</b>, a potem <b>Ustaw Projectivy jako domyślny</b>.</li>
+        <li>Naciśnij <b>HOME</b> na pilocie. Jeśli wciąż pojawia się stary ekran, zaznacz poniżej wyłączenie fabrycznego launchera albo w ustawieniach Projectivy włącz zastępowanie launchera (Launcher override).</li>
+      </ol></div>
+    <div class="card">
+      <p style="margin:0 0 12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bPjStore" disabled data-t="bPjStore">Otwórz w Sklepie Play</button><button class="btn" id="bPjCheck" disabled data-t="bPjCheck">Sprawdź</button></p>
+      <label class="chk"><input type="checkbox" id="oPjDis"><span data-t="pjDisL">Wyłącz też fabryczny launcher (ostrożnie – tylko jeśli HOME dalej otwiera stary ekran; cofa to przycisk „Przywróć”)</span></label>
+      <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bPjSet" disabled data-t="bPjSet">Ustaw Projectivy jako domyślny</button><button class="btn" id="bPjUndo" disabled data-t="bPjUndo">Przywróć poprzedni launcher</button></p>
+      <p id="pjMsg" class="lead" style="margin:12px 0 0"></p></div>
+  </div>
+</div></section>
+
 <section id="krok5"><div class="wrap">
-  <h2><span class="num">5</span><span data-t="h5">Przywracanie</span></h2>
+  <h2><span class="num">6</span><span data-t="h5">Przywracanie</span></h2>
   <p class="lead" data-t="l5">Lista aplikacji systemowych, które są w telefonie, ale usunięto je dla użytkownika (tą aplikacją lub innym narzędziem). Przywrócenie działa bez internetu (<span class="mono">cmd package install-existing</span>).</p>
   <div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button></div>
   <div id="rest"></div>
 </div></section>
 
 <style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}</style>
-<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a telefonem. Klucz ADB jest zapisany w tej przeglądarce, więc przy kolejnym podłączeniu telefon nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google i aplikacje partnerów.</div></footer>
+<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div></footer>
 
 <script>
 let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||((navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en')}catch(e){}
 const tr=(pl,en)=>lang==='en'?en:pl;
+/* tryb: telefon przez USB albo telewizor przez Wi-Fi (Connector) – ?tryb=tv lub #tv */
+let mode='phone';try{const q=location.search+location.hash;mode=/tryb=tv|mode=tv|#tv\b/.test(q)?'tv':/tryb=(tel|phone)|mode=phone/.test(q)?'phone':(localStorage.getItem('paker.debloat.mode')||'phone')}catch(e){}
+document.documentElement.dataset.mode=mode;
+const isTv=()=>mode==='tv';
 /* ===== EN dla stałych tekstów (PL jest w HTML) ===== */
 const EN={
 sub:'Remove ads and bloatware via USB debugging (ADB)',
 tag:'A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, no ads, nothing to install. Everything is reversible.',
-n1:'1. USB debugging',n2:'2. Connect',n3:'3. Scan & choose',n4:'4. Run',n5:'5. Restore',
+n1:'1. USB debugging',n2:'2. Connect',n3:'3. Scan & choose',n4:'4. Run',nG:'5. Google apps',
 h1:'Turn on USB debugging on the phone',
 l1:'USB debugging lets a computer send commands to the phone (ADB). First unlock the hidden “Developer options”, then turn debugging on there.',
 gen:'<li>Open <b class="path">Settings → About phone</b>.</li><li>Tap the build / version number <b>7 times</b> until you see “You are now a developer”. The phone may ask for your PIN.</li><li>Go to <b class="path">Developer options</b> (the path depends on the brand – see below).</li><li>Turn on <b>USB debugging</b> and confirm the warning.</li>',
@@ -227,6 +354,31 @@ bh:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b>
 bo:'<li><b class="path">Settings → About device → Version</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → Additional settings → Developer options</b> (OnePlus: <b class="path">System → Developer options</b>) → <b>USB debugging</b>.</li>',
 bmS:'Motorola, Nokia, Google Pixel and others',
 bm:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li>',
+subTv:'Slim down an Android TV over Wi-Fi (ADB) – no cable',
+tagTv:'The same page for Android TV and Google TV sets (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). It connects to the TV over your home network through a small Windows program, Debloat Pro Connector, removes ads, tracking and bloatware, and can set the lightweight Projectivy launcher instead of the ad-filled home screen. Everything is reversible.',
+mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'6. Restore',
+h1tv:'Turn on debugging on the TV',
+l1tv:'The TV needs Developer options and debugging turned on, and the Windows computer must be on the same home network (Wi-Fi or cable). No USB cable needed.',
+genTv:'<li>Open <b class="path">Settings → System → About</b> (older: <b class="path">Settings → Device Preferences → About</b>).</li><li>Highlight <b>Build</b> (Google TV: <b>Android TV OS build</b>) and press <b>OK on the remote 7 times</b> until you see “You are now a developer”.</li><li>Go back to <b class="path">Developer options</b> → turn on <b>USB debugging</b> (on some devices: <b>Network debugging</b>). Despite the name it also works over the network.</li><li>Find the TV’s IP address: <b class="path">Settings → Network & Internet → your network → IP address</b>. Ideally reserve it in your router so it doesn’t change.</li>',
+tvPh:'<li>Android TV (about 2016–2021, Android 7–10): <b class="path">Settings → All settings → General settings → Android settings</b> (on some models straight <b class="path">Android settings</b>) <b class="path">→ Device Preferences → About</b> → <b>Build</b> 7×.</li><li>Back to <b class="path">Device Preferences → Developer options</b> → <b>USB debugging</b>. The TV then listens on port <b>5555</b> – just type the IP address in step 2.</li><li>Philips with Google TV (2022+): see the Google TV section below.</li>',
+tvSo:'<li>Android TV (up to 2020): <b class="path">Settings → Device Preferences → About</b> → <b>Build</b> 7×, then <b class="path">Device Preferences → Developer options → USB debugging</b>.</li><li>Google TV (2021+): <b class="path">Settings → System → About</b> → <b>Android TV OS build</b> 7×, then <b class="path">System → Developer options → USB debugging</b>.</li><li>Don’t remove Sony’s demo mode or hotel mode – settings stop working without them. Debloat Pro hides them from the list.</li>',
+tvGs:'Google TV: TCL, Hisense, Chromecast with Google TV, Google TV Streamer',
+tvGt:'<li><b class="path">Settings → System → About</b> → <b>Android TV OS build</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li><li>Android 11 and newer: if connecting on port 5555 fails, turn on <b>Wireless debugging</b>, choose <b>Pair device with pairing code</b> and use pairing in step 2.</li>',
+tvXi:'<li><b class="path">Settings → Device Preferences → About</b> → <b>Build</b> 7× (on Mi TVs with PatchWall you can also open settings with the remote’s menu button).</li><li><b class="path">Device Preferences → Developer options</b> → <b>USB debugging</b>.</li><li>Newer Mi TVs with Google TV: see the Google TV section.</li>',
+tvNvS:'Nvidia Shield and other boxes',
+tvNv:'<li><b class="path">Settings → Device Preferences → About</b> → <b>Build</b> 7×.</li><li><b class="path">Device Preferences → Developer options</b> → <b>Network debugging</b> (the Shield shows the IP and port) or <b>USB debugging</b>.</li>',
+h2tv:'Start the Connector and connect to the TV',
+l2tv:'A browser can’t connect to a TV over the network by itself, so a small Windows program is needed: <b>Debloat Pro Connector</b>. It downloads the official ADB from Google, connects to the TV and shares it only with this page – only on this computer (127.0.0.1). Nothing to install, no ads, no data collection.',
+cTv:'<li>Download <b>Debloat Pro Connector</b> (ZIP) and unzip it anywhere.</li><li>Run <b>DebloatProConnector.exe</b>. If Windows says “Windows protected your PC”, click <b>More info → Run anyway</b> (the program has no paid code-signing certificate). On first run it downloads ADB from Google (about 7 MB). Keep its window open.</li><li>If Chrome asks whether this site may access <b>other apps and services on this device</b> (or your local network), click <b>Allow</b>.</li>',
+bDlCon:'Download Connector (Windows, ZIP)',bConChk:'Check again',tvConnH:'Connect to the TV',tvIpL:'TV IP address',bConnTv:'Connect to TV',bDisc2:'Disconnect',
+tvIpH:'Just the address (port 5555 is added) or the address with port from the Wireless debugging screen, e.g. 192.168.1.50:37017. The TV will ask <b>“Allow debugging?”</b> – tick <b>“Always allow from this computer”</b> and choose <b>OK</b> with the remote.',
+pairS:'Android 11+: pairing code (Wireless debugging)',
+pairH:'On the TV: <b class="path">Developer options → Wireless debugging → Pair device with pairing code</b>. Copy the address with port and the 6-digit code. After pairing, connect using the address from the main Wireless debugging screen (its port differs from the pairing port).',
+pairAL:'Pairing address and port',pairCL:'Code',bPair:'Pair',toRm2:'to remove',
+hL:'Ad-free launcher (Projectivy)',
+lL:'The stock Android TV / Google TV home screen shows ads and “recommended” content and uses a lot of memory. <b>Projectivy Launcher</b> is a free, lightweight home screen from the Play Store. Setting it is reversible – the previous launcher is saved in the log and in this browser, and “Restore previous launcher” undoes the change.',
+pjHow:'<li>Click <b>Open in Play Store</b> – the Projectivy Launcher page opens on the TV. Choose <b>Install</b> with the remote.</li><li>Click <b>Check</b>, then <b>Set Projectivy as default</b>.</li><li>Press <b>HOME</b> on the remote. If the old screen still appears, tick disabling the stock launcher below, or turn on launcher override in Projectivy’s settings.</li>',
+bPjStore:'Open in Play Store',bPjCheck:'Check',pjDisL:'Also disable the stock launcher (caution – only if HOME still opens the old screen; “Restore” undoes it)',bPjSet:'Set Projectivy as default',bPjUndo:'Restore previous launcher',
 h2:'Connect the phone',
 l2:'Works in Chrome, Edge or Opera on a computer. The app talks to the phone directly over USB – no need to install ADB.',
 conn:'<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b> and pick the phone in the browser dialog.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>',
@@ -237,23 +389,29 @@ bScan:'Scan phone',bAllSafe:'Select safe only',bNone:'Deselect all',
 legend:'<span><span class="tag s">safe</span> selected by default – does not affect how the phone works</span><span><span class="tag c">caution</span> not selected – remove if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – at your own risk</span>',
 sysH:'System settings',dnsL:'Ad blocking (Private DNS)',dns1:'AdGuard – ads and trackers',dns2:'AdGuard Family – also adult content',nochg:'No change',dnsOff:'Turn Private DNS off',
 dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'Animations',an1:'Faster (0.5×)',nochg2:'No change',an2:'Standard (1×)',an3:'Off',
+dnsNa:'Private DNS needs Android 9 or newer – on this device set up ad blocking in your router (e.g. AdGuard Home).',
 animH:'Shorter animations – the phone feels much faster.',dexL:'Optimize apps',dexH:'Compiles apps in the background (<span class="mono">bg-dexopt-job</span>). Takes a few to over ten minutes – keep the cable connected.',rebL:'Restart at the end',
 h4:'Run',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 5 – also after a reboot. A factory reset brings everything back.',
 appsToRm:'apps to remove',bLog:'Download log',bCopy:'Copy log',
+hG:'Google apps and default apps',
+lG:'Tick which Google apps should be on the phone and set as default. If a system app was removed or disabled earlier, it comes back instantly, offline. If it is missing, its Play Store page opens on the phone (with the Google account already on the phone) – just tap <b>Install</b> or <b>Update</b>, then click <b>Install and set as default</b> again.',
+bGChk:'Check',bGApply:'Install and set as default',
+gPhotos:'<li><b>Google Photos – backup:</b> the “Backup” button next to Photos opens the app on the phone. Tap the <b>profile picture</b> (top right) → <b>Photos settings</b> → <b>Backup</b> → turn <b>Backup</b> on, and under <b>Backup quality</b> choose <b>Storage saver</b> (lower quality, more space on the account).</li><li>These two Photos settings cannot be changed over ADB – they are stored in the app’s private data.</li><li>Xiaomi / Redmi / POCO: if setting defaults fails, turn on <b>USB debugging (Security settings)</b> in Developer options.</li>',
 h5:'Restore',l5:'System apps that are still on the phone but were removed for the user (by this app or another tool). Restoring works offline (<span class="mono">cmd package install-existing</span>).',
 bRest:'Show removed',bRestAll:'Restore all',
-foot:'Debloat Pro for Android by Paker. Free, no ads, no data collection – everything happens between your browser and the phone. The ADB key is stored in this browser, so the phone won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google and partner apps.'
+foot:'Debloat Pro for Android by Paker. Free, no ads, no data collection – everything happens between your browser and the device (in TV mode through the Connector on your computer). The ADB key is stored in this browser (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).'
 };
 const PL={};document.querySelectorAll('[data-t]').forEach(e=>PL[e.dataset.t]=e.innerHTML);
 
 /* ===== BAZA: [pakiet, nazwa PL, kategoria, opis PL, ryzyko s|c, nazwa EN, opis EN]  (* = prefiks) ===== */
 const CATS={
- track:['Śledzenie i telemetria','Usługi, które zbierają i wysyłają dane o tym, jak używasz telefonu.','Tracking & telemetry','Services that collect and send data about how you use the phone.'],
+ track:['Śledzenie i telemetria','Usługi, które zbierają i wysyłają dane o tym, jak używasz urządzenia.','Tracking & telemetry','Services that collect and send data about how you use the device.'],
  ads:['Reklamy','Systemowe silniki reklam, ekrany blokady z reklamami i aplikacje pokazujące reklamy.','Ads','System ad engines, lock screens with ads and apps that show ads.'],
  games:['Gry i sklepy z grami','Preinstalowane gry, centra gier i sklepy promujące gry.','Games & game stores','Preinstalled games, game centers and stores pushing games.'],
  oem:['Zbędne aplikacje producenta','Dodatki producenta, które dublują funkcje Google albo rzadko są używane.','Manufacturer bloatware','Manufacturer extras that duplicate Google features or are rarely used.'],
  partner:['Aplikacje partnerów','Wgrane fabrycznie usługi Facebooka, Amazona, Netflixa, instalatory reklamowe itp.','Partner apps','Factory-installed Facebook, Amazon, Netflix services, ad installers etc.'],
  google:['Zbędne aplikacje Google','Aplikacje Google, bez których system działa normalnie.','Unneeded Google apps','Google apps the system works fine without.'],
+ tv:['Telewizor: rekomendacje, wygaszacze, dodatki producenta','Rzędy „polecanych” treści, wygaszacze, analityka i dodatki producenta telewizora. Część z nich jest potrzebna – czytaj opisy.','TV: recommendations, screensavers, maker add-ons','“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.'],
  carrier:['Aplikacje operatorów','Dodatki sieci komórkowych z telefonów kupionych u operatora.','Carrier apps','Carrier add-ons on phones bought from a mobile operator.'],
  debug:['Narzędzia diagnostyczne','Loggery i narzędzia testowe, które niepotrzebnie działają w tle.','Diagnostic tools','Loggers and test tools needlessly running in the background.'],
  other:['Pozostałe pakiety (nieopisane)','Wszystko inne, czego nie ma w bazie. Usuwaj tylko, jeśli wiesz, co robisz.','Other packages (undescribed)','Everything else not in the database. Remove only if you know what you are doing.']
@@ -412,6 +570,57 @@ const DB=[
 ["com.tmobile.*","Aplikacje T-Mobile","carrier","Dodatki operatora T-Mobile.","c","T-Mobile apps","T-Mobile carrier add-ons."],
 ["com.vodafone.*","Aplikacje Vodafone","carrier","Dodatki operatora Vodafone.","c","Vodafone apps","Vodafone carrier add-ons."],
 ["com.playmobile.*","Aplikacje Play","carrier","Dodatki operatora Play.","c","Play apps","Play (PL) carrier add-ons."],
+/* Telewizory: Google TV / Android TV */
+["tv.samba.ssm","Samba TV (rozpoznawanie treści)","track","Rozpoznaje, co oglądasz (ACR) – także z HDMI i anteny – i wysyła to do firm reklamowych. Najczęstsze śledzenie w telewizorach Sony i Philips.","s","Samba TV (content recognition)","Recognises what you watch (ACR) – also from HDMI and antenna – and sends it to ad companies. The most common tracker on Sony and Philips TVs."],
+["com.google.android.tvrecommendations","Rekomendacje Android TV","tv","Dostarcza kanały i podpowiedzi na ekran główny. Przy Projectivy lub innym launcherze zbędne.","c","Android TV recommendations","Feeds channels and suggestions to the home screen. Not needed with Projectivy or another launcher."],
+["com.google.android.leanbacklauncher.recommendations","Rekomendacje starego ekranu głównego","tv","Rząd polecanych treści na klasycznym ekranie Android TV.","s","Legacy home recommendations","Recommended row on the classic Android TV home screen."],
+["com.google.android.katniss","Aplikacja Google (głos i wyszukiwanie)","tv","Wyszukiwanie głosowe i Asystent – przycisk mikrofonu na pilocie. Usuń tylko, jeśli nie używasz głosu.","c","Google app (voice & search)","Voice search and Assistant – the remote’s mic button. Remove only if you don’t use voice."],
+["com.google.android.apps.tv.dreamx","Tryb Ambient Google TV","tv","Wygaszacz ze zdjęciami i podpowiedziami. Po usunięciu telewizor użyje prostego wygaszacza.","s","Google TV Ambient mode","Screensaver with photos and suggestions. Without it the TV uses a simple screensaver."],
+["com.google.android.backdrop","Tryb Ambient (Backdrop)","tv","Wygaszacz ze zdjęciami Google na Android TV.","s","Ambient mode (Backdrop)","Google photo screensaver on Android TV."],
+["com.google.android.apps.mediashell","Chromecast wbudowany","tv","Przesyłanie obrazu z telefonu (Cast). Usuń tylko, jeśli nie przesyłasz nic na telewizor.","c","Chromecast built-in","Casting from a phone. Remove only if you never cast to the TV."],
+["com.google.android.youtube.tv","YouTube (TV)","google","YouTube na telewizor.","c","YouTube (TV)","YouTube for TV."],
+["com.google.android.youtube.tvmusic","YouTube Music (TV)","google","YouTube Music na telewizor.","c","YouTube Music (TV)","YouTube Music for TV."],
+["com.google.android.youtube.tvkids","YouTube Kids (TV)","google","YouTube dla dzieci na telewizor.","c","YouTube Kids (TV)","YouTube Kids for TV."],
+["com.google.android.play.games","Gry Play","games","Centrum Gier Google Play.","s","Play Games","Google Play Games hub."],
+["com.netflix.ninja","Netflix (TV)","partner","Netflix na telewizor. Usuń, jeśli nie masz abonamentu.","c","Netflix (TV)","Netflix for TV. Remove if you don’t subscribe."],
+["com.amazon.amazonvideo.livingroom","Prime Video (TV)","partner","Amazon Prime Video na telewizor.","c","Prime Video (TV)","Amazon Prime Video for TV."],
+["com.amazon.aiv.eu","Prime Video (EU)","partner","Amazon Prime Video – wersja europejska.","c","Prime Video (EU)","Amazon Prime Video – European build."],
+["com.disney.disneyplus","Disney+","partner","Aplikacja Disney+.","c","Disney+","Disney+ app."],
+["com.spotify.tv.android","Spotify (TV)","partner","Spotify na telewizor.","c","Spotify (TV)","Spotify for TV."],
+["com.apple.atve.androidtv.appletv","Apple TV","partner","Aplikacja Apple TV.","c","Apple TV","Apple TV app."],
+["com.wbd.stream","Max","partner","Aplikacja Max (HBO).","c","Max","Max (HBO) app."],
+["tv.pluto.android","Pluto TV","partner","Darmowe kanały z reklamami.","c","Pluto TV","Free ad-supported channels."],
+["tv.wuaki.apptv","Rakuten TV","partner","Wypożyczalnia filmów.","c","Rakuten TV","Movie rental store."],
+["com.vewd.core.integration.dia","Vewd App Store","partner","Dodatkowy sklep z aplikacjami (Opera TV).","c","Vewd App Store","Extra app store (Opera TV)."],
+/* Philips (TP Vision) */
+["org.droidtv.candeebug","Analityka Philips (DAC)","track","Wysyła do TP Vision dane analityczne z telewizora.","s","Philips analytics (DAC)","Uploads analytics data from the TV to TP Vision."],
+["org.droidtv.gel","Philips GEL – metryki","track","Zbiera metryki użytkowania dla TP Vision.","c","Philips GEL metrics","Collects usage metrics for TP Vision."],
+["org.droidtv.tv.frameworklogger","Philips Framework Logger","track","Wysyła do Philipsa przyczyny restartów i historię aktualizacji.","c","Philips Framework Logger","Sends reboot reasons and update history to Philips."],
+["org.droidtv.oemtabprovider","Karta „Philips” na ekranie głównym","tv","Promowana karta Philips na ekranie Google TV.","s","“Philips” home tab","Promoted Philips tab on the Google TV home screen."],
+["org.droidtv.nett_launcherapp","Kolekcja Philips / rekomendacje","tv","Pasek aplikacji polecanych przez Philipsa i rekomendacje. Bywa potrzebny niektórym aplikacjom (np. BBC iPlayer).","c","Philips collection / recommendations","Philips-recommended apps bar and recommendations. Some apps (e.g. BBC iPlayer) may need it."],
+/* Sony */
+["com.sony.dtv.sonyshelf","Sony Select (półka)","tv","Półka z aplikacjami promowanymi przez Sony.","s","Sony Select (shelf)","Shelf of apps promoted by Sony."],
+["com.sony.dtv.sonyselect","Sony Select","tv","Aplikacje promowane przez Sony.","s","Sony Select","Apps promoted by Sony."],
+["com.sony.dtv.recommendationservice","Rekomendacje Sony","tv","Usługa polecanych treści Sony.","c","Sony recommendations","Sony recommended-content service."],
+["com.sony.dtv.watchtvrecommendation","Rekomendacje TV Sony","tv","Polecane programy na ekranie głównym.","c","Sony TV recommendations","Recommended programmes on the home screen."],
+["com.sony.dtv.irbrecommendation","Rekomendacje Sony (IRB)","tv","Polecane treści Sony.","c","Sony recommendations (IRB)","Sony recommended content."],
+["com.sony.dtv.woprecommendation","Rekomendacje Sony (WOP)","tv","Polecane treści Sony.","c","Sony recommendations (WOP)","Sony recommended content."],
+["com.sony.dtv.interactivetvutil","Sony Interactive TV","tv","Interaktywna telewizja (HbbTV i podobne). Usuń, jeśli nie używasz przycisku „red button”.","c","Sony Interactive TV","Interactive TV (HbbTV etc.). Remove if you don’t use the red button."],
+["com.sony.dtv.osat.album","Album Sony","tv","Przeglądarka zdjęć z USB.","c","Sony Album","Photo viewer for USB drives."],
+["com.sony.dtv.osat.music","Muzyka Sony","tv","Odtwarzacz muzyki z USB.","c","Sony Music","Music player for USB drives."],
+["com.sony.dtv.osat.video","Wideo Sony","tv","Odtwarzacz filmów z USB.","c","Sony Video","Video player for USB drives."],
+/* TCL */
+["com.tcl.waterfall.overseas","TCL Home – kanały polecane","tv","Ekran z polecanymi filmami i kanałami TCL (reklamy).","s","TCL Home – recommended channels","TCL screen with recommended films and channels (ads)."],
+/* Xiaomi TV */
+["com.miui.tv.analytics","Analityka Mi TV","track","Wysyła statystyki użytkowania telewizora do Xiaomi.","s","Mi TV analytics","Sends TV usage statistics to Xiaomi."],
+["com.xiaomi.statistic","Statystyki Xiaomi","track","Zbieranie statystyk użytkowania.","s","Xiaomi statistics","Usage statistics collection."],
+["com.mitv.tvhome.atv","PatchWall","tv","Nakładka Xiaomi z reklamami i polecanymi treściami. Wyłącz tylko, gdy masz inny launcher (krok 5) – na części Mi TV to główny ekran.","c","PatchWall","Xiaomi overlay with ads and recommendations. Remove only with another launcher (step 5) – on some Mi TVs it is the home screen."],
+["com.mitv.tvhome.mitvplus","Mi TV+","tv","Darmowe kanały z reklamami w PatchWall.","s","Mi TV+","Free ad-supported channels in PatchWall."],
+["com.xm.webcontent","Treści internetowe Xiaomi","tv","Treści i promocje w PatchWall.","s","Xiaomi web content","Content and promotions in PatchWall."],
+["com.mitv.gallery","Galeria Mi TV","tv","Przeglądarka zdjęć.","c","Mi TV Gallery","Photo viewer."],
+["com.mitv.videoplayer","Odtwarzacz Mi TV","tv","Odtwarzacz filmów z USB.","c","Mi TV Video player","Video player for USB drives."],
+["com.xiaomi.mitv.mediaexplorer","Mi TV Media Explorer","tv","Przeglądarka plików multimedialnych.","c","Mi TV Media Explorer","Media file browser."],
+["com.xiaomi.mimusic2","Muzyka Mi TV","tv","Odtwarzacz muzyki.","c","Mi TV Music","Music player."],
 /* Diagnostyka / AOSP */
 ["com.debug.loggerui","MTK Logger","debug","Logger MediaTeka – zużywa zasoby w tle.","s","MTK Logger","MediaTek logger – uses resources in the background."],
 ["com.mediatek.mtklogger","MTK Logger","debug","Logger MediaTeka.","s","MTK Logger","MediaTek logger."],
@@ -422,6 +631,13 @@ const DB=[
 ["com.android.wallpaper.livepicker","Tapety na żywo","oem","Wybór animowanych tapet.","c","Live Wallpapers","Live wallpaper picker."],
 ["com.android.bips","Domyślna usługa drukowania","oem","Drukowanie na drukarkach sieciowych.","c","Default Print Service","Printing to network printers."]
 ];
+
+/* Pakiety, których nie pokazujemy na liście – po usunięciu urządzenie przestaje działać (launchery obsługuje krok „Launcher”). */
+const PROTECT=new Set(['android','com.android.systemui','com.android.settings','com.android.phone','com.android.vending','com.google.android.gms','com.google.android.gsf','com.android.location.fused','com.android.providers.settings','com.android.providers.tv','com.android.tv.settings','com.android.packageinstaller','com.google.android.packageinstaller','com.android.shell','com.android.permissioncontroller','com.google.android.permissioncontroller',
+ 'com.google.android.tvlauncher','com.google.android.apps.tv.launcherx','com.google.android.leanbacklauncher','com.google.android.tv.remote.service','com.google.android.tungsten.setupwraith','com.google.android.apps.tv.oobe','com.spocky.projengmenu',
+ 'com.sony.dtv.tvlaunchercustomizer','com.sony.dtv.demomode','com.sony.dtv.b2b.hotelmode','com.sony.rvu',
+ 'com.tcl.suspension','com.tcl.ttvs','com.tcl.tv','com.tcl.tvinput','com.tcl.tcl_bt_rcu_service','com.tcl.autopair']);
+const isProtected=p=>PROTECT.has(p)||(mode==='tv'&&(/inputmethod|\.tvinput|tvsettings|droidlogic|\.tv\.settings/.test(p)));
 
 /* ===== ADB przez WebUSB ===== */
 const C={CNXN:0x4e584e43,AUTH:0x48545541,OPEN:0x4e45504f,OKAY:0x59414b4f,CLSE:0x45534c43,WRTE:0x45545257};
@@ -509,6 +725,69 @@ class Adb{
 
 
 
+/* ===== Telewizor przez Wi-Fi: Debloat Pro Connector (http://127.0.0.1:8766) ===== */
+const CON='http://127.0.0.1:8766';let conInfo=null,conTimer=null;
+async function capi(path,body,ms){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||15000);
+  try{const r=await fetch(CON+path,{method:body?'POST':'GET',headers:{'X-Debloat-Pro':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
+    const j=await r.json().catch(()=>({error:'HTTP '+r.status}));j.status=r.status;return j}
+  finally{clearTimeout(t)}
+}
+class NetAdb{
+  constructor(serial){this.serial=serial;this.net=true;this.alive=true;this.model=''}
+  async shell(cmd,timeout){
+    const t=timeout||900,r=await capi('/v1/shell',{serial:this.serial,cmd,timeout:t},(t+15)*1000);
+    if(r.lost||r.status===502){if(this.alive){this.alive=false;onLost(new Error(r.state==='unauthorized'?tr('brak zgody na TV','not authorised on the TV'):tr('telewizor nie odpowiada','the TV does not respond')))}throw new Error((r.out||r.error||'').trim()||'lost')}
+    if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));
+    return r.out||'';
+  }
+  run(service){if(service==='reboot:')return capi('/v1/reboot',{serial:this.serial});return Promise.reject(new Error('unsupported'))}
+  async close(){this.alive=false}
+}
+async function checkCon(quiet){
+  let ok=false;
+  try{conInfo=await capi('/v1/hello',null,3000);ok=conInfo&&conInfo.app==='debloat-pro-connector'}catch(e){conInfo=null}
+  if(!ok)conInfo=null;
+  $('cStat').className='cstat '+(ok?'on':'off');
+  $('cStatTxt').textContent=ok?tr('Connector działa','Connector is running')+' ('+conInfo.version+', ADB '+conInfo.adbVersion+')':tr('Connector nie działa – pobierz go i uruchom DebloatProConnector.exe. Jeśli działa, a strona go nie widzi, zezwól Chrome na dostęp do aplikacji na tym urządzeniu (ikona po lewej stronie paska adresu).','Connector is not running – download it and run DebloatProConnector.exe. If it is running but the page can’t see it, allow Chrome to access apps on this device (icon on the left of the address bar).');
+  setConn();return ok;
+}
+function conPoll(){clearInterval(conTimer);if(isTv())conTimer=setInterval(()=>{if(!conInfo&&!document.hidden)checkCon(true)},4000)}
+async function connectTv(){
+  const raw=$('tvIp').value.trim();
+  if(!raw){$('tvMsg').innerHTML='<span class="err">'+tr('Wpisz adres IP telewizora.','Type the TV’s IP address.')+'</span>';$('tvIp').focus();return}
+  try{localStorage.setItem('paker.debloat.tvip',raw)}catch(e){}
+  busy=true;setConn('busy');$('tvMsg').textContent=tr('Łączenie… jeśli na telewizorze pojawi się pytanie o zgodę na debugowanie, zaznacz „Zawsze zezwalaj” i wybierz OK.','Connecting… if the TV asks to allow debugging, tick “Always allow” and choose OK.');
+  try{
+    let r=await capi('/v1/connect',{addr:raw},40000),serial=r.serial||raw,st=r.state;
+    if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));
+    // czekamy na zgodę na TV (stan unauthorized → device), do 60 s
+    for(let i=0;i<30&&st!=='device';i++){
+      if(st==='unauthorized'||st==='authorizing')$('tvMsg').innerHTML='<b>'+tr('Na telewizorze zaakceptuj „Zezwolić na debugowanie?” – zaznacz „Zawsze zezwalaj z tego komputera” i wybierz OK.','On the TV accept “Allow debugging?” – tick “Always allow from this computer” and choose OK.')+'</b>';
+      else if(!st&&i>2)break;
+      await new Promise(f=>setTimeout(f,2000));
+      const d=await capi('/v1/devices');st=((d.devices||[]).find(x=>x.serial===serial)||{}).state;
+      if(!st&&i===3){r=await capi('/v1/connect',{addr:raw},40000);st=r.state}
+    }
+    if(st!=='device')throw new Error((r.out||'')+(st?' ['+st+']':'')+' – '+tr('sprawdź adres IP, czy debugowanie jest włączone i czy komputer jest w tej samej sieci.','check the IP address, that debugging is on and that the computer is on the same network.'));
+    const a=new NetAdb(serial);
+    const pr=(await a.shell('getprop ro.product.manufacturer;getprop ro.product.model',30)).trim().split('\n');
+    a.model=((pr[0]||'')+' '+(pr[1]||'')).trim();
+    adb=a;busy=false;setConn('on');$('tvMsg').textContent=tr('Połączono z ','Connected to ')+a.model+' ('+serial+'). '+tr('Przejdź do skanowania.','Go on to scanning.');
+    log(tr('Połączono przez Wi-Fi: ','Connected over Wi-Fi: ')+a.model+' ('+serial+')');
+  }catch(e){busy=false;setConn('off');$('tvMsg').innerHTML='<span class="err">'+esc(e.name==='AbortError'?tr('Brak odpowiedzi od Connectora.','No response from the Connector.'):(e.message||e))+'</span>';}
+}
+async function pairTv(){
+  const addr=$('pairAddr').value.trim(),code=$('pairCode').value.trim();
+  if(!/:\d+$/.test(addr)||!/^\d{6}$/.test(code)){$('tvMsg').innerHTML='<span class="err">'+tr('Podaj adres z portem (np. 192.168.1.50:41234) i 6-cyfrowy kod z ekranu telewizora.','Enter the address with port (e.g. 192.168.1.50:41234) and the 6-digit code from the TV screen.')+'</span>';return}
+  busy=true;setConn();$('tvMsg').textContent=tr('Parowanie…','Pairing…');
+  try{const r=await capi('/v1/pair',{addr,code},50000);
+    $('tvMsg').innerHTML=r.ok?esc(tr('Sparowano. Teraz wpisz adres z portem z głównego ekranu Debugowania bezprzewodowego i kliknij Połącz.','Paired. Now type the address with port from the main Wireless debugging screen and click Connect.')):'<span class="err">'+esc(r.out||r.error||'?')+'</span>';
+    if(r.ok){$('tvIp').value=addr.replace(/:\d+$/,'');$('tvIp').focus()}
+  }catch(e){$('tvMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();
+}
+
 /* ===== Interfejs ===== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -517,25 +796,35 @@ const logLines=[];
 function log(t){logLines.push(t);$('log').textContent=logLines.join('\n');$('log').scrollTop=1e9}
 const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
 const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed')});
+const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
 function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
-  ['bScan','bRest','bDisc'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;updSum()}
-function onLost(e){adb=null;setConn('lost');$('connMsg').textContent=tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost')+' ('+(e&&e.message||'')+').'}
+  ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
+  $('bConnTv').disabled=on||busy||!conInfo;$('bPair').disabled=busy||!conInfo;
+  ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();updSum()}
+function onLost(e){adb=null;setConn('lost');const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
 function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')&&p.startsWith(r[0].slice(0,-1)))return [p,r[1],r[2],r[3],r[4],r[5],r[6]]}return null}
 
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=lang==='en'&&EN[k]!=null?EN[k]:PL[k]});
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('q').placeholder=tr('Szukaj nazwy lub pakietu…','Search name or package…');$('q').setAttribute('aria-label',$('q').placeholder);
-  document.title='Debloat Pro for Android by Paker – '+tr('usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)','remove ads and bloatware via USB debugging (ADB)');
+  document.querySelectorAll('#modeSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  document.title='Debloat Pro for Android by Paker – '+(isTv()?tr('odchudź telewizor z Androidem przez Wi-Fi (ADB)','slim down an Android TV over Wi-Fi (ADB)'):tr('usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)','remove ads and bloatware via USB debugging (ADB)'));
+  $('bScan').textContent=isTv()?tr('Skanuj telewizor','Scan TV'):tr('Skanuj telefon','Scan phone');
   if(!logLines.length)$('log').textContent=tr('Tu pojawi się dziennik operacji.','The operation log will appear here.');
   $('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply');
   setConn();renderSpec();
-  if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.')+'</div>';
+  if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+(isTv()?tr('Połącz się z telewizorem i kliknij „Skanuj telewizor”.','Connect to the TV and click “Scan TV”.'):tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.'))+'</div>';
+  if(isTv())checkCon(true);renderHome();renderG();
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
+document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
+  if(adb){const a=adb;adb=null;a.close()}scan=null;sel=new Set();removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
+  mode=b.dataset.mode;document.documentElement.dataset.mode=mode;try{localStorage.setItem('paker.debloat.mode',mode);history.replaceState(null,'',location.pathname+(isTv()?'?tryb=tv':''))}catch(e){}
+  applyLang();conPoll()});
+document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
 
 async function connect(){
   if(!navigator.usb){$('connMsg').innerHTML='<span class="err">'+tr('Ta przeglądarka nie obsługuje WebUSB. Otwórz tę stronę w Chrome, Edge lub Operze na komputerze.','This browser does not support WebUSB. Open this page in Chrome, Edge or Opera on a computer.')+'</span>';return}
@@ -552,28 +841,32 @@ async function connect(){
 navigator.usb&&navigator.usb.addEventListener('disconnect',e=>{if(adb&&e.device===adb.dev){adb.alive=false;onLost(new Error(tr('kabel odłączony','cable unplugged')))}});
 
 function renderSpec(){
-  if(!scan){$('spec').innerHTML='<dt>'+tr('Telefon','Phone')+'</dt><dd>'+tr('niepodłączony','not connected')+'</dd>';return}
+  const out=h=>{$('spec').innerHTML=h;$('specTv').innerHTML=h};
+  const dnsOk=!scan||+(scan.props['ro.build.version.sdk']||99)>=28;$('oDns').disabled=!dnsOk;if(!dnsOk)$('oDns').value='';
+  $('dnsNa').hidden=dnsOk;
+  if(!scan){out('<dt>'+(isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'))+'</dt><dd>'+(adb?esc(adb.model||tr('połączony','connected'))+' – '+tr('kliknij „Skanuj” w kroku 3','click “Scan” in step 3'):tr('niepodłączony','not connected'))+'</dd>');return}
   const p=scan.props,mem=scan.mem,memT=+(mem.match(/MemTotal:\s+(\d+)/)||[])[1]||0,memA=+(mem.match(/MemAvailable:\s+(\d+)/)||[])[1]||0;
   const ui=p['ro.miui.ui.version.name']?'MIUI '+p['ro.miui.ui.version.name']:p['ro.build.version.oneui']?'One UI':p['ro.build.version.emui']||'';
   const gb=x=>(x/1048576).toFixed(1).replace('.',lang==='en'?'.':',')+' GB';
-  const rows=[[tr('Telefon','Phone'),(p['ro.product.manufacturer']||'')+' '+(p['ro.product.marketname']||p['ro.product.model']||'')],[tr('Model','Model'),p['ro.product.model']],['Android',(p['ro.build.version.release']||'')+(ui?' · '+ui:'')],[tr('Pamięć RAM','RAM'),memT?gb(memT)+' ('+tr('wolne ','free ')+gb(memA)+')':'–'],[tr('Pakiety','Packages'),scan.inst.size+tr(' zainstalowanych, ',' installed, ')+scan.sys.size+tr(' systemowych',' system')],[tr('Prywatny DNS','Private DNS'),scan.set[0]==='hostname'?scan.set[1]:tr('wyłączony','off')]];
-  $('spec').innerHTML=rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]||'–')+'</dd>').join('');
+  const rows=[[isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'),(p['ro.product.manufacturer']||'')+' '+(p['ro.product.marketname']||p['ro.product.model']||'')],[tr('Model','Model'),p['ro.product.model']],['Android',(p['ro.build.version.release']||'')+(ui?' · '+ui:'')],[tr('Pamięć RAM','RAM'),memT?gb(memT)+' ('+tr('wolne ','free ')+gb(memA)+')':'–'],[tr('Pakiety','Packages'),scan.inst.size+tr(' zainstalowanych, ',' installed, ')+scan.sys.size+tr(' systemowych',' system')],[tr('Prywatny DNS','Private DNS'),scan.set[0]==='hostname'?scan.set[1]:tr('wyłączony','off')]];
+  if(adb&&adb.net)rows.push([tr('Połączenie','Connection'),'Wi-Fi · '+adb.serial]);
+  out(rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]||'–')+'</dd>').join(''));
 }
 async function doScan(){
   busy=true;setConn();$('cats').innerHTML='<div class="empty">'+tr('Skanowanie…','Scanning…')+'</div>';
   try{
     const S='echo @@;';
-    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier');
-    const [pr,inst,all,sys,dis,mem,set]=out.split('@@\n');
+    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier;'+S+'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1',300);
+    const [pr,inst,all,sys,dis,mem,set,home]=out.split('@@\n');
     const props={};pr.replace(/\[([^\]]+)\]: \[([^\]]*)\]/g,(_,k,v)=>props[k]=v);
     const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
-    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n')};
+    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home)};
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));
-    renderSpec();render();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
+    renderSpec();render();renderHome();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=!scan;
 }
-function items(){const out=[];for(const p of scan.inst){const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push([p,'','other','','u'])}return out}
+function items(){const out=[];for(const p of scan.inst){if(isProtected(p))continue;const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push([p,'','other','','u'])}return out}
 function visible(cat){const q=$('q').value.trim().toLowerCase();return items().filter(i=>i[2]===cat&&(!q||i[0].toLowerCase().includes(q)||nm(i).toLowerCase().includes(q)))}
 function render(){
   const q=$('q').value.trim(),R=RISK();
@@ -588,8 +881,8 @@ function render(){
 }
 function keepOpen(){const op=[...document.querySelectorAll('#cats details')].filter(d=>d.open).map(d=>d.querySelector('[data-cat]').dataset.cat),had=document.querySelectorAll('#cats details').length;render();
   if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.querySelector('[data-cat]').dataset.cat))}
-function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=scan?n:'–';
-  $('sumTxt').textContent=scan?tr('Plus wybrane ustawienia systemu. Odznacz w kroku 3 to, czego chcesz zostawić.','Plus the chosen system settings. Untick in step 3 anything you want to keep.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.');$('bRun').disabled=!adb||!scan||busy}
+function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
+  $('sumTxt').textContent=scan?tr('Plus wybrane ustawienia systemu. Odznacz w kroku 3 to, czego chcesz zostawić.','Plus the chosen system settings. Untick in step 3 anything you want to keep.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
 $('cats').addEventListener('change',e=>{const t=e.target;if(t.dataset.p){t.checked?sel.add(t.dataset.p):sel.delete(t.dataset.p);keepOpen()}});
 $('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();
   const v=visible(c),all=v.every(i=>sel.has(i[0]));v.forEach(i=>all?sel.delete(i[0]):sel.add(i[0]));keepOpen()});
@@ -610,10 +903,10 @@ async function run(){
     for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p)).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p)}log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
     if(dns){if(dns==='off')await adb.shell('settings put global private_dns_mode off');else await adb.shell('settings put global private_dns_mode hostname;settings put global private_dns_specifier '+dns);log('✔ '+tr('Prywatny DNS: ','Private DNS: ')+(dns==='off'?tr('wyłączony','off'):dns));tick(tr('Prywatny DNS','Private DNS'))}
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
-    if(dex){$('progTxt').textContent=tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job');log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
+    if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.'));
-    if(reb){log('↻ '+tr('Restart telefonu','Rebooting phone'));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
-    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(reb?tr(' Telefon się restartuje.',' The phone is rebooting.'):'');
+    if(reb){log('↻ '+(isTv()?tr('Restart telewizora','Rebooting TV'):tr('Restart telefonu','Rebooting phone')));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
+    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   busy=false;setConn();if(scan)keepOpen();
 }
@@ -633,10 +926,159 @@ $('bRest').onclick=()=>adb&&showRemoved().catch(e=>log(tr('Błąd: ','Error: ')+
 $('bConnect').onclick=connect;
 $('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
 $('bScan').onclick=doScan;
+$('bConnTv').onclick=connectTv;$('bPair').onclick=pairTv;$('bConChk').onclick=()=>checkCon();
+$('tvIp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('bConnTv').disabled)connectTv()});
+$('bDiscTv').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close();if(a.net)capi('/v1/disconnect',{serial:a.serial}).catch(()=>{})}scan=null;renderSpec();setConn('off');$('tvMsg').textContent=tr('Rozłączono.','Disconnected.')};
+try{$('tvIp').value=localStorage.getItem('paker.debloat.tvip')||''}catch(e){}
 $('bRun').onclick=run;
 $('bLog').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([logLines.join('\r\n')],{type:'text/plain'}));a.download='debloat-log.txt';a.click()};
 $('bCopy').onclick=()=>navigator.clipboard.writeText(logLines.join('\n')).then(()=>$('bCopy').textContent=tr('Skopiowano','Copied'),()=>{});
-applyLang();
+/* ===== Launcher (Projectivy) – tylko telewizor ===== */
+const PJ='com.spocky.projengmenu',STOCK=['com.google.android.apps.tv.launcherx','com.google.android.tvlauncher','com.google.android.leanbacklauncher','com.mitv.tvhome.atv'];
+function lastComp(t){const l=String(t||'').split('\n').map(x=>x.trim()).filter(x=>/^[\w.]+\/[\w.$]+$/.test(x));return l.length?l[l.length-1]:''}
+const homeKey=()=>'paker.debloat.prevhome.'+((scan&&scan.props['ro.serialno'])||(adb&&adb.serial)||'tv');
+function prevHome(){try{return JSON.parse(localStorage.getItem(homeKey())||'null')}catch(e){return null}}
+function homeName(c){if(!c)return '–';if(/ResolverActivity/.test(c))return tr('brak domyślnego (system pyta)','no default (system asks)');const p=c.split('/')[0];if(p===PJ)return 'Projectivy Launcher';const r=lookup(p);return (r?nm(r)+' – ':'')+p}
+function renderHome(){
+  const el=$('homeSpec');if(!el)return;
+  if(!scan){el.innerHTML='<dt>'+tr('Ekran główny','Home screen')+'</dt><dd>'+tr('najpierw zeskanuj telewizor (krok 3)','scan the TV first (step 3)')+'</dd>';updLauncherBtns();return}
+  const pv=prevHome(),hasPj=scan.inst.has(PJ);
+  el.innerHTML='<dt>'+tr('Ekran główny','Home screen')+'</dt><dd>'+esc(homeName(scan.home))+'</dd><dt>Projectivy</dt><dd>'+(hasPj?tr('zainstalowany','installed'):tr('nie zainstalowany','not installed'))+'</dd>'+(pv?'<dt>'+tr('Poprzedni','Previous')+'</dt><dd>'+esc(homeName(pv.comp))+(pv.disabled?' ('+tr('wyłączony','disabled')+')':'')+'</dd>':'');
+  updLauncherBtns();
+}
+function updLauncherBtns(){const ok=!!(adb&&scan&&!busy);$('bPjSet').disabled=!ok||!scan.inst.has(PJ)||(scan.home||'').startsWith(PJ+'/')&&!$('oPjDis').checked;$('bPjUndo').disabled=!ok||!prevHome()}
+async function refreshHome(){
+  const out=await adb.shell('pm list packages '+PJ+';echo @@;cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1;echo @@;pm list packages -d',60);
+  const [a,b,c]=out.split('@@\n');
+  if(/package:com\.spocky\.projengmenu\b/.test(a))scan.inst.add(PJ);else scan.inst.delete(PJ);
+  scan.home=lastComp(b);scan.dis=new Set((c||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));renderHome();
+}
+async function pjStore(){
+  busy=true;setConn();
+  try{const r=await adb.shell('am start -a android.intent.action.VIEW -d "market://details?id='+PJ+'" 2>&1',60);log('▶ '+tr('Sklep Play: Projectivy Launcher','Play Store: Projectivy Launcher')+'  '+r.trim().split('\n').pop());
+    $('pjMsg').textContent=tr('Na telewizorze otworzył się Sklep Play – wybierz pilotem „Zainstaluj”, a po instalacji kliknij „Sprawdź”.','The Play Store opened on the TV – choose “Install” with the remote, then click “Check”.')}
+  catch(e){$('pjMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();
+}
+async function pjCheck(){busy=true;setConn();try{await refreshHome();$('pjMsg').textContent=scan.inst.has(PJ)?tr('Projectivy jest zainstalowany.','Projectivy is installed.'):tr('Projectivy jeszcze nie jest zainstalowany.','Projectivy is not installed yet.')}catch(e){$('pjMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}busy=false;setConn()}
+async function pjSet(){
+  busy=true;setConn();
+  try{
+    await refreshHome();
+    const comp=lastComp(await adb.shell('cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME '+PJ+' 2>&1',60));
+    if(!comp.startsWith(PJ+'/'))throw new Error(tr('Nie znaleziono ekranu głównego Projectivy – czy jest zainstalowany?','Projectivy home activity not found – is it installed?'));
+    let cur=scan.home;
+    if(cur&&!cur.startsWith(PJ+'/')&&!/ResolverActivity/.test(cur)){
+      const pv={comp:cur,disabled:false,at:Date.now()};try{localStorage.setItem(homeKey(),JSON.stringify(pv))}catch(e){}
+      log('ⓘ '+tr('Poprzedni launcher: ','Previous launcher: ')+cur+tr(' (aby cofnąć ręcznie: cmd package set-home-activity ',' (to undo by hand: cmd package set-home-activity ')+cur+')');
+    }
+    const r=(await adb.shell('cmd package set-home-activity '+comp+' 2>&1',60)).trim();
+    log((/success|^$/i.test(r)?'✔ ':'⚠ ')+tr('Domyślny launcher: ','Default launcher: ')+comp+(r?'  '+r:''));
+    if($('oPjDis').checked){
+      const pv=prevHome(),stock=pv?pv.comp.split('/')[0]:STOCK.find(p=>scan.inst.has(p));
+      if(stock&&stock!==PJ){const d=(await adb.shell('pm disable-user --user 0 '+stock+' 2>&1',60)).trim();log((/disabled/.test(d)?'✔ ':'⚠ ')+tr('Wyłączono fabryczny launcher: ','Disabled stock launcher: ')+stock+'  '+d);
+        if(pv){pv.disabled=true;try{localStorage.setItem(homeKey(),JSON.stringify(pv))}catch(e){}}}
+    }
+    await adb.shell('input keyevent KEYCODE_HOME',30);
+    await refreshHome();
+    $('pjMsg').textContent=(scan.home||'').startsWith(PJ+'/')?tr('Gotowe – Projectivy jest domyślnym ekranem głównym. Naciśnij HOME na pilocie, żeby sprawdzić.','Done – Projectivy is the default home screen. Press HOME on the remote to check.'):tr('Ustawiono, ale system wciąż wskazuje inny ekran główny. Zaznacz „Wyłącz też fabryczny launcher” i spróbuj ponownie albo włącz zastępowanie launchera w ustawieniach Projectivy.','Set, but the system still points to another home screen. Tick “Also disable the stock launcher” and try again, or enable launcher override in Projectivy’s settings.');
+  }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('pjMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();
+}
+async function pjUndo(){
+  const pv=prevHome();if(!pv)return;busy=true;setConn();
+  try{
+    const pkg=pv.comp.split('/')[0];
+    const e1=(await adb.shell('pm enable '+pkg+' 2>&1',60)).trim();if(pv.disabled)log('✔ '+tr('Włączono: ','Enabled: ')+pkg+'  '+e1);
+    const r=(await adb.shell('cmd package set-home-activity '+pv.comp+' 2>&1',60)).trim();log('↺ '+tr('Przywrócono launcher: ','Restored launcher: ')+pv.comp+(r?'  '+r:''));
+    await adb.shell('input keyevent KEYCODE_HOME',30);
+    try{localStorage.removeItem(homeKey())}catch(e){}
+    await refreshHome();$('pjMsg').textContent=tr('Przywrócono poprzedni ekran główny. Projectivy możesz odinstalować w ustawieniach aplikacji telewizora.','The previous home screen is back. You can uninstall Projectivy in the TV’s app settings.');
+  }catch(e){$('pjMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();
+}
+$('bPjStore').onclick=pjStore;$('bPjCheck').onclick=pjCheck;$('bPjSet').onclick=pjSet;$('bPjUndo').onclick=pjUndo;$('oPjDis').onchange=updLauncherBtns;
+/* ===== Aplikacje Google i domyślne (telefon) ===== */
+const GAPPS=[
+ {pkg:'com.google.android.dialer',role:'android.app.role.DIALER',n:['Telefon Google','Phone by Google'],d:['Domyślna aplikacja do dzwonienia (ikona słuchawki), z blokowaniem spamu.','Default calling app (the handset icon), with spam blocking.']},
+ {pkg:'com.google.android.contacts',role:'',n:['Kontakty Google','Google Contacts'],d:['Kontakty zsynchronizowane z kontem Google. Android nie ma „domyślnych kontaktów” – Telefon Google i tak korzysta z tych samych kontaktów.','Contacts synced with the Google account. Android has no “default contacts” – Phone by Google uses the same contacts anyway.']},
+ {pkg:'com.google.android.apps.messaging',role:'android.app.role.SMS',n:['Wiadomości Google','Google Messages'],d:['Domyślna aplikacja do SMS-ów i czatu RCS.','Default app for SMS and RCS chat.']},
+ {pkg:'com.android.chrome',role:'android.app.role.BROWSER',n:['Google Chrome','Google Chrome'],d:['Domyślna przeglądarka – linki otwierają się w Chrome.','Default browser – links open in Chrome.']},
+ {pkg:'com.google.android.apps.photos',role:'',photos:1,n:['Zdjęcia Google','Google Photos'],d:['Galeria z kopią zapasową w chmurze. Kopię i jakość ustawiasz na telefonie (opis obok).','Gallery with cloud backup. Backup and quality are set on the phone (see the notes).']}
+];
+let gSel=new Set(GAPPS.map(a=>a.pkg)),gst=null;
+async function gStatus(){
+  const S='echo @@;',roles=GAPPS.filter(a=>a.role);
+  const cmd='getprop ro.build.version.sdk;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -d;'+S+
+    roles.map(a=>'cmd role get-role-holders '+a.role+' 2>/dev/null;echo ##;').join('')+S+
+    'telecom get-default-dialer 2>/dev/null;settings get secure sms_default_application;'+S+'dumpsys account 2>/dev/null | grep -c type=com.google;'+S+
+    GAPPS.map(a=>'dumpsys package '+a.pkg+' | grep -m1 versionName;echo ##;').join('');
+  const [sdk,inst,all,dis,rl,old,acc,ver]=(await adb.shell(cmd,120)).split('@@\n');
+  const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
+  const rh={};(rl||'').split('##\n').forEach((t,i)=>{if(roles[i])rh[roles[i].role]=t.trim().split('\n').map(x=>x.trim()).filter(Boolean)});
+  const o=(old||'').trim().split('\n'),v={};(ver||'').split('##\n').forEach((t,i)=>{if(GAPPS[i])v[GAPPS[i].pkg]=(t.match(/versionName=(\S+)/)||[])[1]||''});
+  gst={sdk:+sdk.trim()||0,inst:pk(inst),all:pk(all),dis:pk(dis),rh,dialer:(o[0]||'').trim(),sms:(o[1]||'').trim(),acc:+(acc||'0').trim()||0,ver:v};
+  renderG();
+}
+function gIsDef(a){if(!gst||!a.role)return null;if(gst.sdk>=29)return (gst.rh[a.role]||[]).includes(a.pkg);
+  if(a.role.endsWith('DIALER'))return gst.dialer===a.pkg;if(a.role.endsWith('SMS'))return gst.sms===a.pkg;return null}
+function gState(a){if(!gst)return '';if(gst.dis.has(a.pkg))return 'dis';if(gst.inst.has(a.pkg))return 'ok';if(gst.all.has(a.pkg))return 'rem';return 'none'}
+function renderG(){
+  const L=$('gList');if(!L)return;
+  L.innerHTML=GAPPS.map(a=>{const st=gState(a),def=gIsDef(a);
+    const stT=!gst?tr('kliknij „Sprawdź”','click “Check”'):{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>'+(gst.ver[a.pkg]?' '+esc(gst.ver[a.pkg]):''),dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
+    const defT=a.role&&gst?(def===true?' · <b class="ok">'+tr('domyślna','default')+'</b>':def===false?' · <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
+    return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span><span class="nm" style="font-weight:700">'+esc(tr(a.n[0],a.n[1]))+'</span> <span class="mono" style="color:var(--mute)">'+a.pkg+'</span></span><span></span><span class="st">'+esc(tr(a.d[0],a.d[1]))+'<br>'+stT+defT+'</span>'+
+      '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+'>'+(st==='ok'?tr('Aktualizuj (Sklep Play)','Update (Play Store)'):tr('Sklep Play','Play Store'))+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
+  $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span class="err">'+tr('brak – zaloguj się w Ustawienia → Konta, inaczej Sklep Play nic nie zainstaluje','none – sign in under Settings → Accounts, otherwise the Play Store can’t install anything')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
+  const ok=!!(adb&&!busy&&!isTv());$('bGChk').disabled=!ok;$('bGApply').disabled=!ok||!gSel.size;
+}
+async function openPlay(pkg){const r=(await adb.shell('am start -a android.intent.action.VIEW -d "market://details?id='+pkg+'" com.android.vending 2>&1',60)).trim();log('▶ '+tr('Sklep Play: ','Play Store: ')+pkg+(/Error|Exception/.test(r)?'  '+r:''))}
+async function gApply(){
+  busy=true;setConn();$('gMsg').textContent=tr('Pracuję…','Working…');const missing=[];
+  try{
+    await gStatus();
+    for(const a of GAPPS.filter(x=>gSel.has(x.pkg))){
+      let st=gState(a);
+      if(st==='rem'){const r=(await adb.shell('cmd package install-existing '+a.pkg+' 2>&1',120)).trim();log('↺ '+a.pkg+'  '+r)}
+      if(st==='dis'||gst.dis.has(a.pkg)){const r=(await adb.shell('pm enable '+a.pkg+' 2>&1',60)).trim();log('✔ '+tr('Włączono ','Enabled ')+a.pkg+'  '+r)}
+      if(st==='none'){missing.push(a);continue}
+      if(a.role){let r;
+        if(gst.sdk>=29)r=(await adb.shell('cmd role add-role-holder '+a.role+' '+a.pkg+' 2>&1',60)).trim();
+        else if(a.role.endsWith('DIALER'))r=(await adb.shell('telecom set-default-dialer '+a.pkg+' 2>&1',60)).trim();
+        else if(a.role.endsWith('SMS'))r=(await adb.shell('settings put secure sms_default_application '+a.pkg+' 2>&1',60)).trim();
+        else{await adb.shell('am start -a android.settings.MANAGE_DEFAULT_APPS_SETTINGS 2>&1',60);r=tr('wybierz Chrome na telefonie (Aplikacje domyślne)','choose Chrome on the phone (Default apps)')}
+        log((/Exception|Error|denied|not allowed/i.test(r)?'⚠ ':'✔ ')+tr('Domyślna: ','Default: ')+a.pkg+(r?'  '+r:''));
+      }
+    }
+    if(missing.length){await openPlay(missing[0].pkg)}
+    await gStatus();
+    const notDef=GAPPS.filter(a=>gSel.has(a.pkg)&&a.role&&gState(a)==='ok'&&gIsDef(a)===false);
+    $('gMsg').innerHTML=missing.length?'<b>'+esc(tr('Na telefonie otworzył się Sklep Play: ','The Play Store opened on the phone: ')+tr(missing[0].n[0],missing[0].n[1])+tr(' – stuknij Zainstaluj, poczekaj na koniec instalacji i kliknij tu „Zainstaluj i ustaw jako domyślne” ponownie.',' – tap Install, wait for it to finish and click “Install and set as default” here again.'))+'</b>'+(missing.length>1?' '+esc(tr('Pozostało do instalacji: ','Still to install: ')+missing.slice(1).map(a=>tr(a.n[0],a.n[1])).join(', ')):'')
+      :notDef.length?'<span class="err">'+esc(tr('Nie udało się ustawić jako domyślne: ','Could not set as default: ')+notDef.map(a=>tr(a.n[0],a.n[1])).join(', ')+tr(' – ustaw ręcznie: Ustawienia → Aplikacje → Aplikacje domyślne.',' – set it by hand: Settings → Apps → Default apps.'))+'</span>'
+      :esc(tr('Gotowe – zaznaczone aplikacje są zainstalowane i ustawione jako domyślne.','Done – the selected apps are installed and set as default.'));
+  }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('gMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();renderG();
+}
+async function photosBackup(){
+  busy=true;setConn();
+  try{
+    const P='com.google.android.apps.photos';
+    const cands=(await adb.shell("dumpsys package "+P+" | grep -o '"+P+"/[A-Za-z0-9_.$]*[Bb]ackup[A-Za-z0-9_.$]*[Ss]etting[A-Za-z0-9_.$]*' | sort -u",60)).trim().split('\n').filter(Boolean);
+    let opened=false;
+    for(const c of cands){const r=await adb.shell('am start -n '+c+' 2>&1',30);if(!/Error|Exception/.test(r)){opened=true;log('▶ '+c);break}}
+    if(!opened){await adb.shell('monkey -p '+P+' -c android.intent.category.LAUNCHER 1 2>&1',30);log('▶ '+tr('Zdjęcia Google','Google Photos'))}
+    $('gMsg').innerHTML='<b>'+esc(opened?tr('Na telefonie otworzyły się ustawienia kopii zapasowej Zdjęć: włącz Kopię zapasową, a w Jakości kopii zapasowej wybierz Oszczędzanie miejsca.','Photos backup settings opened on the phone: turn Backup on and choose Storage saver under Backup quality.'):tr('Na telefonie otworzyły się Zdjęcia: zdjęcie profilu → Ustawienia Zdjęć → Kopia zapasowa → włącz, Jakość kopii zapasowej → Oszczędzanie miejsca.','Photos opened on the phone: profile picture → Photos settings → Backup → turn on, Backup quality → Storage saver.'))+'</b>';
+  }catch(e){$('gMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+  busy=false;setConn();
+}
+$('gList').addEventListener('change',e=>{const p=e.target.dataset.g;if(p){e.target.checked?gSel.add(p):gSel.delete(p);renderG()}});
+$('gList').addEventListener('click',async e=>{const t=e.target;if(!t.dataset)return;
+  if(t.dataset.play){e.preventDefault();if(!adb||busy)return;busy=true;setConn();try{await openPlay(t.dataset.play);$('gMsg').textContent=tr('Sklep Play otworzył się na telefonie – stuknij Zainstaluj lub Aktualizuj, potem kliknij Sprawdź.','The Play Store opened on the phone – tap Install or Update, then click Check.')}catch(x){$('gMsg').textContent=x.message}busy=false;setConn()}
+  else if(t.dataset.backup){e.preventDefault();if(adb&&!busy)photosBackup()}});
+$('bGChk').onclick=async()=>{busy=true;setConn();try{await gStatus();$('gMsg').textContent=''}catch(e){$('gMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}busy=false;setConn();renderG()};
+$('bGApply').onclick=gApply;
+applyLang();conPoll();
 </script>
 </body>
 </html>
