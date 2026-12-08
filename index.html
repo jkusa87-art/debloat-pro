@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debloat Pro for Android by Paker – usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</title>
+<meta name="description" content="Debloat Pro for Android by Paker – usuń reklamy, śledzenie i zbędne aplikacje z Androida przez debugowanie USB (ADB) – prosto z przeglądarki, bez instalowania programów. Darmowe, bez reklam, w pełni odwracalne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warsztatowy, rzeczowy – narzędzie serwisanta GSM
+   IDEA: karta zlecenia serwisowego – kolejne kroki odhaczane po kolei
+   PICTURE: karta telefonu z odczytem z ADB + wielka liczba zaznaczonych pakietów
+   COLOUR/TYPE: kamień #e7e4df, czerń, cegła #c8371e; Schibsted Grotesk
+   LAYOUT: kroki 1–5 w jednej kolumnie, sticky pasek kroków */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#161412,#ece8e2);--mute:light-dark(#5f5a54,#a39d95);--line:light-dark(#cfcac3,#3a3530);--acc:#c8371e;--ok:light-dark(#2f6b3a,#7fc28b);--warn:light-dark(#9a5b00,#e9b15c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:700}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg);padding:22px 0}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:800}
+header h1 small{font-weight:800;font-size:.55em;color:var(--acc);margin-left:4px;vertical-align:.35em;border:2px solid var(--acc);border-radius:6px;padding:0 6px}
+header h1 .by{font-weight:500;font-size:.45em;opacity:.75;white-space:nowrap}
+header .sub{margin:6px 0 0;font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--bg)}
+header p{margin:4px 0 0;color:light-dark(#cfcac3,#5f5a54);max-width:60ch}
+.hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1.5px solid currentColor;font-weight:700;font-size:14px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:#888}
+.chip.on i{background:#4cc35f}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:inherit;font-weight:700;font-size:14px;padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav.steps a{flex:none;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.steps a:hover{background:var(--panel)}
+</style>
+<header><div class="wrap">
+  <div><h1>Debloat <small>Pro</small> <span class="by">for Android by Paker</span></h1>
+  <p class="sub" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
+  <p data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div>
+  <div class="hr"><span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button></span>
+  <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
+</div></header>
+<nav class="steps"><div class="wrap">
+  <a href="#krok1" data-t="n1">1. Debugowanie USB</a><a href="#krok2" data-t="n2">2. Połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krok5" data-t="n5">5. Przywracanie</a>
+</div></nav>
+
+<style>
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1.5px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-right:12px;vertical-align:middle;font-size:18px}
+.lead{color:var(--mute);max-width:70ch;margin:10px 0 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:18px}
+ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
+details.brand{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;margin-top:10px}
+details.brand summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
+details.brand>div{padding:0 18px 16px}
+b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;border-radius:4px}
+</style>
+<section id="krok1"><div class="wrap">
+  <h2><span class="num">1</span><span data-t="h1">Włącz debugowanie USB w telefonie</span></h2>
+  <p class="lead" data-t="l1">Debugowanie USB pozwala komputerowi wydawać telefonowi polecenia (ADB). Najpierw odblokowujesz ukryte „Opcje programisty”, potem włączasz w nich debugowanie.</p>
+  <div class="card"><ol class="how" data-t="gen">
+    <li>Otwórz <b class="path">Ustawienia → Informacje o telefonie</b>.</li>
+    <li>Stuknij <b>7 razy</b> w numer wersji / kompilacji, aż pojawi się „Jesteś programistą”. Telefon może poprosić o PIN.</li>
+    <li>Wejdź w <b class="path">Opcje programisty</b> (ścieżka zależy od producenta – poniżej).</li>
+    <li>Włącz <b>Debugowanie USB</b> i potwierdź ostrzeżenie.</li>
+  </ol></div>
+  <details class="brand"><summary>Xiaomi, Redmi, POCO (MIUI / HyperOS)</summary><div><ol class="how" data-t="bx">
+    <li><b class="path">Ustawienia → O telefonie</b> → 7× w <b>Wersja MIUI</b> (HyperOS: <b>Wersja OS</b>).</li>
+    <li><b class="path">Ustawienia → Ustawienia dodatkowe → Opcje programisty</b>.</li>
+    <li>Włącz <b>Debugowanie USB</b> – MIUI każe odczekać 10 s i kilka razy potwierdzić.</li>
+    <li>Nie musisz włączać „Instaluj przez USB” ani „Debugowanie USB (ustawienia zabezpieczeń)” – do usuwania aplikacji nie są potrzebne.</li>
+  </ol></div></details>
+  <details class="brand"><summary>Samsung (One UI)</summary><div><ol class="how" data-t="bs">
+    <li><b class="path">Ustawienia → Telefon – informacje → Informacje o oprogramowaniu</b> → 7× w <b>Numer wersji</b>.</li>
+    <li><b class="path">Ustawienia → Opcje programisty</b> (na samym dole listy) → <b>Debugowanie USB</b>.</li>
+    <li>Jeśli włączona jest <b>Blokada automatyczna</b> (Auto Blocker, One UI 6+), wyłącz ją na czas pracy – blokuje polecenia przez USB.</li>
+  </ol></div></details>
+  <details class="brand"><summary>Huawei, Honor (EMUI / MagicOS)</summary><div><ol class="how" data-t="bh">
+    <li><b class="path">Ustawienia → Informacje o telefonie</b> → 7× w <b>Numer kompilacji</b>.</li>
+    <li><b class="path">Ustawienia → System i aktualizacje → Opcje programisty</b> → <b>Debugowanie USB</b>.</li>
+    <li>Włącz też <b>„Zezwalaj na debugowanie ADB w trybie tylko ładowanie”</b>, jeśli jest.</li>
+  </ol></div></details>
+  <details class="brand"><summary>OPPO, Realme, OnePlus (ColorOS / realme UI / OxygenOS)</summary><div><ol class="how" data-t="bo">
+    <li><b class="path">Ustawienia → Informacje o urządzeniu → Wersja</b> → 7× w <b>Numer wersji</b>.</li>
+    <li><b class="path">Ustawienia → Ustawienia dodatkowe → Opcje programisty</b> (OnePlus: <b class="path">System → Opcje programisty</b>) → <b>Debugowanie USB</b>.</li>
+  </ol></div></details>
+  <details class="brand"><summary data-t="bmS">Motorola, Nokia, Google Pixel i inne</summary><div><ol class="how" data-t="bm">
+    <li><b class="path">Ustawienia → Informacje o telefonie</b> → 7× w <b>Numer kompilacji</b>.</li>
+    <li><b class="path">Ustawienia → System → Opcje programisty</b> → <b>Debugowanie USB</b>.</li>
+  </ol></div></details>
+</div></section>
+
+<style>
+.devcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
+.phone{width:120px;height:220px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:var(--ink)}
+.phone b{position:absolute;inset:auto 0 40%;text-align:center;font-size:34px;font-weight:800;color:var(--acc)}
+.phone small{position:absolute;inset:auto 0 28%;text-align:center;font-size:12px;color:var(--mute)}
+dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
+.err{color:var(--acc);font-weight:600}
+</style>
+<section id="krok2"><div class="wrap">
+  <h2><span class="num">2</span><span data-t="h2">Podłącz telefon</span></h2>
+  <p class="lead" data-t="l2">Działa w Chrome, Edge lub Operze na komputerze. Aplikacja rozmawia z telefonem bezpośrednio przez USB – nie trzeba instalować ADB.</p>
+  <div class="grid2">
+    <div class="card"><ol class="how" data-t="conn">
+      <li>Użyj kabla <b>z transmisją danych</b> (nie tylko ładującego), najlepiej w porcie z tyłu komputera, bez huba.</li>
+      <li>Zamknij programy, które same łączą się z telefonem: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Jeśli masz zainstalowane ADB, wpisz w wierszu poleceń <span class="mono">adb kill-server</span>.</li>
+      <li>Kliknij <b>Połącz z telefonem</b> i wybierz telefon w okienku przeglądarki.</li>
+      <li>Na telefonie pojawi się <b>„Zezwolić na debugowanie USB?”</b> – zaznacz <b>„Zawsze zezwalaj z tego komputera”</b> i stuknij <b>Zezwól</b>.</li>
+    </ol>
+    <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p>
+    <p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
+    <div class="card devcard"><div class="phone"><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
+      <dl class="spec" id="spec"></dl></div>
+  </div>
+</div></section>
+
+<style>
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input[type=search]{flex:1 1 220px;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.cat{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;margin-bottom:12px}
+.cat>summary{display:flex;gap:12px;align-items:center;cursor:pointer;padding:14px 18px;min-height:56px;list-style:none}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary h3{font-size:19px;flex:1}
+.cat>summary .cnt{font-weight:700;color:var(--mute);white-space:nowrap}
+.cat>p{margin:0;padding:0 18px 10px;color:var(--mute);font-size:15px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line);align-items:start}
+.item input,.cat summary input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
+.item .nm{font-weight:700}
+.item .ds{grid-column:2/4;color:var(--mute);font-size:15px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
+.tag.s{color:var(--ok)}.tag.c{color:var(--warn)}.tag.u{color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.opts label{display:block;font-weight:700;margin-bottom:6px}
+.opts select{width:100%;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 10px}
+.opts .hint{font-size:14px;color:var(--mute);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px}
+</style>
+<section id="krok3"><div class="wrap">
+  <h2><span class="num">3</span><span data-t="h3">Skanuj i wybierz, co usunąć</span></h2>
+  <p class="lead" data-t="l3">Skanowanie tylko odczytuje dane – nic w telefonie nie zmienia. Aplikacja pobiera model, wersję Androida, pamięć oraz listę wszystkich pakietów (<span class="mono">pm list packages</span>) i porównuje ją z bazą znanych aplikacji. Pokazuje tylko to, co faktycznie jest w telefonie. Odznacz wszystko, czego chcesz zostawić.</p>
+  <div class="toolbar"><button class="btn pri" id="bScan" disabled data-t="bScan">Skanuj telefon</button>
+    <input type="search" id="q">
+    <button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Zaznacz tylko bezpieczne</button><button class="btn" id="bNone" disabled data-t="bNone">Odznacz wszystko</button></div>
+  <p class="legend" data-t="legend"><span><span class="tag s">bezpieczne</span> zaznaczone domyślnie – nie wpływa na działanie telefonu</span><span><span class="tag c">ostrożnie</span> odznaczone – usuń, jeśli z tego nie korzystasz</span><span><span class="tag u">nieopisane</span> brak w bazie – na własną odpowiedzialność</span></p>
+  <div id="cats"></div>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:12px" data-t="sysH">Ustawienia systemu</h3>
+    <div class="opts">
+      <div><label for="oDns" data-t="dnsL">Blokada reklam (Prywatny DNS)</label><select id="oDns">
+        <option value="dns.adguard-dns.com" data-t="dns1">AdGuard – reklamy i śledzenie</option>
+        <option value="family.adguard-dns.com" data-t="dns2">AdGuard Family – też treści dla dorosłych</option>
+        <option value="" data-t="nochg">Bez zmian</option><option value="off" data-t="dnsOff">Wyłącz Prywatny DNS</option></select>
+        <div class="hint" data-t="dnsH">Blokuje reklamy w całym systemie i aplikacjach, bez instalowania niczego.</div></div>
+      <div><label for="oAnim" data-t="animL">Animacje</label><select id="oAnim">
+        <option value="0.5" data-t="an1">Szybsze (0,5×)</option><option value="" data-t="nochg2">Bez zmian</option><option value="1" data-t="an2">Standardowe (1×)</option><option value="0" data-t="an3">Wyłączone</option></select>
+        <div class="hint" data-t="animH">Krótsze animacje – telefon sprawia wrażenie dużo szybszego.</div></div>
+      <div><label class="chk"><input type="checkbox" id="oDex" checked><span data-t="dexL">Optymalizuj aplikacje</span></label><div class="hint" data-t="dexH">Kompiluje aplikacje w tle (<span class="mono">bg-dexopt-job</span>). Trwa kilka–kilkanaście minut, nie odłączaj kabla.</div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="oReboot" checked><span data-t="rebL">Uruchom ponownie na końcu</span></label></div>
+    </div></div>
+</div></section>
+
+<style>
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:0}
+.big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;color:var(--acc)}
+</style>
+<section id="krok4"><div class="wrap">
+  <h2><span class="num">4</span><span data-t="h4">Wykonaj</span></h2>
+  <p class="lead" data-t="l4">Aplikacje są usuwane poleceniem <span class="mono">pm uninstall -k --user 0</span>: znikają dla użytkownika, ale ich pliki zostają w systemie, więc każdą można przywrócić w kroku 5 – także po restarcie. Reset do ustawień fabrycznych przywraca wszystko.</p>
+  <div class="grid2">
+    <div class="card"><div class="big" id="sumN">0</div><div style="font-weight:700" data-t="appsToRm">aplikacji do usunięcia</div><p class="lead" id="sumTxt" style="margin:8px 0 14px"></p>
+      <button class="btn pri" id="bRun" disabled></button>
+      <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div></div>
+    <div><pre class="log" id="log"></pre>
+      <p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bLog" data-t="bLog">Pobierz dziennik</button><button class="btn" id="bCopy" data-t="bCopy">Kopiuj dziennik</button></p></div>
+  </div>
+</div></section>
+
+<section id="krok5"><div class="wrap">
+  <h2><span class="num">5</span><span data-t="h5">Przywracanie</span></h2>
+  <p class="lead" data-t="l5">Lista aplikacji systemowych, które są w telefonie, ale usunięto je dla użytkownika (tą aplikacją lub innym narzędziem). Przywrócenie działa bez internetu (<span class="mono">cmd package install-existing</span>).</p>
+  <div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button></div>
+  <div id="rest"></div>
+</div></section>
+
+<style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}</style>
+<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a telefonem. Klucz ADB jest zapisany w tej przeglądarce, więc przy kolejnym podłączeniu telefon nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google i aplikacje partnerów.</div></footer>
+
+<script>
+let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||((navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en')}catch(e){}
+const tr=(pl,en)=>lang==='en'?en:pl;
+/* ===== EN dla stałych tekstów (PL jest w HTML) ===== */
+const EN={
+sub:'Remove ads and bloatware via USB debugging (ADB)',
+tag:'A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, no ads, nothing to install. Everything is reversible.',
+n1:'1. USB debugging',n2:'2. Connect',n3:'3. Scan & choose',n4:'4. Run',n5:'5. Restore',
+h1:'Turn on USB debugging on the phone',
+l1:'USB debugging lets a computer send commands to the phone (ADB). First unlock the hidden “Developer options”, then turn debugging on there.',
+gen:'<li>Open <b class="path">Settings → About phone</b>.</li><li>Tap the build / version number <b>7 times</b> until you see “You are now a developer”. The phone may ask for your PIN.</li><li>Go to <b class="path">Developer options</b> (the path depends on the brand – see below).</li><li>Turn on <b>USB debugging</b> and confirm the warning.</li>',
+bx:'<li><b class="path">Settings → About phone</b> → tap <b>MIUI version</b> 7× (HyperOS: <b>OS version</b>).</li><li><b class="path">Settings → Additional settings → Developer options</b>.</li><li>Turn on <b>USB debugging</b> – MIUI makes you wait 10 s and confirm several times.</li><li>You don’t need “Install via USB” or “USB debugging (Security settings)” – they are not required for removing apps.</li>',
+bs:'<li><b class="path">Settings → About phone → Software information</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → Developer options</b> (at the very bottom) → <b>USB debugging</b>.</li><li>If <b>Auto Blocker</b> is on (One UI 6+), turn it off while working – it blocks USB commands.</li>',
+bh:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System & updates → Developer options</b> → <b>USB debugging</b>.</li><li>Also turn on <b>“Allow ADB debugging in charge only mode”</b> if available.</li>',
+bo:'<li><b class="path">Settings → About device → Version</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → Additional settings → Developer options</b> (OnePlus: <b class="path">System → Developer options</b>) → <b>USB debugging</b>.</li>',
+bmS:'Motorola, Nokia, Google Pixel and others',
+bm:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li>',
+h2:'Connect the phone',
+l2:'Works in Chrome, Edge or Opera on a computer. The app talks to the phone directly over USB – no need to install ADB.',
+conn:'<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b> and pick the phone in the browser dialog.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>',
+bConnect:'Connect phone',bDisc:'Disconnect',toRm:'to remove',
+h3:'Scan and choose what to remove',
+l3:'Scanning only reads data – it changes nothing on the phone. The app reads the model, Android version, memory and the list of all packages (<span class="mono">pm list packages</span>) and matches it against a database of known apps. Only what is actually on the phone is shown. Untick anything you want to keep.',
+bScan:'Scan phone',bAllSafe:'Select safe only',bNone:'Deselect all',
+legend:'<span><span class="tag s">safe</span> selected by default – does not affect how the phone works</span><span><span class="tag c">caution</span> not selected – remove if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – at your own risk</span>',
+sysH:'System settings',dnsL:'Ad blocking (Private DNS)',dns1:'AdGuard – ads and trackers',dns2:'AdGuard Family – also adult content',nochg:'No change',dnsOff:'Turn Private DNS off',
+dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'Animations',an1:'Faster (0.5×)',nochg2:'No change',an2:'Standard (1×)',an3:'Off',
+animH:'Shorter animations – the phone feels much faster.',dexL:'Optimize apps',dexH:'Compiles apps in the background (<span class="mono">bg-dexopt-job</span>). Takes a few to over ten minutes – keep the cable connected.',rebL:'Restart at the end',
+h4:'Run',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 5 – also after a reboot. A factory reset brings everything back.',
+appsToRm:'apps to remove',bLog:'Download log',bCopy:'Copy log',
+h5:'Restore',l5:'System apps that are still on the phone but were removed for the user (by this app or another tool). Restoring works offline (<span class="mono">cmd package install-existing</span>).',
+bRest:'Show removed',bRestAll:'Restore all',
+foot:'Debloat Pro for Android by Paker. Free, no ads, no data collection – everything happens between your browser and the phone. The ADB key is stored in this browser, so the phone won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google and partner apps.'
+};
+const PL={};document.querySelectorAll('[data-t]').forEach(e=>PL[e.dataset.t]=e.innerHTML);
+
+/* ===== BAZA: [pakiet, nazwa PL, kategoria, opis PL, ryzyko s|c, nazwa EN, opis EN]  (* = prefiks) ===== */
+const CATS={
+ track:['Śledzenie i telemetria','Usługi, które zbierają i wysyłają dane o tym, jak używasz telefonu.','Tracking & telemetry','Services that collect and send data about how you use the phone.'],
+ ads:['Reklamy','Systemowe silniki reklam, ekrany blokady z reklamami i aplikacje pokazujące reklamy.','Ads','System ad engines, lock screens with ads and apps that show ads.'],
+ games:['Gry i sklepy z grami','Preinstalowane gry, centra gier i sklepy promujące gry.','Games & game stores','Preinstalled games, game centers and stores pushing games.'],
+ oem:['Zbędne aplikacje producenta','Dodatki producenta, które dublują funkcje Google albo rzadko są używane.','Manufacturer bloatware','Manufacturer extras that duplicate Google features or are rarely used.'],
+ partner:['Aplikacje partnerów','Wgrane fabrycznie usługi Facebooka, Amazona, Netflixa, instalatory reklamowe itp.','Partner apps','Factory-installed Facebook, Amazon, Netflix services, ad installers etc.'],
+ google:['Zbędne aplikacje Google','Aplikacje Google, bez których system działa normalnie.','Unneeded Google apps','Google apps the system works fine without.'],
+ carrier:['Aplikacje operatorów','Dodatki sieci komórkowych z telefonów kupionych u operatora.','Carrier apps','Carrier add-ons on phones bought from a mobile operator.'],
+ debug:['Narzędzia diagnostyczne','Loggery i narzędzia testowe, które niepotrzebnie działają w tle.','Diagnostic tools','Loggers and test tools needlessly running in the background.'],
+ other:['Pozostałe pakiety (nieopisane)','Wszystko inne, czego nie ma w bazie. Usuwaj tylko, jeśli wiesz, co robisz.','Other packages (undescribed)','Everything else not in the database. Remove only if you know what you are doing.']
+};
+const DB=[
+/* Xiaomi */
+["com.miui.analytics","Analityka MIUI","track","Wysyła do Xiaomi statystyki użytkowania. Często zamieszana w podsuwanie reklam.","s","MIUI Analytics","Sends usage statistics to Xiaomi; often involved in ad targeting."],
+["com.miui.daemon","MIUI Daemon (MQS)","track","Zbiera dane o działaniu systemu i aplikacji i wysyła je do Xiaomi.","s","MIUI Daemon (MQS)","Collects system and app performance data and sends it to Xiaomi."],
+["com.miui.bugreport","Zgłaszanie błędów MIUI","track","Raporty błędów wysyłane do Xiaomi.","s","MIUI Bug Report","Bug reports sent to Xiaomi."],
+["com.miui.miservice","Usługi i opinie","track","Ankiety i feedback dla Xiaomi.","s","Services & feedback","Surveys and feedback for Xiaomi."],
+["com.xiaomi.joyose","Joyose","track","Profilowanie gier i telemetria. Bywa, że wpływa na wydajność w grach.","c","Joyose","Game profiling and telemetry. May affect gaming performance."],
+["com.miui.msa.global","MSA – reklamy MIUI","ads","Główny systemowy silnik reklam MIUI. Po usunięciu znika większość reklam w aplikacjach systemowych.","s","MSA – MIUI ads","The main MIUI system ad engine. Removing it gets rid of most ads in system apps."],
+["com.miui.systemAdSolution","System Ad Solution","ads","Silnik reklam MIUI (wersje chińskie).","s","System Ad Solution","MIUI ad engine (Chinese ROMs)."],
+["com.xiaomi.discover","Aktualizacje aplikacji systemowych","ads","Wyskakujące „polecane” aktualizacje i aplikacje z reklamami.","s","System apps updater","Pop-up “recommended” updates and apps with ads."],
+["com.miui.android.fashiongallery","Karuzela tapet (Glance)","ads","Zmienia tapety ekranu blokady i wyświetla na nim treści sponsorowane.","s","Wallpaper carousel (Glance)","Rotates lock screen wallpapers and shows sponsored content."],
+["com.mi.globalbrowser","Mi Browser","ads","Przeglądarka Xiaomi z reklamami i „wiadomościami”.","s","Mi Browser","Xiaomi browser with ads and a news feed."],
+["com.miui.hybrid","Szybkie aplikacje","ads","Mini-aplikacje i promowane treści.","s","Quick Apps","Mini-apps and promoted content."],
+["com.miui.hybrid.accessory","Szybkie aplikacje – dodatek","ads","Dodatek do szybkich aplikacji.","s","Quick Apps accessory","Quick Apps add-on."],
+["com.miui.yellowpage","Żółte strony","ads","Katalog firm i identyfikacja numerów, z reklamami.","s","Yellow Pages","Business directory and caller ID with ads."],
+["com.miui.videoplayer","Mi Video","ads","Odtwarzacz wideo z reklamami i polecanymi filmami.","s","Mi Video","Video player with ads and recommended videos."],
+["com.miui.player","Mi Music","ads","Odtwarzacz muzyki z reklamami.","s","Mi Music","Music player with ads."],
+["com.miui.cleanmaster","Oczyszczanie (Cleaner)","ads","„Czyszczenie” z reklamami. Android dobrze zarządza pamięcią sam.","s","Cleaner","“Cleaning” with ads. Android manages memory well on its own."],
+["com.xiaomi.mipicks","GetApps","ads","Sklep Xiaomi z reklamami. Aplikacje masz w Sklepie Play.","s","GetApps","Xiaomi store with ads. You have the Play Store."],
+["com.mi.globalminusscreen","App Vault","ads","Lewy ekran z kartami i treściami promowanymi.","s","App Vault","Left screen with cards and promoted content."],
+["com.mi.android.globalminusscreen","App Vault","ads","Lewy ekran z kartami i treściami promowanymi.","s","App Vault","Left screen with cards and promoted content."],
+["com.miui.global.packageinstaller","Instalator pakietów MIUI","ads","Skanuje instalowane APK i pokazuje reklamy. Bez niego może nie działać instalacja plików APK.","c","MIUI Package Installer","Scans installed APKs and shows ads. Installing APK files may not work without it."],
+["com.xiaomi.glgm","Gry Xiaomi","games","Centrum gier Xiaomi.","s","Xiaomi Games","Xiaomi game center."],
+["com.xiaomi.gamecenter.sdk.service","Game Center SDK","games","Usługa centrum gier Xiaomi.","s","Game Center SDK","Xiaomi game center service."],
+["com.miui.touchassistant","Szybka kula","oem","Pływający przycisk skrótów.","s","Quick Ball","Floating shortcut button."],
+["com.miui.vsimcore","Wirtualna karta SIM","oem","Usługa wirtualnej karty SIM Xiaomi (roaming).","s","Virtual SIM","Xiaomi virtual SIM service (roaming)."],
+["com.xiaomi.payment","Mi Pay – płatności","oem","Płatności Xiaomi, nieużywane w Polsce.","s","Mi Pay","Xiaomi payments, not available in most of Europe."],
+["com.mipay.wallet.in","Mi Pay (Indie)","oem","Portfel na rynek indyjski.","s","Mi Pay (India)","Wallet for the Indian market."],
+["com.mipay.wallet.id","Mi Pay (Indonezja)","oem","Portfel na rynek indonezyjski.","s","Mi Pay (Indonesia)","Wallet for the Indonesian market."],
+["com.tencent.soter.soterserver","Tencent Soter","oem","Biometria do chińskich płatności (WeChat).","s","Tencent Soter","Biometrics for Chinese payments (WeChat)."],
+["com.xiaomi.mi_connect_service","Mi Connect","oem","Łączenie z urządzeniami Xiaomi (np. laptopy Xiaomi).","s","Mi Connect","Connects to Xiaomi devices (e.g. Xiaomi laptops)."],
+["com.xiaomi.miplay_client","MiPlay","oem","Przesyłanie dźwięku na sprzęt Xiaomi.","c","MiPlay","Streams audio to Xiaomi devices."],
+["com.xiaomi.midrop","ShareMe","oem","Przesyłanie plików między telefonami. Usuń, jeśli nie używasz.","c","ShareMe","Phone-to-phone file transfer. Remove if unused."],
+["com.miui.huanji","Mi Mover","oem","Przenoszenie danych ze starego telefonu.","s","Mi Mover","Moves data from an old phone."],
+["com.xiaomi.mirecycle","Mi Recycle","oem","Program skupu telefonów.","s","Mi Recycle","Phone trade-in programme."],
+["com.miui.compass","Kompas","oem","Kompas Xiaomi.","c","Compass","Xiaomi compass."],
+["com.miui.fm","Radio FM","oem","Radio FM.","c","FM Radio","FM radio."],
+["com.miui.fmservice","Usługa radia FM","oem","Usługa radia FM.","c","FM Radio service","FM radio service."],
+["com.miui.weather2","Pogoda Xiaomi","oem","Pogoda – czasem z reklamami. Zasila widget pogody.","c","Xiaomi Weather","Weather – sometimes with ads. Powers the weather widget."],
+["com.miui.notes","Notatki Xiaomi","oem","Notatki. Sprawdź, czy nie masz w nich danych!","c","Xiaomi Notes","Notes. Check that no data is stored there!"],
+["com.miui.calculator","Kalkulator Xiaomi","oem","Kalkulator.","c","Xiaomi Calculator","Calculator."],
+["com.xiaomi.scanner","Skaner","oem","Skaner kodów QR i dokumentów.","c","Scanner","QR code and document scanner."],
+["com.miui.screenrecorder","Nagrywanie ekranu","oem","Nagrywanie ekranu.","c","Screen recorder","Screen recorder."],
+["com.miui.phrase","Szybkie odpowiedzi","oem","Gotowe frazy do wiadomości.","c","Quick replies","Canned phrases for messages."],
+["com.miui.backup","Kopia zapasowa MIUI","oem","Lokalna kopia zapasowa.","c","MIUI Backup","Local backup."],
+["com.miui.cloudbackup","Kopia w Mi Cloud","oem","Kopia zapasowa w Mi Cloud.","c","Mi Cloud Backup","Backup to Mi Cloud."],
+/* Samsung */
+["com.samsung.android.rubin.app","Customization Service","track","Analizuje nawyki użytkownika do personalizacji i reklam.","s","Customization Service","Analyses user habits for personalisation and ads."],
+["com.samsung.android.dqagent","Device Quality Agent","track","Wysyła dane o jakości działania urządzenia.","s","Device Quality Agent","Sends device quality data."],
+["com.sec.android.diagmonagent","Diagmon Agent","track","Diagnostyka i raporty wysyłane do Samsunga.","s","Diagmon Agent","Diagnostics and reports sent to Samsung."],
+["com.samsung.android.bbc.bbcagent","BBC Agent","track","Agent zbierający dane dla usług Samsunga.","s","BBC Agent","Data-collection agent for Samsung services."],
+["com.samsung.android.app.spage","Samsung Free / Bixby Home","ads","Lewy ekran z treściami sponsorowanymi.","s","Samsung Free / Bixby Home","Left screen with sponsored content."],
+["com.samsung.android.app.tips","Porady Samsung","ads","Powiadomienia z poradami i promocjami.","s","Samsung Tips","Notifications with tips and promotions."],
+["com.samsung.android.ardrawing","AR Doodle","oem","Rysowanie w rzeczywistości rozszerzonej.","s","AR Doodle","Drawing in augmented reality."],
+["com.samsung.android.aremoji","AR Emoji","oem","Animowane emoji z twarzy.","s","AR Emoji","Animated emoji from your face."],
+["com.samsung.android.aremojieditor","Edytor AR Emoji","oem","Edytor AR Emoji.","s","AR Emoji Editor","AR Emoji editor."],
+["com.samsung.android.arzone","AR Zone","oem","Zbiór funkcji AR.","s","AR Zone","Collection of AR features."],
+["com.samsung.android.livestickers","Live Stickers","oem","Naklejki AR.","s","Live Stickers","AR stickers."],
+["com.samsung.android.stickercenter","Centrum naklejek","oem","Naklejki do aparatu i klawiatury.","s","Sticker Center","Stickers for camera and keyboard."],
+["com.samsung.android.bixby.wakeup","Bixby – wybudzanie głosem","oem","Nasłuchuje komendy „Hi Bixby”.","s","Bixby Voice Wake-up","Listens for “Hi Bixby”."],
+["com.samsung.android.bixby.agent","Bixby Voice","oem","Asystent Bixby. Usuń, jeśli korzystasz z Asystenta Google.","c","Bixby Voice","Bixby assistant. Remove if you use Google Assistant."],
+["com.samsung.android.visionintelligence","Bixby Vision","oem","Rozpoznawanie obrazów w aparacie.","s","Bixby Vision","Image recognition in the camera."],
+["com.samsung.android.bixbyvision.framework","Bixby Vision Framework","oem","Silnik Bixby Vision (używa go też aparat do tłumaczeń).","c","Bixby Vision Framework","Bixby Vision engine (the camera also uses it for translation)."],
+["com.samsung.android.kidsinstaller","Samsung Kids","oem","Tryb dla dzieci.","s","Samsung Kids","Kids mode."],
+["com.samsung.android.app.watchmanagerstub","Galaxy Wearable (zaślepka)","oem","Instalator aplikacji zegarka.","s","Galaxy Wearable (stub)","Watch app installer."],
+["com.samsung.android.voc","Samsung Members","oem","Społeczność i ankiety Samsunga.","s","Samsung Members","Samsung community and surveys."],
+["com.samsung.android.app.vrsetupwizardstub","Gear VR (instalator)","oem","Obsługa gogli Gear VR.","s","Gear VR (installer)","Gear VR headset support."],
+["com.samsung.android.hmt.vrsvc","Gear VR Service","oem","Obsługa gogli Gear VR.","s","Gear VR Service","Gear VR headset support."],
+["com.samsung.android.app.routines","Tryby i procedury","oem","Automatyzacje Samsunga.","c","Modes and Routines","Samsung automations."],
+["com.sec.android.app.sbrowser","Samsung Internet","oem","Przeglądarka Samsunga.","c","Samsung Internet","Samsung browser."],
+["com.samsung.android.spay","Samsung Pay / Wallet","oem","Płatności Samsung.","c","Samsung Pay / Wallet","Samsung payments."],
+["com.samsung.android.forest","Cyfrowa równowaga (Samsung)","oem","Statystyki korzystania z telefonu.","c","Digital Wellbeing (Samsung)","Phone usage statistics."],
+["com.samsung.android.game.gamehome","Game Launcher","games","Centrum gier Samsunga.","c","Game Launcher","Samsung game center."],
+["com.samsung.android.game.gametools","Game Booster","games","Narzędzia w grach.","c","Game Booster","In-game tools."],
+["com.samsung.android.game.gos","Game Optimizing Service","games","Ogranicza wydajność w grach. Usunięcie może zwiększyć nagrzewanie.","c","Game Optimizing Service","Throttles game performance. Removing it may increase heat."],
+/* Huawei / Honor */
+["com.huawei.bd","HiView Big Data","track","Zbieranie danych analitycznych.","s","HiView Big Data","Analytics data collection."],
+["com.huawei.android.tips","Porady Huawei","ads","Powiadomienia z poradami.","s","Huawei Tips","Tips notifications."],
+["com.huawei.himovie.overseas","Huawei Video","ads","Wideo z treściami promowanymi.","s","Huawei Video","Video with promoted content."],
+["com.huawei.hifolder","Foldery online","ads","Polecane aplikacje w folderach.","s","Online folders","Recommended apps inside folders."],
+["com.huawei.browser","Przeglądarka Huawei","ads","Przeglądarka z wiadomościami i reklamami.","c","Huawei Browser","Browser with news and ads."],
+["com.huawei.gameassistant","Asystent gier","games","Centrum gier Huawei.","s","Game Assistant","Huawei game center."],
+["com.huawei.appmarket","AppGallery","games","Sklep Huawei. Na telefonach bez Google jest potrzebny do aktualizacji!","c","AppGallery","Huawei store. Needed for updates on phones without Google!"],
+["com.huawei.music","Huawei Music","oem","Odtwarzacz muzyki.","c","Huawei Music","Music player."],
+/* OPPO / Realme / OnePlus */
+["com.heytap.pictorial","Magazyn ekranu blokady","ads","Tapety ekranu blokady z treściami sponsorowanymi.","s","Lock screen magazine","Lock screen wallpapers with sponsored content."],
+["com.heytap.browser","Przeglądarka HeyTap","ads","Przeglądarka z reklamami.","s","HeyTap Browser","Browser with ads."],
+["com.nearme.statistics.rom","Statystyki ColorOS","track","Zbieranie statystyk użytkowania.","c","ColorOS statistics","Usage statistics collection."],
+["com.oplus.statistics.rom","Statystyki OPlus","track","Zbieranie statystyk użytkowania.","c","OPlus statistics","Usage statistics collection."],
+["com.nearme.gamecenter","Centrum gier OPPO","games","Sklep z grami.","s","OPPO Game Center","Game store."],
+["com.heytap.market","App Market","games","Sklep OPPO/Realme z reklamami.","c","App Market","OPPO/Realme store with ads."],
+["com.coloros.gamespace","Game Space","games","Centrum gier ColorOS.","c","Game Space","ColorOS game center."],
+["com.oneplus.gamespace","Game Space","games","Centrum gier OnePlus.","c","Game Space","OnePlus game center."],
+/* vivo / Motorola */
+["com.vivo.browser","Przeglądarka vivo","ads","Przeglądarka z reklamami.","s","vivo Browser","Browser with ads."],
+["com.vivo.hiboard","Jovi Home","ads","Lewy ekran z treściami.","s","Jovi Home","Left screen with content feed."],
+["com.motorola.demo","Tryb demo Motoroli","oem","Tryb wystawowy dla sklepów.","s","Motorola Demo","Retail store demo mode."],
+["com.motorola.help","Pomoc Motorola","oem","Porady i pomoc.","s","Motorola Help","Tips and help."],
+/* Partnerzy */
+["com.facebook.services","Facebook Services","partner","Usługa w tle Facebooka – działa nawet bez aplikacji Facebook.","s","Facebook Services","Facebook background service – runs even without the Facebook app."],
+["com.facebook.system","Facebook App Installer","partner","Instalator Facebooka w systemie.","s","Facebook App Installer","System Facebook installer."],
+["com.facebook.appmanager","Facebook App Manager","partner","Aktualizator aplikacji Facebooka w tle.","s","Facebook App Manager","Background updater for Facebook apps."],
+["com.facebook.katana","Facebook","partner","Aplikacja Facebook. Usuń, jeśli nie używasz.","c","Facebook","Facebook app. Remove if unused."],
+["com.facebook.orca","Messenger","partner","Aplikacja Messenger. Usuń, jeśli nie używasz.","c","Messenger","Messenger app. Remove if unused."],
+["com.amazon.appmanager","Amazon App Manager","partner","Instalator aplikacji Amazona w tle.","s","Amazon App Manager","Background installer for Amazon apps."],
+["com.amazon.mShop.android.shopping","Amazon Shopping","partner","Sklep Amazon.","c","Amazon Shopping","Amazon store."],
+["com.netflix.partner.activation","Netflix Partner Activation","partner","Usługa aktywacji Netflixa od producenta.","s","Netflix Partner Activation","Manufacturer Netflix activation service."],
+["com.netflix.mediaclient","Netflix","partner","Aplikacja Netflix.","c","Netflix","Netflix app."],
+["com.spotify.music","Spotify","partner","Aplikacja Spotify.","c","Spotify","Spotify app."],
+["com.linkedin.android","LinkedIn","partner","Aplikacja LinkedIn.","c","LinkedIn","LinkedIn app."],
+["com.booking","Booking.com","partner","Aplikacja Booking.","c","Booking.com","Booking app."],
+["com.agoda.mobile.consumer","Agoda","partner","Rezerwacje hoteli.","s","Agoda","Hotel bookings."],
+["com.opera.preinstall","Opera (preinstalacja)","partner","Instalator Opery.","s","Opera (preinstall)","Opera installer."],
+["com.aura.oobe.*","AppCloud (ironSource)","partner","Podsuwa i instaluje aplikacje reklamowe po konfiguracji telefonu.","s","AppCloud (ironSource)","Suggests and installs sponsored apps after phone setup."],
+["com.ironsource.appcloud.*","AppCloud (ironSource)","partner","Podsuwa i instaluje aplikacje reklamowe.","s","AppCloud (ironSource)","Suggests and installs sponsored apps."],
+["com.dti.*","Digital Turbine","partner","Instalator aplikacji reklamowych.","s","Digital Turbine","Sponsored app installer."],
+["com.digitalturbine.*","Digital Turbine","partner","Instalator aplikacji reklamowych.","s","Digital Turbine","Sponsored app installer."],
+["cn.wps.moffice_eng","WPS Office","partner","Pakiet biurowy z reklamami.","c","WPS Office","Office suite with ads."],
+["com.king.candycrushsaga","Candy Crush Saga","games","Preinstalowana gra.","s","Candy Crush Saga","Preinstalled game."],
+["com.king.candycrushsodasaga","Candy Crush Soda","games","Preinstalowana gra.","s","Candy Crush Soda","Preinstalled game."],
+["com.gameloft.*","Gry Gameloft","games","Preinstalowane gry i ich instalatory.","s","Gameloft games","Preinstalled games and their installers."],
+["com.block.juggle","Block Blast","games","Preinstalowana gra.","s","Block Blast","Preinstalled game."],
+/* Google */
+["com.google.android.apps.subscriptions.red","Google One","google","Reklama subskrypcji miejsca w chmurze.","s","Google One","Cloud storage subscription upsell."],
+["com.google.android.gms.location.history","Historia lokalizacji","google","Zapisywanie historii lokalizacji na koncie Google.","s","Location History","Saves location history to the Google account."],
+["com.google.android.feedback","Google Feedback","google","Wysyłanie opinii do Google.","s","Google Feedback","Sends feedback to Google."],
+["com.google.android.printservice.recommendation","Polecane usługi drukowania","google","Podpowiada wtyczki drukarek.","s","Print Service Recommendation","Suggests printer plug-ins."],
+["com.google.ar.lens","Google Lens","google","Rozpoznawanie obrazów.","s","Google Lens","Image recognition."],
+["com.google.android.apps.tachyon","Google Meet (Duo)","google","Rozmowy wideo.","s","Google Meet (Duo)","Video calls."],
+["com.google.android.videos","Filmy Google Play","google","Wypożyczanie filmów.","s","Google Play Movies","Movie rentals."],
+["com.google.android.music","Muzyka Play","google","Wycofana usługa muzyczna.","s","Play Music","Discontinued music service."],
+["com.google.android.apps.magazines","Wiadomości Google","google","Agregator wiadomości.","s","Google News","News aggregator."],
+["com.google.android.apps.books","Książki Google Play","google","Czytnik e-booków.","s","Google Play Books","E-book reader."],
+["com.google.android.apps.podcasts","Podcasty Google","google","Wycofana aplikacja podcastów.","s","Google Podcasts","Discontinued podcast app."],
+["com.google.android.apps.fitness","Google Fit","google","Aktywność fizyczna.","s","Google Fit","Fitness tracking."],
+["com.google.android.apps.wellbeing","Cyfrowa równowaga","google","Statystyki korzystania z telefonu, tryb snu.","c","Digital Wellbeing","Usage stats, bedtime mode."],
+["com.google.android.apps.googleassistant","Asystent Google (skrót)","google","Skrót do Asystenta.","c","Google Assistant (shortcut)","Assistant shortcut."],
+["com.google.android.apps.youtube.music","YouTube Music","google","Muzyka YouTube.","c","YouTube Music","YouTube music."],
+["com.google.android.apps.docs","Dysk Google","google","Pliki w chmurze.","c","Google Drive","Cloud files."],
+["com.google.android.apps.photos","Zdjęcia Google","google","Galeria i kopia zdjęć. Sprawdź, czy nie robi kopii!","c","Google Photos","Gallery and photo backup. Check whether it backs up photos!"],
+["com.google.android.keep","Google Keep","google","Notatki.","c","Google Keep","Notes."],
+["com.google.android.apps.nbu.files","Files by Google","google","Menedżer plików.","c","Files by Google","File manager."],
+["com.google.android.youtube","YouTube","google","Aplikacja YouTube.","c","YouTube","YouTube app."],
+["com.google.android.apps.maps","Mapy Google","google","Mapy i nawigacja.","c","Google Maps","Maps and navigation."],
+["com.google.android.gm","Gmail","google","Poczta.","c","Gmail","Email."],
+["com.google.android.projection.gearhead","Android Auto","google","Potrzebne do Android Auto w samochodzie.","c","Android Auto","Needed for Android Auto in the car."],
+["com.google.android.marvin.talkback","TalkBack","google","Czytnik ekranu dla niewidomych.","c","TalkBack","Screen reader for blind users."],
+["com.android.providers.partnerbookmarks","Zakładki partnerów","partner","Preinstalowane zakładki w przeglądarce.","s","Partner bookmarks","Preinstalled browser bookmarks."],
+/* Operatorzy */
+["com.verizon.remoteSimlock","Verizon SIM Lock","carrier","Blokada SIM amerykańskiego operatora.","s","Verizon SIM Lock","US carrier SIM lock."],
+["com.orange.*","Aplikacje Orange","carrier","Dodatki operatora Orange.","c","Orange apps","Orange carrier add-ons."],
+["com.tmobile.*","Aplikacje T-Mobile","carrier","Dodatki operatora T-Mobile.","c","T-Mobile apps","T-Mobile carrier add-ons."],
+["com.vodafone.*","Aplikacje Vodafone","carrier","Dodatki operatora Vodafone.","c","Vodafone apps","Vodafone carrier add-ons."],
+["com.playmobile.*","Aplikacje Play","carrier","Dodatki operatora Play.","c","Play apps","Play (PL) carrier add-ons."],
+/* Diagnostyka / AOSP */
+["com.debug.loggerui","MTK Logger","debug","Logger MediaTeka – zużywa zasoby w tle.","s","MTK Logger","MediaTek logger – uses resources in the background."],
+["com.mediatek.mtklogger","MTK Logger","debug","Logger MediaTeka.","s","MTK Logger","MediaTek logger."],
+["com.android.traceur","Śledzenie systemu","debug","Narzędzie do nagrywania śladów wydajności.","s","System Tracing","Performance trace recorder."],
+["com.android.egg","Easter egg Androida","debug","Ukryta gra w „Wersja Androida”.","s","Android Easter Egg","Hidden game under “Android version”."],
+["com.android.dreams.basic","Wygaszacz – kolory","debug","Wygaszacz ekranu podczas ładowania.","s","Screensaver – colors","Screensaver while charging."],
+["com.android.dreams.phototable","Wygaszacz – zdjęcia","debug","Wygaszacz ekranu podczas ładowania.","s","Screensaver – photos","Screensaver while charging."],
+["com.android.wallpaper.livepicker","Tapety na żywo","oem","Wybór animowanych tapet.","c","Live Wallpapers","Live wallpaper picker."],
+["com.android.bips","Domyślna usługa drukowania","oem","Drukowanie na drukarkach sieciowych.","c","Default Print Service","Printing to network printers."]
+];
+
+/* ===== ADB przez WebUSB ===== */
+const C={CNXN:0x4e584e43,AUTH:0x48545541,OPEN:0x4e45504f,OKAY:0x59414b4f,CLSE:0x45534c43,WRTE:0x45545257};
+const te=new TextEncoder(),td=new TextDecoder();
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const toBig=b=>{let h='';for(const x of b)h+=x.toString(16).padStart(2,'0');return BigInt('0x'+(h||'0'))};
+const fromBig=(n,len)=>{const o=new Uint8Array(len);for(let i=len-1;i>=0;i--){o[i]=Number(n&255n);n>>=8n}return o};
+function modPow(b,e,m){let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r}
+function modInv(a,m){let [g,x,ng,nx]=[a,1n,m,0n];while(ng){const q=g/ng;[g,ng]=[ng,g-q*ng];[x,nx]=[nx,x-q*nx]}return ((x%m)+m)%m}
+async function getKey(){
+  let jwk=null;try{jwk=JSON.parse(localStorage.getItem('paker.debloat.adbkey')||localStorage.getItem('odmulacz.adbkey'))}catch(e){}
+  if(!jwk){const k=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-1'},true,['sign','verify']);
+    jwk=await crypto.subtle.exportKey('jwk',k.privateKey);try{localStorage.setItem('paker.debloat.adbkey',JSON.stringify(jwk))}catch(e){}}
+  return {n:toBig(b64u(jwk.n)),d:toBig(b64u(jwk.d))};
+}
+function adbSign(key,token){
+  const pre=[0x30,0x21,0x30,0x09,0x06,0x05,0x2b,0x0e,0x03,0x02,0x1a,0x05,0x00,0x04,0x14];
+  const em=new Uint8Array(256);em[1]=1;const tl=pre.length+token.length;
+  em.fill(0xff,2,256-tl-1);em[256-tl-1]=0;em.set(pre,256-tl);em.set(token,256-token.length);
+  return fromBig(modPow(toBig(em),key.d,key.n),256);
+}
+function adbPubKey(key){
+  const n=key.n,M=1n<<32n,buf=new DataView(new ArrayBuffer(524));
+  buf.setUint32(0,64,true);buf.setUint32(4,Number((M-modInv(n%M,M))%M),true);
+  const rr=(1n<<4096n)%n;
+  for(let i=0;i<64;i++){buf.setUint32(8+i*4,Number((n>>BigInt(32*i))&0xffffffffn),true);buf.setUint32(264+i*4,Number((rr>>BigInt(32*i))&0xffffffffn),true)}
+  buf.setUint32(520,65537,true);
+  let s='';for(const x of new Uint8Array(buf.buffer))s+=String.fromCharCode(x);
+  return te.encode(btoa(s)+' debloat-pro@browser\0');
+}
+class Adb{
+  constructor(dev){this.dev=dev;this.streams=new Map();this.next=1;this.q=Promise.resolve();this.alive=false}
+  async open(onStatus){
+    const d=this.dev;await d.open();if(!d.configuration)await d.selectConfiguration(1);
+    let found=null;
+    for(const itf of d.configuration.interfaces)for(const alt of itf.alternates)
+      if(alt.interfaceClass===255&&alt.interfaceSubclass===66&&alt.interfaceProtocol===1)found={itf,alt};
+    if(!found)throw new Error(tr('Nie znaleziono interfejsu ADB – czy debugowanie USB jest włączone?','ADB interface not found – is USB debugging enabled?'));
+    try{await d.claimInterface(found.itf.interfaceNumber)}catch(e){throw new Error('BUSY')}
+    if(found.itf.alternates.length>1)await d.selectAlternateInterface(found.itf.interfaceNumber,found.alt.alternateSetting);
+    this.inEp=found.alt.endpoints.find(e=>e.direction==='in'&&e.type==='bulk').endpointNumber;
+    this.outEp=found.alt.endpoints.find(e=>e.direction==='out'&&e.type==='bulk').endpointNumber;
+    const key=await getKey();let signed=false;
+    await this.send(C.CNXN,0x01000001,256*1024,te.encode('host::\0'));
+    for(;;){
+      const m=await this.read();
+      if(m.cmd===C.AUTH&&m.a0===1){
+        if(!signed){signed=true;await this.send(C.AUTH,2,0,adbSign(key,m.data))}
+        else{onStatus(tr('Potwierdź na telefonie: „Zezwolić na debugowanie USB?” – zaznacz „Zawsze zezwalaj” i stuknij Zezwól.','Confirm on the phone: “Allow USB debugging?” – tick “Always allow” and tap Allow.'));await this.send(C.AUTH,3,0,adbPubKey(key))}
+      }else if(m.cmd===C.CNXN){this.banner=td.decode(m.data);this.max=Math.min(m.a1,256*1024);break}
+    }
+    this.alive=true;this.loop();
+  }
+  send(cmd,a0,a1,data=new Uint8Array(0)){
+    const h=new DataView(new ArrayBuffer(24));let sum=0;for(const x of data)sum+=x;
+    [cmd,a0,a1,data.length,sum>>>0,(cmd^0xffffffff)>>>0].forEach((v,i)=>h.setUint32(i*4,v>>>0,true));
+    this.q=this.q.then(async()=>{await this.dev.transferOut(this.outEp,h.buffer);if(data.length)await this.dev.transferOut(this.outEp,data)});
+    return this.q;
+  }
+  async read(){
+    const r=await this.dev.transferIn(this.inEp,24);const v=r.data;
+    if(!v||v.byteLength<24)throw new Error(tr('Błąd odczytu USB','USB read error'));
+    const m={cmd:v.getUint32(0,true),a0:v.getUint32(4,true),a1:v.getUint32(8,true),len:v.getUint32(12,true)};
+    m.data=new Uint8Array(0);
+    if(m.len){const parts=[];let got=0;while(got<m.len){const p=await this.dev.transferIn(this.inEp,m.len-got);const u=new Uint8Array(p.data.buffer,p.data.byteOffset,p.data.byteLength);parts.push(u);got+=u.length;if(!u.length)break}
+      m.data=new Uint8Array(got);let o=0;for(const p of parts){m.data.set(p,o);o+=p.length}}
+    return m;
+  }
+  async loop(){
+    try{for(;this.alive;){const m=await this.read();const s=this.streams.get(m.a1);if(!s)continue;
+      if(m.cmd===C.OKAY){if(!s.remote){s.remote=m.a0;s.opened()}}
+      else if(m.cmd===C.WRTE){s.chunks.push(m.data);await this.send(C.OKAY,m.a1,s.remote)}
+      else if(m.cmd===C.CLSE){if(s.remote)await this.send(C.CLSE,m.a1,s.remote);this.streams.delete(m.a1);s.done()}}}
+    catch(e){if(this.alive){this.alive=false;for(const s of this.streams.values())s.fail(e);onLost(e)}}
+  }
+  run(service){
+    const id=this.next++;return new Promise((res,rej)=>{
+      const s={remote:0,chunks:[],opened(){},fail:rej,done(){const n=s.chunks.reduce((a,c)=>a+c.length,0),o=new Uint8Array(n);let p=0;for(const c of s.chunks){o.set(c,p);p+=c.length}res(td.decode(o))}};
+      this.streams.set(id,s);this.send(C.OPEN,id,0,te.encode(service+'\0')).catch(rej);
+    });
+  }
+  shell(cmd){return this.run('shell:'+cmd)}
+  async close(){this.alive=false;try{await this.dev.close()}catch(e){}}
+}
+
+
+
+/* ===== Interfejs ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let adb=null,scan=null,sel=new Set(),busy=false,connState='off';
+const logLines=[];
+function log(t){logLines.push(t);$('log').textContent=logLines.join('\n');$('log').scrollTop=1e9}
+const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
+const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed')});
+function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
+function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
+  ['bScan','bRest','bDisc'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;updSum()}
+function onLost(e){adb=null;setConn('lost');$('connMsg').textContent=tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost')+' ('+(e&&e.message||'')+').'}
+function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')&&p.startsWith(r[0].slice(0,-1)))return [p,r[1],r[2],r[3],r[4],r[5],r[6]]}return null}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=lang==='en'&&EN[k]!=null?EN[k]:PL[k]});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('q').placeholder=tr('Szukaj nazwy lub pakietu…','Search name or package…');$('q').setAttribute('aria-label',$('q').placeholder);
+  document.title='Debloat Pro for Android by Paker – '+tr('usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)','remove ads and bloatware via USB debugging (ADB)');
+  if(!logLines.length)$('log').textContent=tr('Tu pojawi się dziennik operacji.','The operation log will appear here.');
+  $('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply');
+  setConn();renderSpec();
+  if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.')+'</div>';
+  if($('rest').dataset.list!==undefined)showRemovedList();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
+
+async function connect(){
+  if(!navigator.usb){$('connMsg').innerHTML='<span class="err">'+tr('Ta przeglądarka nie obsługuje WebUSB. Otwórz tę stronę w Chrome, Edge lub Operze na komputerze.','This browser does not support WebUSB. Open this page in Chrome, Edge or Opera on a computer.')+'</span>';return}
+  let dev;try{dev=await navigator.usb.requestDevice({filters:[{classCode:255,subclassCode:66,protocolCode:1}]})}catch(e){$('connMsg').textContent=tr('Nie wybrano urządzenia. Jeśli lista była pusta: sprawdź kabel i czy debugowanie USB jest włączone.','No device selected. If the list was empty: check the cable and that USB debugging is on.');return}
+  busy=true;setConn('busy');$('connMsg').textContent=tr('Łączenie… jeśli telefon jest zablokowany, odblokuj go.','Connecting… unlock the phone if it is locked.');
+  const a=new Adb(dev);
+  try{await a.open(t=>{$('connMsg').textContent=t})}
+  catch(e){busy=false;await a.close();setConn('off');
+    $('connMsg').innerHTML='<span class="err">'+(e.message==='BUSY'?tr('Telefon jest zajęty przez inny program (najczęściej adb.exe). Zamknij go (w wierszu poleceń: adb kill-server), odłącz i podłącz kabel i spróbuj ponownie.','The phone is busy with another program (usually adb.exe). Close it (in a terminal: adb kill-server), replug the cable and try again.'):esc(e.message||e))+'</span>';return}
+  const g=k=>(a.banner.match(new RegExp(k+'=([^;]*)'))||[])[1]||'';a.model=g('ro.product.model');
+  adb=a;busy=false;setConn('on');$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
+  log(tr('Połączono: ','Connected: ')+a.model+' ('+dev.serialNumber+')');
+}
+navigator.usb&&navigator.usb.addEventListener('disconnect',e=>{if(adb&&e.device===adb.dev){adb.alive=false;onLost(new Error(tr('kabel odłączony','cable unplugged')))}});
+
+function renderSpec(){
+  if(!scan){$('spec').innerHTML='<dt>'+tr('Telefon','Phone')+'</dt><dd>'+tr('niepodłączony','not connected')+'</dd>';return}
+  const p=scan.props,mem=scan.mem,memT=+(mem.match(/MemTotal:\s+(\d+)/)||[])[1]||0,memA=+(mem.match(/MemAvailable:\s+(\d+)/)||[])[1]||0;
+  const ui=p['ro.miui.ui.version.name']?'MIUI '+p['ro.miui.ui.version.name']:p['ro.build.version.oneui']?'One UI':p['ro.build.version.emui']||'';
+  const gb=x=>(x/1048576).toFixed(1).replace('.',lang==='en'?'.':',')+' GB';
+  const rows=[[tr('Telefon','Phone'),(p['ro.product.manufacturer']||'')+' '+(p['ro.product.marketname']||p['ro.product.model']||'')],[tr('Model','Model'),p['ro.product.model']],['Android',(p['ro.build.version.release']||'')+(ui?' · '+ui:'')],[tr('Pamięć RAM','RAM'),memT?gb(memT)+' ('+tr('wolne ','free ')+gb(memA)+')':'–'],[tr('Pakiety','Packages'),scan.inst.size+tr(' zainstalowanych, ',' installed, ')+scan.sys.size+tr(' systemowych',' system')],[tr('Prywatny DNS','Private DNS'),scan.set[0]==='hostname'?scan.set[1]:tr('wyłączony','off')]];
+  $('spec').innerHTML=rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]||'–')+'</dd>').join('');
+}
+async function doScan(){
+  busy=true;setConn();$('cats').innerHTML='<div class="empty">'+tr('Skanowanie…','Scanning…')+'</div>';
+  try{
+    const S='echo @@;';
+    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier');
+    const [pr,inst,all,sys,dis,mem,set]=out.split('@@\n');
+    const props={};pr.replace(/\[([^\]]+)\]: \[([^\]]*)\]/g,(_,k,v)=>props[k]=v);
+    const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
+    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n')};
+    sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));
+    renderSpec();render();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
+  }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
+  busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=!scan;
+}
+function items(){const out=[];for(const p of scan.inst){const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push([p,'','other','','u'])}return out}
+function visible(cat){const q=$('q').value.trim().toLowerCase();return items().filter(i=>i[2]===cat&&(!q||i[0].toLowerCase().includes(q)||nm(i).toLowerCase().includes(q)))}
+function render(){
+  const q=$('q').value.trim(),R=RISK();
+  const html=Object.keys(CATS).map(k=>{
+    const its=visible(k).sort((a,b)=>(a[4]===b[4]?0:a[4]==='s'?-1:b[4]==='s'?1:a[4]==='c'?-1:1)||nm(a).localeCompare(nm(b)));
+    if(!its.length)return '';
+    const n=its.filter(i=>sel.has(i[0])).length,c=CATS[k];
+    return '<details class="cat"'+(k!=='other'||q?' open':'')+'><summary><input type="checkbox" data-cat="'+k+'"'+(n===its.length?' checked':'')+' aria-label="'+tr('Zaznacz kategorię','Select category')+'"><h3>'+esc(tr(c[0],c[2]))+'</h3><span class="cnt">'+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p>'+
+     its.map(i=>'<label class="item"><input type="checkbox" data-p="'+esc(i[0])+'"'+(sel.has(i[0])?' checked':'')+'><span><span class="nm">'+esc(nm(i)||i[0])+'</span> '+(nm(i)?'<span class="mono" style="color:var(--mute)">'+esc(i[0])+'</span>':'')+(scan.dis.has(i[0])?' <span class="tag u">'+tr('wyłączona','disabled')+'</span>':'')+'</span><span class="tag '+i[4]+'">'+R[i[4]]+'</span>'+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</label>').join('')+'</details>';
+  }).join('');
+  $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();
+}
+function keepOpen(){const op=[...document.querySelectorAll('#cats details')].filter(d=>d.open).map(d=>d.querySelector('[data-cat]').dataset.cat),had=document.querySelectorAll('#cats details').length;render();
+  if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.querySelector('[data-cat]').dataset.cat))}
+function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=scan?n:'–';
+  $('sumTxt').textContent=scan?tr('Plus wybrane ustawienia systemu. Odznacz w kroku 3 to, czego chcesz zostawić.','Plus the chosen system settings. Untick in step 3 anything you want to keep.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.');$('bRun').disabled=!adb||!scan||busy}
+$('cats').addEventListener('change',e=>{const t=e.target;if(t.dataset.p){t.checked?sel.add(t.dataset.p):sel.delete(t.dataset.p);keepOpen()}});
+$('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();
+  const v=visible(c),all=v.every(i=>sel.has(i[0]));v.forEach(i=>all?sel.delete(i[0]):sel.add(i[0]));keepOpen()});
+$('q').addEventListener('input',()=>scan&&render());
+$('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));keepOpen()};
+$('bNone').onclick=()=>{sel=new Set();keepOpen()};
+
+let armed=false;
+async function run(){
+  const pk=[...sel].filter(p=>scan.inst.has(p));
+  if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+pk.length+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply')},5000);return}
+  armed=false;$('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply');busy=true;setConn();$('bRun').disabled=true;
+  const dns=$('oDns').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
+  const steps=pk.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const tick=t=>{k++;$('prog').style.width=(100*k/Math.max(steps,1))+'%';$('progTxt').textContent=t};
+  log('--- '+new Date().toLocaleString(lang==='en'?'en-GB':'pl-PL')+' ---');
+  try{
+    for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p)).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p)}log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
+    if(dns){if(dns==='off')await adb.shell('settings put global private_dns_mode off');else await adb.shell('settings put global private_dns_mode hostname;settings put global private_dns_specifier '+dns);log('✔ '+tr('Prywatny DNS: ','Private DNS: ')+(dns==='off'?tr('wyłączony','off'):dns));tick(tr('Prywatny DNS','Private DNS'))}
+    if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
+    if(dex){$('progTxt').textContent=tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job');log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
+    log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.'));
+    if(reb){log('↻ '+tr('Restart telefonu','Rebooting phone'));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
+    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(reb?tr(' Telefon się restartuje.',' The phone is rebooting.'):'');
+  }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
+  busy=false;setConn();if(scan)keepOpen();
+}
+let removed=[];
+async function showRemoved(){
+  const all=(await adb.shell('pm list packages -u')).split('\n'),ins=new Set((await adb.shell('pm list packages')).split('\n').map(s=>s.trim()));
+  removed=all.map(s=>s.trim()).filter(s=>s&&!ins.has(s)).map(s=>s.replace(/^package:/,'')).sort();showRemovedList();
+}
+function showRemovedList(){
+  $('rest').dataset.list='';$('bRestAll').disabled=!removed.length||!adb;
+  $('rest').innerHTML=removed.length?'<div class="cat">'+removed.map(p=>{const r=lookup(p);return '<div class="item"><span></span><span><span class="nm">'+esc(r?nm(r):p)+'</span> '+(r?'<span class="mono" style="color:var(--mute)">'+esc(p)+'</span>':'')+'</span><button class="btn" data-r="'+esc(p)+'">'+tr('Przywróć','Restore')+'</button></div>'}).join('')+'</div>':'<div class="empty">'+tr('Brak usuniętych aplikacji systemowych.','No removed system apps.')+'</div>';
+}
+async function restore(list){busy=true;setConn();for(const p of list){const r=(await adb.shell('cmd package install-existing '+p)).trim();log('↺ '+p+'  '+r)}busy=false;await showRemoved();scan=null;renderSpec();$('cats').innerHTML='<div class="empty">'+tr('Po przywróceniu zeskanuj telefon ponownie.','Scan the phone again after restoring.')+'</div>';setConn()}
+$('rest').addEventListener('click',e=>{const p=e.target.dataset.r;if(p&&adb&&!busy)restore([p])});
+$('bRestAll').onclick=()=>{if(removed.length&&adb&&!busy)restore(removed.slice())};
+$('bRest').onclick=()=>adb&&showRemoved().catch(e=>log(tr('Błąd: ','Error: ')+e.message));
+$('bConnect').onclick=connect;
+$('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
+$('bScan').onclick=doScan;
+$('bRun').onclick=run;
+$('bLog').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([logLines.join('\r\n')],{type:'text/plain'}));a.download='debloat-log.txt';a.click()};
+$('bCopy').onclick=()=>navigator.clipboard.writeText(logLines.join('\n')).then(()=>$('bCopy').textContent=tr('Skopiowano','Copied'),()=>{});
+applyLang();
+</script>
+</body>
+</html>
