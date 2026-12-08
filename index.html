@@ -278,6 +278,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .cat.c-crit{border-color:var(--acc)}.cat.c-crit h3{color:var(--acc)}.item.locked{opacity:.65;cursor:not-allowed}
 dialog.dlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:14px;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0008}
 dialog.dlg::backdrop{background:#0009}
+dialog.dlg[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden}dialog.dlg[open]>.dh,dialog.dlg[open]>.df{flex:none}dialog.dlg[open]>.db{flex:1 1 auto;min-height:0;overflow:auto}dialog.dlg .df{padding-top:14px!important;border-top:1px solid var(--line)}
 dialog.dlg .dh{padding:18px 22px;font-size:20px;font-weight:800;margin:0}
 dialog.dlg.crit .dh{background:var(--acc);color:#fff}dialog.dlg.unk .dh{background:var(--warn);color:#fff}
 dialog.dlg .db{padding:16px 22px}dialog.dlg .db p{margin:0 0 10px;line-height:1.5}
