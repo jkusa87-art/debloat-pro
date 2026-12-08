@@ -943,7 +943,7 @@ function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').clas
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();updSum();updateSteps()}
-function onLost(e){adb=null;setConn('lost');const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
+function onLost(e){adb=null;setConn('lost');renderSpec();const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
 function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')&&p.startsWith(r[0].slice(0,-1)))return [p,r[1],r[2],r[3],r[4],r[5],r[6]]}return null}
 
 function applyLang(){
@@ -986,7 +986,7 @@ async function connect(){
     $('connMsg').innerHTML='<span class="err">'+(e.message==='BUSY'?tr('Telefon jest zajęty przez inny program – najczęściej serwer ADB (adb.exe), np. uruchomiony przez Debloat Pro Connector, Android Studio lub scrcpy.','The phone is busy with another program – usually the ADB server (adb.exe), e.g. started by Debloat Pro Connector, Android Studio or scrcpy.')+'</span>'+busyHelp():esc(e.message||e)+'</span>');
     if(e.message==='BUSY')busyCon();return}
   const g=k=>(a.banner.match(new RegExp(k+'=([^;]*)'))||[])[1]||'';a.model=g('ro.product.model');
-  adb=a;busy=false;setConn('on');$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
+  adb=a;busy=false;setConn('on');renderSpec();updateSteps();$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
   log(tr('Połączono: ','Connected: ')+a.model+' ('+dev.serialNumber+')');
 }
 navigator.usb&&navigator.usb.addEventListener('disconnect',e=>{if(adb&&e.device===adb.dev){adb.alive=false;onLost(new Error(tr('kabel odłączony','cable unplugged')))}});
@@ -1132,7 +1132,7 @@ $('rest').addEventListener('click',e=>{const p=e.target.dataset.r;if(p&&adb&&!bu
 $('bRestAll').onclick=()=>{if(removed.length&&adb&&!busy)restore(removed.slice())};
 $('bRest').onclick=()=>adb&&showRemoved().catch(e=>log(tr('Błąd: ','Error: ')+e.message));
 $('bConnect').onclick=connect;
-$('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
+$('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');renderSpec();$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
 $('bScan').onclick=doScan;
 $('tvFound').addEventListener('click',e=>{const t=e.target;
   if(t.dataset.addr){$('tvIp').value=t.dataset.addr.replace(/:5555$/,'');connectTv()}
