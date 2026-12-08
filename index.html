@@ -77,7 +77,7 @@ nav.steps a:hover{background:var(--panel)}
   <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
 </div></header>
 <nav class="steps"><div class="wrap">
-  <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krok5" data-t="n6">6. Przywracanie</a>
+  <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krokA" data-t="nA">6. Aplikacje i powiadomienia</a><a href="#krok5" data-t="n6">7. Przywracanie</a>
 </div></nav>
 
 <style>
@@ -407,9 +407,33 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   </div>
 </div></section>
 
+<section id="krokA"><div class="wrap">
+  <p class="kicker" data-step="krokA"></p>
+  <h2><span class="num">6</span><span data-t="hA">Twoje aplikacje i powiadomienia</span></h2>
+  <div class="sg">
+    <div class="act">
+<div class="toolbar" id="aBar"><button class="btn" id="bAChk" disabled></button><button class="btn" id="bASug" disabled></button><button class="btn" id="bANone" disabled></button></div>
+<p id="aMsg" class="lead" style="margin:0 0 12px"></p>
+<div id="aCats"><div class="empty" id="aEmpty"></div></div>
+<div class="toolbar" style="margin-top:16px"><button class="btn pri" id="bANotif" disabled></button><button class="btn" id="bADel" disabled></button><button class="btn" id="bAAllOn" disabled></button></div>
+    </div>
+    <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
+<p class="lead" data-t="lA">Wycisz powiadomienia uciążliwych aplikacji (gry, sklepy, YouTube, Chrome) i odinstaluj te, których już nie potrzebujesz. Aplikacje są pogrupowane w kategorie. Telefon (dialer), SMS-y i alarmy są zablokowane – nie da się ich wyciszyć. Banki, paczkomaty i komunikatory nie są sugerowane, bo ich powiadomienia bywają ważne (kody BLIK, paczki, wiadomości).</p>
+<p class="lead" data-t="lA2"><b>Wyciszanie</b> działa przez ADB na Androidzie 13 i nowszym i można je w każdej chwili cofnąć („Włącz z powrotem wszystkie powiadomienia”). Na starszym Androidzie przycisk „Ustawienia” otwiera na urządzeniu ustawienia powiadomień tej aplikacji – wyłącz je tam.<br><br><b>Odinstalowanie</b> dotyczy tylko aplikacji zainstalowanych przez Ciebie; usuwa aplikację razem z danymi i da się je cofnąć tylko ponowną instalacją ze Sklepu Play. Aplikacje systemowe usuwa się w kroku 3.<br><br>Kategorie są rozpoznawane bazą znanych aplikacji i regułami po nazwie pakietu – czego nie rozpozna, trafia do „Pozostałe”.</p>
+    </aside>
+  </div>
+</div></section>
+<style>
+.arow{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.arow .nm{font-weight:700}.arow .mono{color:var(--mute);font-size:13px;word-break:break-all}
+.arow .st{font-size:14px;color:var(--mute);grid-column:1}
+.arow label{display:flex;gap:6px;align-items:center;font-size:15px;white-space:nowrap;cursor:pointer}
+.arow .sysl{font-size:14px;color:var(--mute);white-space:nowrap}.arow .imp{color:var(--warn);font-size:14px}
+@media (max-width:560px){.arow{grid-template-columns:1fr 1fr}.arow>div:first-child{grid-column:1/3}}
+</style>
 <section id="krok5"><div class="wrap">
   <p class="kicker" data-step="krok5"></p>
-  <h2><span class="num">6</span><span data-t="h5">Przywracanie</span></h2>
+  <h2><span class="num">7</span><span data-t="h5">Przywracanie</span></h2>
   <div class="sg">
     <div class="act">
 <div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button></div>
@@ -447,7 +471,7 @@ bmS:'Motorola, Nokia, Google Pixel and others',
 bm:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li>',
 subTv:'Slim down an Android TV over Wi-Fi (ADB) – no cable',
 tagTv:'The same page for Android TV and Google TV sets (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). It connects to the TV over your home network through a small Windows program, Debloat Pro Connector, removes ads, tracking and bloatware, and can set the lightweight Projectivy launcher instead of the ad-filled home screen. Everything is reversible.',
-mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'6. Restore',
+mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'7. Restore',nA:'6. Apps & notifications',hA:'Your apps and notifications',lA:'Silence notifications from annoying apps (games, shops, YouTube, Chrome) and uninstall apps you no longer need. Apps are grouped by category. The phone dialer, SMS and alarms are locked – you cannot silence them. Banks, parcel lockers and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).',lA2:'<b>Silencing</b> works over ADB on Android 13 and newer and can be undone at any time (“Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device – switch them off there.<br><br><b>Uninstalling</b> applies only to apps you installed yourself; it removes the app together with its data and can only be undone by installing it again from the Play Store. System apps are removed in step 3.<br><br>Categories are recognised by a database of known apps and by package-name rules – anything unrecognised goes to “Other”.',
 h1tv:'Turn on debugging on the TV',
 l1tv:'The TV needs Developer options and debugging turned on, and the Windows computer must be on the same home network (Wi-Fi or cable). No USB cable needed.',
 genTv:'<li>Open <b class="path">Settings → System → About</b> (older: <b class="path">Settings → Device Preferences → About</b>).</li><li>Highlight <b>Build</b> (Google TV: <b>Android TV OS build</b>) and press <b>OK on the remote 7 times</b> until you see “You are now a developer”.</li><li>Go back to <b class="path">Developer options</b> → turn on <b>USB debugging</b> (on some devices: <b>Network debugging</b>). Despite the name it also works over the network.</li><li>Find the TV’s IP address: <b class="path">Settings → Network & Internet → your network → IP address</b>. Ideally reserve it in your router so it doesn’t change.</li>',
@@ -974,8 +998,8 @@ function renderFound(){
 let ranOnce=false;
 function updateSteps(){
   const tv=isTv(),con=!!adb;
-  const st=tv?[['krok1tv',con],['krok2tv',con],['krok3',!!scan],['krok4',ranOnce],['krokL',!!(scan&&(scan.home||'').startsWith('com.spocky.projengmenu/'))],['krok5',null]]
-             :[['krok1',con],['krok2',con],['krok3',!!scan],['krok4',ranOnce],['krokG',!!(typeof gst!=='undefined'&&gst&&GAPPS.filter(a=>gSel.has(a.pkg)).every(a=>gState(a)==='ok'&&gIsDef(a)!==false))],['krok5',null]];
+  const st=tv?[['krok1tv',con],['krok2tv',con],['krok3',!!scan],['krok4',ranOnce],['krokL',!!(scan&&(scan.home||'').startsWith('com.spocky.projengmenu/'))],['krokA',null],['krok5',null]]
+             :[['krok1',con],['krok2',con],['krok3',!!scan],['krok4',ranOnce],['krokG',!!(typeof gst!=='undefined'&&gst&&GAPPS.filter(a=>gSel.has(a.pkg)).every(a=>gState(a)==='ok'&&gIsDef(a)!==false))],['krokA',null],['krok5',null]];
   const cur=(st.find(x=>x[1]===false)||[])[0];
   st.forEach(([id,done],i)=>{
     const k=document.querySelector('[data-step="'+id+'"]');
@@ -1000,7 +1024,7 @@ function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','C
 function setConn(st){if(st)connState=st;const on=connState==='on';$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
-  ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();updSum();updateSteps()}
+  ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();if(typeof aBtns==='function')aBtns();updSum();updateSteps()}
 function onLost(e){adb=null;setConn('lost');renderSpec();const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
 function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')&&p.startsWith(r[0].slice(0,-1)))return [p,r[1],r[2],r[3],r[4],r[5],r[6]]}return null}
 
@@ -1016,7 +1040,7 @@ function applyLang(){
   $('bRun').textContent=tr('Usuń zaznaczone i zastosuj','Remove selected and apply');
   setConn();renderSpec();
   if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+(isTv()?tr('Połącz się z telewizorem i kliknij „Skanuj telewizor”.','Connect to the TV and click “Scan TV”.'):tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.'))+'</div>';
-  if(isTv())checkCon(true);renderHome();renderG();
+  if(isTv())checkCon(true);renderHome();renderG();if(typeof aRender==='function')aRender();
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
@@ -1071,7 +1095,7 @@ async function doScan(){
     const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
     scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home)};
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));
-    renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
+    renderSpec();render();renderHome();aReset();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=!scan;
 }
@@ -1357,6 +1381,116 @@ $('gList').addEventListener('click',async e=>{const t=e.target;if(!t.dataset)ret
 $('bGChk').onclick=async()=>{busy=true;setConn();try{await gStatus();$('gMsg').textContent=''}catch(e){$('gMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}busy=false;setConn();renderG()};
 $('bGApply').onclick=gApply;
 applyLang();conPoll();
+/* ===== Krok „Twoje aplikacje i powiadomienia” ===== */
+const ACATS={
+ msg:['Komunikatory i poczta','Messengers & email'],social:['Media społecznościowe','Social media'],shop:['Zakupy','Shopping'],
+ food:['Jedzenie i dostawy','Food & delivery'],parcel:['Paczki i kurierzy','Parcels & couriers'],bank:['Banki i płatności','Banking & payments'],
+ media:['Wideo, muzyka i TV','Video, music & TV'],games:['Gry','Games'],travel:['Mapy, transport i podróże','Maps, transport & travel'],
+ work:['Praca i biuro','Work & office'],gov:['Urzędy i zdrowie','Government & health'],sys:['Telefon i system','Phone & system'],other:['Pozostałe','Other']};
+/* [pakiet, nazwa, kategoria, flaga] flaga: L = nie da się wyciszyć, I = ważne powiadomienia, S = sugerowane wyciszenie */
+const APPS=[
+['com.google.android.dialer','Telefon (Google)','sys','L'],['com.samsung.android.dialer','Telefon (Samsung)','sys','L'],['com.android.dialer','Telefon','sys','L'],
+['com.google.android.apps.messaging','Wiadomości (Google)','sys','L'],['com.samsung.android.messaging','Wiadomości (Samsung)','sys','L'],['com.android.mms','Wiadomości','sys','L'],['com.android.messaging','Wiadomości','sys','L'],
+['com.google.android.deskclock','Zegar (Google)','sys','L'],['com.sec.android.app.clockpackage','Zegar (Samsung)','sys','L'],['com.android.deskclock','Zegar','sys','L'],
+['com.google.android.contacts','Kontakty (Google)','sys','I'],['com.google.android.calendar','Kalendarz Google','work','I'],['com.android.vending','Sklep Play','sys',''],['com.google.android.apps.photos','Zdjęcia Google','media',''],
+['com.google.android.googlequicksearchbox','Google','sys','S'],['com.android.chrome','Chrome','sys','S'],['com.google.android.apps.chrome','Chrome','sys','S'],
+['com.google.android.youtube','YouTube','media','S'],['com.google.android.youtube.tv','YouTube (TV)','media','S'],['com.google.android.apps.youtube.music','YouTube Music','media','S'],['com.google.android.apps.youtube.kids','YouTube Kids','media','S'],
+['com.netflix.mediaclient','Netflix','media','S'],['com.netflix.ninja','Netflix (TV)','media','S'],['com.spotify.music','Spotify','media','S'],['com.disney.disneyplus','Disney+','media','S'],['com.wbd.stream','Max','media','S'],['com.hbo.hbonow','HBO Max','media','S'],['com.amazon.avod.thirdpartyclient','Prime Video','media','S'],['pl.tvn.player.tv','Player (TV)','media','S'],['pl.tvn.player','Player','media','S'],['pl.cda','CDA','media','S'],['com.aspiro.tidal','Tidal','media','S'],['deezer.android.app','Deezer','media','S'],['tv.twitch.android.app','Twitch','media','S'],['com.skyshowtime.skyshowtime.google','SkyShowtime','media','S'],
+['com.whatsapp','WhatsApp','msg','I'],['com.whatsapp.w4b','WhatsApp Business','msg','I'],['com.facebook.orca','Messenger','msg','I'],['org.telegram.messenger','Telegram','msg','I'],['org.thoughtcrime.securesms','Signal','msg','I'],['com.viber.voip','Viber','msg','I'],['com.discord','Discord','msg',''],['com.skype.raider','Skype','msg',''],['com.google.android.gm','Gmail','msg','I'],['com.microsoft.office.outlook','Outlook','msg','I'],['com.samsung.android.email.provider','E-mail (Samsung)','msg','I'],
+['com.facebook.katana','Facebook','social',''],['com.facebook.lite','Facebook Lite','social',''],['com.instagram.android','Instagram','social',''],['com.instagram.barcelona','Threads','social',''],['com.zhiliaoapp.musically','TikTok','social',''],['com.ss.android.ugc.trill','TikTok','social',''],['com.twitter.android','X (Twitter)','social',''],['com.reddit.frontpage','Reddit','social',''],['com.pinterest','Pinterest','social',''],['com.linkedin.android','LinkedIn','social',''],['com.snapchat.android','Snapchat','social',''],['com.bereal.ft','BeReal','social',''],
+['com.einnovation.temu','Temu','shop','S'],['com.alibaba.aliexpresshd','AliExpress','shop','S'],['pl.allegro','Allegro','shop','S'],['com.zzkko','Shein','shop','S'],['com.amazon.mShop.android.shopping','Amazon','shop','S'],['pl.tablica','OLX','shop','S'],['fr.vinted','Vinted','shop','S'],['de.zalando.mobile','Zalando','shop','S'],['com.ebay.mobile','eBay','shop','S'],['com.lidl.eci.lidlplus','Lidl Plus','shop','S'],['pl.ceneo','Ceneo','shop','S'],['com.ingka.ikea.app','IKEA','shop','S'],['com.contextlogic.wish','Wish','shop','S'],['com.joom','Joom','shop','S'],['com.sec.android.app.samsungapps','Galaxy Store','sys',''],
+['com.ubercab.eats','Uber Eats','food','S'],['com.glovo','Glovo','food','S'],['com.wolt.android','Wolt','food','S'],
+['pl.inpost.inmobile','InPost','parcel','I'],
+['pl.pkobp.iko','IKO (PKO BP)','bank','I'],['pl.mbank','mBank','bank','I'],['pl.bzwbk.bzwbk24','Santander','bank','I'],['pl.ing.mojeing','ING','bank','I'],['wit.android.bcpBankingApp.millenniumPL','Millennium','bank','I'],['pl.aliorbank.aib','Alior Bank','bank','I'],['com.revolut.revolut','Revolut','bank','I'],['com.paypal.android.p2pmobile','PayPal','bank','I'],['com.google.android.apps.walletnfcrel','Portfel Google','bank','I'],['com.transferwise.android','Wise','bank','I'],
+['com.google.android.apps.maps','Mapy Google','travel',''],['com.waze','Waze','travel',''],['com.ubercab','Uber','travel',''],['ee.mtakso.client','Bolt','travel',''],['taxi.android.client','FreeNow','travel',''],['com.citynav.jakdojade.pl.android','Jakdojade','travel',''],['com.booking','Booking.com','travel','S'],['com.airbnb.android','Airbnb','travel',''],['com.ryanair.cheapflights','Ryanair','travel',''],['com.wizzair.WizzAirApp','Wizz Air','travel',''],['pl.neptis.yanosik.mobi.android','Yanosik','travel',''],
+['com.microsoft.teams','Microsoft Teams','work','I'],['com.Slack','Slack','work','I'],['us.zoom.videomeetings','Zoom','work',''],['com.google.android.apps.docs','Dysk Google','work',''],['com.microsoft.skydrive','OneDrive','work',''],['com.dropbox.android','Dropbox','work',''],['com.adobe.reader','Adobe Acrobat','work',''],
+['pl.nask.mobywatel','mObywatel','gov','I'],
+['com.king.candycrushsaga','Candy Crush Saga','games','S'],['com.king.candycrushsodasaga','Candy Crush Soda Saga','games','S'],['com.supercell.clashofclans','Clash of Clans','games','S'],['com.supercell.clashroyale','Clash Royale','games','S'],['com.supercell.brawlstars','Brawl Stars','games','S'],['com.playrix.homescapes','Homescapes','games','S'],['com.playrix.gardenscapes','Gardenscapes','games','S'],['com.playrix.township','Township','games','S'],['com.kiloo.subwaysurf','Subway Surfers','games','S'],['com.roblox.client','Roblox','games','S'],['com.mojang.minecraftpe','Minecraft','games','S'],['com.nianticlabs.pokemongo','Pokémon GO','games','S'],['com.innersloth.spacemafia','Among Us','games','S'],['com.moonactive.coinmaster','Coin Master','games','S'],['com.tencent.ig','PUBG Mobile','games','S'],['com.dts.freefireth','Free Fire','games','S'],['com.dreamgames.royalmatch','Royal Match','games','S'],['com.easybrain.sudoku.android','Sudoku (Easybrain)','games','S'],['com.fingersoft.hillclimb','Hill Climb Racing','games','S'],['com.rovio.baba','Angry Birds 2','games','S'],['com.miHoYo.GenshinImpact','Genshin Impact','games','S'],['com.miniclip.eightballpool','8 Ball Pool','games','S'],['com.outfit7.mytalkingtomfree','Mój Gadający Tom','games','S'],['com.ea.gp.fifamobile','EA SPORTS FC Mobile','games','S'],['com.activision.callofduty.shooter','Call of Duty: Mobile','games','S'],['com.gameloft.android.ANMP.GloftA9HM','Asphalt 9','games','S']
+];
+const AMAP=new Map(APPS.map(a=>[a[0],a]));
+const ARULES=[
+ ['parcel',/inpost|(^|\.)dpd|(^|\.)dhl|pocztapolska|poczta|envelo|orlenpaczka|(^|\.)gls|(^|\.)ups(\.|$)|fedex|paczk|parcel/],
+ ['bank',/bank|banking|(^|\.)iko(\.|$)|mbank|pekao|santander|bzwbk|millennium|alior|revolut|paypal|wallet|blik|inteligo|velobank|nestbank|agricole|getin|(^|\.)ing(\.|$)|(^|\.)bnp|citi|(^|\.)zen(\.|$)|wise|curve|skycash|finance|finanse/],
+ ['gov',/mobywatel|(^|\.)gov(\.|$)|ikp|nfz|(^|\.)zus|epuap|luxmed|medicover|enelmed|znanylekarz|docplanner|apteka|pharm|zdrow/],
+ ['food',/pyszne|takeaway|lieferando|glovo|eats|wolt|bolt\.?food|mcdonald|kfc|burgerking|domino|pizza|starbucks|food/],
+ ['shop',/temu|aliexpress|allegro|shein|zzkko|amazon\.mshop|olx|tablica|vinted|zalando|ebay|lidl|biedronka|zabka|rossmann|hebe|mediaexpert|euro\.?agd|xkom|x_kom|ceneo|empik(?!go)|ikea|decathlon|kaufland|carrefour|notino|answear|modivo|eobuwie|ccc|reserved|lpp|sinsay|shopee|wish|joom|pepco|shop|store|market|zakupy/],
+ ['msg',/whatsapp|messenger|telegram|signal|securesms|viber|discord|skype|(^|\.)gm(\.|$)|mail|outlook|poczta|chat|sms/],
+ ['social',/facebook|instagram|tiktok|musically|twitter|reddit|pinterest|linkedin|snapchat|bereal|tumblr|threads/],
+ ['media',/youtube|netflix|spotify|disney|hbo|wbd|primevideo|avod|player|tvn|polsat|cda|tidal|deezer|twitch|skyshowtime|canal|tvp|audioteka|storytel|empikgo|soundcloud|shazam|plex|vlc|kodi|iptv|radio|podcast|music|video|tv(\.|$)/],
+ ['travel',/maps|navi|waze|uber|bolt|taxi|freenow|jakdojade|booking|airbnb|ryanair|wizz|(^|\.)lot(\.|$)|intercity|koleo|pkp|yanosik|trip|travel|flight|hotel|parking|orlen|fuel/],
+ ['work',/office|teams|slack|zoom|docs|drive|onedrive|skydrive|dropbox|adobe|notion|trello|asana|evernote|todoist|calendar|meet/],
+ ['games',/game|games|puzzle|casino|slots|solitaire|mahjong|chess|sudoku|candy|clash|craft|racing|shooter|zombie|idle|merge|tycoon|simulat|(^|\.)(king|supercell|rovio|gameloft|miniclip|zynga|playrix|outfit7|ea|ketchapp|voodoo|kiloo|halfbrick|imangi|mojang|nianticlabs|innersloth|moonactive|playtika|scopely|netmarble|ubisoft|activision|roblox|mihoyo|hoyoverse|garena|dts|tencent|pubg|sybo|azurgames|saygames|crazylabs|tapnation|rollic|homagames|dreamgames|peak|nordcurrent|easybrain|bitmango|ironsource|unity3d|gamovation|fingersoft|socialpoint|bigfishgames|wildlife|smallgiant|miHoYo)(\.|$)/i]
+];
+const ALOCK=/dialer|telecom|incallui|(^|\.)mms(\.|$)|messaging$|deskclock|clockpackage|(^|\.)alarm/;
+function aCat(p){const a=AMAP.get(p);if(a)return a[2];const q=p.toLowerCase();for(const [c,re] of ARULES)if(re.test(q))return c;return 'other'}
+function aFlag(p){const a=AMAP.get(p);if(a&&a[3])return a[3];if(ALOCK.test(p))return 'L';const c=aCat(p);return ['bank','parcel','msg','gov'].includes(c)?'I':['games','shop','food'].includes(c)?'S':''}
+function aName(p){const a=AMAP.get(p);return a?a[1]:''}
+var ast=null,aMute=new Set(),aDel=new Set();
+function aSdk(){return +((scan&&scan.props['ro.build.version.sdk'])||0)}function aNotifOk(){return aSdk()>=33}
+function aList(){if(!scan)return [];const out=[];for(const p of scan.inst){const user=!scan.sys.has(p);if(user||AMAP.has(p))out.push({p,user,cat:aCat(p),flag:aFlag(p)})}return out}
+function aReset(){ast=null;aMute=new Set();aDel=new Set();aRender()}
+function aBtns(){if(!aDel)return;const ok=!!(adb&&scan&&!busy);$('bAChk').disabled=!ok;$('bASug').disabled=!ok||!ast;$('bANone').disabled=!ok||!ast;
+  const ch=ast?aList().filter(a=>a.flag!=='L'&&ast[a.p]&&ast[a.p]!=='na'&&(ast[a.p]==='off')!==aMute.has(a.p)).length:0;
+  $('bANotif').disabled=!ok||!ast||!aNotifOk()||!ch;$('bANotif').textContent=tr('Zastosuj powiadomienia','Apply notifications')+(ch?' ('+ch+')':'');
+  const nd=[...aDel].filter(p=>scan&&scan.inst.has(p)).length;$('bADel').disabled=!ok||!nd;$('bADel').textContent=tr('Odinstaluj zaznaczone','Uninstall selected')+(nd?' ('+nd+')':'');
+  $('bAAllOn').disabled=!ok||!ast||!aNotifOk()||!aList().some(a=>ast[a.p]==='off')}
+async function aRead(){
+  if(!adb||!scan)return;busy=true;setConn();$('aMsg').textContent=tr('Odczytuję stan powiadomień…','Reading notification state…');
+  try{const list=aList().map(a=>a.p);ast={};
+    if(aNotifOk()){for(let i=0;i<list.length;i+=40){const ch=list.slice(i,i+40);
+        const out=await adb.shell(ch.map(p=>'echo "@@'+p+'";dumpsys package '+p+' | grep -m1 "android.permission.POST_NOTIFICATIONS: granted"').join(';'),120);
+        for(const part of out.split('@@').slice(1)){const nl=part.indexOf('\n'),p=(nl<0?part:part.slice(0,nl)).trim(),m=/granted=(true|false)/.exec(part);ast[p]=m?(m[1]==='true'?'on':'off'):'na'}}}
+    else list.forEach(p=>ast[p]='old');
+    aMute=new Set(Object.keys(ast).filter(p=>ast[p]==='off'));aDel=new Set();
+    const n=aList();$('aMsg').textContent=tr('Aplikacji: ','Apps: ')+n.length+tr(' (zainstalowane przez Ciebie: ',' (installed by you: ')+n.filter(a=>a.user).length+tr(', wyciszone: ',', silenced: ')+aMute.size+')'+(aNotifOk()?'':tr('. Android starszy niż 13 – wyciszaj przyciskiem „Ustawienia” przy aplikacji.','. Android older than 13 – silence with the “Settings” button next to each app.'));
+    log(tr('Aplikacje: odczytano ','Apps: read ')+n.length);
+  }catch(e){$('aMsg').textContent=tr('Błąd: ','Error: ')+e.message;ast=null}
+  busy=false;setConn();aRender()}
+function aRender(){if(!aDel)return;
+  const box=$('aCats');
+  $('bAChk').textContent=ast?tr('Odczytaj ponownie','Read again'):tr('Odczytaj aplikacje','Read apps');$('bASug').textContent=tr('Zaznacz sugerowane','Select suggested');$('bANone').textContent=tr('Nie wyciszaj niczego','Silence nothing');$('bAAllOn').textContent=tr('Włącz z powrotem wszystkie powiadomienia','Turn all notifications back on');
+  if(!ast){box.innerHTML='<div class="empty">'+(scan?tr('Kliknij „Odczytaj aplikacje”.','Click “Read apps”.'):isTv()?tr('Najpierw zeskanuj telewizor (krok 3).','Scan the TV first (step 3).'):tr('Najpierw zeskanuj telefon (krok 3).','Scan the phone first (step 3).'))+'</div>';aBtns();return}
+  const list=aList(),old=!aNotifOk();
+  box.innerHTML=Object.keys(ACATS).map(c=>{const its=list.filter(a=>a.cat===c).sort((a,b)=>(aName(a.p)||a.p).localeCompare(aName(b.p)||b.p));if(!its.length)return '';
+    const mutable=its.filter(a=>a.flag!=='L'&&ast[a.p]!=='na'),allM=!old&&mutable.length&&mutable.every(a=>aMute.has(a.p));
+    return '<details class="cat c-a'+c+'" open><summary>'+(old?'':'<input type="checkbox" data-acat="'+c+'"'+(allM?' checked':'')+(mutable.length?'':' disabled')+' title="'+tr('Wycisz całą kategorię','Silence whole category')+'">')+'<h3>'+esc(tr(ACATS[c][0],ACATS[c][1]))+'</h3><span class="cnt">'+its.length+'</span></summary>'+
+     its.map(a=>{const s=ast[a.p],nm=aName(a.p);
+       const st=a.flag==='L'?'🔒 '+tr('zawsze z powiadomieniami','always notifies'):s==='on'?'🔔 '+tr('powiadomienia włączone','notifications on'):s==='off'?'🔕 '+tr('wyciszona','silenced'):s==='na'?tr('nie wysyła powiadomień','sends no notifications'):'';
+       const mute=a.flag==='L'||s==='na'?'<span></span>':old?'<button class="btn" data-aset="'+esc(a.p)+'">'+tr('Ustawienia','Settings')+'</button>':'<label><input type="checkbox" data-amute="'+esc(a.p)+'"'+(aMute.has(a.p)?' checked':'')+'>'+tr('Wycisz','Silence')+'</label>';
+       const del=a.user?'<label><input type="checkbox" data-adel="'+esc(a.p)+'"'+(aDel.has(a.p)?' checked':'')+'>'+tr('Odinstaluj','Uninstall')+'</label>':'<span class="sysl" title="'+tr('Aplikacja systemowa – usuwanie w kroku 3','System app – remove it in step 3')+'">'+tr('systemowa','system')+'</span>';
+       return '<div class="arow"><div><span class="nm">'+esc(nm||a.p)+'</span> '+(nm?'<span class="mono">'+esc(a.p)+'</span>':'')+'<div class="st">'+st+(a.flag==='I'&&s!=='na'?' <span class="imp">· '+tr('ważne powiadomienia','important notifications')+'</span>':'')+'</div></div>'+mute+del+'</div>'}).join('')+'</details>'}).join('')||'<div class="empty">'+tr('Brak aplikacji.','No apps.')+'</div>';
+  aBtns()}
+$('aCats').addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.amute){const p=t.dataset.amute;if(t.checked&&aFlag(p)==='I'&&!aMute.has(p)&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('Ta aplikacja wysyła zwykle ważne powiadomienia (np. kody BLIK, informacje o paczce, wiadomości). Na pewno wyciszyć?','This app usually sends important notifications (e.g. BLIK codes, parcel updates, messages). Silence it anyway?')+'</p>',[p],tr('Wycisz','Silence'))){t.checked=false;return}t.checked?aMute.add(p):aMute.delete(p);aRender()}
+  else if(t.dataset.adel){t.checked?aDel.add(t.dataset.adel):aDel.delete(t.dataset.adel);aBtns()}
+  else if(t.dataset.acat){const its=aList().filter(a=>a.cat===t.dataset.acat&&a.flag!=='L'&&ast[a.p]!=='na');
+    if(t.checked&&its.some(a=>a.flag==='I')&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('W tej kategorii są aplikacje z ważnymi powiadomieniami. Wyciszyć wszystkie?','This category has apps with important notifications. Silence them all?')+'</p>',its.filter(a=>a.flag==='I').map(a=>a.p),tr('Wycisz wszystkie','Silence all'))){t.checked=false;return}
+    its.forEach(a=>t.checked?aMute.add(a.p):aMute.delete(a.p));aRender()}});
+$('aCats').addEventListener('click',async e=>{const b=e.target.closest('[data-aset]');if(!b||!adb||busy)return;e.preventDefault();
+  try{await adb.shell('am start -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE '+b.dataset.aset+' 2>&1',20);$('aMsg').textContent=tr('Otwarto ustawienia powiadomień na urządzeniu.','Opened notification settings on the device.')}catch(er){$('aMsg').textContent=er.message}});
+$('bAChk').onclick=aRead;
+$('bASug').onclick=()=>{aList().forEach(a=>{if(a.flag==='S'&&ast[a.p]&&ast[a.p]!=='na')aMute.add(a.p)});aRender()};
+$('bANone').onclick=()=>{aMute=new Set();aRender()};
+function aAsk(title,html,list,go){return new Promise(res=>{let d=$('aDlg');
+  if(!d){d=document.createElement('dialog');d.id='aDlg';d.className='dlg unk';d.innerHTML='<p class="dh" id="aT"></p><div class="db"><div id="aB"></div><ul id="aL"></ul></div><div class="df"><button class="btn" id="aNo"></button><button class="btn pri" id="aGo"></button></div>';document.body.appendChild(d)}
+  $('aT').textContent='⚠ '+title;$('aB').innerHTML=html;$('aL').innerHTML=list.map(p=>'<li><b>'+esc(aName(p)||'')+'</b> <span class="mono">'+esc(p)+'</span></li>').join('');$('aL').hidden=!list.length;
+  $('aGo').textContent=go;$('aNo').textContent=tr('Anuluj','Cancel');const end=v=>{d.close();res(v)};$('aGo').onclick=()=>end(true);$('aNo').onclick=()=>end(false);d.oncancel=e=>{e.preventDefault();end(false)};d.showModal()})}
+const NP='android.permission.POST_NOTIFICATIONS';
+async function aNotifApply(targets){busy=true;setConn();let ok=0,bad=0;
+  for(const [p,off] of targets){try{const o=await adb.shell(off?'pm revoke '+p+' '+NP+' 2>&1;pm set-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1':'pm clear-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1;pm grant '+p+' '+NP+' 2>&1',30);
+      if(/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o)){bad++;log((off?tr('Wycisz ','Silence '):tr('Włącz ','Enable '))+p+': '+o.trim())}else{ok++;log((off?'🔕 ':'🔔 ')+p)}}catch(e){bad++;log(p+': '+e.message)}}
+  busy=false;await aRead();$('aMsg').textContent=tr('Gotowe: ','Done: ')+ok+(bad?tr(', błędów: ',', errors: ')+bad+tr(' (szczegóły w dzienniku, krok 4)',' (details in the log, step 4)'):'')+'. '+$('aMsg').textContent}
+$('bANotif').onclick=()=>{const t=aList().filter(a=>a.flag!=='L'&&ast[a.p]&&ast[a.p]!=='na'&&(ast[a.p]==='off')!==aMute.has(a.p)).map(a=>[a.p,aMute.has(a.p)]);if(t.length)aNotifApply(t)};
+$('bAAllOn').onclick=async()=>{const t=aList().filter(a=>ast[a.p]==='off').map(a=>[a.p,false]);if(!t.length)return;
+  if(!await aAsk(tr('Włączyć wszystkie powiadomienia?','Turn all notifications on?'),'<p>'+tr('Te aplikacje znów będą mogły wysyłać powiadomienia:','These apps will be able to send notifications again:')+'</p>',t.map(x=>x[0]),tr('Włącz','Turn on')))return;
+  aMute=new Set();aNotifApply(t)};
+$('bADel').onclick=async()=>{const list=[...aDel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p));if(!list.length)return;
+  if(!await aAsk(tr('Odinstalować aplikacje?','Uninstall apps?'),'<p>'+tr('Te aplikacje zostaną <b>odinstalowane razem z danymi</b> (zalogowanie, zapisane gry, ustawienia). Przywrócisz je tylko instalując ponownie ze Sklepu Play.','These apps will be <b>uninstalled together with their data</b> (sign-ins, game saves, settings). You can only get them back by reinstalling from the Play Store.')+'</p>',list,tr('Odinstaluj','Uninstall')))return;
+  busy=true;setConn();let ok=0,bad=0;
+  for(const p of list){try{const o=await adb.shell('pm uninstall '+p+' 2>&1',60);if(/Success/.test(o)){ok++;scan.inst.delete(p);scan.all&&scan.all.delete&&scan.all.delete(p);aDel.delete(p);log('🗑 '+p)}else{bad++;log(tr('Odinstaluj ','Uninstall ')+p+': '+o.trim())}}catch(e){bad++;log(p+': '+e.message)}}
+  busy=false;setConn();render();aRender();$('aMsg').textContent=tr('Odinstalowano: ','Uninstalled: ')+ok+(bad?tr(', błędów: ',', errors: ')+bad:'')};
+aRender();
+
 </script>
 </body>
 </html>
