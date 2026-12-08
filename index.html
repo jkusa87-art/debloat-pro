@@ -1150,9 +1150,17 @@ $('rClose').onclick=()=>$('rDlg').close();
 const repTitle=()=>{const p=scan.props;return 'Raport: '+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
 $('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildReport());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
 $('rDl').onclick=()=>{const p=scan.props,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildReport()],{type:'text/plain'}));a.download=('debloat-raport-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('rGh').onclick=async()=>{const body=buildReport();let b=body;
-  if(encodeURIComponent(body).length>6000){try{await navigator.clipboard.writeText(body)}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
-  window.open('https://github.com/jkusa87-art/debloat-pro/issues/new?title='+encodeURIComponent(repTitle())+'&body='+encodeURIComponent(b),'_blank','noopener')};
+const GH_MAX=7200,ghUrl=b=>'https://github.com/jkusa87-art/debloat-pro/issues/new?title='+encodeURIComponent(repTitle())+'&body='+encodeURIComponent(b);
+async function packReport(t){const cs=new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(cs).arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function ghBody(){const full=buildReport();if(encodeURIComponent(full).length<=GH_MAX)return full;
+  try{const k=full.indexOf('\n## '),head=k>0?full.slice(0,k):full,n=full.indexOf('\n## Uwagi użytkownika'),note=n>=0?full.slice(n):'',z=await packReport(full);
+    const b=head+'\n'+note.replace(/^\n/,'\n')+'\n\n## Pełny raport (spakowany)\nLista pakietów była za długa na link, więc strona ją spakowała (deflate + base64url). Autor strony ją rozpakuje.\n```dp1\n'+z.replace(/(.{100})/g,'$1\n').trim()+'\n```\n';
+    if(encodeURIComponent(b).length<=GH_MAX)return b}catch(e){}
+  return null}
+$('rGh').onclick=async()=>{const w=window.open('about:blank','_blank');let b=await ghBody();
+  if(b===null){try{await navigator.clipboard.writeText(buildReport())}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
+  else $('rMsg').textContent=tr('Otwarto zgłoszenie z gotowym raportem – kliknij tam „Create”.','Opened an issue with the report filled in – click “Create” there.');
+  if(w){try{w.opener=null}catch(e){}w.location.href=ghUrl(b)}else window.open(ghUrl(b),'_blank','noopener')};
 
 let armed=false;
 async function run(){
