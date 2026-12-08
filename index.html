@@ -792,7 +792,7 @@ class Adb{
       this.streams.set(id,s);this.send(C.OPEN,id,0,te.encode(service+'\0')).catch(rej);
     });
   }
-  shell(cmd){return this.run('shell:'+cmd)}
+  async shell(cmd){return (await this.run('shell:'+cmd)).replace(/\r+\n/g,'\n')}
   async close(){this.alive=false;try{await this.dev.close()}catch(e){}}
 }
 
@@ -812,7 +812,7 @@ class NetAdb{
     const t=timeout||900,r=await capi('/v1/shell',{serial:this.serial,cmd,timeout:t},(t+15)*1000);
     if(r.lost||r.status===502){if(this.alive){this.alive=false;onLost(new Error(r.state==='unauthorized'?tr('brak zgody na TV','not authorised on the TV'):tr('telewizor nie odpowiada','the TV does not respond')))}throw new Error((r.out||r.error||'').trim()||'lost')}
     if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));
-    return r.out||'';
+    return (r.out||'').replace(/\r+\n/g,'\n');
   }
   run(service){if(service==='reboot:')return capi('/v1/reboot',{serial:this.serial});return Promise.reject(new Error('unsupported'))}
   async close(){this.alive=false}
