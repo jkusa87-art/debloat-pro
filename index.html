@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Debloat Pro for Android by Paker – usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</title>
 <meta name="description" content="Debloat Pro for Android by Paker – usuń reklamy, śledzenie i zbędne aplikacje z Androida przez debugowanie USB (ADB) – prosto z przeglądarki, bez instalowania programów. Darmowe, bez reklam, w pełni odwracalne.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23c8371e%27/%3E%3Cpath d=%27M20 26h24l-2 26H22z%27 fill=%27%23fff%27/%3E%3Crect x=%2716%27 y=%2718%27 width=%2732%27 height=%275%27 rx=%272%27 fill=%27%23fff%27/%3E%3Crect x=%2727%27 y=%2712%27 width=%2710%27 height=%275%27 rx=%272%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -507,6 +508,7 @@ const CATS={
  tv:['Telewizor: rekomendacje, wygaszacze, dodatki producenta','Rzędy „polecanych” treści, wygaszacze, analityka i dodatki producenta telewizora. Część z nich jest potrzebna – czytaj opisy.','TV: recommendations, screensavers, maker add-ons','“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.'],
  carrier:['Aplikacje operatorów','Dodatki sieci komórkowych z telefonów kupionych u operatora.','Carrier apps','Carrier add-ons on phones bought from a mobile operator.'],
  debug:['Narzędzia diagnostyczne','Loggery i narzędzia testowe, które niepotrzebnie działają w tle.','Diagnostic tools','Loggers and test tools needlessly running in the background.'],
+ aosp:['Dodatki systemu Android','Elementy Androida potrzebne tylko do konkretnych funkcji: drukowania, VPN, kopii przez ADB, synchronizacji z kontem Google. Czytaj opisy.','Android system extras','Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.'],
  crit:['Krytyczne – mogą uszkodzić urządzenie','Elementy systemu odpowiedzialne m.in. za obraz, tuner i kanały, pilota, Wi-Fi, ustawienia i aktualizacje. Usunięcie może sprawić, że urządzenie przestanie działać poprawnie albo nie uruchomi się do końca. Zaznaczenie wymaga potwierdzenia.','Critical – may break the device','System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.'],
  other:['Pozostałe pakiety (nieopisane)','Wszystko inne, czego nie ma w bazie. Usuwaj tylko, jeśli wiesz, co robisz.','Other packages (undescribed)','Everything else not in the database. Remove only if you know what you are doing.'],
  lock:['Zablokowane – nie da się usunąć','Bez tych pakietów urządzenie nie uruchomi się albo stracisz z nim kontakt: launcher, Sklep Play i usługi Google, ustawienia, instalator, obsługa pilota, wejścia TV, klawiatura. Strona nie pozwala ich usunąć.','Locked – cannot be removed','Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.']
@@ -736,6 +738,61 @@ const DB=[
 ["com.android.dreams.basic","Wygaszacz – kolory","debug","Wygaszacz ekranu podczas ładowania.","s","Screensaver – colors","Screensaver while charging."],
 ["com.android.dreams.phototable","Wygaszacz – zdjęcia","debug","Wygaszacz ekranu podczas ładowania.","s","Screensaver – photos","Screensaver while charging."],
 ["com.android.wallpaper.livepicker","Tapety na żywo","oem","Wybór animowanych tapet.","c","Live Wallpapers","Live wallpaper picker."],
+/* Z raportów (issue #1 – Philips TPM171E) */
+["com.android.backupconfirm","Potwierdzanie kopii ADB","aosp","Okno potwierdzenia przy „adb backup” i „adb restore”. Zbędne, jeśli nie robisz takich kopii.","s","Backup confirmation","Confirmation dialog for “adb backup” and “adb restore”. Not needed unless you make such backups."],
+["com.android.sharedstoragebackup","Kopia pamięci współdzielonej","aosp","Dołącza pliki z pamięci wewnętrznej do kopii „adb backup”.","s","Shared storage backup","Adds internal storage files to “adb backup” archives."],
+["com.android.wallpaperbackup","Kopia tapety","aosp","Zapisuje tapetę w kopii zapasowej Google.","s","Wallpaper backup","Saves the wallpaper in the Google backup."],
+["com.android.htmlviewer","Przeglądarka HTML","aosp","Wyświetla pliki HTML, m.in. ekran licencji open source w ustawieniach.","s","HTML Viewer","Displays HTML files, e.g. the open-source licences screen in settings."],
+["com.android.printspooler","Bufor wydruku","aosp","Kolejka wydruku Androida. Na telewizorze zbędna; na telefonie usuń tylko, jeśli nigdy nie drukujesz.","c","Print Spooler","Android print queue. Not needed on a TV; on a phone remove only if you never print."],
+["com.android.companiondevicemanager","Menedżer urządzeń towarzyszących","aosp","Parowanie zegarków, opasek i innych akcesoriów z aplikacjami. Zostaw, jeśli używasz takich urządzeń.","c","Companion Device Manager","Pairs watches, bands and other accessories with apps. Keep it if you use such devices."],
+["com.android.statementservice","Weryfikacja linków aplikacji","aosp","Sprawdza, które aplikacje mogą otwierać linki do swoich stron. Bez niej linki częściej otwierają się w przeglądarce.","c","Intent Filter Verification","Verifies which apps may open links to their websites. Without it links open in the browser more often."],
+["com.android.vpndialogs","Okna VPN","aosp","Systemowe potwierdzenie połączenia VPN. Usunięcie psuje aplikacje VPN – zostaw, jeśli z nich korzystasz.","c","VPN dialogs","System VPN connection confirmation. Removing it breaks VPN apps – keep it if you use one."],
+["com.google.android.syncadapters.calendar","Synchronizacja Kalendarza Google","aosp","Synchronizuje kalendarz z kontem Google. Na telewizorze zbędna; na telefonie zostaw, jeśli używasz kalendarza.","c","Google Calendar Sync","Syncs the calendar with your Google account. Not needed on a TV; on a phone keep it if you use the calendar."],
+["com.google.android.syncadapters.contacts","Synchronizacja Kontaktów Google","aosp","Synchronizuje kontakty z kontem Google. Na telewizorze zbędna; na telefonie zostaw, bo bez niej stracisz kopię kontaktów.","c","Google Contacts Sync","Syncs contacts with your Google account. Not needed on a TV; on a phone keep it or you lose the contacts backup."],
+["com.google.android.gms.policy_sidecar_o","Usługi Google – zgodność zasad (Android 8)","aosp","Dodatek Usług Google do zasad urządzenia na Androidzie 8. Nie zajmuje zasobów w tle – lepiej zostawić.","c","Google Play services – policy sidecar (Android 8)","Google Play services add-on for device policies on Android 8. Does not run in the background – better keep it."],
+["com.google.android.tts","Synteza mowy Google","google","Czytanie tekstu na głos (TalkBack, nawigacja, asystent). Usuń, jeśli z tego nie korzystasz.","c","Google Text-to-speech","Reads text aloud (TalkBack, navigation, assistant). Remove if you don't use it."],
+["com.android.cts.ctsshim","Atrapa testów CTS","debug","Pusty pakiet do testów zgodności Google (CTS). Nic nie robi.","s","CTS shim","Empty package for Google compatibility tests (CTS). Does nothing."],
+["com.android.cts.priv.ctsshim","Atrapa testów CTS (uprzywilejowana)","debug","Pusty pakiet do testów zgodności Google (CTS). Nic nie robi.","s","CTS shim (privileged)","Empty package for Google compatibility tests (CTS). Does nothing."],
+["com.easy.oad","Aktualizacje przez antenę (OAD)","crit","Prawdopodobnie pobieranie oprogramowania telewizora z sygnału DVB (Over-the-Air Download). Rola niepotwierdzona – zostaw.","k","Over-the-air download (OAD)","Probably downloads TV firmware from the DVB signal (Over-the-Air Download). Role unconfirmed – keep it."],
+["com.example.tvcontentprovider","Dostawca treści TV (producent)","crit","Pakiet producenta z testową nazwą, związany z danymi telewizji. Rola niepotwierdzona – zostaw.","k","TV content provider (maker)","Maker package with a placeholder name, related to TV data. Role unconfirmed – keep it."],
+["com.google.android.boot.appsplashscreen","Ekran startowy","crit","Element uruchamiania systemu dostarczony przez Google. Rola niepotwierdzona – zostaw.","k","Boot splash screen","Boot component supplied by Google. Role unconfirmed – keep it."],
+["com.android.bluetooth","Bluetooth","crit","Cała obsługa Bluetooth, w tym pilota z mikrofonem, słuchawek i głośników.","k","Bluetooth","All Bluetooth support, including voice remotes, headphones and speakers."],
+["com.android.captiveportallogin","Logowanie do sieci Wi-Fi z bramką","crit","Strona logowania w hotelowych i publicznych sieciach Wi-Fi.","k","Captive portal login","Login page for hotel and public Wi-Fi networks."],
+["com.android.certinstaller","Instalator certyfikatów","crit","Instalacja certyfikatów dla Wi-Fi i VPN.","k","Certificate installer","Installs certificates for Wi-Fi and VPN."],
+["com.android.defcontainer","Obsługa instalacji pakietów","crit","Pomaga instalatorowi sprawdzać i kopiować aplikacje. Bez niej instalacja aplikacji może się nie udać.","k","Package access helper","Helps the installer check and copy apps. Without it app installs may fail."],
+["com.android.externalstorage","Pamięć zewnętrzna","crit","Dostęp do pendrive'ów, kart i pamięci współdzielonej.","k","External storage","Access to USB drives, cards and shared storage."],
+["com.android.inputdevices","Urządzenia wejściowe","crit","Układy klawiatur i obsługa urządzeń wejściowych.","k","Input devices","Keyboard layouts and input device support."],
+["com.android.keychain","Magazyn kluczy","crit","Przechowuje certyfikaty i klucze używane przez system i aplikacje.","k","Key Chain","Stores certificates and keys used by the system and apps."],
+["com.android.pacprocessor","Obsługa proxy (PAC)","crit","Automatyczna konfiguracja serwera proxy.","k","PAC processor","Automatic proxy configuration."],
+["com.android.proxyhandler","Obsługa proxy","crit","Ustawienia serwera proxy w sieci.","k","Proxy handler","Network proxy settings."],
+["com.android.providers.calendar","Magazyn kalendarza","crit","Baza danych kalendarza, z której korzystają aplikacje.","k","Calendar storage","Calendar database used by apps."],
+["com.android.providers.contacts","Magazyn kontaktów","crit","Baza danych kontaktów, z której korzystają aplikacje i system.","k","Contacts storage","Contacts database used by apps and the system."],
+["com.android.providers.downloads","Menedżer pobierania","crit","Systemowe pobieranie plików – używa go m.in. Sklep Play i aktualizacje.","k","Download manager","System file downloads – used by the Play Store and updates, among others."],
+["com.android.providers.media","Magazyn multimediów","crit","Indeks zdjęć, filmów i muzyki dla wszystkich aplikacji.","k","Media storage","Index of photos, videos and music for all apps."],
+["com.android.providers.userdictionary","Słownik użytkownika","crit","Słowa dodane do słownika klawiatury.","k","User dictionary","Words added to the keyboard dictionary."],
+["com.google.android.backuptransport","Kopia zapasowa Google","crit","Przesyłanie kopii zapasowej ustawień i aplikacji na konto Google.","k","Google Backup Transport","Uploads settings and app backups to your Google account."],
+["com.google.android.ext.services","Usługi rozszerzeń Androida","crit","Ranking powiadomień i inne usługi, z których korzysta system.","k","Android Services Library","Notification ranking and other services used by the system."],
+["com.google.android.ext.shared","Wspólna biblioteka Androida","crit","Biblioteka współdzielona przez aplikacje systemowe.","k","Android Shared Library","Library shared by system apps."],
+["com.google.android.gsf.notouch","Ramy usług Google (TV)","crit","Wersja ram usług Google dla urządzeń bez ekranu dotykowego. Potrzebna do konta Google i Sklepu Play.","k","Google Services Framework (TV)","Google Services Framework for non-touch devices. Needed for the Google account and Play Store."],
+["com.google.android.onetimeinitializer","Jednorazowa konfiguracja Google","crit","Ustawia usługi Google przy pierwszym uruchomieniu.","k","Google One Time Init","Sets up Google services at first boot."],
+["com.google.android.sss","Wyszukiwarka systemowa TV","crit","Wyszukiwanie w Android TV (pole szukania, wyniki z aplikacji).","k","Android TV search","Android TV search (search box, results from apps)."],
+["com.google.android.sss.authbridge","Most logowania wyszukiwarki TV","crit","Logowanie wyszukiwarki Android TV do konta Google.","k","Android TV search auth bridge","Signs Android TV search in to the Google account."],
+["com.google.android.tv.frameworkpackagestubs","Atrapy ekranów systemowych TV","crit","Zaślepki ekranów, których Android TV nie ma. Bez nich aplikacje mogą się wysypywać.","k","TV framework package stubs","Stubs for screens Android TV lacks. Without them apps may crash."],
+["com.google.android.webview","Android System WebView","crit","Silnik stron WWW używany przez aplikacje (logowanie, pomoc, część interfejsów).","k","Android System WebView","Web engine used by apps (sign-in, help, parts of interfaces)."],
+["com.mediatek.tunerservice","Usługa tunera MediaTek","crit","Obsługa tunera telewizyjnego.","k","MediaTek tuner service","TV tuner support."],
+["com.mediatek.wifi","Wi-Fi MediaTek","crit","Obsługa Wi-Fi układu MediaTek. Usunięcie może odciąć telewizor od sieci – i od tej strony.","k","MediaTek Wi-Fi","MediaTek chip Wi-Fi support. Removing it may cut the TV off the network – and from this page."],
+["org.droidtv.channels","Kanały Philips","crit","Lista kanałów telewizyjnych.","k","Philips channels","TV channel list."],
+["org.droidtv.ci","CI / CAM (Philips)","crit","Obsługa modułów dostępu warunkowego (karty płatnej telewizji).","k","CI / CAM (Philips)","Conditional access module support (pay-TV cards)."],
+["org.droidtv.epgdata","Przewodnik po programach (Philips)","crit","Dane przewodnika EPG.","k","Programme guide data (Philips)","EPG guide data."],
+["org.droidtv.euinstallersat","Instalacja kanałów satelitarnych (Philips)","crit","Wyszukiwanie i aktualizacja kanałów satelitarnych.","k","Satellite channel installer (Philips)","Satellite channel search and update."],
+["org.droidtv.euinstallertc","Instalacja kanałów naziemnych i kablowych (Philips)","crit","Wyszukiwanie i aktualizacja kanałów DVB-T/C.","k","Terrestrial/cable channel installer (Philips)","DVB-T/C channel search and update."],
+["org.droidtv.factory","Menu serwisowe Philips","crit","Ustawienia fabryczne i serwisowe telewizora.","k","Philips factory menu","TV factory and service settings."],
+["org.droidtv.playtv","Odtwarzanie telewizji (Philips)","crit","Oglądanie kanałów z tunera i wejść HDMI.","k","Watch TV (Philips)","Watching tuner channels and HDMI inputs."],
+["org.droidtv.settings","Ustawienia Philips","crit","Ustawienia obrazu, dźwięku, Ambilight i telewizora.","k","Philips settings","Picture, sound, Ambilight and TV settings."],
+["org.droidtv.teletext","Telegazeta (Philips)","crit","Wyświetlanie telegazety.","k","Teletext (Philips)","Teletext display."],
+["org.droidtv.tvsystemui","Interfejs systemowy Philips TV","crit","Paski, menu i komunikaty na ekranie telewizora.","k","Philips TV system UI","On-screen bars, menus and messages."],
+["org.droidtv.networkwizard","Kreator sieci (Philips)","crit","Konfiguracja połączenia sieciowego.","k","Network wizard (Philips)","Network connection setup."],
+["org.droidtv.oad","Aktualizacje przez antenę (Philips)","crit","Pobieranie oprogramowania telewizora z sygnału DVB.","k","Over-the-air download (Philips)","Downloads TV firmware from the DVB signal."],
 ["com.android.bips","Domyślna usługa drukowania","oem","Drukowanie na drukarkach sieciowych.","c","Default Print Service","Printing to network printers."]
 ];
 
@@ -1064,7 +1121,7 @@ $('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]
 $('bNone').onclick=()=>{sel=new Set();keepOpen()};
 function buildReport(){
   const p=scan.props,im=items(),g=r=>im.filter(i=>i[4]===r);
-  const un=g('u').map(i=>i[0]).sort(),kr=g('k').map(i=>i[0]).sort();
+  const un=g('u').map(i=>i[0]).sort(),kr=g('k').filter(i=>!i[1]).map(i=>i[0]).sort();
   const gone=[...scan.all].filter(x=>!scan.inst.has(x)).sort();
   const L=(t,a)=>'\n## '+t+' ('+a.length+')\n'+(a.length?a.map(x=>'- '+x+(scan.dis.has(x)?' [wyłączona]':'')).join('\n'):'- brak');
   const note=$('rNote').value.trim();
