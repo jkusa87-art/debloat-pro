@@ -39,3 +39,6 @@ Wersja offline: pobierz `index.html`, `serwer.ps1` i `Uruchom.bat` i uruchom `Ur
 ## English
 
 A professional service tool, not another “cleaner”. It connects to the phone over USB (ADB via WebUSB) and removes system ad engines, tracking services and preinstalled bloatware. Every app is described and can be unticked; everything is reversible. Works in Chrome, Edge and Opera on desktop.
+
+## Ikony aplikacji
+Ikony konturowe pochodzą z projektu [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) (licencja Apache 2.0). Prawdziwe ikony strona odczytuje z aplikacji na podłączonym urządzeniu i nigdzie ich nie wysyła.
