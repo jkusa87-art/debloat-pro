@@ -1,0 +1,2 @@
+# Dodatkowe pakiety, dla których GitHub Action ma pobrać ikonę ze Sklepu Play
+# (np. z raportów w zgłoszeniach). Jeden pakiet w wierszu; tekst po # jest pomijany.
