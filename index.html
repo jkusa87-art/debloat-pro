@@ -304,6 +304,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .item>.tag{justify-self:end}
 /* widok tabeli: jedna aplikacja = jeden wiersz (Aplikacja | Teraz | Zalecamy | Po wykonaniu) */
 .cat{container-type:inline-size}
+.rmblk{border:1.5px solid var(--warn);border-left-width:5px;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:light-dark(#fff8e6,#2e2716);font-size:15px}
 .item,.ihead{grid-template-columns:minmax(150px,1fr) 80px 158px auto!important;gap:0 12px!important;padding:5px 18px!important;align-items:center}
 .ihead{display:grid;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);background:light-dark(#f6efe6,#2a2520)}
 .ihead>span:last-child{text-align:right}
@@ -319,7 +320,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .seg label span{display:block;padding:5px 10px;font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
 .seg label+label span{border-left:1.5px solid var(--line)}
 .seg .s-on input:checked+span{background:#2e9e4f;color:#fff}.seg .s-off input:checked+span{background:#8a8178;color:#fff}.seg .s-rm input:checked+span{background:var(--acc);color:#fff}
-.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}.seg input:disabled+span{cursor:not-allowed}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}.seg input:disabled+span{cursor:not-allowed;opacity:.45;text-decoration:line-through}
 .btn.mini{min-height:32px;padding:3px 10px;font-size:13.5px;margin-left:auto}
 @media (max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
 .item input,.cat summary input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
@@ -1328,7 +1329,7 @@ function applyLang(){
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
-  if(adb){const a=adb;adb=null;a.close()}scan=null;sel=new Set();act=new Map();removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
+  if(adb){const a=adb;adb=null;a.close()}scan=null;sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
   mode=b.dataset.mode;document.documentElement.dataset.mode=mode;try{localStorage.setItem('paker.debloat.mode',mode);history.replaceState(null,'',location.pathname+(isTv()?'?tryb=tv':''))}catch(e){}
   applyLang();conPoll()});
 document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
@@ -1386,19 +1387,19 @@ async function doScan(){
 function items(){const out=[];for(const p of scan.inst){if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
 const itemMap=()=>new Map(items().map(i=>[i[0],i]));
 function visible(cat){const q=$('q').value.trim().toLowerCase();return items().filter(i=>i[2]===cat&&(!q||i[0].toLowerCase().includes(q)||nm(i).toLowerCase().includes(q)))}
-function render(){
+function render(){fixSel();
   const q=$('q').value.trim(),R=RISK();
   const html=Object.keys(CATS).map(k=>{
     const its=visible(k).sort((a,b)=>(a[4]===b[4]?0:a[4]==='s'?-1:b[4]==='s'?1:a[4]==='c'?-1:1)||nm(a).localeCompare(nm(b))),lk=k==='lock';
     if(!its.length)return '';
-    const n=its.filter(i=>sel.has(i[0])).length,c=CATS[k];
-    return '<details class="cat c-'+k+'" data-k="'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><h3>'+esc(tr(c[0],c[2]))+'</h3>'+(lk?'':'<button type="button" class="btn mini" data-cat="'+k+'">'+(n===its.length?tr('Zostaw wszystkie','Keep all'):tr('Usuń wszystkie','Remove all'))+'</button>')+'<span class="cnt" title="'+tr('do usunięcia / wszystkich','to remove / total')+'">'+tr('usunąć: ','remove: ')+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p><div class="ihead"><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Teraz','Now')+'</span><span>'+tr('Zalecamy','We recommend')+'</span><span>'+tr('Po wykonaniu','After running')+'</span></div>'+
-     its.map(i=>{const p=i[0],cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),chg=tg!==cur;
-       const seg='<span class="seg" role="radiogroup" aria-label="'+tr('Stan po wykonaniu: ','State after running: ')+esc(nm(i)||p)+'">'+[['on',tr('Włączona','Enabled')],['off',tr('Wyłączona','Disabled')],['rm',tr('Usunięta','Removed')]].map(([v,t])=>'<label class="s-'+v+'"><input type="radio" name="t3_'+esc(p)+'" value="'+v+'" data-p="'+esc(p)+'"'+(tg===v?' checked':'')+(lk?' disabled':'')+'><span>'+t+'</span></label>').join('')+'</span>';
+    const n=its.filter(i=>gone(i[0])).length,c=CATS[k];
+    return '<details class="cat c-'+k+'" data-k="'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><h3>'+esc(tr(c[0],c[2]))+'</h3>'+(lk?'':'<button type="button" class="btn mini" data-cat="'+k+'">'+(n===its.length?tr('Zostaw wszystkie','Keep all'):(rmBlocked()?tr('Wyłącz wszystkie','Disable all'):tr('Usuń wszystkie','Remove all')))+'</button>')+'<span class="cnt" title="'+tr('do usunięcia / wszystkich','to remove / total')+'">'+(rmBlocked()?tr('wyłączyć: ','disable: '):tr('usunąć: ','remove: '))+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p><div class="ihead"><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Teraz','Now')+'</span><span>'+tr('Zalecamy','We recommend')+'</span><span>'+tr('Po wykonaniu','After running')+'</span></div>'+
+     its.map(i=>{const p=i[0],cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),chg=tg!==cur,noRm=rmBlocked()&&scan.sys.has(p);
+       const seg='<span class="seg" role="radiogroup" aria-label="'+tr('Stan po wykonaniu: ','State after running: ')+esc(nm(i)||p)+'">'+[['on',tr('Włączona','Enabled')],['off',tr('Wyłączona','Disabled')],['rm',tr('Usunięta','Removed')]].map(([v,t])=>'<label class="s-'+v+'"><input type="radio" name="t3_'+esc(p)+'" value="'+v+'" data-p="'+esc(p)+'"'+(tg===v?' checked':'')+(lk||(v==='rm'&&noRm)?' disabled':'')+'><span'+(v==='rm'&&noRm?' title="'+tr('Android nie pozwala usunąć tej aplikacji bez roota – można ją tylko wyłączyć','Android does not allow removing this app without root – it can only be disabled')+'"':'')+'>'+t+'</span></label>').join('')+'</span>';
        return '<div class="item'+(lk?' locked':'')+(chg?' changed':'')+'"><span class="an" title="'+esc((nm(i)?nm(i)+' – ':'')+p+(ds(i)?'\n'+ds(i):''))+'">'+icoHtml(p,nm(i))+'<span class="nm">'+esc(nm(i)||p)+'</span>'+(nm(i)?'<span class="mono">'+esc(p)+'</span>':'')+'</span>'+
-         '<span class="cnow">'+T3(cur)+'</span>'+recHtml(i)+seg+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</div>'}).join('')+'</details>';
+         '<span class="cnow">'+T3(cur)+'</span>'+recHtml(i,noRm)+seg+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</div>'}).join('')+'</details>';
   }).join('');
-  $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();
+  $('cats').innerHTML=(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie nadal można odinstalować w kroku 6.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed can still be uninstalled in step 6.')+'</div>':'')+(html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>');updSum();
 }
 function keepOpen(){const op=[...document.querySelectorAll('#cats details')].filter(d=>d.open).map(d=>d.dataset.k),had=document.querySelectorAll('#cats details').length;render();
   if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.dataset.k))}
@@ -1412,10 +1413,15 @@ async function want(list){
   if(u.length&&await warnDlg(u,'u'))ok=ok.concat(u);
   ok.forEach(i=>sel.add(i[0]));keepOpen();
 }
+/* Android 17+ (i telefony, na których system już odrzucił usunięcie) nie pozwala bez roota usuwać aplikacji systemowych – wtedy je wyłączamy */
+let rmBlk=false;
+function rmBlocked(){return rmBlk||+((scan&&scan.props&&scan.props['ro.build.version.sdk'])||0)>=37}
+function gone(p){return sel.has(p)||(rmBlocked()&&scan.sys.has(p)&&pTgt(p)==='off')}
+function fixSel(){if(!scan||!rmBlocked())return;for(const p of [...sel])if(scan.sys.has(p)){sel.delete(p);if(scan.dis.has(p))act.delete(p);else act.set(p,'off')}}
 function pTgt(p){return sel.has(p)?'rm':act.get(p)||(scan&&scan.dis.has(p)?'off':'on')}
 /* zalecenie dla aplikacji na podstawie oceny ryzyka z bazy */
-function recHtml(i){const r=i[4];
-  const t=r==='s'?['rm',tr('usunąć','remove')]:r==='c'?['warn',tr('zostaw, jeśli używasz','keep if you use it')]:r==='k'?['keep',tr('zostaw – krytyczna','keep – critical')]:r==='x'?['no','🔒 '+tr('zablokowana','locked')]:['no',tr('zostaw – brak opisu','keep – undescribed')];
+function recHtml(i,noRm){const r=i[4];
+  const t=r==='s'?(noRm?['rm',tr('wyłączyć','disable')]:['rm',tr('usunąć','remove')]):r==='c'?['warn',tr('zostaw, jeśli używasz','keep if you use it')]:r==='k'?['keep',tr('zostaw – krytyczna','keep – critical')]:r==='x'?['no','🔒 '+tr('zablokowana','locked')]:['no',tr('zostaw – brak opisu','keep – undescribed')];
   return '<span class="crec r-'+t[0]+'">'+t[1]+'</span>'}
 function T3(v){return v==='rm'?tr('usunięta','removed'):v==='off'?tr('wyłączona','disabled'):tr('włączona','enabled')}
 $('cats').addEventListener('change',async e=>{const t=e.target,p=t.dataset.p;if(!p||t.type!=='radio')return;const v=t.value,i=itemMap().get(p),cur=scan.dis.has(p)?'off':'on';
@@ -1424,7 +1430,7 @@ $('cats').addEventListener('change',async e=>{const t=e.target,p=t.dataset.p;if(
   sel.delete(p);if(v===cur)act.delete(p);else act.set(p,v);keepOpen()});
 $('cDs').onchange=e=>$('cats').classList.toggle('showds',e.target.checked);
 $('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();if(c==='lock')return;
-  const v=visible(c).filter(i=>i[4]!=='x'),all=v.every(i=>sel.has(i[0]));if(all){v.forEach(i=>{sel.delete(i[0]);act.delete(i[0])});keepOpen()}else want(v)});
+  const v=visible(c).filter(i=>i[4]!=='x'),all=v.every(i=>gone(i[0]));if(all){v.forEach(i=>{sel.delete(i[0]);act.delete(i[0])});keepOpen()}else want(v)});
 function warnDlg(list,kind,final){return new Promise(res=>{
   const d=$('wDlg'),crit=kind==='k';d.className='dlg '+(crit?'crit':'unk');
   $('wT').textContent='⚠ '+(final?tr('Ostatnie ostrzeżenie przed usunięciem','Final warning before removal'):crit?tr('Uwaga: to może uszkodzić urządzenie','Warning: this may break the device'):tr('Nieznane pakiety – zachowaj ostrożność','Unknown packages – be careful'));
@@ -1500,7 +1506,7 @@ async function run(){
   try{
     let fb=0;for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p+' 2>&1')).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}
       else if(/only root can delete/i.test(r)){/* nowsze Androidy (np. Pixel, Android 16) blokują usuwanie części aplikacji systemowych bez roota – wtedy wyłączamy */
-        const d=scan.dis.has(p)?'disabled':(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();if(/disabled/i.test(d)&&!/Exception|Error/.test(d)){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled'));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
+        rmBlk=true;const d=scan.dis.has(p)?'disabled':(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();if(/disabled/i.test(d)&&!/Exception|Error/.test(d)){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled'));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
       log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
     let dok=0;for(const p of dl){const r=(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim(),good=/disabled/i.test(r)&&!/Exception|Error/.test(r);if(good){dok++;scan.dis.add(p);act.delete(p)}log((good?'⏸ ':'✘ ')+p+'  '+r);tick(tr('Wyłączanie: ','Disabling: ')+p)}
     let eok=0;for(const p of el){const r=(await adb.shell('pm enable '+p+' 2>&1')).trim(),good=/enabled/i.test(r)&&!/Exception|Error/.test(r);if(good){eok++;scan.dis.delete(p);act.delete(p)}log((good?'▶ ':'✘ ')+p+'  '+r);tick(tr('Włączanie: ','Enabling: ')+p)}
