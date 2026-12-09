@@ -441,7 +441,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 @container (max-width:620px){.ghead{display:none}.gapp{grid-template-columns:24px minmax(0,1fr)!important;gap:3px 10px}.gapp .st,.gapp .ac{grid-column:2/3!important}}
 .gapp:first-child{border-top:0}
 .gapp input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
-.gapp .st{font-size:14px;color:var(--mute)}.gapp .st b{white-space:nowrap}
+.gapp .st{font-size:14px;color:var(--mute)}.gapp .gv{display:block;font-size:12.5px;margin-top:1px}.gapp .st b{white-space:nowrap}
 .gapp .ac{display:flex;gap:6px;justify-content:flex-end}
 .gapp .ac .btn{min-height:32px;padding:3px 10px;font-size:13.5px;white-space:nowrap}
 .st b.ok{color:var(--ok)}.st b.no{color:var(--acc)}.st b.wa{color:var(--warn)}
@@ -1772,27 +1772,28 @@ let gSel=new Set(GAPPS.map(a=>a.pkg)),gst=null;
 async function gStatus(){
   const S='echo @@;',roles=GAPPS.filter(a=>a.role);
   const cmd='getprop ro.build.version.sdk;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -d;'+S+
-    roles.map(a=>'cmd role get-role-holders '+a.role+' 2>/dev/null;echo ##;').join('')+S+
+    roles.map(a=>'cmd role get-role-holders '+a.role+' 2>/dev/null;echo :::;').join('')+S+
     'telecom get-default-dialer 2>/dev/null;settings get secure sms_default_application;'+S+'dumpsys account 2>/dev/null | grep -ci type=com.google;'+S+
-    GAPPS.map(a=>'dumpsys package '+a.pkg+' | grep -m1 versionName;echo ##;').join('');
+    GAPPS.map(a=>'dumpsys package '+a.pkg+' | grep -m2 -E "versionName=|lastUpdateTime=";echo :::;').join('');
   const [sdk,inst,all,dis,rl,old,acc,ver]=(await adb.shell(cmd,120)).split('@@\n');
   const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
-  const rh={};(rl||'').split('##\n').forEach((t,i)=>{if(roles[i])rh[roles[i].role]=t.trim().split('\n').map(x=>x.trim()).filter(Boolean)});
-  const o=(old||'').trim().split('\n'),v={};(ver||'').split('##\n').forEach((t,i)=>{if(GAPPS[i])v[GAPPS[i].pkg]=(t.match(/versionName=(\S+)/)||[])[1]||''});
+  const rh={};(rl||'').split(':::\n').forEach((t,i)=>{if(roles[i])rh[roles[i].role]=t.trim().split('\n').map(x=>x.trim()).filter(Boolean)});
+  const o=(old||'').trim().split('\n'),v={};(ver||'').split(':::\n').forEach((t,i)=>{if(GAPPS[i])v[GAPPS[i].pkg]={n:(t.match(/versionName=(\S+)/)||[])[1]||'',u:(t.match(/lastUpdateTime=(\d{4})-(\d\d)-(\d\d)/)||[]).slice(1)}});
   gst={sdk:+sdk.trim()||0,inst:pk(inst),all:pk(all),dis:pk(dis),rh,dialer:(o[0]||'').trim(),sms:(o[1]||'').trim(),acc:+(acc||'0').trim()||0,ver:v};
   renderG();
 }
 function gIsDef(a){if(!gst||!a.role)return null;if(gst.sdk>=29)return (gst.rh[a.role]||[]).includes(a.pkg);
   if(a.role.endsWith('DIALER'))return gst.dialer===a.pkg;if(a.role.endsWith('SMS'))return gst.sms===a.pkg;return null}
 function gState(a){if(!gst)return '';if(gst.dis.has(a.pkg))return 'dis';if(gst.inst.has(a.pkg))return 'ok';if(gst.all.has(a.pkg))return 'rem';return 'none'}
+function gVer(a){const v=gst&&gst.ver[a.pkg];if(!v||!v.n&&!v.u.length)return '';const n=v.n.split(/[\s(-]/)[0];return ' <small class="gv">'+esc(n)+(v.u.length===3?' · '+tr('aktualizacja ','updated ')+v.u[2]+'.'+v.u[1]+'.'+v.u[0]:'')+'</small>'}
 function gIco(a){try{return icoHtml(a.pkg,tr(a.n[0],a.n[1]))}catch(e){return ''}}
 function renderG(){
   const L=$('gList');if(!L)return;
   L.innerHTML='<div class="ghead"><span></span><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Stan','Status')+'</span><span></span></div>'+GAPPS.map(a=>{const st=gState(a),def=gIsDef(a);
-    const stT=!gst?'–':{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>'+(gst.ver[a.pkg]?' '+esc(gst.ver[a.pkg]):''),dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
+    const stT=!gst?'–':{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>'+gVer(a),dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
     const defT=a.role&&gst?(def===true?', <b class="ok">'+tr('domyślna','default')+'</b>':def===false?', <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
     return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span class="an" title="'+esc(tr(a.n[0],a.n[1])+' – '+a.pkg+'\n'+tr(a.d[0],a.d[1]))+'">'+gIco(a)+'<span class="nm">'+esc(tr(a.n[0],a.n[1]))+'</span><span class="mono">'+a.pkg+'</span></span><span class="st">'+stT+defT+'</span>'+
-      '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+'>'+(st==='ok'?tr('Aktualizuj','Update'):tr('Sklep Play','Play Store'))+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
+      '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+' title="'+esc(st==='ok'?tr('Otwiera stronę aplikacji w Sklepie Play. Przez ADB nie da się sprawdzić, czy jest nowsza wersja – jeśli w Sklepie jest przycisk Aktualizuj, aktualizacja czeka; jeśli tylko Otwórz, aplikacja jest aktualna.','Opens the app page in the Play Store. ADB cannot tell whether a newer version exists – if the Store shows Update, an update is waiting; if it only shows Open, the app is up to date.'):tr('Otwiera stronę aplikacji w Sklepie Play.','Opens the app page in the Play Store.'))+'">'+tr('Sklep Play','Play Store')+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
   $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span style="color:var(--warn);font-weight:600">'+tr('nie wykryto – nowsze Androidy mogą ukrywać tę informację przed ADB. Jeśli Sklep Play nie działa, zaloguj się w Ustawienia → Konta.','not detected – newer Androids may hide this from ADB. If the Play Store doesn’t work, sign in under Settings → Accounts.')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
   const ok=!!(adb&&!busy&&!isTv());$('bGChk').disabled=!ok;$('bGApply').disabled=!ok||!gSel.size;
 }
@@ -1837,7 +1838,7 @@ async function photosBackup(){
 }
 $('gList').addEventListener('change',e=>{const p=e.target.dataset.g;if(p){e.target.checked?gSel.add(p):gSel.delete(p);renderG()}});
 $('gList').addEventListener('click',async e=>{const t=e.target;if(!t.dataset)return;
-  if(t.dataset.play){e.preventDefault();if(!adb||busy)return;busy=true;setConn();try{await openPlay(t.dataset.play);$('gMsg').textContent=tr('Sklep Play otworzył się na telefonie – stuknij Zainstaluj lub Aktualizuj, potem kliknij Sprawdź.','The Play Store opened on the phone – tap Install or Update, then click Check.')}catch(x){$('gMsg').textContent=x.message}busy=false;setConn()}
+  if(t.dataset.play){e.preventDefault();if(!adb||busy)return;busy=true;setConn();try{await openPlay(t.dataset.play);$('gMsg').textContent=(gst&&gst.inst.has(t.dataset.play)?tr('Sklep Play otworzył się na telefonie. Jeśli jest przycisk Aktualizuj – stuknij go; jeśli tylko Otwórz – aplikacja jest aktualna. Potem kliknij Sprawdź.','The Play Store opened on the phone. If there is an Update button, tap it; if only Open, the app is up to date. Then click Check.'):tr('Sklep Play otworzył się na telefonie – stuknij Zainstaluj, potem kliknij Sprawdź.','The Play Store opened on the phone – tap Install, then click Check.'))}catch(x){$('gMsg').textContent=x.message}busy=false;setConn()}
   else if(t.dataset.backup){e.preventDefault();if(adb&&!busy)photosBackup()}});
 $('bGChk').onclick=async()=>{busy=true;setConn();try{await gStatus();$('gMsg').textContent=''}catch(e){$('gMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}busy=false;setConn();renderG()};
 $('bGApply').onclick=gApply;
