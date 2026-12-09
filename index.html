@@ -491,6 +491,7 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
     <div class="act">
 <div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button></div>
 <div id="rest"></div>
+<div class="card" id="rescCard" style="margin-top:16px"><div style="font-weight:700" id="rescH"></div><p class="lead" id="rescTxt" style="margin:8px 0 12px"></p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bUndo" disabled></button><button class="btn pri" id="bResc"></button><button class="btn" id="bRescPick" hidden></button><button class="btn" id="bSessDl" disabled></button></p><div id="rescMsg" class="lead" style="margin:10px 0 0"></div></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="l5">Lista aplikacji systemowych, które są w urządzeniu, ale usunięto je dla użytkownika (tą aplikacją lub innym narzędziem). Przywrócenie działa bez internetu (<span class="mono">cmd package install-existing</span>).</p>
@@ -595,7 +596,7 @@ const CATS={
 const DB=[
 /* Xiaomi */
 ["com.miui.analytics","Analityka MIUI","track","Wysyła do Xiaomi statystyki użytkowania. Często zamieszana w podsuwanie reklam.","s","MIUI Analytics","Sends usage statistics to Xiaomi; often involved in ad targeting."],
-["com.miui.daemon","MIUI Daemon (MQS)","track","Zbiera dane o działaniu systemu i aplikacji i wysyła je do Xiaomi.","s","MIUI Daemon (MQS)","Collects system and app performance data and sends it to Xiaomi."],
+["com.miui.daemon","MIUI Daemon (MQS)","track","Zbiera dane o działaniu systemu i aplikacji i wysyła je do Xiaomi. Na części telefonów z MIUI 12/13 jego usunięcie (razem z innymi usługami MIUI) kończyło się pętlą restartów – usuwaj osobno i sprawdź restart.","c","MIUI Daemon (MQS)","Collects system and app performance data and sends it to Xiaomi. On some MIUI 12/13 phones removing it (together with other MIUI services) caused a boot loop – remove it separately and test a reboot."],
 ["com.miui.bugreport","Zgłaszanie błędów MIUI","track","Raporty błędów wysyłane do Xiaomi.","s","MIUI Bug Report","Bug reports sent to Xiaomi."],
 ["com.miui.miservice","Usługi i opinie","track","Ankiety i feedback dla Xiaomi.","s","Services & feedback","Surveys and feedback for Xiaomi."],
 ["com.xiaomi.joyose","Joyose","track","Profilowanie gier i telemetria. Bywa, że wpływa na wydajność w grach.","c","Joyose","Game profiling and telemetry. May affect gaming performance."],
@@ -621,8 +622,8 @@ const DB=[
 ["com.xiaomi.payment","Mi Pay – płatności","oem","Płatności Xiaomi, nieużywane w Polsce.","s","Mi Pay","Xiaomi payments, not available in most of Europe."],
 ["com.mipay.wallet.in","Mi Pay (Indie)","oem","Portfel na rynek indyjski.","s","Mi Pay (India)","Wallet for the Indian market."],
 ["com.mipay.wallet.id","Mi Pay (Indonezja)","oem","Portfel na rynek indonezyjski.","s","Mi Pay (Indonesia)","Wallet for the Indonesian market."],
-["com.tencent.soter.soterserver","Tencent Soter","oem","Biometria do chińskich płatności (WeChat).","s","Tencent Soter","Biometrics for Chinese payments (WeChat)."],
-["com.xiaomi.mi_connect_service","Mi Connect","oem","Łączenie z urządzeniami Xiaomi (np. laptopy Xiaomi).","s","Mi Connect","Connects to Xiaomi devices (e.g. Xiaomi laptops)."],
+["com.tencent.soter.soterserver","Tencent Soter","oem","Biometria do chińskich płatności (WeChat). Na części telefonów z MIUI 12/13 jego usunięcie (razem z innymi usługami MIUI) kończyło się pętlą restartów – usuwaj osobno i sprawdź restart.","c","Tencent Soter","Biometrics for Chinese payments (WeChat). On some MIUI 12/13 phones removing it (together with other MIUI services) caused a boot loop – remove it separately and test a reboot."],
+["com.xiaomi.mi_connect_service","Mi Connect","oem","Łączenie z urządzeniami Xiaomi (np. laptopy Xiaomi). Na części telefonów z MIUI 12/13 jego usunięcie (razem z innymi usługami MIUI) kończyło się pętlą restartów – usuwaj osobno i sprawdź restart.","c","Mi Connect","Connects to Xiaomi devices (e.g. Xiaomi laptops). On some MIUI 12/13 phones removing it (together with other MIUI services) caused a boot loop – remove it separately and test a reboot."],
 ["com.xiaomi.miplay_client","MiPlay","oem","Przesyłanie dźwięku na sprzęt Xiaomi.","c","MiPlay","Streams audio to Xiaomi devices."],
 ["com.xiaomi.midrop","ShareMe","oem","Przesyłanie plików między telefonami. Usuń, jeśli nie używasz.","c","ShareMe","Phone-to-phone file transfer. Remove if unused."],
 ["com.miui.huanji","Mi Mover","oem","Przenoszenie danych ze starego telefonu.","s","Mi Mover","Moves data from an old phone."],
@@ -1273,7 +1274,7 @@ const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
 const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed'),k:tr('krytyczne','critical'),x:'🔒 '+tr('zablokowane','locked')});
 const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
-function setConn(st){if(st)connState=st;const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
+function setConn(st){if(st)connState=st;if(typeof rescUi==='function'&&$('rescH'))try{rescUi()}catch(e){};const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();if(typeof aBtns==='function')aBtns();updSum();updateSteps()}
@@ -1282,6 +1283,7 @@ function lookup(p){for(const r of DB){if(r[0]===p)return r;if(r[0].endsWith('*')
 
 function applyLang(){
   document.documentElement.lang=lang;
+  if(typeof rescUi==='function'&&$('rescH'))try{rescUi()}catch(e){}
   document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=lang==='en'&&EN[k]!=null?EN[k]:PL[k]});
   document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('q').placeholder=tr('Szukaj nazwy lub pakietu…','Search name or package…');$('q').setAttribute('aria-label',$('q').placeholder);
@@ -1456,8 +1458,9 @@ async function run(){
   const steps=pk.length+dl.length+el.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
   const tick=t=>{k++;$('prog').style.width=(100*k/Math.max(steps,1))+'%';$('progTxt').textContent=t};
   log('--- '+new Date().toLocaleString(lang==='en'?'en-GB':'pl-PL')+' ---');
+  const ses=pk.length?sessNew():null;
   try{
-    for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p)).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p)}log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
+    for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p)).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
     let dok=0;for(const p of dl){const r=(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim(),good=/disabled/i.test(r)&&!/Exception|Error/.test(r);if(good){dok++;scan.dis.add(p);act.delete(p)}log((good?'⏸ ':'✘ ')+p+'  '+r);tick(tr('Wyłączanie: ','Disabling: ')+p)}
     let eok=0;for(const p of el){const r=(await adb.shell('pm enable '+p+' 2>&1')).trim(),good=/enabled/i.test(r)&&!/Exception|Error/.test(r);if(good){eok++;scan.dis.delete(p);act.delete(p)}log((good?'▶ ':'✘ ')+p+'  '+r);tick(tr('Włączanie: ','Enabling: ')+p)}
     if(dl.length||el.length)log(tr('Wyłączono ','Disabled ')+dok+'/'+dl.length+tr(', włączono ',', enabled ')+eok+'/'+el.length+'.');
@@ -1465,11 +1468,66 @@ async function run(){
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.'));
+    if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 7 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 7 → “Undo last session” / “Rescue mode”).'))}
     if(reb){log('↻ '+(isTv()?tr('Restart telewizora','Rebooting TV'):tr('Restart telefonu','Rebooting phone')));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
     $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   ranOnce=true;busy=false;setConn();if(scan)keepOpen();
 }
+/* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
+const SESS_KEY='paker.debloat.sessions';
+function sessAll(){try{return JSON.parse(localStorage.getItem(SESS_KEY)||'[]')}catch(e){return []}}
+function sessSave(l){try{localStorage.setItem(SESS_KEY,JSON.stringify(l.slice(-10)))}catch(e){}}
+function sessLast(){const l=sessAll();for(let i=l.length-1;i>=0;i--)if(l[i].pkgs&&l[i].pkgs.length)return l[i];return null}
+function sessNew(){const l=sessAll(),s={id:Date.now(),at:new Date().toISOString(),model:(adb&&adb.model)||'',serial:(adb&&adb.dev&&adb.dev.serialNumber)||(adb&&adb.serial)||'',pkgs:[]};l.push(s);sessSave(l);return s}
+function sessAdd(s,p){s.pkgs.push(p);const l=sessAll(),i=l.findIndex(x=>x.id===s.id);if(i<0)l.push(s);else l[i]=s;sessSave(l);rescUi()}
+function sessTxt(s){return '# Debloat Pro – '+s.at+' – '+(s.model||'?')+' '+(s.serial||'')+'\n# '+tr('Przywracanie: adb shell cmd package install-existing <pakiet>','Restore: adb shell cmd package install-existing <package>')+'\n'+s.pkgs.join('\n')+'\n'}
+let rescOn=false,rescStop=false;
+function rescUi(){
+  const s=sessLast();
+  $('rescH').textContent=tr('Cofnij ostatnią sesję / tryb ratunkowy','Undo last session / rescue mode');
+  $('rescTxt').innerHTML=s?tr('Ostatnia sesja: ','Last session: ')+'<b>'+s.pkgs.length+'</b>'+tr(' usuniętych pakietów',' removed packages')+' ('+esc(s.model||'?')+', '+esc(new Date(s.at).toLocaleString(lang==='en'?'en-GB':'pl-PL'))+'). '+tr('Jeśli telefon po restarcie <b>nie uruchamia się</b> (restartuje się i wchodzi do menu recovery), podłącz go kablem i kliknij „Tryb ratunkowy”, potem w recovery wybierz <b>Reboot → Reboot to System</b>. Strona złapie telefon w trakcie startu i przywróci pakiety – dane zostają. Powtarzaj Reboot, aż pasek dojdzie do końca.','If the phone <b>does not boot</b> after the restart (reboots into the recovery menu), plug it in and click “Rescue mode”, then choose <b>Reboot → Reboot to System</b> in recovery. The page catches the phone while it boots and restores the packages – your data stays. Repeat Reboot until the bar is complete.')
+    :tr('Brak zapisanej sesji w tej przeglądarce. Tryb ratunkowy przywróci wtedy pakiety, które wpiszesz poniżej.','No session saved in this browser. Rescue mode will then restore the packages you type below.');
+  $('bUndo').textContent=tr('Cofnij ostatnią sesję','Undo last session');$('bUndo').disabled=!s||!adb||busy||rescOn;
+  $('bSessDl').textContent=tr('Pobierz listę sesji','Download session list');$('bSessDl').disabled=!s;
+  $('bResc').textContent=rescOn?tr('Zatrzymaj tryb ratunkowy','Stop rescue mode'):tr('Tryb ratunkowy','Rescue mode');
+  $('bRescPick').textContent=tr('Wskaż telefon','Pick the phone');
+}
+const withTo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function rescDev(){if(!navigator.usb)return null;const l=await navigator.usb.getDevices();
+  return l.find(d=>d.configurations.some(c=>c.interfaces.some(i=>i.alternates.some(a=>a.interfaceClass===255&&a.interfaceSubclass===66&&a.interfaceProtocol===1))))||null}
+async function rescue(){
+  if(rescOn){rescStop=true;return}
+  if(!navigator.usb){$('rescMsg').innerHTML='<span class="err">'+tr('Ta przeglądarka nie obsługuje WebUSB (użyj Chrome/Edge).','This browser does not support WebUSB (use Chrome/Edge).')+'</span>';return}
+  const s=sessLast();let todo=s?s.pkgs.slice():[];
+  if(!todo.length){const t=prompt(tr('Wpisz nazwy pakietów do przywrócenia (oddzielone spacją):','Enter package names to restore (space separated):'),'');todo=(t||'').split(/[\s,;]+/).filter(x=>/^[\w.]+$/.test(x));if(!todo.length)return}
+  if(adb){const a=adb;adb=null;await a.close();setConn('off');renderSpec()}
+  rescOn=true;rescStop=false;rescUi();const total=todo.length,msg=t=>$('rescMsg').innerHTML=t;
+  const bar=()=>'<div class="bar"><i style="width:'+(100*(total-todo.length)/total)+'%"></i></div>';
+  log('--- '+tr('Tryb ratunkowy','Rescue mode')+': '+total+' ---');
+  while(todo.length&&!rescStop){
+    const dev=await rescDev();
+    if(!dev){$('bRescPick').hidden=false;msg(bar()+tr('Czekam na telefon… W recovery wybierz <b>Reboot → Reboot to System</b>. Jeśli strona nie widzi telefonu nawet w trakcie startu, kliknij „Wskaż telefon”, gdy ekran startowy będzie widoczny.','Waiting for the phone… In recovery choose <b>Reboot → Reboot to System</b>. If the page never sees the phone while it boots, click “Pick the phone” while the boot logo is shown.'));await new Promise(r=>setTimeout(r,700));continue}
+    $('bRescPick').hidden=true;const a=new Adb(dev);
+    try{await withTo(a.open(()=>{}),8000);
+      for(;todo.length&&!rescStop;){const p=todo[0];
+        msg(bar()+tr('Przywracanie ','Restoring ')+(total-todo.length+1)+'/'+total+': <span class="mono">'+esc(p)+'</span>');
+        const r=await withTo(a.shell('cmd package install-existing '+p+' 2>&1'),15000);
+        if(/installed for user|doesn.t exist|Unknown package/i.test(r)){todo.shift();log('↺ '+p+'  '+(r.match(/Package .*/)||[r.trim().split('\n')[0]])[0])}
+        else await new Promise(r=>setTimeout(r,700));
+      }
+      if(!todo.length){log('✔ '+tr('Tryb ratunkowy: przywrócono wszystko – restart.','Rescue mode: everything restored – rebooting.'));a.run('reboot:').catch(()=>{});await new Promise(r=>setTimeout(r,1500))}
+    }catch(e){}
+    a.alive=false;await a.close();
+  }
+  rescOn=false;msg(todo.length?tr('Zatrzymano. Pozostało: ','Stopped. Remaining: ')+todo.length:'<span style="color:var(--ok)">'+tr('✔ Przywrócono wszystkie pakiety ('+total+'). Telefon uruchamia się ponownie – pierwszy start może potrwać 1–3 min.','✔ All packages restored ('+total+'). The phone is rebooting – the first boot can take 1–3 min.')+'</span>');
+  rescUi();
+}
+$('bResc').onclick=rescue;
+$('bRescPick').onclick=async()=>{try{await navigator.usb.requestDevice({filters:[{classCode:255,subclassCode:66,protocolCode:1}]})}catch(e){}};
+$('bUndo').onclick=()=>{const s=sessLast();if(s&&adb&&!busy)restore(s.pkgs.slice())};
+$('bSessDl').onclick=()=>{const s=sessLast();if(!s)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(s)],{type:'text/plain'}));a.download='debloat-sesja-'+s.at.slice(0,10)+'.txt';a.click()};
+rescUi();
 let removed=[];
 async function showRemoved(){
   const all=(await adb.shell('pm list packages -u')).split('\n'),ins=new Set((await adb.shell('pm list packages')).split('\n').map(s=>s.trim()));
