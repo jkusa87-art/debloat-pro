@@ -230,6 +230,7 @@ html.conn .adbdlg{display:none}
     <div class="act">
 <div class="card"><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p>
 <p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
+<div class="repbox m-phone" id="pbBox" style="margin:16px 0 0"><p data-t="pbTxt"><b>Najpierw zrób kopię danych.</b> Zanim cokolwiek zmienisz, zapisz zdjęcia, kontakty, aplikacje i WhatsApp na dysk komputera – w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
 <div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
       <dl class="spec" id="spec"></dl></div>
     </div>
@@ -413,7 +414,6 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   <h2><span class="num">4</span><span data-t="h4">Wykonaj</span></h2>
   <div class="sg">
     <div class="act">
-<div class="repbox m-phone" id="pbBox" style="margin:0 0 16px"><p data-t="pbTxt"><b>Zanim usuniesz aplikacje, zrób kopię danych.</b> Zdjęcia, kontakty, aplikacje i WhatsApp – na dysk komputera, w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
 <div class="card"><div class="big" id="sumN">0</div><div style="font-weight:700" data-t="appsToRm">aplikacji do usunięcia</div><p class="lead" id="sumTxt" style="margin:8px 0 14px"></p>
       <button class="btn pri" id="bRun" disabled></button>
       <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div>
@@ -607,7 +607,7 @@ dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'A
 dnsNa:'Private DNS needs Android 9 or newer – on this device set up ad blocking in your router (e.g. AdGuard Home).',
 animH:'Shorter animations – the phone feels much faster.',dexL:'Optimize apps',dexH:'Compiles apps in the background (<span class="mono">bg-dexopt-job</span>). Takes a few to over ten minutes – keep the cable connected.',rebL:'Restart at the end',
 h4:'Run',
-pbTxt:'<b>Before removing apps, back up your data.</b> Photos, contacts, apps and WhatsApp – to the computer’s disk, in a new tab, over the same cable. Debloat Pro disconnects the phone for a moment; reconnect it after the backup.',
+pbTxt:'<b>Back up your data first.</b> Before changing anything, save photos, contacts, apps and WhatsApp to the computer’s disk – in a new tab, over the same cable. Debloat Pro disconnects the phone for a moment; reconnect it after the backup.',
 bPB:'Back up (Phone Backup) ↗',
 pbFoot:'Phone Backup by Paker – back up a phone over USB',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 6 – also after a reboot. A factory reset brings everything back.',
 appsToRm:'apps to remove',bLog:'Download log',bCopy:'Copy log',
