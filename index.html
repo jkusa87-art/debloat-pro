@@ -301,8 +301,15 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 18px;border-top:1px solid var(--line);align-items:center}
 .item.changed{background:light-dark(#fff4e8,#33281d)}
 .item>.tag{justify-self:end}
-.item .now{font-size:14px;color:var(--mute)}.item .rec{display:block}.item .rec b.r-rm{color:var(--acc)}.item .rec b.r-keep{color:var(--ok)}
-.segw{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;justify-self:end}.segw .segl{font-size:12px}.segl{font-size:13px;color:var(--mute);white-space:nowrap}.item .chg{color:var(--acc);font-weight:700}
+/* pasek stanu: Teraz | Zalecamy | Po wykonaniu – każda informacja raz */
+.stx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:4px 16px;align-items:start;background:light-dark(#f6efe6,#2a2520);border-radius:9px;padding:8px 12px}
+.stx>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stx .lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.stx .val{font-size:15px;font-weight:700;color:var(--ink);min-height:30px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stx .val.r-rm{color:var(--acc)}.stx .val.r-keep{color:var(--ok)}.stx .val.r-no{color:var(--mute);font-weight:400}
+.stx .val .tag{font-size:12px}
+.stx>div:last-child{align-items:flex-end}.stx .val .tag{font-weight:700}
+@media (max-width:560px){.stx{grid-template-columns:1fr 1fr}.stx>div:last-child{grid-column:1/-1;align-items:flex-start}}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;justify-self:end}
 .seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg label span{display:block;padding:5px 10px;font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
@@ -310,10 +317,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .seg .s-on input:checked+span{background:#2e9e4f;color:#fff}.seg .s-off input:checked+span{background:#8a8178;color:#fff}.seg .s-rm input:checked+span{background:var(--acc);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}.seg input:disabled+span{cursor:not-allowed}
 .btn.mini{min-height:32px;padding:3px 10px;font-size:13.5px;margin-left:auto}
-@media (max-width:560px){.item{grid-template-columns:minmax(0,1fr)}.item .tag{justify-self:start}.seg,.segw{justify-self:start}.segw{align-items:flex-start}}
+@media (max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
 .item input,.cat summary input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
 .item .nm{font-weight:700}
-.item .ds{grid-column:1/-1;color:var(--mute);font-size:15px}
+.item .ds{grid-column:1/-1;color:var(--mute);font-size:15px;margin-top:-2px}
+.item .mono{word-break:break-all}
 .tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
 .tag.s{color:var(--ok)}.tag.c{color:var(--warn)}.tag.u{color:var(--mute)}.tag.k{color:#fff;background:var(--acc);border-color:var(--acc)}.tag.x{color:var(--mute);border-style:dashed}
 .cat.c-crit{border-color:var(--acc)}.cat.c-crit h3{color:var(--acc)}.item.locked{opacity:.65;cursor:not-allowed}
@@ -466,7 +474,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   </div>
 </div></section>
 <style>
-.arow{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
 .ico{width:34px;height:34px;flex:none;border-radius:9px;display:inline-grid;place-items:center;background:light-dark(#f1eeea,#2b2723);color:var(--ink);overflow:hidden;vertical-align:middle;margin-right:10px}
 .ico svg{width:24px;height:24px}.ico img{width:100%;height:100%;object-fit:cover}.ico.l{color:#fff;font-weight:800;font-size:16px}
 .item .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.item .ico svg{width:19px;height:19px}.item .ico.l{font-size:13px}
@@ -484,7 +492,7 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
 .arow .chg{color:var(--acc);font-weight:700}
 .arow.changed{background:light-dark(#fff4e8,#33281d)}
 .cat summary input.sw{width:46px;height:26px;margin:0 10px 0 0}
-@media (max-width:560px){.arow{grid-template-columns:1fr 1fr}.arow>div:first-child{grid-column:1/3}}
+@media (max-width:560px){.arow{grid-template-columns:1fr auto}}
 </style>
 <section id="krok5"><div class="wrap">
   <p class="kicker" data-step="krok5"></p>
@@ -1370,8 +1378,8 @@ function render(){
     return '<details class="cat c-'+k+'" data-k="'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><h3>'+esc(tr(c[0],c[2]))+'</h3>'+(lk?'':'<button type="button" class="btn mini" data-cat="'+k+'">'+(n===its.length?tr('Zostaw wszystkie','Keep all'):tr('Usuń wszystkie','Remove all'))+'</button>')+'<span class="cnt" title="'+tr('do usunięcia / wszystkich','to remove / total')+'">'+tr('usunąć: ','remove: ')+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p>'+
      its.map(i=>{const p=i[0],cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),chg=tg!==cur;
        const seg='<span class="seg" role="radiogroup" aria-label="'+tr('Stan po wykonaniu: ','State after running: ')+esc(nm(i)||p)+'">'+[['on',tr('Włączona','Enabled')],['off',tr('Wyłączona','Disabled')],['rm',tr('Usunięta','Removed')]].map(([v,t])=>'<label class="s-'+v+'"><input type="radio" name="t3_'+esc(p)+'" value="'+v+'" data-p="'+esc(p)+'"'+(tg===v?' checked':'')+(lk?' disabled':'')+'><span>'+t+'</span></label>').join('')+'</span>';
-       return '<div class="item'+(lk?' locked':'')+(chg?' changed':'')+'"><span>'+icoHtml(p,nm(i))+'<span class="nm">'+esc(nm(i)||p)+'</span> '+(nm(i)?'<span class="mono" style="color:var(--mute)">'+esc(p)+'</span>':'')+'</span><span class="tag '+i[4]+'">'+R[i[4]]+'</span>'+
-         '<span class="now">'+tr('Teraz: ','Now: ')+'<b>'+T3(cur)+'</b>'+recHtml(i,cur)+'</span><span class="segw"><span class="segl">'+tr('Po wykonaniu:','After running:')+'</span>'+seg+'</span>'+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</div>'}).join('')+'</details>';
+       return '<div class="item'+(lk?' locked':'')+(chg?' changed':'')+'"><span style="grid-column:1/-1">'+icoHtml(p,nm(i))+'<span class="nm">'+esc(nm(i)||p)+'</span> '+(nm(i)?'<span class="mono" style="color:var(--mute)">'+esc(p)+'</span>':'')+'</span>'+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+
+         '<div class="stx"><div><span class="lbl">'+tr('Teraz','Now')+'</span><span class="val">'+T3(cur)+'</span></div>'+recHtml(i,R)+'<div><span class="lbl">'+tr('Po wykonaniu','After running')+'</span>'+seg+'</div></div></div>'}).join('')+'</details>';
   }).join('');
   $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();
 }
@@ -1389,9 +1397,9 @@ async function want(list){
 }
 function pTgt(p){return sel.has(p)?'rm':act.get(p)||(scan&&scan.dis.has(p)?'off':'on')}
 /* zalecenie dla aplikacji na podstawie oceny ryzyka z bazy */
-function recHtml(i,cur){const r=i[4];if(r==='x')return '';
-  const t=r==='s'?['rm',tr('usunąć','remove')]:r==='c'?['keep',tr('zostawić, chyba że nie używasz','keep unless you don’t use it')]:r==='u'?['keep',tr('zostawić – brak opisu','keep – not described')]:['keep',tr('zostawić','keep')];
-  return '<span class="rec">'+tr('Zalecane: ','Recommended: ')+'<b class="r-'+t[0]+'">'+t[1]+'</b></span>'}
+function recHtml(i,R){const r=i[4];
+  const t=r==='s'?['rm',tr('usunąć','remove')]:r==='c'?['keep',tr('zostawić, jeśli używasz','keep if you use it')]:r==='x'?['no',tr('nie da się zmienić','cannot be changed')]:['keep',tr('zostawić','keep')];
+  return '<div><span class="lbl">'+tr('Zalecamy','We recommend')+'</span><span class="val r-'+t[0]+'">'+t[1]+'<span class="tag '+r+'">'+R[r]+'</span></span></div>'}
 function T3(v){return v==='rm'?tr('usunięta','removed'):v==='off'?tr('wyłączona','disabled'):tr('włączona','enabled')}
 $('cats').addEventListener('change',async e=>{const t=e.target,p=t.dataset.p;if(!p||t.type!=='radio')return;const v=t.value,i=itemMap().get(p),cur=scan.dis.has(p)?'off':'on';
   if(v==='rm'){act.delete(p);if(i&&(i[4]==='k'||i[4]==='u')){keepOpen();want([i])}else{sel.add(p);keepOpen()}return}
@@ -1831,10 +1839,13 @@ function aRender(){if(!aDel)return;
     return '<details class="cat c-a'+c+'" open><summary>'+(old?'':'<input type="checkbox" role="switch" class="sw" data-acat="'+c+'"'+(anyOn?' checked':'')+(mutable.length?'':' disabled')+' title="'+tr('Powiadomienia całej kategorii: włącz / wyłącz','Notifications for the whole category: on / off')+'" aria-label="'+tr('Powiadomienia całej kategorii','Notifications for the whole category')+'">')+'<h3>'+esc(tr(ACATS[c][0],ACATS[c][1]))+'</h3><span class="cnt">'+its.length+'</span></summary>'+
      its.map(a=>{const s=ast[a.p],nm=aName(a.p);
        const tgt=aMute.has(a.p)?'off':'on',chg=!old&&(s==='on'||s==='off')&&a.flag!=='L'&&tgt!==s,lab=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off');
-       const st=a.flag==='L'?'🔒 '+tr('zawsze z powiadomieniami','always notifies'):s==='on'||s==='off'?tr('Powiadomienia teraz: ','Notifications now: ')+lab(s)+(a.flag==='S'?'<br>'+tr('Zalecane: ','Recommended: ')+'<b class="r-rm">'+tr('wyłączyć','turn off')+'</b>':a.flag==='I'?'<br>'+tr('Zalecane: ','Recommended: ')+'<b class="r-keep">'+tr('zostawić – ważne powiadomienia','keep – important notifications')+'</b>':''):s==='na'?tr('nie wysyła powiadomień','sends no notifications'):'';
-       const mute=a.flag==='L'||s==='na'?'<span></span>':old?'<button class="btn" data-aset="'+esc(a.p)+'">'+tr('Ustawienia','Settings')+'</button>':'<label class="swl"><span class="segl">'+tr('Po wysłaniu:','After sending:')+'</span><span hidden title="'+tr('Powiadomienia po wysłaniu do urządzenia','Notifications after sending to the device')+'"></span><span style="display:flex;gap:6px;align-items:center"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(a.p)+'"'+(tgt==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia: ','Notifications: ')+esc(nm||a.p)+'"><b>'+(tgt==='on'?tr('Wł.','On'):tr('Wył.','Off'))+'</b></span></label>';
+       const on=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off'),cell=(l,v,c)=>'<div><span class="lbl">'+l+'</span><span class="val'+(c?' '+c:'')+'">'+v+'</span></div>';
+       const now=a.flag==='L'?'🔒 '+tr('zawsze włączone','always on'):s==='on'||s==='off'?on(s):s==='na'?tr('nie wysyła','sends none'):'–';
+       const rec=a.flag==='L'||s==='na'?cell(tr('Zalecamy','We recommend'),tr('nic do zmiany','nothing to change'),'r-no'):a.flag==='S'?cell(tr('Zalecamy','We recommend'),tr('wyłączyć','turn off'),'r-rm'):a.flag==='I'?cell(tr('Zalecamy','We recommend'),tr('zostawić – ważne','keep – important'),'r-keep'):cell(tr('Zalecamy','We recommend'),tr('według uznania','your choice'),'r-no');
+       const after=a.flag==='L'||s==='na'?'<div></div>':old?'<div><span class="lbl">'+tr('Po wysłaniu','After sending')+'</span><span class="val"><button class="btn" data-aset="'+esc(a.p)+'">'+tr('Ustawienia','Settings')+'</button></span></div>':'<div><span class="lbl">'+tr('Po wysłaniu','After sending')+'</span><label class="val"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(a.p)+'"'+(tgt==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia po wysłaniu: ','Notifications after sending: ')+esc(nm||a.p)+'">'+on(tgt)+'</label></div>';
+       const strip='<div class="stx">'+cell(tr('Teraz','Now'),now)+rec+after+'</div>';
        const del=a.user?'<label><input type="checkbox" data-adel="'+esc(a.p)+'"'+(aDel.has(a.p)?' checked':'')+'>'+tr('Odinstaluj','Uninstall')+'</label>':'<span class="sysl" title="'+tr('Aplikacja systemowa – usuwanie w kroku 3','System app – remove it in step 3')+'">'+tr('systemowa','system')+'</span>';
-       return '<div class="arow'+(chg?' changed':'')+'"><div>'+icoHtml(a.p,nm)+'<div><span class="nm">'+esc(nm||a.p)+'</span> '+(nm?'<span class="mono">'+esc(a.p)+'</span>':'')+'<div class="st">'+st+'</div></div></div>'+mute+del+'</div>'}).join('')+'</details>'}).join('')||'<div class="empty">'+tr('Brak aplikacji.','No apps.')+'</div>';
+       return '<div class="arow'+(chg?' changed':'')+'"><div>'+icoHtml(a.p,nm)+'<div><span class="nm">'+esc(nm||a.p)+'</span> '+(nm?'<span class="mono">'+esc(a.p)+'</span>':'')+'</div></div>'+del+strip+'</div>'}).join('')+'</details>'}).join('')||'<div class="empty">'+tr('Brak aplikacji.','No apps.')+'</div>';
   aBtns()}
 $('aCats').addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.amute){const p=t.dataset.amute,off=!t.checked;if(off&&aFlag(p)==='I'&&!aMute.has(p)&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('Ta aplikacja wysyła zwykle ważne powiadomienia (np. kody BLIK, informacje o paczce, wiadomości). Na pewno wyłączyć?','This app usually sends important notifications (e.g. BLIK codes, parcel updates, messages). Turn them off anyway?')+'</p>',[p],tr('Wyłącz','Turn off'))){t.checked=true;return}off?aMute.add(p):aMute.delete(p);aRender()}
