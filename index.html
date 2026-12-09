@@ -189,10 +189,17 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;bo
 
 <style>
 .devcard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:560px){.devcard{grid-template-columns:1fr}.devcard>.phone{justify-self:center}}
 .phone{width:150px;height:270px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
 .phone::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:var(--ink)}
 .phone b{position:absolute;inset:auto 0 40%;text-align:center;font-size:34px;font-weight:800;color:var(--acc)}
 .phone small{position:absolute;inset:auto 0 28%;text-align:center;font-size:12px;color:var(--mute)}
+.pbat{position:absolute;top:34px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pbat .bi{width:46px;height:20px;border:2.5px solid var(--ink);border-radius:5px;position:relative;padding:2px}.pbat .bi::after{content:"";position:absolute;right:-6px;top:4px;width:3px;height:7px;background:var(--ink);border-radius:0 2px 2px 0}
+.pbat .bi i{display:block;height:100%;border-radius:2px;background:var(--ok);width:0}.pbat .bi i.lo{background:var(--acc)}
+.pbat #pBat{font-size:22px;font-weight:800;line-height:1.1}.pbat small{position:static;font-size:11px;color:var(--mute)}
+dl.spec dd small{color:var(--mute);font-weight:400}
+.meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:3px;max-width:220px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
 dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
 dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .err{color:var(--acc);font-weight:600}
@@ -223,7 +230,7 @@ html.conn .adbdlg{display:none}
     <div class="act">
 <div class="card"><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p>
 <p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
-<div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
+<div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
       <dl class="spec" id="spec"></dl></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
@@ -1253,7 +1260,7 @@ async function connectTv(){
     const a=new NetAdb(serial);
     const pr=(await a.shell('getprop ro.product.manufacturer;getprop ro.product.model',30)).trim().split('\n');
     a.model=((pr[0]||'')+' '+(pr[1]||'')).trim();
-    adb=a;busy=false;setConn('on');renderSpec();$('tvMsg').textContent=tr('Połączono z ','Connected to ')+a.model+' ('+serial+'). '+tr('Przejdź do skanowania.','Go on to scanning.');
+    adb=a;busy=false;setConn('on');renderSpec();devInfo();$('tvMsg').textContent=tr('Połączono z ','Connected to ')+a.model+' ('+serial+'). '+tr('Przejdź do skanowania.','Go on to scanning.');
     log(tr('Połączono przez Wi-Fi: ','Connected over Wi-Fi: ')+a.model+' ('+serial+')');
   }catch(e){busy=false;setConn('off');$('tvMsg').innerHTML='<span class="err">'+esc(e.name==='AbortError'?tr('Brak odpowiedzi od Connectora.','No response from the Connector.'):(e.message||e))+'</span>';}
 }
@@ -1334,7 +1341,7 @@ function applyLang(){
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
-  if(adb){const a=adb;adb=null;a.close()}scan=null;sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
+  if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
   mode=b.dataset.mode;document.documentElement.dataset.mode=mode;try{localStorage.setItem('paker.debloat.mode',mode);history.replaceState(null,'',location.pathname+(isTv()?'?tryb=tv':''))}catch(e){}
   applyLang();conPoll()});
 document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
@@ -1358,22 +1365,52 @@ async function connect(){
     $('connMsg').innerHTML='<span class="err">'+(e.message==='BUSY'?tr('Telefon jest zajęty przez inny program – najczęściej serwer ADB (adb.exe), np. uruchomiony przez Debloat Pro Connector, Android Studio lub scrcpy.','The phone is busy with another program – usually the ADB server (adb.exe), e.g. started by Debloat Pro Connector, Android Studio or scrcpy.')+'</span>'+busyHelp():esc(e.message||e)+'</span>');
     if(e.message==='BUSY')busyCon();return}
   const g=k=>(a.banner.match(new RegExp(k+'=([^;]*)'))||[])[1]||'';a.model=g('ro.product.model');
-  adb=a;busy=false;setConn('on');renderSpec();updateSteps();$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
+  adb=a;busy=false;setConn('on');renderSpec();updateSteps();devInfo();$('connMsg').textContent=tr('Połączono. Przejdź do skanowania.','Connected. Go on to scanning.');
   log(tr('Połączono: ','Connected: ')+a.model+' ('+dev.serialNumber+')');
 }
 navigator.usb&&navigator.usb.addEventListener('disconnect',e=>{if(adb&&e.device===adb.dev){adb.alive=false;onLost(new Error(tr('kabel odłączony','cable unplugged')))}});
 
+/* informacje o urządzeniu (tylko odczyt) – zaraz po połączeniu */
+let dinfo=null;
+const SOC={SM8750:'Snapdragon 8 Elite',SM8650:'Snapdragon 8 Gen 3',SM8635:'Snapdragon 8s Gen 3',SM8550:'Snapdragon 8 Gen 2',SM8475:'Snapdragon 8+ Gen 1',SM8450:'Snapdragon 8 Gen 1',SM8350:'Snapdragon 888',SM8250:'Snapdragon 865',SM8150:'Snapdragon 855',SM7475:'Snapdragon 7+ Gen 2',SM7450:'Snapdragon 7 Gen 1',SM7325:'Snapdragon 778G',SM7225:'Snapdragon 750G',SM7150:'Snapdragon 730',SM6375:'Snapdragon 695',SM6225:'Snapdragon 680',SM6150:'Snapdragon 675',SM6125:'Snapdragon 665',SM6115:'Snapdragon 662',SM4350:'Snapdragon 480',SM4250:'Snapdragon 460'};
+async function devInfo(){if(!adb)return;const a=adb;
+  try{const S='echo @@;';
+    const o=(await a.shell('getprop;'+S+'dumpsys battery;'+S+'df -k /data 2>/dev/null|tail -1;'+S+'wm size;wm density;'+S+'ls -d /sys/devices/system/cpu/cpu[0-9]* 2>/dev/null|wc -l;cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq 2>/dev/null;'+S+'cat /proc/meminfo;'+S+'cat /proc/uptime;'+S+'cat /sys/class/power_supply/battery/cycle_count 2>/dev/null',60)).split('@@\n');
+    if(adb!==a)return;const p={};(o[0]||'').replace(/\[([^\]]+)\]: \[([^\]]*)\]/g,(_,k,v)=>p[k]=v);
+    const b={};(o[1]||'').split('\n').forEach(l=>{const m=l.match(/^\s*([A-Za-z ]+):\s*(.+)$/);if(m)b[m[1].trim().toLowerCase()]=m[2].trim()});
+    const df=(o[2]||'').trim().split(/\s+/),cpu=(o[4]||'').trim().split('\n').map(Number).filter(x=>x>0);
+    dinfo={p,b,df:df.length>=4?{t:+df[1],u:+df[2]}:null,wm:o[3]||'',cores:cpu[0]||0,fmax:Math.max(0,...cpu.slice(1)),mem:o[5]||'',up:+(o[6]||'').split(' ')[0]||0,cyc:+(o[7]||'').trim()||0};
+  }catch(e){dinfo=null}
+  renderSpec()}
 function renderSpec(){
   const out=h=>{$('spec').innerHTML=h;$('specTv').innerHTML=h};
   const dnsOk=!scan||+(scan.props['ro.build.version.sdk']||99)>=28;$('oDns').disabled=!dnsOk;if(!dnsOk)$('oDns').value='';
   $('dnsNa').hidden=dnsOk;
-  if(!scan){out('<dt>'+(isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'))+'</dt><dd>'+(adb?esc(adb.model||tr('połączony','connected'))+' – '+tr('kliknij „Skanuj” w kroku 3','click “Scan” in step 3'):tr('niepodłączony','not connected'))+'</dd>');return}
-  const p=scan.props,mem=scan.mem,memT=+(mem.match(/MemTotal:\s+(\d+)/)||[])[1]||0,memA=+(mem.match(/MemAvailable:\s+(\d+)/)||[])[1]||0;
+  const p=Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{}),mem=(scan&&scan.mem)||(dinfo&&dinfo.mem)||'',memT=+(mem.match(/MemTotal:\s+(\d+)/)||[])[1]||0,memA=+(mem.match(/MemAvailable:\s+(\d+)/)||[])[1]||0;
+  const bb=$('pBatBox');if(bb)bb.hidden=true;
+  if(!scan&&!dinfo){out('<dt>'+(isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'))+'</dt><dd>'+(adb?esc(adb.model||tr('połączony','connected'))+' – '+tr('odczytuję dane…','reading details…'):tr('niepodłączony','not connected'))+'</dd>');return}
   const ui=p['ro.miui.ui.version.name']?'MIUI '+p['ro.miui.ui.version.name']:p['ro.build.version.oneui']?'One UI':p['ro.build.version.emui']||'';
-  const gb=x=>(x/1048576).toFixed(1).replace('.',lang==='en'?'.':',')+' GB';
-  const rows=[[isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'),(p['ro.product.manufacturer']||'')+' '+(p['ro.product.marketname']||p['ro.product.model']||'')],[tr('Model','Model'),p['ro.product.model']],['Android',(p['ro.build.version.release']||'')+(ui?' · '+ui:'')],[tr('Pamięć RAM','RAM'),memT?gb(memT)+' ('+tr('wolne ','free ')+gb(memA)+')':'–'],[tr('Pakiety','Packages'),scan.inst.size+tr(' zainstalowanych, ',' installed, ')+scan.sys.size+tr(' systemowych',' system')],[tr('Prywatny DNS','Private DNS'),scan.set[0]==='hostname'?scan.set[1]:tr('wyłączony','off')]];
-  if(adb&&adb.net)rows.push([tr('Połączenie','Connection'),'Wi-Fi · '+adb.serial]);
-  out(rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1]||'–')+'</dd>').join(''));
+  const num=(x,d)=>x.toFixed(d).replace('.',lang==='en'?'.':','),gb=x=>num(x/1048576,1)+' GB',H=v=>'<small>'+v+'</small>';
+  const meter=f=>'<span class="meter"><i style="width:'+Math.round(Math.min(1,Math.max(0,f))*100)+'%"></i></span>';
+  const mk=p['ro.product.marketname']||p['ro.product.model']||'',rows=[[isTv()?tr('Telewizor','TV'):tr('Telefon','Phone'),esc((p['ro.product.manufacturer']||'')+' '+mk)+(p['ro.product.model']&&p['ro.product.model']!==mk?' '+H(esc(p['ro.product.model'])):'')+(p['ro.product.device']?' '+H('('+esc(p['ro.product.device'])+')'):'')]];
+  const sm=(p['ro.soc.model']||'').toUpperCase(),mf=p['ro.soc.manufacturer']||'';
+  const soc=SOC[sm]||(sm?(mf&&mf!=='QTI'?mf+' ':'')+p['ro.soc.model']:p['ro.hardware.chipname']||p['ro.board.platform']||'');
+  if(soc||dinfo&&dinfo.cores)rows.push([tr('Procesor','Processor'),esc(soc||'–')+(dinfo&&dinfo.cores?' '+H('· '+dinfo.cores+tr(' rdzeni',' cores')+(dinfo.fmax?tr(', do ',', up to ')+num(dinfo.fmax/1e6,2)+' GHz':'')):'')]);
+  rows.push(['Android',esc((p['ro.build.version.release']||'')+(ui?' · '+ui:''))+(p['ro.build.version.security_patch']?' '+H(tr('· łatka ','· patch ')+esc(p['ro.build.version.security_patch'])):'')]);
+  rows.push([tr('Pamięć RAM','RAM'),memT?gb(memT)+' '+H('('+tr('wolne ','free ')+gb(memA)+')')+meter(1-memA/memT):'–']);
+  if(dinfo&&dinfo.df&&dinfo.df.t)rows.push([tr('Pamięć','Storage'),gb(dinfo.df.u)+tr(' zajęte z ',' used of ')+gb(dinfo.df.t)+meter(dinfo.df.u/dinfo.df.t)]);
+  if(dinfo){const w=dinfo.wm,sz=(w.match(/Override size:\s*(\d+x\d+)/)||w.match(/Physical size:\s*(\d+x\d+)/)||[])[1],dp=(w.match(/Override density:\s*(\d+)/)||w.match(/Physical density:\s*(\d+)/)||[])[1];
+    if(sz)rows.push([tr('Ekran','Screen'),esc(sz.replace('x',' × '))+(dp?' '+H('· '+dp+' dpi'):'')]);
+    const b=dinfo.b,lv=+b.level,sc=+b.scale||100;
+    if(b.level!==undefined&&!isNaN(lv)){const pc=Math.round(100*lv/sc),st=+b.status,hl=+b.health,chg=st===2,tmp=+b.temperature/10,vol=+b.voltage;
+      const hlT={2:tr('dobry','good'),3:tr('przegrzana','overheated'),4:tr('uszkodzona','dead'),5:tr('za wysokie napięcie','over voltage'),7:tr('za zimna','cold')}[hl]||'';
+      rows.push([tr('Bateria','Battery'),pc+'%'+(chg?' ⚡ '+tr('ładuje się','charging'):st===5?' '+tr('· pełna','· full'):'')+' '+H([tmp?num(tmp,1)+' °C':'',vol?num(vol/1000,2)+' V':'',hlT?tr('stan: ','health: ')+hlT:'',dinfo.cyc?dinfo.cyc+tr(' cykli',' cycles'):''].filter(Boolean).join(' · '))]);
+      if(bb){bb.hidden=false;$('pBat').textContent=pc+'%';$('pBatF').style.width=pc+'%';$('pBatF').className=pc<=20?'lo':'';$('pBatS').textContent=chg?'⚡ '+tr('ładuje się','charging'):tmp?num(tmp,1)+' °C':''}}
+    if(dinfo.up){const h=Math.floor(dinfo.up/3600),d=Math.floor(h/24);rows.push([tr('Czas pracy','Uptime'),(d?d+tr(' dni ',' d ')+(h%24)+' h':h+' h '+Math.floor(dinfo.up%3600/60)+' min')+' '+H(tr('od ostatniego restartu','since last reboot'))])}}
+  if(scan)rows.push([tr('Pakiety','Packages'),scan.inst.size+tr(' zainstalowanych, ',' installed, ')+scan.sys.size+tr(' systemowych',' system')],[tr('Prywatny DNS','Private DNS'),esc(scan.set[0]==='hostname'?scan.set[1]:tr('wyłączony','off'))]);
+  else rows.push([tr('Aplikacje','Apps'),tr('kliknij „Skanuj” w kroku 3','click “Scan” in step 3')]);
+  if(adb&&adb.net)rows.push([tr('Połączenie','Connection'),'Wi-Fi · '+esc(adb.serial)]);
+  out(rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+(r[1]||'–')+'</dd>').join(''));
 }
 async function doScan(){
   busy=true;setConn();$('cats').innerHTML='<div class="empty">'+tr('Skanowanie…','Scanning…')+'</div>';
