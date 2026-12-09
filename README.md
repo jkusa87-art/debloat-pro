@@ -21,6 +21,8 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 - **aplikacje Google i domyślne** (telefon) – Telefon, Kontakty, Wiadomości, Chrome i Zdjęcia Google: przywracanie, instalacja przez Sklep Play na telefonie, ustawianie jako domyślne,
 - język polski i angielski.
 
+**Kopia przed zmianami:** w kroku „Wykonaj” jest przycisk do [Phone Backup by Paker](https://jkusa87-art.github.io/phone-backup/) – kopia zdjęć, kontaktów, aplikacji i WhatsAppa na dysk komputera, w nowej karcie (Debloat Pro na ten czas oddaje telefon).
+
 ## Jak używać
 
 1. Włącz w telefonie **Opcje programisty → Debugowanie USB**.
