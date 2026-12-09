@@ -401,6 +401,7 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 @keyframes barmove{to{background-position:28px 0}}
 .workbox{display:none;align-items:center;gap:12px;padding:10px 14px;border:1.5px solid var(--acc);border-radius:10px;background:light-dark(#fff4e8,#33281d);font-size:15px;margin-top:10px}
 .workbox.on{display:flex}.workbox b{display:block}
+#aWork .bar{margin:12px 0 0}.donebox{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--ok);border-radius:10px;background:light-dark(#eef7ef,#1d2a1f);font-size:15px;margin-top:12px}.donebox>i{flex:none;font-style:normal;font-weight:800;color:var(--ok);font-size:20px}.donebox.bad{border-color:var(--warn);background:light-dark(#fff6e6,#2e2618)}.donebox.bad>i{color:var(--warn)}
 .spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.bar.working i{animation:none}}
@@ -492,6 +493,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 <p id="aMsg" class="lead" style="margin:0 0 12px"></p>
 <div id="aCats"><div class="empty" id="aEmpty"></div></div>
 <div class="toolbar" style="margin-top:16px"><button class="btn pri" id="bANotif" disabled></button><button class="btn" id="bADel" disabled></button><button class="btn" id="bAAllOn" disabled></button></div>
+<div id="aWork" role="status" aria-live="polite"></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="lA">Wycisz powiadomienia uciążliwych aplikacji (gry, sklepy, YouTube, Chrome) i odinstaluj te, których już nie potrzebujesz. Aplikacje są pogrupowane w kategorie. Telefon (dialer), SMS-y i alarmy są zablokowane – nie da się ich wyciszyć. Banki, paczkomaty i komunikatory nie są sugerowane, bo ich powiadomienia bywają ważne (kody BLIK, paczki, wiadomości).</p>
@@ -1939,19 +1941,21 @@ function aAsk(title,html,list,go){return new Promise(res=>{let d=$('aDlg');
   $('aT').textContent='⚠ '+title;$('aB').innerHTML=html;$('aL').innerHTML=list.map(p=>'<li><b>'+esc(aName(p)||'')+'</b> <span class="mono">'+esc(p)+'</span></li>').join('');$('aL').hidden=!list.length;
   $('aGo').textContent=go;$('aNo').textContent=tr('Anuluj','Cancel');const end=v=>{d.close();res(v)};$('aGo').onclick=()=>end(true);$('aNo').onclick=()=>end(false);d.oncancel=e=>{e.preventDefault();end(false)};d.showModal()})}
 const NP='android.permission.POST_NOTIFICATIONS';
-async function aNotifApply(targets){busy=true;setConn();let ok=0,bad=0;
-  for(const [p,off] of targets){try{const o=await adb.shell(off?'pm revoke '+p+' '+NP+' 2>&1;pm set-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1':'pm clear-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1;pm grant '+p+' '+NP+' 2>&1',30);
-      if(/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o)){bad++;log((off?tr('Wycisz ','Silence '):tr('Włącz ','Enable '))+p+': '+o.trim())}else{ok++;log((off?'🔕 ':'🔔 ')+p)}}catch(e){bad++;log(p+': '+e.message)}}
-  busy=false;await aRead();$('aMsg').textContent=tr('Gotowe: ','Done: ')+ok+(bad?tr(', błędów: ',', errors: ')+bad+tr(' (szczegóły w dzienniku, krok 4)',' (details in the log, step 4)'):'')+'. '+$('aMsg').textContent}
+function aWk(i,n,head,pkg){$('aWork').innerHTML='<div class="bar"><i style="width:'+Math.round(100*i/n)+'%"></i></div><div class="workbox on"><span class="spin" aria-hidden="true"></span><span><b>'+head+' '+i+tr(' z ',' of ')+n+'</b>'+(pkg?'<span class="mono" style="font-size:13px">'+esc(pkg)+'</span> – ':'')+tr('nie odłączaj kabla.','keep the cable connected.')+'</span></div>';}
+function aDone(txt,ok,bad){$('aWork').innerHTML='<div class="donebox'+(bad?' bad':'')+'"><i>'+(bad?'!':'✓')+'</i><span><b>'+txt+ok+'</b>'+(bad?tr(' · błędów: ',' · errors: ')+bad+tr(' (szczegóły w dzienniku, krok 4)',' (details in the log, step 4)'):'')+' <span style="color:var(--mute)">· '+new Date().toLocaleTimeString(lang==='en'?'en-GB':'pl-PL',{hour:'2-digit',minute:'2-digit'})+'</span></span></div>';$('aWork').scrollIntoView({block:'nearest',behavior:'smooth'})}
+async function aNotifApply(targets){busy=true;setConn();let ok=0,bad=0,i=0;const n=targets.length;aWk(0,n,tr('Wysyłam zmiany powiadomień do urządzenia:','Sending notification changes to the device:'));
+  for(const [p,off] of targets){aWk(i,n,tr('Wysyłam zmiany powiadomień do urządzenia:','Sending notification changes to the device:'),p);try{const o=await adb.shell(off?'pm revoke '+p+' '+NP+' 2>&1;pm set-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1':'pm clear-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1;pm grant '+p+' '+NP+' 2>&1',30);
+      if(/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o)){bad++;log((off?tr('Wycisz ','Silence '):tr('Włącz ','Enable '))+p+': '+o.trim())}else{ok++;log((off?'🔕 ':'🔔 ')+p)}}catch(e){bad++;log(p+': '+e.message)}i++}
+  aWk(n,n,tr('Wysłano, sprawdzam stan na urządzeniu –','Sent, checking the state on the device –'));busy=false;await aRead();aDone(tr('Wysłano do urządzenia – zmienione aplikacje: ','Sent to the device – apps changed: '),ok,bad)}
 $('bANotif').onclick=()=>{const t=aList().filter(a=>a.flag!=='L'&&ast[a.p]&&ast[a.p]!=='na'&&(ast[a.p]==='off')!==aMute.has(a.p)).map(a=>[a.p,aMute.has(a.p)]);if(t.length)aNotifApply(t)};
 $('bAAllOn').onclick=async()=>{const t=aList().filter(a=>ast[a.p]==='off').map(a=>[a.p,false]);if(!t.length)return;
   if(!await aAsk(tr('Włączyć wszystkie powiadomienia?','Turn all notifications on?'),'<p>'+tr('Te aplikacje znów będą mogły wysyłać powiadomienia:','These apps will be able to send notifications again:')+'</p>',t.map(x=>x[0]),tr('Włącz','Turn on')))return;
   aMute=new Set();aNotifApply(t)};
 $('bADel').onclick=async()=>{const list=[...aDel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p));if(!list.length)return;
   if(!await aAsk(tr('Odinstalować aplikacje?','Uninstall apps?'),'<p>'+tr('Te aplikacje zostaną <b>odinstalowane razem z danymi</b> (zalogowanie, zapisane gry, ustawienia). Przywrócisz je tylko instalując ponownie ze Sklepu Play.','These apps will be <b>uninstalled together with their data</b> (sign-ins, game saves, settings). You can only get them back by reinstalling from the Play Store.')+'</p>',list,tr('Odinstaluj','Uninstall')))return;
-  busy=true;setConn();let ok=0,bad=0;
-  for(const p of list){try{const o=await adb.shell('pm uninstall '+p+' 2>&1',60);if(/Success/.test(o)){ok++;scan.inst.delete(p);scan.all&&scan.all.delete&&scan.all.delete(p);aDel.delete(p);log('🗑 '+p)}else{bad++;log(tr('Odinstaluj ','Uninstall ')+p+': '+o.trim())}}catch(e){bad++;log(p+': '+e.message)}}
-  busy=false;setConn();render();aRender();$('aMsg').textContent=tr('Odinstalowano: ','Uninstalled: ')+ok+(bad?tr(', błędów: ',', errors: ')+bad:'')};
+  busy=true;setConn();let ok=0,bad=0,i=0;
+  for(const p of list){aWk(i++,list.length,tr('Odinstalowuję:','Uninstalling:'),p);try{const o=await adb.shell('pm uninstall '+p+' 2>&1',60);if(/Success/.test(o)){ok++;scan.inst.delete(p);scan.all&&scan.all.delete&&scan.all.delete(p);aDel.delete(p);log('🗑 '+p)}else{bad++;log(tr('Odinstaluj ','Uninstall ')+p+': '+o.trim())}}catch(e){bad++;log(p+': '+e.message)}}
+  busy=false;setConn();render();aRender();aDone(tr('Odinstalowano aplikacji: ','Apps uninstalled: '),ok,bad)};
 aRender();
 
 </script>
