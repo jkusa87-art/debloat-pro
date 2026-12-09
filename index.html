@@ -47,7 +47,7 @@ button,select,input{font:inherit;font-size:16px}
 .kicker .pill.cur{color:#fff;background:var(--acc);border-color:var(--acc)}.kicker .pill.done{color:var(--ok)}
 section.cur{background:light-dark(#efece7,#1b1917)}
 nav.steps a.cur{background:var(--acc);color:#fff}nav.steps a.done::before{content:"✓ ";color:var(--ok)}
-@media (min-width:901px){.wrap:has(#cats),.wrap:has(#aCats){max-width:1340px}.sg:has(#cats),.sg:has(#aCats){grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}}
+@media (min-width:901px){.wrap:has(#cats),.wrap:has(#aCats),.wrap:has(#gList){max-width:1340px}.sg:has(#cats),.sg:has(#aCats),.sg:has(#gList){grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}}
 @media (max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}.info{position:static}}
 html[data-mode=tv] .m-phone,html:not([data-mode=tv]) .m-tv{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -420,12 +420,17 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 </div></section>
 
 <style>
-.gapp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:14px 18px;border-top:1px solid var(--line);align-items:start}
+.gapp{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 170px;gap:0 12px;padding:6px 18px;border-top:1px solid var(--line);align-items:center}
+#gList{container-type:inline-size}
+.ghead{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 170px;gap:0 12px;padding:6px 18px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520);border-radius:10px 10px 0 0}
+.gapp .an{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.gapp .an .nm{flex:0 0 auto;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;font-weight:700}.gapp .an .mono{flex:0 100 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--mute);margin-left:8px}
+.gapp .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.gapp .ico svg{width:19px;height:19px}.gapp .ico.l{font-size:13px}
+@container (max-width:620px){.ghead{display:none}.gapp{grid-template-columns:24px minmax(0,1fr)!important;gap:3px 10px}.gapp .st,.gapp .ac{grid-column:2/3!important}}
 .gapp:first-child{border-top:0}
 .gapp input{width:22px;height:22px;accent-color:var(--acc);margin-top:2px}
-.gapp .st{grid-column:2/4;font-size:14px;color:var(--mute)}
-.gapp .ac{grid-column:2/4;display:flex;gap:8px;flex-wrap:wrap}
-.gapp .ac .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.gapp .st{font-size:14px;color:var(--mute)}.gapp .st b{white-space:nowrap}
+.gapp .ac{display:flex;gap:6px;justify-content:flex-end}
+.gapp .ac .btn{min-height:32px;padding:3px 10px;font-size:13.5px;white-space:nowrap}
 .st b.ok{color:var(--ok)}.st b.no{color:var(--acc)}.st b.wa{color:var(--warn)}
 </style>
 <section id="krokG" class="m-phone"><div class="wrap">
@@ -1702,13 +1707,14 @@ async function gStatus(){
 function gIsDef(a){if(!gst||!a.role)return null;if(gst.sdk>=29)return (gst.rh[a.role]||[]).includes(a.pkg);
   if(a.role.endsWith('DIALER'))return gst.dialer===a.pkg;if(a.role.endsWith('SMS'))return gst.sms===a.pkg;return null}
 function gState(a){if(!gst)return '';if(gst.dis.has(a.pkg))return 'dis';if(gst.inst.has(a.pkg))return 'ok';if(gst.all.has(a.pkg))return 'rem';return 'none'}
+function gIco(a){try{return icoHtml(a.pkg,tr(a.n[0],a.n[1]))}catch(e){return ''}}
 function renderG(){
   const L=$('gList');if(!L)return;
-  L.innerHTML=GAPPS.map(a=>{const st=gState(a),def=gIsDef(a);
-    const stT=!gst?tr('kliknij „Sprawdź”','click “Check”'):{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>'+(gst.ver[a.pkg]?' '+esc(gst.ver[a.pkg]):''),dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
-    const defT=a.role&&gst?(def===true?' · <b class="ok">'+tr('domyślna','default')+'</b>':def===false?' · <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
-    return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span><span class="nm" style="font-weight:700">'+esc(tr(a.n[0],a.n[1]))+'</span> <span class="mono" style="color:var(--mute)">'+a.pkg+'</span></span><span></span><span class="st">'+esc(tr(a.d[0],a.d[1]))+'<br>'+stT+defT+'</span>'+
-      '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+'>'+(st==='ok'?tr('Aktualizuj (Sklep Play)','Update (Play Store)'):tr('Sklep Play','Play Store'))+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
+  L.innerHTML='<div class="ghead"><span></span><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Stan','Status')+'</span><span></span></div>'+GAPPS.map(a=>{const st=gState(a),def=gIsDef(a);
+    const stT=!gst?'–':{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>'+(gst.ver[a.pkg]?' '+esc(gst.ver[a.pkg]):''),dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
+    const defT=a.role&&gst?(def===true?', <b class="ok">'+tr('domyślna','default')+'</b>':def===false?', <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
+    return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span class="an" title="'+esc(tr(a.n[0],a.n[1])+' – '+a.pkg+'\n'+tr(a.d[0],a.d[1]))+'">'+gIco(a)+'<span class="nm">'+esc(tr(a.n[0],a.n[1]))+'</span><span class="mono">'+a.pkg+'</span></span><span class="st">'+stT+defT+'</span>'+
+      '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+'>'+(st==='ok'?tr('Aktualizuj','Update'):tr('Sklep Play','Play Store'))+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
   $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span class="err">'+tr('brak – zaloguj się w Ustawienia → Konta, inaczej Sklep Play nic nie zainstaluje','none – sign in under Settings → Accounts, otherwise the Play Store can’t install anything')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
   const ok=!!(adb&&!busy&&!isTv());$('bGChk').disabled=!ok;$('bGApply').disabled=!ok||!gSel.size;
 }
