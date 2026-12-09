@@ -5,6 +5,8 @@
 
 👉 **https://jkusa87-art.github.io/debloat-pro/**
 
+[![Debloat Pro for Android by Paker](assets/debloat-pro-fb.png)](https://jkusa87-art.github.io/debloat-pro/)
+
 ## Co to jest
 
 Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z telefonem kablem USB przez ADB (WebUSB) i usuwa systemowe silniki reklam, usługi śledzące i preinstalowane aplikacje producenta, operatora i partnerów.
