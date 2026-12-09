@@ -383,6 +383,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   <h2><span class="num">4</span><span data-t="h4">Wykonaj</span></h2>
   <div class="sg">
     <div class="act">
+<div class="repbox m-phone" id="pbBox" style="margin:0 0 16px"><p data-t="pbTxt"><b>Zanim usuniesz aplikacje, zrób kopię danych.</b> Zdjęcia, kontakty, aplikacje i WhatsApp – na dysk komputera, w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
 <div class="card"><div class="big" id="sumN">0</div><div style="font-weight:700" data-t="appsToRm">aplikacji do usunięcia</div><p class="lead" id="sumTxt" style="margin:8px 0 14px"></p>
       <button class="btn pri" id="bRun" disabled></button>
       <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div></div>
@@ -500,7 +501,7 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
 </div></section>
 
 <style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}</style>
-<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div></footer>
+<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a></div></footer>
 
 <script>
 let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||((navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en')}catch(e){}
@@ -564,7 +565,10 @@ sysH:'System settings',dnsL:'Ad blocking (Private DNS)',dns1:'AdGuard – ads an
 dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'Animations',an1:'Faster (0.5×)',nochg2:'No change',an2:'Standard (1×)',an3:'Off',
 dnsNa:'Private DNS needs Android 9 or newer – on this device set up ad blocking in your router (e.g. AdGuard Home).',
 animH:'Shorter animations – the phone feels much faster.',dexL:'Optimize apps',dexH:'Compiles apps in the background (<span class="mono">bg-dexopt-job</span>). Takes a few to over ten minutes – keep the cable connected.',rebL:'Restart at the end',
-h4:'Run',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 6 – also after a reboot. A factory reset brings everything back.',
+h4:'Run',
+pbTxt:'<b>Before removing apps, back up your data.</b> Photos, contacts, apps and WhatsApp – to the computer’s disk, in a new tab, over the same cable. Debloat Pro disconnects the phone for a moment; reconnect it after the backup.',
+bPB:'Back up (Phone Backup) ↗',
+pbFoot:'Phone Backup by Paker – back up a phone over USB',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 6 – also after a reboot. A factory reset brings everything back.',
 appsToRm:'apps to remove',bLog:'Download log',bCopy:'Copy log',
 hG:'Google apps and default apps',
 lG:'Tick which Google apps should be on the phone and set as default. If a system app was removed or disabled earlier, it comes back instantly, offline. If it is missing, its Play Store page opens on the phone (with the Google account already on the phone) – just tap <b>Install</b> or <b>Update</b>, then click <b>Install and set as default</b> again.',
@@ -1542,6 +1546,15 @@ $('rest').addEventListener('click',e=>{const p=e.target.dataset.r;if(p&&adb&&!bu
 $('bRestAll').onclick=()=>{if(removed.length&&adb&&!busy)restore(removed.slice())};
 $('bRest').onclick=()=>adb&&showRemoved().catch(e=>log(tr('Błąd: ','Error: ')+e.message));
 $('bConnect').onclick=connect;
+/* Phone Backup: telefon może trzymać tylko jedna karta – oddajemy go przed otwarciem kopii */
+$('bPB').onclick=async()=>{
+  const w=window.open('https://jkusa87-art.github.io/phone-backup/?from=debloat'+(lang==='en'?'&lang=en':''),'paker-phone-backup');
+  if(adb&&!adb.net){const a=adb;adb=null;try{await a.close()}catch(e){}setConn('off');renderSpec();
+    $('connMsg').textContent=tr('Rozłączono na czas kopii w Phone Backup. Po kopii zamknij tamtą kartę i kliknij „Połącz z telefonem”.','Disconnected for the Phone Backup tab. After the backup close that tab and click “Connect phone”.');
+    log(tr('Telefon oddany do Phone Backup.','Phone handed over to Phone Backup.'))}
+};
+/* przy zamknięciu karty oddajemy telefon, żeby inne karty (Phone Backup) mogły się połączyć */
+addEventListener('pagehide',()=>{if(adb&&!adb.net){try{adb.alive=false;adb.dev.close()}catch(e){}}});
 $('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');renderSpec();$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
 $('bScan').onclick=doScan;
 $('tvFound').addEventListener('click',e=>{const t=e.target;
