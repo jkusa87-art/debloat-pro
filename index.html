@@ -1725,10 +1725,10 @@ $('bPjStore').onclick=pjStore;$('bPjCheck').onclick=pjCheck;$('bPjSet').onclick=
 /* ===== Aplikacje Google i domyślne (telefon) ===== */
 const GAPPS=[
  {pkg:'com.google.android.dialer',role:'android.app.role.DIALER',n:['Telefon Google','Phone by Google'],d:['Domyślna aplikacja do dzwonienia (ikona słuchawki), z blokowaniem spamu.','Default calling app (the handset icon), with spam blocking.']},
- {pkg:'com.google.android.contacts',role:'',n:['Kontakty Google','Google Contacts'],d:['Kontakty zsynchronizowane z kontem Google. Android nie ma „domyślnych kontaktów” – Telefon Google i tak korzysta z tych samych kontaktów.','Contacts synced with the Google account. Android has no “default contacts” – Phone by Google uses the same contacts anyway.']},
+ {pkg:'com.google.android.contacts',role:'',res:'-a android.intent.action.VIEW -d content://com.android.contacts/contacts/1',n:['Kontakty Google','Google Contacts'],d:['Kontakty zsynchronizowane z kontem Google. „Domyślna” oznacza, że kontakty otwierane z innych aplikacji pokazują się właśnie w niej.','Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.']},
  {pkg:'com.google.android.apps.messaging',role:'android.app.role.SMS',n:['Wiadomości Google','Google Messages'],d:['Domyślna aplikacja do SMS-ów i czatu RCS.','Default app for SMS and RCS chat.']},
  {pkg:'com.android.chrome',role:'android.app.role.BROWSER',n:['Google Chrome','Google Chrome'],d:['Domyślna przeglądarka – linki otwierają się w Chrome.','Default browser – links open in Chrome.']},
- {pkg:'com.google.android.apps.photos',role:'',photos:1,n:['Zdjęcia Google','Google Photos'],d:['Galeria z kopią zapasową w chmurze. Kopię i jakość ustawiasz na telefonie (opis obok).','Gallery with cloud backup. Backup and quality are set on the phone (see the notes).']}
+ {pkg:'com.google.android.apps.photos',role:'',photos:1,res:'-a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/1',n:['Zdjęcia Google','Google Photos'],d:['Galeria z kopią zapasową w chmurze. Kopię i jakość ustawiasz na telefonie (opis obok).','Gallery with cloud backup. Backup and quality are set on the phone (see the notes).']}
 ];
 let gSel=new Set(GAPPS.map(a=>a.pkg)),gst=null;
 async function gStatus(){
@@ -1736,15 +1736,17 @@ async function gStatus(){
   const cmd='getprop ro.build.version.sdk;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -d;'+S+
     roles.map(a=>'cmd role get-role-holders '+a.role+' 2>/dev/null;echo :::;').join('')+S+
     'telecom get-default-dialer 2>/dev/null;settings get secure sms_default_application;'+S+'dumpsys account 2>/dev/null | grep -ci type=com.google;'+S+
+    GAPPS.filter(a=>a.res).map(a=>'cmd package resolve-activity --brief '+a.res+' 2>/dev/null;echo :::;').join('')+S+
     GAPPS.map(a=>'dumpsys package '+a.pkg+' | grep -m2 -E "versionName=|lastUpdateTime=";echo :::;').join('');
-  const [sdk,inst,all,dis,rl,old,acc,ver]=(await adb.shell(cmd,120)).split('@@\n');
+  const [sdk,inst,all,dis,rl,old,acc,rs,ver]=(await adb.shell(cmd,120)).split('@@\n');
   const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
   const rh={};(rl||'').split(':::\n').forEach((t,i)=>{if(roles[i])rh[roles[i].role]=t.trim().split('\n').map(x=>x.trim()).filter(Boolean)});
   const o=(old||'').trim().split('\n'),v={};(ver||'').split(':::\n').forEach((t,i)=>{if(GAPPS[i])v[GAPPS[i].pkg]={n:(t.match(/versionName=(\S+)/)||[])[1]||'',u:(t.match(/lastUpdateTime=(\d{4})-(\d\d)-(\d\d)/)||[]).slice(1)}});
-  gst={sdk:+sdk.trim()||0,inst:pk(inst),all:pk(all),dis:pk(dis),rh,dialer:(o[0]||'').trim(),sms:(o[1]||'').trim(),acc:+(acc||'0').trim()||0,ver:v};
+  const res={};(rs||'').split(':::\n').forEach((t,i)=>{const a=GAPPS.filter(x=>x.res)[i];if(a)res[a.pkg]=lastComp(t)});
+  gst={res,sdk:+sdk.trim()||0,inst:pk(inst),all:pk(all),dis:pk(dis),rh,dialer:(o[0]||'').trim(),sms:(o[1]||'').trim(),acc:+(acc||'0').trim()||0,ver:v};
   renderG();
 }
-function gIsDef(a){if(!gst||!a.role)return null;if(gst.sdk>=29)return (gst.rh[a.role]||[]).includes(a.pkg);
+function gIsDef(a){if(!gst)return null;if(a.res){const c=gst.res[a.pkg];return c?c.startsWith(a.pkg+'/'):null}if(!a.role)return null;if(gst.sdk>=29)return (gst.rh[a.role]||[]).includes(a.pkg);
   if(a.role.endsWith('DIALER'))return gst.dialer===a.pkg;if(a.role.endsWith('SMS'))return gst.sms===a.pkg;return null}
 function gState(a){if(!gst)return '';if(gst.dis.has(a.pkg))return 'dis';if(gst.inst.has(a.pkg))return 'ok';if(gst.all.has(a.pkg))return 'rem';return 'none'}
 function gVer(a){const v=gst&&gst.ver[a.pkg];if(!v||!v.n&&!v.u.length)return '';const n=v.n.split(/[\s(-]/)[0];return ' <small class="gv">'+esc(n)+(v.u.length===3?' · '+tr('aktualizacja ','updated ')+v.u[2]+'.'+v.u[1]+'.'+v.u[0]:'')+'</small>'}
@@ -1753,7 +1755,7 @@ function renderG(){
   const L=$('gList');if(!L)return;
   L.innerHTML='<div class="ghead"><span></span><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Stan','Status')+'</span><span></span></div>'+GAPPS.map(a=>{const st=gState(a),def=gIsDef(a);
     const stT=!gst?'–':{ok:'<b class="ok">'+tr('zainstalowana','installed')+'</b>',dis:'<b class="wa">'+tr('wyłączona','disabled')+'</b>',rem:'<b class="wa">'+tr('usunięta – wróci bez internetu','removed – comes back offline')+'</b>',none:'<b class="no">'+tr('brak – instalacja ze Sklepu Play','missing – install from Play Store')+'</b>'}[st];
-    const defT=a.role&&gst?(def===true?', <b class="ok">'+tr('domyślna','default')+'</b>':def===false?', <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
+    const defT=(a.role||a.res)&&gst&&st==='ok'?(def===true?', <b class="ok">'+tr('domyślna','default')+'</b>':def===false?', <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
     return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span class="an" title="'+esc(tr(a.n[0],a.n[1])+' – '+a.pkg+'\n'+tr(a.d[0],a.d[1]))+'">'+gIco(a)+'<span class="nm">'+esc(tr(a.n[0],a.n[1]))+'</span></span><span class="st">'+stT+defT+'</span>'+
       '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+' title="'+esc(st==='ok'?tr('Otwiera stronę aplikacji w Sklepie Play. Przez ADB nie da się sprawdzić, czy jest nowsza wersja – jeśli w Sklepie jest przycisk Aktualizuj, aktualizacja czeka; jeśli tylko Otwórz, aplikacja jest aktualna.','Opens the app page in the Play Store. ADB cannot tell whether a newer version exists – if the Store shows Update, an update is waiting; if it only shows Open, the app is up to date.'):tr('Otwiera stronę aplikacji w Sklepie Play.','Opens the app page in the Play Store.'))+'">'+tr('Sklep Play','Play Store')+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
   $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span style="color:var(--warn);font-weight:600">'+tr('nie wykryto – nowsze Androidy mogą ukrywać tę informację przed ADB. Jeśli Sklep Play nie działa, zaloguj się w Ustawienia → Konta.','not detected – newer Androids may hide this from ADB. If the Play Store doesn’t work, sign in under Settings → Accounts.')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
