@@ -388,6 +388,14 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 <style>
 .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:14px 0}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+/* praca w tle: przesuwające się paski + kręciołek + licznik czasu */
+.bar.working i{background-image:repeating-linear-gradient(-45deg,rgb(255 255 255/.28) 0 10px,transparent 10px 20px);background-size:28px 28px;animation:barmove .8s linear infinite}
+@keyframes barmove{to{background-position:28px 0}}
+.workbox{display:none;align-items:center;gap:12px;padding:10px 14px;border:1.5px solid var(--acc);border-radius:10px;background:light-dark(#fff4e8,#33281d);font-size:15px;margin-top:10px}
+.workbox.on{display:flex}.workbox b{display:block}
+.spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.bar.working i{animation:none}}
 pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:0}
 .big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;color:var(--acc)}
 </style>
@@ -399,7 +407,8 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 <div class="repbox m-phone" id="pbBox" style="margin:0 0 16px"><p data-t="pbTxt"><b>Zanim usuniesz aplikacje, zrób kopię danych.</b> Zdjęcia, kontakty, aplikacje i WhatsApp – na dysk komputera, w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
 <div class="card"><div class="big" id="sumN">0</div><div style="font-weight:700" data-t="appsToRm">aplikacji do usunięcia</div><p class="lead" id="sumTxt" style="margin:8px 0 14px"></p>
       <button class="btn pri" id="bRun" disabled></button>
-      <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div></div>
+      <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div>
+      <div class="workbox" id="work" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span><b id="workT"></b><span id="workS"></span></span></div></div>
 <div style="margin-top:16px"><pre class="log" id="log"></pre>
       <p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bLog" data-t="bLog">Pobierz dziennik</button><button class="btn" id="bCopy" data-t="bCopy">Kopiuj dziennik</button></p></div>
     </div>
@@ -1482,22 +1491,29 @@ async function run(){
   armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes');busy=true;setConn();$('bRun').disabled=true;
   const dns=$('oDns').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
   const steps=pk.length+dl.length+el.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const t0=Date.now(),wk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('workT').textContent=tr('Trwa praca w tle – ','Working in the background – ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);
+  $('workT').textContent=tr('Trwa praca w tle – 0:00','Working in the background – 0:00');$('workS').textContent=isTv()?tr('Nie wyłączaj telewizora i nie zamykaj tej karty. To może chwilę potrwać – urządzenie się nie zawiesiło.','Keep the TV on and this tab open. This may take a while – the device has not frozen.'):tr('Nie odłączaj kabla i nie zamykaj tej karty. To może chwilę potrwać – telefon się nie zawiesił.','Keep the cable connected and this tab open. This may take a while – the phone has not frozen.');
+  $('work').classList.add('on');$('prog').parentNode.classList.add('working');
   const tick=t=>{k++;$('prog').style.width=(100*k/Math.max(steps,1))+'%';$('progTxt').textContent=t};
   log('--- '+new Date().toLocaleString(lang==='en'?'en-GB':'pl-PL')+' ---');
   const ses=pk.length?sessNew():null;
   try{
-    for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p)).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
+    let fb=0;for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p+' 2>&1')).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}
+      else if(/only root can delete/i.test(r)){/* nowsze Androidy (np. Pixel, Android 16) blokują usuwanie części aplikacji systemowych bez roota – wtedy wyłączamy */
+        const d=scan.dis.has(p)?'disabled':(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();if(/disabled/i.test(d)&&!/Exception|Error/.test(d)){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled'));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
+      log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
     let dok=0;for(const p of dl){const r=(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim(),good=/disabled/i.test(r)&&!/Exception|Error/.test(r);if(good){dok++;scan.dis.add(p);act.delete(p)}log((good?'⏸ ':'✘ ')+p+'  '+r);tick(tr('Wyłączanie: ','Disabling: ')+p)}
     let eok=0;for(const p of el){const r=(await adb.shell('pm enable '+p+' 2>&1')).trim(),good=/enabled/i.test(r)&&!/Exception|Error/.test(r);if(good){eok++;scan.dis.delete(p);act.delete(p)}log((good?'▶ ':'✘ ')+p+'  '+r);tick(tr('Włączanie: ','Enabling: ')+p)}
     if(dl.length||el.length)log(tr('Wyłączono ','Disabled ')+dok+'/'+dl.length+tr(', włączono ',', enabled ')+eok+'/'+el.length+'.');
     if(dns){if(dns==='off')await adb.shell('settings put global private_dns_mode off');else await adb.shell('settings put global private_dns_mode hostname;settings put global private_dns_specifier '+dns);log('✔ '+tr('Prywatny DNS: ','Private DNS: ')+(dns==='off'?tr('wyłączony','off'):dns));tick(tr('Prywatny DNS','Private DNS'))}
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
-    log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.'));
+    log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.')+(fb?tr(' Wyłączono zamiast usunięcia (blokada systemu): ',' Disabled instead of removed (system block): ')+fb+'.':''));
     if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 7 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 7 → “Undo last session” / “Rescue mode”).'))}
     if(reb){log('↻ '+(isTv()?tr('Restart telewizora','Rebooting TV'):tr('Restart telefonu','Rebooting phone')));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
-    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
+    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
+  clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
   ranOnce=true;busy=false;setConn();if(scan)keepOpen();
 }
 /* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
