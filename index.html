@@ -199,6 +199,11 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;bo
 .pbat .bi i{display:block;height:100%;border-radius:2px;background:var(--ok);width:0}.pbat .bi i.lo{background:var(--acc)}
 .pbat #pBat{font-size:22px;font-weight:800;line-height:1.1}.pbat small{position:static;font-size:11px;color:var(--mute)}
 dl.spec dd small{color:var(--mute);font-weight:400}
+.bench .bh{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bres>div{background:light-dark(#f6efe6,#2a2520);border-radius:9px;padding:8px 12px}.bres small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.bres b{font-size:20px}
+.bres .tot{background:var(--acc);color:#fff}.bres .tot small{color:#fff;opacity:.85}
+.bhist{margin:10px 0 0;font-size:14px;color:var(--mute)}.bhist td{padding:2px 12px 2px 0}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:3px;max-width:220px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
 dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
 dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
@@ -232,6 +237,7 @@ html.conn .adbdlg{display:none}
 <p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
 <div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
       <dl class="spec" id="spec"></dl></div>
+<div class="card bench" style="margin-top:16px"><div class="bh"><div><b data-t="bnH">Test szybkości</b><p class="lead" data-t="bnP" style="margin:2px 0 0;font-size:14px">Krótki test procesora (1 rdzeń i wszystkie) oraz zapisu do pamięci – ok. 20 s. Wynik zapisuje się w przeglądarce, więc możesz porównać telefon przed i po odchudzeniu albo dwa różne telefony.</p></div><button class="btn" id="bBench" disabled data-t="bBench">Uruchom test</button></div><div id="benchOut"></div></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="l2">Działa w Chrome, Edge lub Operze na komputerze. Aplikacja rozmawia z telefonem bezpośrednio przez USB – nie trzeba instalować ADB.</p>
@@ -595,7 +601,7 @@ conn:'<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear por
 bConnect:'Connect phone',dlgT:'Allow USB debugging?',dlgK:'The computer\'s RSA key fingerprint is:<br>3A:9F:51:…:E4:C2',dlgC:'Always allow from this computer',dlgC2:'Always allow from this computer',dlgN:'Cancel',dlgN2:'Cancel',dlgY:'Allow',dlgTtv:'Allow debugging?',bDisc:'Disconnect',toRm:'to remove',
 h3:'Scan and choose what to remove',
 l3:'Scanning only reads data – it changes nothing on the device. The app reads the model, Android version, memory and the list of all packages (<span class="mono">pm list packages</span>) and matches it against a database of known apps. Only what is actually on the device is shown. Untick anything you want to keep.',
-bScan:'Scan phone',bAllSafe:'Remove safe only',bNone:'Undo all changes',cDs:'Show descriptions',
+bScan:'Scan phone',bAllSafe:'Remove safe only',bNone:'Undo all changes',bnH:'Speed test',bnP:'A short test of the processor (one core and all cores) and storage writing – about 20 s. The result is saved in the browser, so you can compare the phone before and after debloating, or two different phones.',bBench:'Run test',cDs:'Show descriptions',
 legend:'<span><span class="tag s">safe</span> set to “Removed” by default – does not affect how the device works</span><span><span class="tag c">caution</span> kept by default – remove or disable it if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – a warning appears before removing</span><span><span class="tag k">critical</span> may break the device – removing or disabling requires confirming the risk</span><span><span class="tag x">🔒 locked</span> required for the device to work – cannot be removed or disabled</span>',l3seg:'For each app choose what it should be <b>after running</b> (step 4): <b>Enabled</b>, <b>Disabled</b> (stays on the phone but does not run – enable it here again or in Settings) or <b>Removed</b> (gone for the user, restore it in step 7). Each app shows its current state (<b>Now</b>) and the <b>Recommended</b> action; the <b>After running</b> switch shows what will happen. Changed rows are highlighted.',
 repInfo:'<b>Report (voluntary).</b> The page sends nothing by itself. If you want to help grow the database, click “Send report” below the list: you will see exactly what is sent – only the model, Android version and names of system packages not in the database. None of your apps, no serial number, IP address or account.',
 bRep:'Send report',
@@ -1318,7 +1324,7 @@ const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('ni
 const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
 function setConn(st){if(st)connState=st;if(typeof rescUi==='function'&&$('rescH'))try{rescUi()}catch(e){};const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
-  ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
+  ['bScan','bRest','bDisc','bDiscTv','bBench'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();if(typeof aBtns==='function')aBtns();updSum();updateSteps()}
 function onLost(e){adb=null;setConn('lost');renderSpec();const m=(isTv()?tr('Połączenie z telewizorem zostało przerwane','Connection to the TV was lost'):tr('Połączenie z telefonem zostało przerwane','Connection to the phone was lost'))+' ('+(e&&e.message||'')+').';$('connMsg').textContent=m;$('tvMsg').textContent=m}
@@ -1382,6 +1388,34 @@ async function devInfo(){if(!adb)return;const a=adb;
     dinfo={p,b,df:df.length>=4?{t:+df[1],u:+df[2]}:null,wm:o[3]||'',cores:cpu[0]||0,fmax:Math.max(0,...cpu.slice(1)),mem:o[5]||'',up:+(o[6]||'').split(' ')[0]||0,cyc:+(o[7]||'').trim()||0};
   }catch(e){dinfo=null}
   renderSpec()}
+/* ===== Test szybkości (własny, nie AnTuTu) – mierzy czas poleceń wykonywanych na telefonie ===== */
+const BENCH_KEY='paker.debloat.bench';
+function benchAll(){try{return JSON.parse(localStorage.getItem(BENCH_KEY)||'[]')}catch(e){return []}}
+async function bench(){if(!adb||busy)return;busy=true;setConn();const O=$('benchOut'),st=t=>O.innerHTML='<div class="workbox on"><span class="spin"></span><span><b>'+t+'</b>'+tr('Nie odłączaj kabla. Telefon może się chwilę nagrzać – to normalne.','Keep the cable connected. The phone may warm up a bit – that is normal.')+'</span></div>';
+  const T=async(cmd,to)=>{const t0=performance.now();const r=await adb.shell(cmd,to||120);return [(performance.now()-t0)/1000,r]};
+  try{
+    const cores=Math.max(1,+(await adb.shell('ls -d /sys/devices/system/cpu/cpu[0-9]* 2>/dev/null|wc -l')).trim()||1);
+    const free=+((await adb.shell('df -k /data/local/tmp 2>/dev/null|tail -1')).trim().split(/\s+/)[3])||0;
+    const [base]=await T('true');
+    st(tr('Procesor – 1 rdzeń…','CPU – single core…'));
+    const MB1=384,[t1]=await T('dd if=/dev/zero bs=1048576 count='+MB1+' 2>/dev/null|md5sum >/dev/null');
+    st(tr('Procesor – wszystkie rdzenie ('+cores+')…','CPU – all cores ('+cores+')…'));
+    const MBn=192,[tn]=await T('for i in $(seq 1 '+cores+');do (dd if=/dev/zero bs=1048576 count='+MBn+' 2>/dev/null|md5sum >/dev/null)& done;wait');
+    let wr=0;if(free>600000){st(tr('Zapis do pamięci…','Storage write…'));const MW=256,[tw]=await T('dd if=/dev/zero of=/data/local/tmp/paker-bench bs=1048576 count='+MW+' 2>/dev/null;sync;rm -f /data/local/tmp/paker-bench');wr=MW/Math.max(.05,tw-base)}
+    else await adb.shell('rm -f /data/local/tmp/paker-bench');
+    const c1=MB1/Math.max(.05,t1-base),cn=MBn*cores/Math.max(.05,tn-base),score=Math.round(c1*10+cn*3+wr*4);
+    const p=Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{});
+    const rec={at:new Date().toISOString(),dev:((p['ro.product.manufacturer']||'')+' '+(p['ro.product.marketname']||p['ro.product.model']||adb.model||'')).trim(),serial:adb.serial||(adb.dev&&adb.dev.serialNumber)||'',c1:Math.round(c1),cn:Math.round(cn),wr:Math.round(wr),score,apps:scan?scan.inst.size:0};
+    const all=benchAll();all.push(rec);try{localStorage.setItem(BENCH_KEY,JSON.stringify(all.slice(-30)))}catch(e){}
+    log('⏱ '+tr('Test szybkości: ','Speed test: ')+score+tr(' pkt',' pts')+' (CPU 1: '+rec.c1+' MB/s, CPU '+cores+': '+rec.cn+' MB/s'+(wr?', '+tr('zapis','write')+': '+rec.wr+' MB/s':'')+')');
+  }catch(e){O.innerHTML='<p class="err">'+tr('Test przerwany: ','Test aborted: ')+esc(e.message||e)+'</p>';busy=false;setConn();return}
+  busy=false;setConn();benchShow()}
+function benchShow(){const O=$('benchOut'),all=benchAll();if(!all.length){O.innerHTML='';return}
+  const r=all[all.length-1],fmt=n=>n.toLocaleString(lang==='en'?'en-GB':'pl-PL'),d=x=>new Date(x).toLocaleString(lang==='en'?'en-GB':'pl-PL',{dateStyle:'short',timeStyle:'short'});
+  const prev=all.slice(0,-1).reverse().find(x=>x.serial===r.serial),diff=prev?Math.round(100*(r.score-prev.score)/prev.score):null;
+  O.innerHTML='<div class="bres"><div class="tot"><small>'+tr('Wynik','Score')+'</small><b>'+fmt(r.score)+tr(' pkt',' pts')+'</b>'+(diff!==null?' <span>('+(diff>=0?'+':'')+diff+'%)</span>':'')+'</div><div><small>'+tr('Procesor – 1 rdzeń','CPU – 1 core')+'</small><b>'+fmt(r.c1)+' MB/s</b></div><div><small>'+tr('Procesor – wszystkie','CPU – all cores')+'</small><b>'+fmt(r.cn)+' MB/s</b></div><div><small>'+tr('Zapis do pamięci','Storage write')+'</small><b>'+(r.wr?fmt(r.wr)+' MB/s':'–')+'</b></div></div>'+
+   '<table class="bhist">'+all.slice(-6).reverse().map(x=>'<tr><td>'+d(x.at)+'</td><td><b>'+esc(x.dev)+'</b></td><td>'+fmt(x.score)+tr(' pkt',' pts')+'</td><td>'+(x.apps?x.apps+tr(' pakietów',' packages'):'')+'</td></tr>').join('')+'</table>'+
+   '<p class="hint" style="margin:6px 0 0">'+tr('To własny test strony, nie AnTuTu – wyniki można porównywać tylko między sobą. Wynik zależy od temperatury i naładowania baterii, więc różnice do ok. 5% są normalne.','This is the page’s own test, not AnTuTu – compare results only with each other. Temperature and battery level affect it, so differences up to about 5% are normal.')+'</p>'}
 function renderSpec(){
   const out=h=>{$('spec').innerHTML=h;$('specTv').innerHTML=h};
   const dnsOk=!scan||+(scan.props['ro.build.version.sdk']||99)>=28;$('oDns').disabled=!dnsOk;if(!dnsOk)$('oDns').value='';
@@ -1470,6 +1504,7 @@ $('cats').addEventListener('change',async e=>{const t=e.target,p=t.dataset.p;if(
   if(v==='rm'){act.delete(p);if(i&&(i[4]==='k'||i[4]==='u')){keepOpen();want([i])}else{sel.add(p);keepOpen()}return}
   if(v==='off'&&cur!=='off'&&i&&i[4]==='k'&&!await warnDlg([i],'k')){keepOpen();return}
   sel.delete(p);if(v===cur)act.delete(p);else act.set(p,v);keepOpen()});
+$('bBench').onclick=bench;benchShow();
 $('cDs').onchange=e=>$('cats').classList.toggle('showds',e.target.checked);
 $('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.cat;if(!c)return;e.preventDefault();e.stopPropagation();if(c==='lock')return;
   const v=visible(c).filter(i=>i[4]!=='x'),all=v.every(i=>gone(i[0]));if(all){v.forEach(i=>{sel.delete(i[0]);act.delete(i[0])});keepOpen()}else want(v)});
