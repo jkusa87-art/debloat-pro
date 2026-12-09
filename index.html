@@ -217,6 +217,10 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 @keyframes adbp{0%,100%{box-shadow:0 0 0 0 rgb(230 57 70/.0)}50%{box-shadow:0 0 0 4px rgb(230 57 70/.75)}}
 @media (prefers-reduced-motion:reduce){.adbdlg .ok,.adbdlg .dc i{animation:none;box-shadow:0 0 0 3px rgb(230 57 70/.75)}}
 html.conn .adbdlg{display:none}
+.phone.tap{cursor:pointer;transition:transform .12s}.phone.tap:hover{transform:translateY(-2px)}.phone.tap:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.phone.tap .adbdlg{inset:22px 6px 42px}.ptap{position:absolute;left:22px;right:22px;bottom:11px;z-index:2;padding:5px 4px;border-radius:999px;background:var(--acc);color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:1.2}
+html.conn .ptap{background:light-dark(#fff,#2f2b27);color:var(--ink);border:1.5px solid var(--line)}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
 .tvbox .adbdlg{inset:6px;border-radius:5px;padding:0 14px}
 .tvbox .adbdlg>div{padding:6px 8px 5px;font-size:8.5px;border-radius:8px}
 .tvbox .adbdlg .dt{font-size:9.5px;margin-bottom:3px}.tvbox .adbdlg .dc{margin-bottom:4px}
@@ -228,11 +232,9 @@ html.conn .adbdlg{display:none}
   <h2><span class="num">2</span><span data-t="h2">Podłącz telefon</span></h2>
   <div class="sg">
     <div class="act">
-<div class="card"><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p>
-<p id="connMsg" class="lead" style="margin:12px 0 0"></p></div>
+<div class="card devcard"><div class="phone tap" id="phTap" role="button" tabindex="0"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small><span class="ptap" id="phTapL"></span></div>
+      <div><dl class="spec" id="spec"></dl><p class="go"><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled data-t="bDisc">Rozłącz</button></p><p id="connMsg" class="lead" style="margin:10px 0 0"></p></div></div>
 <div class="repbox m-phone" id="pbBox" style="margin:16px 0 0"><p data-t="pbTxt"><b>Najpierw zrób kopię danych.</b> Zanim cokolwiek zmienisz, zapisz zdjęcia, kontakty, aplikacje i WhatsApp na dysk komputera – w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
-<div class="card devcard" style="margin-top:16px"><div class="phone"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount">–</b><small data-t="toRm">do usunięcia</small></div>
-      <dl class="spec" id="spec"></dl></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="l2">Działa w Chrome, Edge lub Operze na komputerze. Aplikacja rozmawia z telefonem bezpośrednio przez USB – nie trzeba instalować ADB.</p>
@@ -1319,7 +1321,7 @@ const nm=r=>lang==='en'?(r[5]||r[1]):r[1], ds=r=>lang==='en'?(r[6]||r[3]):r[3];
 const RISK=()=>({s:tr('bezpieczne','safe'),c:tr('ostrożnie','caution'),u:tr('nieopisane','undescribed'),k:tr('krytyczne','critical'),x:'🔒 '+tr('zablokowane','locked')});
 const devWord=()=>isTv()?tr('telewizor','TV'):tr('telefon','phone');
 function chipText(){return connState==='on'?(adb&&adb.model||tr('Połączono','Connected')):connState==='busy'?tr('Łączenie…','Connecting…'):connState==='lost'?tr('Rozłączono','Disconnected'):tr('Brak połączenia','Not connected')}
-function setConn(st){if(st)connState=st;if(typeof rescUi==='function'&&$('rescH'))try{rescUi()}catch(e){};const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
+function setConn(st){if(st)connState=st;if($('phTapL'))$('phTapL').textContent=connState==='on'?tr('Rozłącz','Disconnect'):tr('▶ Połącz','▶ Connect');if(typeof rescUi==='function'&&$('rescH'))try{rescUi()}catch(e){};const on=connState==='on';document.documentElement.classList.toggle('conn',on);$('chip').classList.toggle('on',on);$('chipTxt').textContent=chipText();
   ['bScan','bRest','bDisc','bDiscTv'].forEach(b=>$(b).disabled=!on||busy);$('bConnect').disabled=on||busy;
   $('bConnTv').disabled=on||busy||!conInfo;$('bFind').disabled=busy||!conInfo;document.querySelectorAll('#tvFound [data-addr]').forEach(b=>b.disabled=on||busy);$('bPair').disabled=busy||!conInfo;
   ['bPjStore','bPjCheck'].forEach(b=>$(b).disabled=!on||busy);updLauncherBtns();if(typeof renderG==='function'&&$('gList'))renderG();if(typeof aBtns==='function')aBtns();updSum();updateSteps()}
@@ -1644,6 +1646,7 @@ $('bPB').onclick=async()=>{
 };
 /* przy zamknięciu karty oddajemy telefon, żeby inne karty (Phone Backup) mogły się połączyć */
 addEventListener('pagehide',()=>{if(adb&&!adb.net){try{adb.alive=false;adb.dev.close()}catch(e){}}});
+{const ph=$('phTap'),go=()=>{if(busy)return;if(adb){if(!$('bDisc').disabled)$('bDisc').click()}else if(!$('bConnect').disabled)$('bConnect').click()};ph.onclick=go;ph.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
 $('bDisc').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close()}setConn('off');renderSpec();$('connMsg').textContent=tr('Rozłączono.','Disconnected.')};
 $('bScan').onclick=doScan;
 $('tvFound').addEventListener('click',e=>{const t=e.target;
