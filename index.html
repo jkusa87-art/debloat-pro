@@ -433,9 +433,9 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 </div></section>
 
 <style>
-.gapp{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 170px;gap:0 12px;padding:6px 18px;border-top:1px solid var(--line);align-items:center}
+.gapp{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 250px;gap:0 12px;padding:6px 18px;border-top:1px solid var(--line);align-items:center}
 #gList{container-type:inline-size}
-.ghead{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 170px;gap:0 12px;padding:6px 18px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520);border-radius:10px 10px 0 0}
+.ghead{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 250px;gap:0 12px;padding:6px 18px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520);border-radius:10px 10px 0 0}
 .gapp .an{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.gapp .an .nm{flex:0 0 auto;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;font-weight:700}.gapp .an .mono{flex:0 100 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--mute);margin-left:8px}
 .gapp .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.gapp .ico svg{width:19px;height:19px}.gapp .ico.l{font-size:13px}
 @container (max-width:620px){.ghead{display:none}.gapp{grid-template-columns:24px minmax(0,1fr)!important;gap:3px 10px}.gapp .st,.gapp .ac{grid-column:2/3!important}}
@@ -506,7 +506,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   </div>
 </div></section>
 <style>
-.arow{display:grid;grid-template-columns:minmax(150px,1fr) 100px 158px 112px 96px;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:minmax(150px,1fr) 128px 150px 150px 110px;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
 .ico{width:34px;height:34px;flex:none;border-radius:9px;display:inline-grid;place-items:center;background:light-dark(#f1eeea,#2b2723);color:var(--ink);overflow:hidden;vertical-align:middle;margin-right:10px}
 .ico svg{width:24px;height:24px}.ico img{width:100%;height:100%;object-fit:cover}.ico.l{color:#fff;font-weight:800;font-size:16px}
 .item .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.item .ico svg{width:19px;height:19px}.item .ico.l{font-size:13px}
@@ -524,8 +524,8 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
 .arow .chg{color:var(--acc);font-weight:700}
 .arow.changed{background:light-dark(#fff4e8,#33281d)}
 .cat summary input.sw{width:46px;height:26px;margin:0 10px 0 0}
-@container (max-width:680px){.arow{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 14px}.arow>div:first-child{grid-column:1/-1}.ahead{display:none!important}}
-.arow{padding:5px 18px}.arow .cnow{font-size:14.5px;font-weight:600}.arow .crec{font-size:14.5px;font-weight:700}
+@container (max-width:720px){.arow{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 14px}.arow>div:first-child{grid-column:1/-1}.ahead{display:none!important}}
+.arow{padding:5px 18px}.arow .cnow{font-size:14.5px;font-weight:600;white-space:nowrap}.arow .aft{white-space:nowrap}.arow .aft b,.arow .aft{font-size:14px}.arow .crec{font-size:14.5px;font-weight:700}
 .arow>div:first-child{white-space:nowrap;overflow:hidden}.arow>div:first-child>div{overflow:hidden;text-overflow:ellipsis}.arow>div:first-child .mono{margin-left:4px}.arow .mono{word-break:normal}
 .ahead{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520)}
 .arow .aft{font-size:14px;font-weight:600}
@@ -1767,7 +1767,7 @@ async function gStatus(){
   const S='echo @@;',roles=GAPPS.filter(a=>a.role);
   const cmd='getprop ro.build.version.sdk;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -d;'+S+
     roles.map(a=>'cmd role get-role-holders '+a.role+' 2>/dev/null;echo ##;').join('')+S+
-    'telecom get-default-dialer 2>/dev/null;settings get secure sms_default_application;'+S+'dumpsys account 2>/dev/null | grep -c type=com.google;'+S+
+    'telecom get-default-dialer 2>/dev/null;settings get secure sms_default_application;'+S+'dumpsys account 2>/dev/null | grep -ci type=com.google;'+S+
     GAPPS.map(a=>'dumpsys package '+a.pkg+' | grep -m1 versionName;echo ##;').join('');
   const [sdk,inst,all,dis,rl,old,acc,ver]=(await adb.shell(cmd,120)).split('@@\n');
   const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
@@ -1787,7 +1787,7 @@ function renderG(){
     const defT=a.role&&gst?(def===true?', <b class="ok">'+tr('domyślna','default')+'</b>':def===false?', <b class="wa">'+tr('nie jest domyślna','not default')+'</b>':''):'';
     return '<label class="gapp"><input type="checkbox" data-g="'+a.pkg+'"'+(gSel.has(a.pkg)?' checked':'')+'><span class="an" title="'+esc(tr(a.n[0],a.n[1])+' – '+a.pkg+'\n'+tr(a.d[0],a.d[1]))+'">'+gIco(a)+'<span class="nm">'+esc(tr(a.n[0],a.n[1]))+'</span><span class="mono">'+a.pkg+'</span></span><span class="st">'+stT+defT+'</span>'+
       '<span class="ac"><button class="btn" data-play="'+a.pkg+'"'+(adb&&!busy?'':' disabled')+'>'+(st==='ok'?tr('Aktualizuj','Update'):tr('Sklep Play','Play Store'))+'</button>'+(a.photos?'<button class="btn" data-backup="1"'+(adb&&!busy&&st==='ok'?'':' disabled')+'>'+tr('Kopia zapasowa','Backup')+'</button>':'')+'</span></label>'}).join('');
-  $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span class="err">'+tr('brak – zaloguj się w Ustawienia → Konta, inaczej Sklep Play nic nie zainstaluje','none – sign in under Settings → Accounts, otherwise the Play Store can’t install anything')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
+  $('gSpec').innerHTML=gst?'<dt>'+tr('Konto Google','Google account')+'</dt><dd>'+(gst.acc?tr('jest w telefonie','present on the phone'):'<span style="color:var(--warn);font-weight:600">'+tr('nie wykryto – nowsze Androidy mogą ukrywać tę informację przed ADB. Jeśli Sklep Play nie działa, zaloguj się w Ustawienia → Konta.','not detected – newer Androids may hide this from ADB. If the Play Store doesn’t work, sign in under Settings → Accounts.')+'</span>')+'</dd><dt>Android</dt><dd>API '+gst.sdk+'</dd>':'<dt>'+tr('Stan','Status')+'</dt><dd>'+tr('podłącz telefon i kliknij „Sprawdź”','connect the phone and click “Check”')+'</dd>';
   const ok=!!(adb&&!busy&&!isTv());$('bGChk').disabled=!ok;$('bGApply').disabled=!ok||!gSel.size;
 }
 async function openPlay(pkg){const r=(await adb.shell('am start -a android.intent.action.VIEW -d "market://details?id='+pkg+'" com.android.vending 2>&1',60)).trim();log('▶ '+tr('Sklep Play: ','Play Store: ')+pkg+(/Error|Exception/.test(r)?'  '+r:''))}
