@@ -52,6 +52,7 @@ nav.steps a.cur{background:var(--acc);color:#fff}nav.steps a.done::before{conten
 html[data-mode=tv] .m-phone,html:not([data-mode=tv]) .m-tv{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #rest .item{grid-template-columns:minmax(0,1fr) auto!important;gap:6px 12px!important}#rest .item .an{grid-column:auto!important}#rest .item .btn{white-space:nowrap}
+.btn.rep{border-color:var(--acc);color:var(--acc)}.btn.rep:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -373,7 +374,7 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
     <div class="act">
 <div class="toolbar"><button class="btn pri" id="bScan" disabled data-t="bScan">Skanuj telefon</button>
     <input type="search" id="q">
-    <button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Usuń tylko bezpieczne</button><button class="btn" id="bNone" disabled data-t="bNone">Cofnij wszystkie zmiany</button><label class="chk" style="margin-left:auto"><input type="checkbox" id="cDs"><span data-t="cDs">Pokaż opisy</span></label></div>
+    <button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Usuń tylko bezpieczne</button><button class="btn" id="bNone" disabled data-t="bNone">Cofnij wszystkie zmiany</button><button class="btn rep" id="bRep2" disabled data-t="bRep">Wyślij raport</button><label class="chk" style="margin-left:auto"><input type="checkbox" id="cDs"><span data-t="cDs">Pokaż opisy</span></label></div>
 <div id="cats"></div>
 <div class="repbox"><button class="btn pri" id="bRep" disabled data-t="bRep">Wyślij raport</button><p data-t="repNote"><b>Dobrowolne, ale dla nas bardzo przydatne.</b> Raport pomaga opisać pakiety Twojego urządzenia, żeby następnym razem strona wiedziała, co można bezpiecznie usunąć. Przed wysłaniem zobaczysz dokładnie, co zawiera.</p></div>
 <dialog class="dlg" id="wDlg"><p class="dh" id="wT"></p><div class="db"><div id="wB"></div><ul id="wL"></ul>
@@ -541,7 +542,7 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
   <h2><span class="num">7</span><span data-t="h5">Przywracanie</span></h2>
   <div class="sg">
     <div class="act">
-<div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button></div>
+<div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button><button class="btn rep" id="bRep3" disabled data-t="bRep">Wyślij raport</button></div>
 <div id="rest"></div>
 <div class="card" id="rescCard" style="margin-top:16px"><div style="font-weight:700" id="rescH"></div><p class="lead" id="rescTxt" style="margin:8px 0 12px"></p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bUndo" disabled></button><button class="btn pri" id="bResc"></button><button class="btn" id="bRescPick" hidden></button><button class="btn" id="bSessDl" disabled></button></p><div id="rescMsg" class="lead" style="margin:10px 0 0"></div></div>
     </div>
@@ -1356,7 +1357,7 @@ function applyLang(){
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
-  if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
+  if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;['bRep','bRep2','bRep3'].forEach(i=>$(i).disabled=true);sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
   mode=b.dataset.mode;document.documentElement.dataset.mode=mode;try{localStorage.setItem('paker.debloat.mode',mode);history.replaceState(null,'',location.pathname+(isTv()?'?tryb=tv':''))}catch(e){}
   applyLang();conPoll()});
 document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
@@ -1440,7 +1441,7 @@ async function doScan(){
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));act=new Map();
     renderSpec();render();renderHome();aReset();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
-  busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=!scan;
+  busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=$('bRep2').disabled=$('bRep3').disabled=!scan;
 }
 function items(){const out=[];for(const p of scan.inst){if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
 const itemMap=()=>new Map(items().map(i=>[i[0],i]));
@@ -1523,6 +1524,7 @@ function buildReport(){
    '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n';
 }
 function repUpd(){$('rPrev').textContent=buildReport()}
+$('bRep2').onclick=$('bRep3').onclick=()=>$('bRep').click();
 $('bRep').onclick=()=>{
   $('rT').textContent=tr('Raport dla twórcy strony (dobrowolny)','Report for the page author (voluntary)');
   $('rB').innerHTML=tr('<p>Raport pomoże dopisać do bazy pakiety Twojego urządzenia. Zawiera <b>tylko</b> to, co widzisz poniżej: model, wersję Androida i nazwy pakietów systemowych. <b>Nie zawiera</b> Twoich aplikacji, numeru seryjnego, adresu IP ani konta Google.</p><p>Opcjonalnie napisz, co usunąłeś i czy coś przestało działać – to najcenniejsza informacja.</p>','<p>The report helps add your device’s packages to the database. It contains <b>only</b> what you see below: model, Android version and names of system packages. It does <b>not</b> contain your apps, serial number, IP address or Google account.</p><p>Optionally write what you removed and whether anything stopped working – that is the most valuable information.</p>');
