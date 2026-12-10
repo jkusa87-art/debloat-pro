@@ -51,6 +51,7 @@ nav.steps a.cur{background:var(--acc);color:#fff}nav.steps a.done::before{conten
 @media (max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}.info{position:static}}
 html[data-mode=tv] .m-phone,html:not([data-mode=tv]) .m-tv{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#rest .item{grid-template-columns:minmax(0,1fr) auto!important;gap:6px 12px!important}#rest .item .an{grid-column:auto!important}#rest .item .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1641,7 +1642,7 @@ async function showRemoved(){
 }
 function showRemovedList(){
   $('rest').dataset.list='';$('bRestAll').disabled=!removed.length||!adb;
-  $('rest').innerHTML=removed.length?'<div class="cat">'+removed.map(p=>{const r=lookup(p);return '<div class="item"><span></span><span><span class="nm">'+esc(r?nm(r):p)+'</span> '+(r?'<span class="mono" style="color:var(--mute)">'+esc(p)+'</span>':'')+'</span><button class="btn" data-r="'+esc(p)+'">'+tr('Przywróć','Restore')+'</button></div>'}).join('')+'</div>':'<div class="empty">'+tr('Brak usuniętych aplikacji systemowych.','No removed system apps.')+'</div>';
+  $('rest').innerHTML=removed.length?'<div class="cat">'+removed.map(p=>{const r=lookup(p);return '<div class="item"><span class="an" title="'+esc(p)+'"><span class="nm">'+esc(r?nm(r):p)+'</span>'+(r?'<span class="mono">'+esc(p)+'</span>':'')+'</span><button class="btn" data-r="'+esc(p)+'">'+tr('Przywróć','Restore')+'</button></div>'}).join('')+'</div>':'<div class="empty">'+tr('Brak usuniętych aplikacji systemowych.','No removed system apps.')+'</div>';
 }
 async function restore(list){busy=true;setConn();for(const p of list){const r=(await adb.shell('cmd package install-existing '+p)).trim();log('↺ '+p+'  '+r)}busy=false;await showRemoved();scan=null;renderSpec();$('cats').innerHTML='<div class="empty">'+tr('Po przywróceniu zeskanuj telefon ponownie.','Scan the phone again after restoring.')+'</div>';setConn()}
 $('rest').addEventListener('click',e=>{const p=e.target.dataset.r;if(p&&adb&&!busy)restore([p])});
