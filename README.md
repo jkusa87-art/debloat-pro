@@ -5,6 +5,8 @@
 
 👉 **https://jkusa87-art.github.io/debloat-pro/**
 
+📖 **[Instrukcja dla początkujących – krok po kroku ze zrzutami ekranu](INSTRUKCJA.md)**
+
 [![Debloat Pro for Android by Paker](assets/debloat-pro-fb.png)](https://jkusa87-art.github.io/debloat-pro/)
 
 ## Co to jest
