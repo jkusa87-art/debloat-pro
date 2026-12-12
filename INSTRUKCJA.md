@@ -98,7 +98,7 @@ Prawa część (🔔) dotyczy powiadomień:
 - **🔔 Zalecamy** – np. „wyłączyć” przy grach i sklepach, „zostawić – ważne” przy bankach, paczkach i komunikatorach (kody BLIK, paczki, wiadomości).
 - **🔔 Po wykonaniu** – przełącznik: zielony to włączone, szary to wyłączone. Przycisk **Wyłącz sugerowane powiadomienia** ustawia na szaro wszystko, co strona uważa za zbędne. Przy kategoriach Twoich aplikacji jest też **Wycisz wszystkie**.
 
-Wyłączanie powiadomień działa na Androidzie 13 i nowszym. Na starszym przycisk **Ustawienia** otwiera ustawienia powiadomień tej aplikacji na telefonie. Telefonu (dzwonienia), SMS-ów, budzika i aplikacji krytycznych nie da się wyciszyć – to celowe. Jeśli aplikacja będzie wyłączona albo usunięta, jej powiadomienia „nie dotyczą”.
+Na Androidzie 13 i nowszym powiadomienia są wyłączane przez uprawnienie do powiadomień, a na Androidzie 8–12 przez AppOps. Gdyby jakaś aplikacja mimo to dalej pokazywała powiadomienia, przycisk **⚙** obok przełącznika otwiera ustawienia powiadomień tej aplikacji na telefonie (odblokuj ekran). Telefonu (dzwonienia), SMS-ów, budzika i aplikacji krytycznych nie da się wyciszyć – to celowe. Jeśli aplikacja będzie wyłączona albo usunięta, jej powiadomienia „nie dotyczą”.
 
 Wiersze, które zmieniłeś, są podświetlone. Zaznacz **Pokaż opisy**, żeby przy każdej aplikacji zobaczyć, do czego służy.
 
