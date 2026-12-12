@@ -332,7 +332,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .grp input:checked+span{background:var(--acc);color:#fff}.grp{justify-self:auto}
 .grph{font-size:22px;margin:22px 0 2px;display:flex;gap:10px;align-items:baseline}.grph .cnt{color:var(--mute);font-size:16px;font-weight:700}
 .grpd{color:var(--mute);margin:0 0 12px;font-size:15px;max-width:90ch}
-#cats .item,#cats .ihead{grid-template-columns:minmax(170px,1fr) 84px 168px 214px 112px 128px 122px!important}
+#cats .item,#cats .ihead{grid-template-columns:minmax(170px,1fr) 84px 168px 240px 112px 128px 122px!important}
 #cats .item .seg{justify-self:start}
 #cats .ncur,#cats .ihead .nh{border-left:1.5px solid var(--line);padding-left:12px;align-self:stretch;display:flex;align-items:center}
 #cats .ncur{font-size:14.5px;font-weight:600;white-space:nowrap}#cats .nrec{font-size:14px}
@@ -1472,7 +1472,7 @@ function nCells(i,tg){const p=i[0],s=ast?ast[p]:undefined,f=aFlag(p),u=i[4]==='y
   if(s==='na')return '<span class="ncur"'+L+' title="'+tr('Aplikacja nie prosi o zgodę na powiadomienia','The app does not ask for notification permission')+'" style="color:var(--mute);font-weight:400">'+tr('nie wysyła','sends none')+'</span>'+blank;
   const rec=f==='S'?['rm',tr('wyłączyć','turn off')]:f==='I'?['keep',tr('zostawić – ważne','keep – important')]:['no',u?tr('według uznania','your choice'):'—'];
   const rh='<span class="crec nrec r-'+rec[0]+'">'+rec[1]+'</span>';
-  if(s==='old')return '<span class="ncur"'+L+'>–</span>'+rh+'<span class="naft"><button type="button" class="btn mini" data-aset="'+esc(p)+'" title="'+tr('Otwiera ustawienia powiadomień tej aplikacji na urządzeniu (Android starszy niż 13)','Opens this app’s notification settings on the device (Android older than 13)')+'">'+tr('Ustawienia','Settings')+'</button></span>';
+  if(s==='old')return '<span class="ncur" style="color:var(--mute);font-weight:400" title="'+tr('Android starszy niż 13 nie pozwala odczytać tego przez ADB','Android older than 13 does not allow reading this over ADB')+'">'+tr('nieznany','unknown')+'</span>'+rh+'<span class="naft"><button type="button" class="btn mini" data-aset="'+esc(p)+'" title="'+tr('Otwiera ustawienia powiadomień tej aplikacji na urządzeniu (Android starszy niż 13)','Opens this app’s notification settings on the device (Android older than 13)')+'">'+tr('Ustawienia','Settings')+'</button></span>';
   if(tg!=='on')return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<span class="nna" title="'+tr('Aplikacja będzie wyłączona lub usunięta','The app will be disabled or removed')+'">'+tr('nie dotyczy','n/a')+'</span>';
   const t=aMute.has(p)?'off':'on';
   return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<label class="naft"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(p)+'"'+(t==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia po wykonaniu: ','Notifications after running: ')+esc(nm(i)||p)+'">'+(t==='on'?tr('włączone','on'):tr('wyłączone','off'))+'</label>'}
@@ -1497,6 +1497,7 @@ function render(){fixSel();
   const ns=items().filter(qMatch).length,nu=uItems().filter(qMatch).length;
   const head=(t,n,d)=>'<h3 class="grph">'+t+' <span class="cnt">'+n+'</span></h3><p class="grpd">'+d+'</p>';
   let html='';
+  if(ast&&!aNotifOk()&&scan)html='<div class="rmblk">'+tr('<b>Android ','<b>Android ')+esc(scan.props['ro.build.version.release']||'')+tr(' nie pozwala odczytać ani zmienić powiadomień przez ADB</b> – to działa dopiero od Androida 13. Dlatego w kolumnie 🔔 Teraz jest „nieznany”, a przycisk <b>Ustawienia</b> otwiera na telefonie ustawienia powiadomień danej aplikacji – wyłączysz je tam jednym stuknięciem. Zalecenia (🔔 Zalecamy) podpowiadają, które warto wyłączyć.',' does not allow reading or changing notifications over ADB</b> – that only works from Android 13. That is why 🔔 Now says “unknown”, and the <b>Settings</b> button opens the app’s notification settings on the phone – turn them off there with one tap. The recommendations (🔔 We recommend) show which are worth turning off.')+'</div>';
   if(g!=='usr'&&ns)html+=head(tr('Aplikacje systemowe','System apps'),ns,tr('Wgrane fabrycznie przez producenta, operatora i Google. Usuwane odwracalnie – przywrócisz je w kroku 6.','Preinstalled by the maker, the carrier and Google. Removed reversibly – restore them in step 6.'))+(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie (grupa „Twoje aplikacje” poniżej) nadal można odinstalować.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed (the “Your apps” group below) can still be uninstalled.')+'</div>':'')+sysHtml;
   if(g!=='sys'&&nu)html+=head(tr('Twoje aplikacje','Your apps'),nu,tr('Zainstalowane przez Ciebie, także gry. Możesz je wyłączyć, usunąć albo wyciszyć ich powiadomienia. Usunięcie odinstalowuje aplikację razem z danymi – wróci tylko po ponownej instalacji ze Sklepu Play.','Installed by you, games included. You can disable or remove them, or silence their notifications. Removing uninstalls the app together with its data – it only comes back by reinstalling from the Play Store.'))+usrHtml;
   $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();aBtns();
@@ -1984,7 +1985,7 @@ async function nRead(){if(!adb||!scan)return;nBusy=true;busy=true;setConn();ast=
     M.textContent=tr('Pobieram ikony aplikacji…','Fetching app icons…');
     await aIcons(uItems().map(i=>i[0]).concat(items().filter(i=>AMAP.has(i[0])).map(i=>i[0])));
     const nu=uItems().length,off=list.filter(p=>ast[p]==='off').length;
-    M.textContent=tr('Twoich aplikacji: ','Your apps: ')+nu+tr(' · systemowych: ',' · system: ')+items().length+tr(' · z wyłączonymi powiadomieniami: ',' · with notifications off: ')+off+(aNotifOk()?'':tr('. Android starszy niż 13 – powiadomienia wyłączysz przyciskiem „Ustawienia” przy aplikacji.','. Android older than 13 – turn notifications off with the “Settings” button next to each app.'));
+    M.textContent=tr('Twoich aplikacji: ','Your apps: ')+nu+tr(' · systemowych: ',' · system: ')+items().length+tr(' · z wyłączonymi powiadomieniami: ',' · with notifications off: ')+off;
     log(tr('Powiadomienia: odczytano ','Notifications: read ')+list.length+tr(' aplikacji',' apps'));
   }catch(e){M.textContent=tr('Nie udało się odczytać powiadomień: ','Could not read notifications: ')+(e.message||e);if(!Object.keys(ast||{}).length)ast=null}
   nBusy=false;busy=false;setConn();if(scan)keepOpen()}
