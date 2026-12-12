@@ -16,6 +16,7 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 - bez instalowania programów – działa w Chrome, Edge i Operze na komputerze,
 - skan tylko odczytuje dane; przed usunięciem widzisz opis każdej aplikacji i możesz ją odznaczyć,
 - kategorie: śledzenie, reklamy, gry, aplikacje producenta, partnerów, Google, operatorów, diagnostyka,
+- w jednej liście **aplikacje systemowe i Twoje aplikacje (także gry)**: przy każdej stan, zalecenie i wybór (włączona / wyłączona / usunięta) oraz stan, zalecenie i przełącznik powiadomień (Android 13+),
 - blokada reklam w całym systemie przez Prywatny DNS (AdGuard), szybsze animacje, optymalizacja aplikacji,
 - wszystko jest odwracalne (`pm uninstall -k --user 0`, przywracanie przez `cmd package install-existing`),
 - darmowe, bez reklam, bez zbierania danych – komunikacja odbywa się tylko między przeglądarką a telefonem,

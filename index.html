@@ -90,7 +90,7 @@ nav.steps a:hover{background:var(--panel)}
   <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
 </div></header>
 <nav class="steps"><div class="wrap">
-  <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Skanowanie i wybór</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krokA" data-t="nA">6. Aplikacje i powiadomienia</a><a href="#krok5" data-t="n6">7. Przywracanie</a>
+  <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Aplikacje i powiadomienia</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krok5" data-t="n6">6. Przywracanie</a>
 </div></nav>
 
 <style>
@@ -324,6 +324,23 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .item>.tag{justify-self:end}
 /* widok tabeli: jedna aplikacja = jeden wiersz (Aplikacja | Teraz | Zalecamy | Po wykonaniu) */
 .cat{container-type:inline-size}
+/* krok 3: aplikacja (Teraz | Zalecamy | Po wykonaniu) + powiadomienia (Teraz | Zalecamy | Po wykonaniu) */
+#krok3 .sg{grid-template-columns:minmax(0,1fr)}
+#info3{position:static;margin-bottom:4px}#info3>summary{cursor:pointer;list-style:none;margin:0}#info3>summary::-webkit-details-marker{display:none}
+#info3>summary::before{content:'▸ ';color:var(--acc)}#info3[open]>summary::before{content:'▾ '}#info3[open]>summary{margin-bottom:8px}
+.nmsg{margin:-4px 0 12px;min-height:1.4em}
+.grp input:checked+span{background:var(--acc);color:#fff}.grp{justify-self:auto}
+.grph{font-size:22px;margin:22px 0 2px;display:flex;gap:10px;align-items:baseline}.grph .cnt{color:var(--mute);font-size:16px;font-weight:700}
+.grpd{color:var(--mute);margin:0 0 12px;font-size:15px;max-width:90ch}
+#cats .item,#cats .ihead{grid-template-columns:minmax(170px,1fr) 84px 168px auto 112px 128px 122px!important}
+#cats .ncur,#cats .ihead .nh{border-left:1.5px solid var(--line);padding-left:12px;align-self:stretch;display:flex;align-items:center}
+#cats .ncur{font-size:14.5px;font-weight:600;white-space:nowrap}#cats .nrec{font-size:14px}
+#cats .naft{display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+#cats .naft .btn{min-height:30px;padding:2px 10px;font-size:13px;margin:0}
+#cats .nna{color:var(--mute);font-size:13px;font-weight:400;justify-self:end}
+#cats .ihead>span:last-child{text-align:right}
+@container (max-width:1000px){#cats .ihead{display:none!important}#cats .item{grid-template-columns:auto auto minmax(0,1fr)!important;gap:2px 12px!important;padding:8px 14px!important}#cats .item .an{grid-column:1/-1}#cats .item .seg{grid-column:auto;justify-self:end}#cats .ncur{border-left:0;padding-left:0}#cats .item .cnow::after{content:' →';color:var(--mute);font-weight:400}}
+@container (max-width:520px){#cats .item{grid-template-columns:auto minmax(0,1fr)!important}#cats .item .seg,#cats .item .naft,#cats .item .nna{grid-column:1/-1;justify-self:start}}
 .rmblk{border:1.5px solid var(--warn);border-left-width:5px;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:light-dark(#fff8e6,#2e2716);font-size:15px}
 .item,.ihead{grid-template-columns:minmax(150px,1fr) 80px 158px auto!important;gap:0 12px!important;padding:5px 18px!important;align-items:center}
 .ihead{display:grid;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);background:light-dark(#f6efe6,#2a2520)}
@@ -370,12 +387,20 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 </style>
 <section id="krok3"><div class="wrap">
   <p class="kicker" data-step="krok3"></p>
-  <h2><span class="num">3</span><span data-t="h3">Skanuj i wybierz, co usunąć</span></h2>
+  <h2><span class="num">3</span><span data-t="h3">Skanuj i wybierz: aplikacje i powiadomienia</span></h2>
   <div class="sg">
+    <details class="info" id="info3"><summary class="infoh" data-t="infoH3">Objaśnienia – co oznaczają kolumny</summary>
+<p class="lead" data-t="l3">Skanowanie tylko odczytuje dane – nic w urządzeniu nie zmienia. Aplikacja pobiera model, wersję Androida, pamięć oraz listę wszystkich pakietów (<span class="mono">pm list packages</span>) i porównuje ją z bazą znanych aplikacji. Pokazuje tylko to, co faktycznie jest w urządzeniu. Odznacz wszystko, czego chcesz zostawić.</p>
+<p class="legend" data-t="legend"><span><span class="tag s">bezpieczne</span> domyślnie ustawione na „Usunięta” – nie wpływa na działanie urządzenia</span><span><span class="tag c">ostrożnie</span> domyślnie zostają – usuń lub wyłącz, jeśli z tego nie korzystasz</span><span><span class="tag u">nieopisane</span> brak w bazie – przed usunięciem pojawi się ostrzeżenie</span><span><span class="tag k">krytyczne</span> mogą uszkodzić urządzenie – usunięcie lub wyłączenie wymaga potwierdzenia ryzyka</span><span><span class="tag x">🔒 zablokowane</span> niezbędne do działania – nie da się ich usunąć ani wyłączyć</span></p><p class="lead" data-t="l3seg">Przy każdej aplikacji wybierasz, jaka ma być <b>po wykonaniu</b> (krok 4): <b>Włączona</b>, <b>Wyłączona</b> (zostaje w telefonie, ale nie działa – włączysz ją tu z powrotem albo w Ustawieniach) lub <b>Usunięta</b> (znika dla użytkownika, przywrócisz ją w kroku 6). Przy każdej aplikacji widzisz stan obecny (<b>Teraz</b>) i <b>Zalecane</b> działanie; przełącznik <b>Po wykonaniu</b> pokazuje, co się stanie. Zmienione wiersze są podświetlone.</p>
+<p class="lead" data-t="l3n"><b>Powiadomienia.</b> Trzy prawe kolumny dotyczą powiadomień: stan obecny, zalecenie i przełącznik <b>po wykonaniu</b> (zielony – włączone, szary – wyłączone). Wyłączanie działa przez ADB na Androidzie 13 i nowszym i da się je cofnąć (krok 6 → „Włącz z powrotem wszystkie powiadomienia”). Na starszym Androidzie przycisk „Ustawienia” otwiera na urządzeniu ustawienia powiadomień tej aplikacji. Telefon, SMS-y, alarmy i aplikacje krytyczne są zablokowane, a banki, paczki i komunikatory nie są sugerowane, bo ich powiadomienia bywają ważne (kody BLIK, paczki, wiadomości).<br><br><b>Twoje aplikacje</b> (zainstalowane przez Ciebie, także gry) możesz wyłączyć albo usunąć. Usunięcie odinstalowuje aplikację <b>razem z danymi</b> – wróci tylko po ponownej instalacji ze Sklepu Play, dlatego przed wykonaniem pojawi się potwierdzenie. Aplikacje systemowe są usuwane odwracalnie.</p>
+<p class="lead" data-t="repInfo"><b>Raport (dobrowolny).</b> Strona sama niczego nie wysyła. Jeśli chcesz pomóc rozbudować bazę, kliknij „Wyślij raport” pod listą: zobaczysz dokładnie, co zostanie wysłane – tylko model, wersję Androida i nazwy pakietów systemowych spoza bazy. Bez Twoich aplikacji, numeru seryjnego, adresu IP i konta.</p>
+    </details>
     <div class="act">
 <div class="toolbar"><button class="btn pri" id="bScan" disabled data-t="bScan">Skanuj telefon</button>
     <input type="search" id="q">
-    <button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Usuń tylko bezpieczne</button><button class="btn" id="bNone" disabled data-t="bNone">Cofnij wszystkie zmiany</button><button class="btn rep" id="bRep2" disabled data-t="bRep">Wyślij raport</button><label class="chk" style="margin-left:auto"><input type="checkbox" id="cDs"><span data-t="cDs">Pokaż opisy</span></label></div>
+    <span class="seg grp" role="radiogroup" id="grp" aria-label="Pokaż / Show"><label><input type="radio" name="grp" value="all" checked><span data-t="gAll">Wszystkie</span></label><label><input type="radio" name="grp" value="sys"><span data-t="gSys">Systemowe</span></label><label><input type="radio" name="grp" value="usr"><span data-t="gUsr">Twoje aplikacje</span></label></span></div>
+<div class="toolbar"><button class="btn" id="bAllSafe" disabled data-t="bAllSafe">Usuń tylko bezpieczne</button><button class="btn" id="bNSug" disabled data-t="bNSug">Wyłącz sugerowane powiadomienia</button><button class="btn" id="bNone" disabled data-t="bNone">Cofnij wszystkie zmiany</button><button class="btn rep" id="bRep2" disabled data-t="bRep">Wyślij raport</button><label class="chk" style="margin-left:auto"><input type="checkbox" id="cDs"><span data-t="cDs">Pokaż opisy</span></label></div>
+<p id="nMsg" class="lead nmsg" role="status" aria-live="polite"></p>
 <div id="cats"></div>
 <div class="repbox"><button class="btn pri" id="bRep" disabled data-t="bRep">Wyślij raport</button><p data-t="repNote"><b>Dobrowolne, ale dla nas bardzo przydatne.</b> Raport pomaga opisać pakiety Twojego urządzenia, żeby następnym razem strona wiedziała, co można bezpiecznie usunąć. Przed wysłaniem zobaczysz dokładnie, co zawiera.</p></div>
 <dialog class="dlg" id="wDlg"><p class="dh" id="wT"></p><div class="db"><div id="wB"></div><ul id="wL"></ul>
@@ -398,11 +423,6 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="oReboot" checked><span data-t="rebL">Uruchom ponownie na końcu</span></label></div>
     </div></div>
     </div>
-    <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
-<p class="lead" data-t="l3">Skanowanie tylko odczytuje dane – nic w urządzeniu nie zmienia. Aplikacja pobiera model, wersję Androida, pamięć oraz listę wszystkich pakietów (<span class="mono">pm list packages</span>) i porównuje ją z bazą znanych aplikacji. Pokazuje tylko to, co faktycznie jest w urządzeniu. Odznacz wszystko, czego chcesz zostawić.</p>
-<p class="legend" data-t="legend"><span><span class="tag s">bezpieczne</span> domyślnie ustawione na „Usunięta” – nie wpływa na działanie urządzenia</span><span><span class="tag c">ostrożnie</span> domyślnie zostają – usuń lub wyłącz, jeśli z tego nie korzystasz</span><span><span class="tag u">nieopisane</span> brak w bazie – przed usunięciem pojawi się ostrzeżenie</span><span><span class="tag k">krytyczne</span> mogą uszkodzić urządzenie – usunięcie lub wyłączenie wymaga potwierdzenia ryzyka</span><span><span class="tag x">🔒 zablokowane</span> niezbędne do działania – nie da się ich usunąć ani wyłączyć</span></p><p class="lead" data-t="l3seg">Przy każdej aplikacji wybierasz, jaka ma być <b>po wykonaniu</b> (krok 4): <b>Włączona</b>, <b>Wyłączona</b> (zostaje w telefonie, ale nie działa – włączysz ją tu z powrotem albo w Ustawieniach) lub <b>Usunięta</b> (znika dla użytkownika, przywrócisz ją w kroku 7). Przy każdej aplikacji widzisz stan obecny (<b>Teraz</b>) i <b>Zalecane</b> działanie; przełącznik <b>Po wykonaniu</b> pokazuje, co się stanie. Zmienione wiersze są podświetlone.</p>
-<p class="lead" data-t="repInfo"><b>Raport (dobrowolny).</b> Strona sama niczego nie wysyła. Jeśli chcesz pomóc rozbudować bazę, kliknij „Wyślij raport” pod listą: zobaczysz dokładnie, co zostanie wysłane – tylko model, wersję Androida i nazwy pakietów systemowych spoza bazy. Bez Twoich aplikacji, numeru seryjnego, adresu IP i konta.</p>
-    </aside>
   </div>
 </div></section>
 
@@ -434,7 +454,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
       <p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bLog" data-t="bLog">Pobierz dziennik</button><button class="btn" id="bCopy" data-t="bCopy">Kopiuj dziennik</button></p></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
-<p class="lead" data-t="l4">Aplikacje są usuwane poleceniem <span class="mono">pm uninstall -k --user 0</span>: znikają dla użytkownika, ale ich pliki zostają w systemie, więc każdą można przywrócić w kroku 7 – także po restarcie. Reset do ustawień fabrycznych przywraca wszystko.</p>
+<p class="lead" data-t="l4">Aplikacje są usuwane poleceniem <span class="mono">pm uninstall -k --user 0</span>: znikają dla użytkownika, ale ich pliki zostają w systemie, więc każdą można przywrócić w kroku 6 – także po restarcie. Reset do ustawień fabrycznych przywraca wszystko.</p>
     </aside>
   </div>
 </div></section>
@@ -496,23 +516,6 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
   </div>
 </div></section>
 
-<section id="krokA"><div class="wrap">
-  <p class="kicker" data-step="krokA"></p>
-  <h2><span class="num">6</span><span data-t="hA">Twoje aplikacje i powiadomienia</span></h2>
-  <div class="sg">
-    <div class="act">
-<div class="toolbar" id="aBar"><button class="btn" id="bAChk" disabled></button><button class="btn" id="bASug" disabled></button><button class="btn" id="bANone" disabled></button></div>
-<p id="aMsg" class="lead" style="margin:0 0 12px"></p>
-<div id="aCats"><div class="empty" id="aEmpty"></div></div>
-<div class="toolbar" style="margin-top:16px"><button class="btn pri" id="bANotif" disabled></button><button class="btn" id="bADel" disabled></button><button class="btn" id="bAAllOn" disabled></button></div>
-<div id="aWork" role="status" aria-live="polite"></div>
-    </div>
-    <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
-<p class="lead" data-t="lA">Wycisz powiadomienia uciążliwych aplikacji (gry, sklepy, YouTube, Chrome) i odinstaluj te, których już nie potrzebujesz. Aplikacje są pogrupowane w kategorie. Telefon (dialer), SMS-y i alarmy są zablokowane – nie da się ich wyciszyć. Banki, paczkomaty i komunikatory nie są sugerowane, bo ich powiadomienia bywają ważne (kody BLIK, paczki, wiadomości).</p>
-<p class="lead" data-t="lA2"><b>Przełącznik</b> przy aplikacji pokazuje, jakie będą jej powiadomienia <b>po wysłaniu do telefonu</b>: zielony – włączone, szary – wyłączone. Przy aplikacji widać stan obecny (<b>teraz</b>) i <b>zalecenie</b>, a przełącznik <b>Po wysłaniu</b> – co się stanie. Zmienione wiersze są podświetlone. Nic się nie zmienia, dopóki nie klikniesz <b>Wyślij zmiany powiadomień do urządzenia</b>; „Cofnij zmiany” przywraca przełączniki do stanu z telefonu.<br><br><b>Wyłączanie powiadomień</b> działa przez ADB na Androidzie 13 i nowszym i można je w każdej chwili cofnąć („Włącz z powrotem wszystkie powiadomienia”). Na starszym Androidzie przycisk „Ustawienia” otwiera na urządzeniu ustawienia powiadomień tej aplikacji – wyłącz je tam.<br><br><b>Odinstalowanie</b> dotyczy tylko aplikacji zainstalowanych przez Ciebie; usuwa aplikację razem z danymi i da się je cofnąć tylko ponowną instalacją ze Sklepu Play. Aplikacje systemowe usuwa się w kroku 3.<br><br>Kategorie są rozpoznawane bazą znanych aplikacji i regułami po nazwie pakietu – czego nie rozpozna, trafia do „Pozostałe”.</p>
-    </aside>
-  </div>
-</div></section>
 <style>
 .arow{display:grid;grid-template-columns:minmax(150px,1fr) 128px 150px 150px 110px;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
 .ico{width:34px;height:34px;flex:none;border-radius:9px;display:inline-grid;place-items:center;background:light-dark(#f1eeea,#2b2723);color:var(--ink);overflow:hidden;vertical-align:middle;margin-right:10px}
@@ -540,10 +543,11 @@ input.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}input.sw:
 </style>
 <section id="krok5"><div class="wrap">
   <p class="kicker" data-step="krok5"></p>
-  <h2><span class="num">7</span><span data-t="h5">Przywracanie</span></h2>
+  <h2><span class="num">6</span><span data-t="h5">Przywracanie</span></h2>
   <div class="sg">
     <div class="act">
-<div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button><button class="btn rep" id="bRep3" disabled data-t="bRep">Wyślij raport</button></div>
+<div class="toolbar"><button class="btn" id="bRest" disabled data-t="bRest">Pokaż usunięte</button><button class="btn" id="bRestAll" disabled data-t="bRestAll">Przywróć wszystkie</button><button class="btn" id="bAAllOn" disabled data-t="bAAllOn">Włącz z powrotem wszystkie powiadomienia</button><button class="btn rep" id="bRep3" disabled data-t="bRep">Wyślij raport</button></div>
+<div id="aWork" role="status" aria-live="polite"></div>
 <div id="rest"></div>
 <div class="card" id="rescCard" style="margin-top:16px"><div style="font-weight:700" id="rescH"></div><p class="lead" id="rescTxt" style="margin:8px 0 12px"></p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bUndo" disabled></button><button class="btn pri" id="bResc"></button><button class="btn" id="bRescPick" hidden></button><button class="btn" id="bSessDl" disabled></button></p><div id="rescMsg" class="lead" style="margin:10px 0 0"></div></div>
     </div>
@@ -567,7 +571,7 @@ const isTv=()=>mode==='tv';
 const EN={
 sub:'Remove ads and bloatware via USB debugging (ADB)',
 tag:'A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, no ads, nothing to install. Everything is reversible.',
-n1:'1. USB debugging',n2:'2. Connect',n3:'3. Scan & choose',n4:'4. Run',nG:'5. Google apps',
+n1:'1. USB debugging',n2:'2. Connect',n3:'3. Apps & notifications',n4:'4. Run',nG:'5. Google apps',
 h1:'Turn on USB debugging on the phone',
 l1:'USB debugging lets a computer send commands to the phone (ADB). First unlock the hidden “Developer options”, then turn debugging on there.',
 gen:'<li>Open <b class="path">Settings → About phone</b>.</li><li>Tap the build / version number <b>7 times</b> until you see “You are now a developer”. The phone may ask for your PIN.</li><li>Go to <b class="path">Developer options</b> (the path depends on the brand – see below).</li><li>Turn on <b>USB debugging</b> and confirm the warning.</li>',
@@ -579,7 +583,7 @@ bmS:'Motorola, Nokia, Google Pixel and others',
 bm:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li>',
 subTv:'Slim down an Android TV over Wi-Fi (ADB) – no cable',
 tagTv:'The same page for Android TV and Google TV sets (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). It connects to the TV over your home network through a small Windows program, Debloat Pro Connector, removes ads, tracking and bloatware, and can set the lightweight Projectivy launcher instead of the ad-filled home screen. Everything is reversible.',
-mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'7. Restore',nA:'6. Apps & notifications',hA:'Your apps and notifications',lA:'Silence notifications from annoying apps (games, shops, YouTube, Chrome) and uninstall apps you no longer need. Apps are grouped by category. The phone dialer, SMS and alarms are locked – you cannot silence them. Banks, parcel lockers and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).',lA2:'The <b>switch</b> next to an app shows what its notifications will be <b>after sending to the phone</b>: green – on, grey – off. Each app shows the current state (<b>now</b>) and the <b>recommendation</b>; the <b>After sending</b> switch shows what will happen. Changed rows are highlighted. Nothing changes until you click <b>Send notification changes to the device</b>; “Undo changes” resets the switches to the phone’s current state.<br><br><b>Turning notifications off</b> works over ADB on Android 13 and newer and can be undone at any time (“Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device – switch them off there.<br><br><b>Uninstalling</b> applies only to apps you installed yourself; it removes the app together with its data and can only be undone by installing it again from the Play Store. System apps are removed in step 3.<br><br>Categories are recognised by a database of known apps and by package-name rules – anything unrecognised goes to “Other”.',
+mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'6. Restore',gAll:'All',gSys:'System',gUsr:'Your apps',bNSug:'Turn off suggested notifications',bAAllOn:'Turn all notifications back on',infoH3:'Explanations – what the columns mean',l3n:'<b>Notifications.</b> The three right-hand columns are about notifications: the current state, the recommendation and the switch for <b>after running</b> (green – on, grey – off). Turning them off works over ADB on Android 13 and newer and can be undone (step 6 → “Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device. Phone, SMS, alarms and critical apps are locked, and banks, parcels and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).<br><br><b>Your apps</b> (installed by you, games included) can be disabled or removed. Removing uninstalls the app <b>together with its data</b> – it only comes back by reinstalling from the Play Store, so you will be asked to confirm before running. System apps are removed reversibly.',nA:'6. Apps & notifications',hA:'Your apps and notifications',lA:'Silence notifications from annoying apps (games, shops, YouTube, Chrome) and uninstall apps you no longer need. Apps are grouped by category. The phone dialer, SMS and alarms are locked – you cannot silence them. Banks, parcel lockers and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).',lA2:'The <b>switch</b> next to an app shows what its notifications will be <b>after sending to the phone</b>: green – on, grey – off. Each app shows the current state (<b>now</b>) and the <b>recommendation</b>; the <b>After sending</b> switch shows what will happen. Changed rows are highlighted. Nothing changes until you click <b>Send notification changes to the device</b>; “Undo changes” resets the switches to the phone’s current state.<br><br><b>Turning notifications off</b> works over ADB on Android 13 and newer and can be undone at any time (“Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device – switch them off there.<br><br><b>Uninstalling</b> applies only to apps you installed yourself; it removes the app together with its data and can only be undone by installing it again from the Play Store. System apps are removed in step 3.<br><br>Categories are recognised by a database of known apps and by package-name rules – anything unrecognised goes to “Other”.',
 h1tv:'Turn on debugging on the TV',
 l1tv:'The TV needs Developer options and debugging turned on, and the Windows computer must be on the same home network (Wi-Fi or cable). No USB cable needed.',
 genTv:'<li>Open <b class="path">Settings → System → About</b> (older: <b class="path">Settings → Device Preferences → About</b>).</li><li>Highlight <b>Build</b> (Google TV: <b>Android TV OS build</b>) and press <b>OK on the remote 7 times</b> until you see “You are now a developer”.</li><li>Go back to <b class="path">Developer options</b> → turn on <b>USB debugging</b> (on some devices: <b>Network debugging</b>). Despite the name it also works over the network.</li><li>Find the TV’s IP address: <b class="path">Settings → Network & Internet → your network → IP address</b>. Ideally reserve it in your router so it doesn’t change.</li>',
@@ -607,10 +611,10 @@ h2:'Connect the phone',
 l2:'Works in Chrome, Edge or Opera on a computer. The app talks to the phone directly over USB – no need to install ADB.',
 conn:'<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b> and pick the phone in the browser dialog.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>',
 bConnect:'Connect phone',dlgT:'Allow USB debugging?',dlgK:'The computer\'s RSA key fingerprint is:<br>3A:9F:51:…:E4:C2',dlgC:'Always allow from this computer',dlgC2:'Always allow from this computer',dlgN:'Cancel',dlgN2:'Cancel',dlgY:'Allow',dlgTtv:'Allow debugging?',bDisc:'Disconnect',toRm:'to remove',
-h3:'Scan and choose what to remove',
+h3:'Scan and choose: apps and notifications',
 l3:'Scanning only reads data – it changes nothing on the device. The app reads the model, Android version, memory and the list of all packages (<span class="mono">pm list packages</span>) and matches it against a database of known apps. Only what is actually on the device is shown. Untick anything you want to keep.',
 bScan:'Scan phone',bAllSafe:'Remove safe only',bNone:'Undo all changes',cDs:'Show descriptions',
-legend:'<span><span class="tag s">safe</span> set to “Removed” by default – does not affect how the device works</span><span><span class="tag c">caution</span> kept by default – remove or disable it if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – a warning appears before removing</span><span><span class="tag k">critical</span> may break the device – removing or disabling requires confirming the risk</span><span><span class="tag x">🔒 locked</span> required for the device to work – cannot be removed or disabled</span>',l3seg:'For each app choose what it should be <b>after running</b> (step 4): <b>Enabled</b>, <b>Disabled</b> (stays on the phone but does not run – enable it here again or in Settings) or <b>Removed</b> (gone for the user, restore it in step 7). Each app shows its current state (<b>Now</b>) and the <b>Recommended</b> action; the <b>After running</b> switch shows what will happen. Changed rows are highlighted.',
+legend:'<span><span class="tag s">safe</span> set to “Removed” by default – does not affect how the device works</span><span><span class="tag c">caution</span> kept by default – remove or disable it if you don’t use it</span><span><span class="tag u">undescribed</span> not in the database – a warning appears before removing</span><span><span class="tag k">critical</span> may break the device – removing or disabling requires confirming the risk</span><span><span class="tag x">🔒 locked</span> required for the device to work – cannot be removed or disabled</span>',l3seg:'For each app choose what it should be <b>after running</b> (step 4): <b>Enabled</b>, <b>Disabled</b> (stays on the phone but does not run – enable it here again or in Settings) or <b>Removed</b> (gone for the user, restore it in step 6). Each app shows its current state (<b>Now</b>) and the <b>Recommended</b> action; the <b>After running</b> switch shows what will happen. Changed rows are highlighted.',
 repInfo:'<b>Report (voluntary).</b> The page sends nothing by itself. If you want to help grow the database, click “Send report” below the list: you will see exactly what is sent – only the model, Android version and names of system packages not in the database. None of your apps, no serial number, IP address or account.',
 bRep:'Send report',
 repNote:'<b>Voluntary, but very useful to us.</b> The report helps describe your device’s packages so next time the page knows what can be safely removed. Before sending you will see exactly what it contains.',
@@ -621,7 +625,7 @@ animH:'Shorter animations – the phone feels much faster.',dexL:'Optimize apps'
 h4:'Run',
 pbTxt:'<b>Back up your data first.</b> Before changing anything, save photos, contacts, apps and WhatsApp to the computer’s disk – in a new tab, over the same cable. Debloat Pro disconnects the phone for a moment; reconnect it after the backup.',
 bPB:'Back up (Phone Backup) ↗',
-pbFoot:'Phone Backup by Paker – back up a phone over USB',howto:'<b>First time?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Step-by-step guide with screenshots (Polish) ↗</a>',howtoF:'Beginner’s guide (Polish)',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 7 – also after a reboot. A factory reset brings everything back.',
+pbFoot:'Phone Backup by Paker – back up a phone over USB',howto:'<b>First time?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Step-by-step guide with screenshots (Polish) ↗</a>',howtoF:'Beginner’s guide (Polish)',l4:'Apps are removed with <span class="mono">pm uninstall -k --user 0</span>: they disappear for the user, but their files stay in the system, so each one can be restored in step 6 – also after a reboot. A factory reset brings everything back.',
 appsToRm:'apps to remove',bLog:'Download log',bCopy:'Copy log',
 hG:'Google apps and default apps',
 lG:'Tick which Google apps should be on the phone and set as default. If a system app was removed or disabled earlier, it comes back instantly, offline. If it is missing, its Play Store page opens on the phone (with the Google account already on the phone) – just tap <b>Install</b> or <b>Update</b>, then click <b>Install and set as default</b> again.',
@@ -1308,8 +1312,8 @@ function renderFound(){
 let ranOnce=false;
 function updateSteps(){
   const tv=isTv(),con=!!adb;
-  const st=tv?[['krok1tv',con],['krok2tv',con],['krok3',!!scan],['krok4',ranOnce],['krokL',!!(scan&&(scan.home||'').startsWith('com.spocky.projengmenu/'))],['krokA',null],['krok5',null]]
-             :[['krok1',con],['krok2',con],['krok3',!!scan],['krok4',ranOnce],['krokG',!!(typeof gst!=='undefined'&&gst&&GAPPS.filter(a=>gSel.has(a.pkg)).every(a=>gState(a)==='ok'&&gIsDef(a)!==false))],['krokA',null],['krok5',null]];
+  const st=tv?[['krok1tv',con],['krok2tv',con],['krok3',!!scan],['krok4',ranOnce],['krokL',!!(scan&&(scan.home||'').startsWith('com.spocky.projengmenu/'))],['krok5',null]]
+             :[['krok1',con],['krok2',con],['krok3',!!scan],['krok4',ranOnce],['krokG',!!(typeof gst!=='undefined'&&gst&&GAPPS.filter(a=>gSel.has(a.pkg)).every(a=>gState(a)==='ok'&&gIsDef(a)!==false))],['krok5',null]];
   const cur=(st.find(x=>x[1]===false)||[])[0];
   st.forEach(([id,done],i)=>{
     const k=document.querySelector('[data-step="'+id+'"]');
@@ -1358,7 +1362,7 @@ function applyLang(){
   if($('rest').dataset.list!==undefined)showRemovedList();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
-  if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;['bRep','bRep2','bRep3'].forEach(i=>$(i).disabled=true);sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
+  if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;['bRep','bRep2','bRep3'].forEach(i=>$(i).disabled=true);sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;ast=null;aMute=new Set();delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
   mode=b.dataset.mode;document.documentElement.dataset.mode=mode;try{localStorage.setItem('paker.debloat.mode',mode);history.replaceState(null,'',location.pathname+(isTv()?'?tryb=tv':''))}catch(e){}
   applyLang();conPoll()});
 document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('paker.debloat.lang',lang)}catch(e){}applyLang()});
@@ -1440,32 +1444,67 @@ async function doScan(){
     const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
     scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home)};
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));act=new Map();
-    renderSpec();render();renderHome();aReset();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
+    ast=null;aMute=new Set();renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=$('bRep2').disabled=$('bRep3').disabled=!scan;
+  if(scan&&adb)await nRead();
 }
-function items(){const out=[];for(const p of scan.inst){if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
-const itemMap=()=>new Map(items().map(i=>[i[0],i]));
-function visible(cat){const q=$('q').value.trim().toLowerCase();return items().filter(i=>i[2]===cat&&(!q||i[0].toLowerCase().includes(q)||nm(i).toLowerCase().includes(q)))}
+function items(){const out=[];for(const p of scan.inst){if(!scan.sys.has(p))continue;if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
+/* Twoje aplikacje (zainstalowane przez użytkownika): [pakiet, nazwa, kategoria ACATS, opis, 'y' (lub 'x' zablokowana), nazwa EN, opis EN, ocena z bazy] */
+function uItems(){if(!scan)return [];const out=[];for(const p of scan.inst){if(scan.sys.has(p))continue;const r=lookup(p),a=AMAP.get(p);
+  out.push([p,r?r[1]:a?a[1]:'',aCat(p),r?r[3]:'',isProtected(p)?'x':'y',r?r[5]:'',r?r[6]:'',r?r[4]:''])}return out}
+function allItems(){return scan?items().concat(uItems()):[]}
+const itemMap=()=>new Map(allItems().map(i=>[i[0],i]));
+function qMatch(i){const q=$('q').value.trim().toLowerCase();return !q||i[0].toLowerCase().includes(q)||(nm(i)||'').toLowerCase().includes(q)}
+function visible(cat){return items().filter(i=>i[2]===cat&&qMatch(i))}
+function uVisible(cat){return uItems().filter(i=>i[2]===cat&&qMatch(i))}
+function grpSel(){const r=document.querySelector('#grp input:checked');return r?r.value:'all'}
+/* powiadomienia: ast – stan na urządzeniu (on/off/na – nie wysyła/old – Android < 13), aMute – co ma być wyłączone po wykonaniu */
+function nLock(i){return i[4]==='x'||i[4]==='k'||i[2]==='crit'||i[2]==='lock'||aFlag(i[0])==='L'}
+function nCan(i){const s=ast&&ast[i[0]];return !nLock(i)&&(s==='on'||s==='off')&&pTgt(i[0])==='on'}
+function nChg(i){return nCan(i)&&(ast[i[0]]==='off')!==aMute.has(i[0])}
+function nChanges(){return allItems().filter(nChg).map(i=>[i[0],aMute.has(i[0])])}
+function nCells(i,tg){const p=i[0],s=ast?ast[p]:undefined,f=aFlag(p),u=i[4]==='y',L='';
+  const on=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off'),blank='<span class="crec nrec r-no"></span><span></span>';
+  if(nLock(i))return '<span class="ncur"'+L+' title="'+tr('Tych powiadomień strona nie zmienia (telefon, SMS-y, alarmy, aplikacje krytyczne)','The page does not change these notifications (phone, SMS, alarms, critical apps)')+'">🔒 '+(f==='L'?tr('zawsze','always on'):tr('bez zmian','no change'))+'</span>'+blank;
+  if(!ast||s===undefined)return '<span class="ncur"'+L+'>'+(nBusy?'…':'–')+'</span>'+blank;
+  if(s==='na')return '<span class="ncur"'+L+' title="'+tr('Aplikacja nie prosi o zgodę na powiadomienia','The app does not ask for notification permission')+'" style="color:var(--mute);font-weight:400">'+tr('nie wysyła','sends none')+'</span>'+blank;
+  const rec=f==='S'?['rm',tr('wyłączyć','turn off')]:f==='I'?['keep',tr('zostawić – ważne','keep – important')]:['no',u?tr('według uznania','your choice'):'—'];
+  const rh='<span class="crec nrec r-'+rec[0]+'">'+rec[1]+'</span>';
+  if(s==='old')return '<span class="ncur"'+L+'>–</span>'+rh+'<span class="naft"><button type="button" class="btn mini" data-aset="'+esc(p)+'" title="'+tr('Otwiera ustawienia powiadomień tej aplikacji na urządzeniu (Android starszy niż 13)','Opens this app’s notification settings on the device (Android older than 13)')+'">'+tr('Ustawienia','Settings')+'</button></span>';
+  if(tg!=='on')return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<span class="nna" title="'+tr('Aplikacja będzie wyłączona lub usunięta','The app will be disabled or removed')+'">'+tr('nie dotyczy','n/a')+'</span>';
+  const t=aMute.has(p)?'off':'on';
+  return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<label class="naft"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(p)+'"'+(t==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia po wykonaniu: ','Notifications after running: ')+esc(nm(i)||p)+'">'+(t==='on'?tr('włączone','on'):tr('wyłączone','off'))+'</label>'}
+function rowHtml(i){const p=i[0],u=!scan.sys.has(p),lk=i[4]==='x',cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),noRm=rmBlocked()&&!u,chg=tg!==cur||!!ast&&nChg(i);
+  const seg='<span class="seg" role="radiogroup" aria-label="'+tr('Stan po wykonaniu: ','State after running: ')+esc(nm(i)||p)+'">'+[['on',tr('Włączona','Enabled')],['off',tr('Wyłączona','Disabled')],['rm',tr('Usunięta','Removed')]].map(([v,t])=>'<label class="s-'+v+'"'+(v==='rm'&&u?' title="'+tr('Odinstaluje aplikację razem z danymi','Uninstalls the app together with its data')+'"':'')+'><input type="radio" name="t3_'+esc(p)+'" value="'+v+'" data-p="'+esc(p)+'"'+(tg===v?' checked':'')+(lk||(v==='rm'&&noRm)?' disabled':'')+'><span'+(v==='rm'&&noRm?' title="'+tr('Android nie pozwala usunąć tej aplikacji bez roota – można ją tylko wyłączyć','Android does not allow removing this app without root – it can only be disabled')+'"':'')+'>'+t+'</span></label>').join('')+'</span>';
+  return '<div class="item'+(lk?' locked':'')+(chg?' changed':'')+'"><span class="an" title="'+esc((nm(i)?nm(i)+' – ':'')+p+(ds(i)?'\n'+ds(i):''))+'">'+icoHtml(p,nm(i))+'<span class="nm">'+esc(nm(i)||p)+'</span>'+(nm(i)?'<span class="mono">'+esc(p)+'</span>':'')+'</span>'+
+    '<span class="cnow">'+T3(cur)+'</span>'+recHtml(i,noRm)+seg+nCells(i,tg)+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</div>'}
+function iHead(){return '<div class="ihead"><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Teraz','Now')+'</span><span>'+tr('Zalecamy','We recommend')+'</span><span>'+tr('Po wykonaniu','After running')+'</span><span class="nh">🔔 '+tr('Teraz','Now')+'</span><span>🔔 '+tr('Zalecamy','We recommend')+'</span><span>🔔 '+tr('Po wykonaniu','After running')+'</span></div>'}
 function render(){fixSel();
-  const q=$('q').value.trim(),R=RISK();
-  const html=Object.keys(CATS).map(k=>{
+  const q=$('q').value.trim(),g=grpSel();
+  const rmW=rmBlocked()?tr('wyłączyć: ','disable: '):tr('usunąć: ','remove: ');
+  const sysHtml=g==='usr'?'':Object.keys(CATS).map(k=>{
     const its=visible(k).sort((a,b)=>(a[4]===b[4]?0:a[4]==='s'?-1:b[4]==='s'?1:a[4]==='c'?-1:1)||nm(a).localeCompare(nm(b))),lk=k==='lock';
     if(!its.length)return '';
     const n=its.filter(i=>gone(i[0])).length,c=CATS[k];
-    return '<details class="cat c-'+k+'" data-k="'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><h3>'+esc(tr(c[0],c[2]))+'</h3>'+(lk?'':'<button type="button" class="btn mini" data-cat="'+k+'">'+(n===its.length?tr('Zostaw wszystkie','Keep all'):(rmBlocked()?tr('Wyłącz wszystkie','Disable all'):tr('Usuń wszystkie','Remove all')))+'</button>')+'<span class="cnt" title="'+tr('do usunięcia / wszystkich','to remove / total')+'">'+(rmBlocked()?tr('wyłączyć: ','disable: '):tr('usunąć: ','remove: '))+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p><div class="ihead"><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Teraz','Now')+'</span><span>'+tr('Zalecamy','We recommend')+'</span><span>'+tr('Po wykonaniu','After running')+'</span></div>'+
-     its.map(i=>{const p=i[0],cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),chg=tg!==cur,noRm=rmBlocked()&&scan.sys.has(p);
-       const seg='<span class="seg" role="radiogroup" aria-label="'+tr('Stan po wykonaniu: ','State after running: ')+esc(nm(i)||p)+'">'+[['on',tr('Włączona','Enabled')],['off',tr('Wyłączona','Disabled')],['rm',tr('Usunięta','Removed')]].map(([v,t])=>'<label class="s-'+v+'"><input type="radio" name="t3_'+esc(p)+'" value="'+v+'" data-p="'+esc(p)+'"'+(tg===v?' checked':'')+(lk||(v==='rm'&&noRm)?' disabled':'')+'><span'+(v==='rm'&&noRm?' title="'+tr('Android nie pozwala usunąć tej aplikacji bez roota – można ją tylko wyłączyć','Android does not allow removing this app without root – it can only be disabled')+'"':'')+'>'+t+'</span></label>').join('')+'</span>';
-       return '<div class="item'+(lk?' locked':'')+(chg?' changed':'')+'"><span class="an" title="'+esc((nm(i)?nm(i)+' – ':'')+p+(ds(i)?'\n'+ds(i):''))+'">'+icoHtml(p,nm(i))+'<span class="nm">'+esc(nm(i)||p)+'</span>'+(nm(i)?'<span class="mono">'+esc(p)+'</span>':'')+'</span>'+
-         '<span class="cnow">'+T3(cur)+'</span>'+recHtml(i,noRm)+seg+(ds(i)?'<span class="ds">'+esc(ds(i))+'</span>':'')+'</div>'}).join('')+'</details>';
+    return '<details class="cat c-'+k+'" data-k="'+k+'"'+(!['other','crit','lock'].includes(k)||q?' open':'')+'><summary><h3>'+esc(tr(c[0],c[2]))+'</h3>'+(lk?'':'<button type="button" class="btn mini" data-cat="'+k+'">'+(n===its.length?tr('Zostaw wszystkie','Keep all'):(rmBlocked()?tr('Wyłącz wszystkie','Disable all'):tr('Usuń wszystkie','Remove all')))+'</button>')+'<span class="cnt" title="'+tr('do usunięcia / wszystkich','to remove / total')+'">'+rmW+n+' / '+its.length+'</span></summary><p>'+esc(tr(c[1],c[3]))+'</p>'+iHead()+its.map(rowHtml).join('')+'</details>';
   }).join('');
-  $('cats').innerHTML=(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie nadal można odinstalować w kroku 6.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed can still be uninstalled in step 6.')+'</div>':'')+(html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>');updSum();
+  const usrHtml=g==='sys'?'':Object.keys(ACATS).map(c=>{
+    const its=uVisible(c).sort((a,b)=>(nm(a)||a[0]).localeCompare(nm(b)||b[0]));if(!its.length)return '';
+    const mut=its.filter(nCan),anyOn=mut.some(i=>!aMute.has(i[0])),n=its.filter(i=>sel.has(i[0])).length;
+    return '<details class="cat c-u'+c+'" data-k="u:'+c+'" open><summary><h3>'+esc(tr(ACATS[c][0],ACATS[c][1]))+'</h3>'+(mut.length?'<button type="button" class="btn mini" data-ncat="'+c+'" data-off="'+(anyOn?1:0)+'">'+(anyOn?tr('Wycisz wszystkie','Silence all'):tr('Włącz powiadomienia','Turn notifications on'))+'</button>':'')+'<span class="cnt">'+(n?tr('usunąć: ','remove: ')+n+' / ':'')+its.length+'</span></summary>'+iHead()+its.map(rowHtml).join('')+'</details>'}).join('');
+  const ns=items().filter(qMatch).length,nu=uItems().filter(qMatch).length;
+  const head=(t,n,d)=>'<h3 class="grph">'+t+' <span class="cnt">'+n+'</span></h3><p class="grpd">'+d+'</p>';
+  let html='';
+  if(g!=='usr'&&ns)html+=head(tr('Aplikacje systemowe','System apps'),ns,tr('Wgrane fabrycznie przez producenta, operatora i Google. Usuwane odwracalnie – przywrócisz je w kroku 6.','Preinstalled by the maker, the carrier and Google. Removed reversibly – restore them in step 6.'))+(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie (grupa „Twoje aplikacje” poniżej) nadal można odinstalować.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed (the “Your apps” group below) can still be uninstalled.')+'</div>':'')+sysHtml;
+  if(g!=='sys'&&nu)html+=head(tr('Twoje aplikacje','Your apps'),nu,tr('Zainstalowane przez Ciebie, także gry. Możesz je wyłączyć, usunąć albo wyciszyć ich powiadomienia. Usunięcie odinstalowuje aplikację razem z danymi – wróci tylko po ponownej instalacji ze Sklepu Play.','Installed by you, games included. You can disable or remove them, or silence their notifications. Removing uninstalls the app together with its data – it only comes back by reinstalling from the Play Store.'))+usrHtml;
+  $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();aBtns();
 }
 function keepOpen(){const op=[...document.querySelectorAll('#cats details')].filter(d=>d.open).map(d=>d.dataset.k),had=document.querySelectorAll('#cats details').length;render();
   if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.dataset.k))}
 function actLists(){const dl=[],el=[];if(scan)for(const [p,v] of act){if(sel.has(p)||!scan.inst.has(p)||isProtected(p))continue;const d=scan.dis.has(p);if(v==='off'&&!d)dl.push(p);else if(v==='on'&&d)el.push(p)}return {dl,el}}
-function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0,{dl,el}=actLists();$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
-  $('sumTxt').textContent=scan?(dl.length||el.length?tr('Do wyłączenia: ','To disable: ')+dl.length+tr(', do włączenia: ',', to enable: ')+el.length+'. ':'')+tr('Plus wybrane ustawienia systemu. W kroku 3 ustaw przy aplikacji „Włączona”, jeśli chcesz ją zostawić.','Plus the chosen system settings. In step 3 set an app to “Enabled” to keep it.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
+function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0,{dl,el}=actLists(),nn=scan&&ast?nChanges().length:0,nu=scan?[...sel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
+  $('sumTxt').textContent=scan?(nu?tr('W tym Twoich aplikacji (odinstalowanie z danymi): ','Including your apps (uninstall with data): ')+nu+'. ':'')+(dl.length||el.length?tr('Do wyłączenia: ','To disable: ')+dl.length+tr(', do włączenia: ',', to enable: ')+el.length+'. ':'')+(nn?tr('Powiadomienia do zmiany: ','Notifications to change: ')+nn+'. ':'')+tr('Plus wybrane ustawienia systemu. W kroku 3 ustaw przy aplikacji „Włączona”, jeśli chcesz ją zostawić.','Plus the chosen system settings. In step 3 set an app to “Enabled” to keep it.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
 async function want(list){
   list=list.filter(i=>i[4]!=='x'&&!sel.has(i[0]));
   const k=list.filter(i=>i[4]==='k'),u=list.filter(i=>i[4]==='u');let ok=list.filter(i=>i[4]!=='k'&&i[4]!=='u');
@@ -1481,7 +1520,7 @@ function fixSel(){if(!scan||!rmBlocked())return;for(const p of [...sel])if(scan.
 function pTgt(p){return sel.has(p)?'rm':act.get(p)||(scan&&scan.dis.has(p)?'off':'on')}
 /* zalecenie dla aplikacji na podstawie oceny ryzyka z bazy */
 function recHtml(i,noRm){const r=i[4];
-  const t=r==='s'?(noRm?['rm',tr('wyłączyć','disable')]:['rm',tr('usunąć','remove')]):r==='c'?['warn',tr('zostaw, jeśli używasz','keep if you use it')]:r==='k'?['keep',tr('zostaw – krytyczna','keep – critical')]:r==='x'?['no','🔒 '+tr('zablokowana','locked')]:['no',tr('zostaw – brak opisu','keep – undescribed')];
+  const t=r==='y'?(i[7]==='s'?['warn',tr('usuń, jeśli nie używasz','remove if unused')]:['no',tr('według uznania','your choice')]):r==='s'?(noRm?['rm',tr('wyłączyć','disable')]:['rm',tr('usunąć','remove')]):r==='c'?['warn',tr('zostaw, jeśli używasz','keep if you use it')]:r==='k'?['keep',tr('zostaw – krytyczna','keep – critical')]:r==='x'?['no','🔒 '+tr('zablokowana','locked')]:['no',tr('zostaw – brak opisu','keep – undescribed')];
   return '<span class="crec r-'+t[0]+'">'+t[1]+'</span>'}
 function T3(v){return v==='rm'?tr('usunięta','removed'):v==='off'?tr('wyłączona','disabled'):tr('włączona','enabled')}
 $('cats').addEventListener('change',async e=>{const t=e.target,p=t.dataset.p;if(!p||t.type!=='radio')return;const v=t.value,i=itemMap().get(p),cur=scan.dis.has(p)?'off':'on';
@@ -1495,7 +1534,7 @@ $('cats').addEventListener('click',e=>{const c=e.target.dataset&&e.target.datase
 function warnDlg(list,kind,final){return new Promise(res=>{
   const d=$('wDlg'),crit=kind==='k';d.className='dlg '+(crit?'crit':'unk');
   $('wT').textContent='⚠ '+(final?tr('Ostatnie ostrzeżenie przed usunięciem','Final warning before removal'):crit?tr('Uwaga: to może uszkodzić urządzenie','Warning: this may break the device'):tr('Nieznane pakiety – zachowaj ostrożność','Unknown packages – be careful'));
-  $('wB').innerHTML=crit?tr('<p>Te pakiety są <b>krytyczne dla działania '+(isTv()?'telewizora':'telefonu')+'</b>. Ich usunięcie może spowodować m.in.: brak obrazu lub kanałów, niedziałający pilot, utratę Wi-Fi, błędy ustawień, a nawet zawieszanie się na logo przy starcie.</p><p>Jeśli urządzenie przestanie się uruchamiać, <b>przywrócenie przez tę stronę może być niemożliwe</b> – pomoże tylko przywrócenie ustawień fabrycznych (wszystkie dane i aplikacje zostaną usunięte).</p><p><b>Robisz to na własną odpowiedzialność.</b></p>','<p>These packages are <b>critical for the '+(isTv()?'TV':'phone')+'</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>'):tr('<p>Tych pakietów <b>nie ma w naszej bazie</b> – nie wiemy na pewno, do czego służą. Mogą być zbędne, ale mogą też odpowiadać za ważne funkcje urządzenia.</p><p>Usuwaj je pojedynczo i po każdym razie sprawdź, czy wszystko działa. Każdą usuniętą aplikację da się przywrócić w kroku 7, dopóki urządzenie się uruchamia.</p>','<p>These packages are <b>not in our database</b> – we do not know for sure what they do. They may be unnecessary, but they may also handle important functions.</p><p>Remove them one at a time and check that everything works after each. Any removed app can be restored in step 7 as long as the device boots.</p>');
+  $('wB').innerHTML=crit?tr('<p>Te pakiety są <b>krytyczne dla działania '+(isTv()?'telewizora':'telefonu')+'</b>. Ich usunięcie może spowodować m.in.: brak obrazu lub kanałów, niedziałający pilot, utratę Wi-Fi, błędy ustawień, a nawet zawieszanie się na logo przy starcie.</p><p>Jeśli urządzenie przestanie się uruchamiać, <b>przywrócenie przez tę stronę może być niemożliwe</b> – pomoże tylko przywrócenie ustawień fabrycznych (wszystkie dane i aplikacje zostaną usunięte).</p><p><b>Robisz to na własną odpowiedzialność.</b></p>','<p>These packages are <b>critical for the '+(isTv()?'TV':'phone')+'</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>'):tr('<p>Tych pakietów <b>nie ma w naszej bazie</b> – nie wiemy na pewno, do czego służą. Mogą być zbędne, ale mogą też odpowiadać za ważne funkcje urządzenia.</p><p>Usuwaj je pojedynczo i po każdym razie sprawdź, czy wszystko działa. Każdą usuniętą aplikację da się przywrócić w kroku 6, dopóki urządzenie się uruchamia.</p>','<p>These packages are <b>not in our database</b> – we do not know for sure what they do. They may be unnecessary, but they may also handle important functions.</p><p>Remove them one at a time and check that everything works after each. Any removed app can be restored in step 6 as long as the device boots.</p>');
   $('wL').innerHTML=list.map(i=>'<li class="mono">'+esc(i[0])+'</li>').join('');
   const ack=$('wAck'),go=$('wGo');ack.checked=false;$('wAckL').hidden=!crit;go.disabled=crit;
   $('wAckT').textContent=tr('Rozumiem, że '+(isTv()?'telewizor':'telefon')+' może przestać działać, i robię to na własną odpowiedzialność.','I understand the '+(isTv()?'TV':'phone')+' may stop working and I do this at my own risk.');
@@ -1505,8 +1544,18 @@ function warnDlg(list,kind,final){return new Promise(res=>{
   d.showModal();
 })}
 $('q').addEventListener('input',()=>scan&&render());
-$('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));keepOpen()};
-$('bNone').onclick=()=>{sel=new Set();act=new Map();keepOpen()};
+$('grp').addEventListener('change',()=>scan&&render());
+$('cats').addEventListener('change',async e=>{const t=e.target;if(!t.dataset.amute)return;const p=t.dataset.amute,off=!t.checked;
+  if(off&&aFlag(p)==='I'&&!aMute.has(p)&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('Ta aplikacja wysyła zwykle ważne powiadomienia (np. kody BLIK, informacje o paczce, wiadomości). Na pewno wyłączyć?','This app usually sends important notifications (e.g. BLIK codes, parcel updates, messages). Turn them off anyway?')+'</p>',[p],tr('Wyłącz','Turn off'))){t.checked=true;return}
+  off?aMute.add(p):aMute.delete(p);keepOpen()});
+$('cats').addEventListener('click',async e=>{const b=e.target.closest('[data-ncat],[data-aset]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.aset){if(!adb||busy)return;try{await adb.shell('am start -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE '+b.dataset.aset+' 2>&1',20);$('nMsg').textContent=tr('Otwarto ustawienia powiadomień na urządzeniu.','Opened notification settings on the device.')}catch(er){$('nMsg').textContent=er.message}return}
+  const its=uItems().filter(i=>i[2]===b.dataset.ncat&&nCan(i)),off=b.dataset.off==='1';
+  if(off&&its.some(i=>aFlag(i[0])==='I'&&!aMute.has(i[0]))&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('W tej kategorii są aplikacje z ważnymi powiadomieniami. Wyłączyć powiadomienia wszystkich?','This category has apps with important notifications. Turn them all off?')+'</p>',its.filter(i=>aFlag(i[0])==='I').map(i=>i[0]),tr('Wyłącz wszystkie','Turn all off')))return;
+  its.forEach(i=>off?aMute.add(i[0]):aMute.delete(i[0]));keepOpen()});
+$('bNSug').onclick=()=>{allItems().forEach(i=>{if(aFlag(i[0])==='S'&&nCan(i))aMute.add(i[0])});keepOpen()};
+$('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]).concat([...sel].filter(p=>scan&&!scan.sys.has(p))));keepOpen()};
+$('bNone').onclick=()=>{sel=new Set();act=new Map();aMute=new Set(Object.keys(ast||{}).filter(p=>ast[p]==='off'));keepOpen()};
 function buildReport(){
   const p=scan.props,im=items(),g=r=>im.filter(i=>i[4]===r);
   const un=g('u').map(i=>i[0]).sort(),kr=g('k').filter(i=>!i[1]).map(i=>i[0]).sort();
@@ -1552,20 +1601,27 @@ $('rGh').onclick=async()=>{const w=window.open('about:blank','_blank');let b=awa
 
 let armed=false;
 async function run(){
-  const im=itemMap(),pk=[...sel].filter(p=>scan.inst.has(p)&&!isProtected(p)).sort((a,b)=>((im.get(a)||[])[4]==='k')-((im.get(b)||[])[4]==='k'));
-  const kk=pk.map(p=>im.get(p)).filter(i=>i&&i[4]==='k'),{dl,el}=actLists();
+  const im=itemMap(),pa=[...sel].filter(p=>scan.inst.has(p)&&!isProtected(p)),usr=pa.filter(p=>!scan.sys.has(p)),pk=pa.filter(p=>scan.sys.has(p)).sort((a,b)=>((im.get(a)||[])[4]==='k')-((im.get(b)||[])[4]==='k'));
+  const kk=pk.map(p=>im.get(p)).filter(i=>i&&i[4]==='k'),{dl,el}=actLists(),nl=ast?nChanges():[];
   if(kk.length&&!armed){if(!await warnDlg(kk,'k',true))return;armed=true}
-  if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+pk.length+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes')},5000);return}
+  if(usr.length&&!armed){if(!await aAsk(tr('Odinstalować Twoje aplikacje?','Uninstall your apps?'),'<p>'+tr('Te aplikacje zainstalowane przez Ciebie zostaną <b>odinstalowane razem z danymi</b> (zalogowanie, zapisane gry, ustawienia). Przywrócisz je tylko instalując ponownie ze Sklepu Play.','These apps you installed will be <b>uninstalled together with their data</b> (sign-ins, game saves, settings). You can only get them back by reinstalling from the Play Store.')+'</p>',usr,tr('Odinstaluj i zastosuj','Uninstall and apply')))return;armed=true}
+  if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+pa.length+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes')},5000);return}
   armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes');busy=true;setConn();$('bRun').disabled=true;
   const dns=$('oDns').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
-  const steps=pk.length+dl.length+el.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const steps=nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
   const t0=Date.now(),wk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('workT').textContent=tr('Trwa praca w tle – ','Working in the background – ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);
   $('workT').textContent=tr('Trwa praca w tle – 0:00','Working in the background – 0:00');$('workS').textContent=isTv()?tr('Nie wyłączaj telewizora i nie zamykaj tej karty. To może chwilę potrwać – urządzenie się nie zawiesiło.','Keep the TV on and this tab open. This may take a while – the device has not frozen.'):tr('Nie odłączaj kabla i nie zamykaj tej karty. To może chwilę potrwać – telefon się nie zawiesił.','Keep the cable connected and this tab open. This may take a while – the phone has not frozen.');
   $('work').classList.add('on');$('prog').parentNode.classList.add('working');
   const tick=t=>{k++;$('prog').style.width=(100*k/Math.max(steps,1))+'%';$('progTxt').textContent=t};
   log('--- '+new Date().toLocaleString(lang==='en'?'en-GB':'pl-PL')+' ---');
   const ses=pk.length?sessNew():null;
+  let uok=0;
   try{
+    if(nl.length){let nok=0;for(const [p,off] of nl){const o=await adb.shell(nCmd(p,off),30),bad=/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o);
+        if(bad)log('✘ '+(off?tr('Wycisz ','Silence '):tr('Włącz powiadomienia ','Enable notifications '))+p+': '+o.trim());else{nok++;ast[p]=off?'off':'on';log((off?'🔕 ':'🔔 ')+p)}tick(tr('Powiadomienia: ','Notifications: ')+p)}
+      log(tr('Powiadomienia: zmieniono ','Notifications: changed ')+nok+'/'+nl.length+'.')}
+    for(const p of usr){const r=(await adb.shell('pm uninstall '+p+' 2>&1',60)).trim(),good=/Success/.test(r);if(good){uok++;scan.inst.delete(p);sel.delete(p);act.delete(p);aMute.delete(p)}log((good?'🗑 ':'✘ ')+p+'  '+r);tick(tr('Odinstalowywanie: ','Uninstalling: ')+p)}
+    if(usr.length)log(tr('Odinstalowano Twoich aplikacji: ','Your apps uninstalled: ')+uok+'/'+usr.length+'.');
     let fb=0;for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p+' 2>&1')).trim(),good=/Success/.test(r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}
       else if(/only root can delete/i.test(r)){/* nowsze Androidy (np. Pixel, Android 16) blokują usuwanie części aplikacji systemowych bez roota – wtedy wyłączamy */
         rmBlk=true;const d=scan.dis.has(p)?'disabled':(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();if(/disabled/i.test(d)&&!/Exception|Error/.test(d)){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled'));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
@@ -1577,9 +1633,9 @@ async function run(){
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.')+(fb?tr(' Wyłączono zamiast usunięcia (blokada systemu): ',' Disabled instead of removed (system block): ')+fb+'.':''));
-    if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 7 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 7 → “Undo last session” / “Rescue mode”).'))}
+    if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 6 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 6 → “Undo last session” / “Rescue mode”).'))}
     if(reb){log('↻ '+(isTv()?tr('Restart telewizora','Rebooting TV'):tr('Restart telefonu','Rebooting phone')));tick(tr('Restart','Reboot'));adb.run('reboot:').catch(()=>{});setTimeout(()=>{adb&&adb.close();onLost(new Error(tr('restart','reboot')))},1500)}
-    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+ok+tr(' z ',' of ')+pk.length+'.'+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
+    $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+(ok+uok)+tr(' z ',' of ')+(pk.length+usr.length)+'.'+(nl.length?tr(' Zmieniono powiadomienia: ',' Notifications changed: ')+nl.length+'.':'')+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
   ranOnce=true;busy=false;setConn();if(scan)keepOpen();
@@ -1905,78 +1961,46 @@ const ALOCK=/dialer|telecom|incallui|(^|\.)mms(\.|$)|messaging$|deskclock|clockp
 function aCat(p){const a=AMAP.get(p);if(a)return a[2];const q=p.toLowerCase();for(const [c,re] of ARULES)if(re.test(q))return c;return 'other'}
 function aFlag(p){const a=AMAP.get(p);if(a&&a[3])return a[3];if(ALOCK.test(p))return 'L';const c=aCat(p);return ['bank','parcel','msg','gov'].includes(c)?'I':['games','shop','food'].includes(c)?'S':''}
 function aName(p){const a=AMAP.get(p);return a?a[1]:''}
-var ast=null,aMute=new Set(),aDel=new Set();
+var ast=null,aMute=new Set(),nBusy=false;
 function aSdk(){return +((scan&&scan.props['ro.build.version.sdk'])||0)}function aNotifOk(){return aSdk()>=33}
-function aList(){if(!scan)return [];const out=[];for(const p of scan.inst){const user=!scan.sys.has(p);if(user||AMAP.has(p))out.push({p,user,cat:aCat(p),flag:aFlag(p)})}return out}
-function aReset(){ast=null;aMute=new Set();aDel=new Set();aRender()}
-function aBtns(){if(!aDel)return;const ok=!!(adb&&scan&&!busy);$('bAChk').disabled=!ok;$('bASug').disabled=!ok||!ast;$('bANone').disabled=!ok||!ast;
-  const ch=ast?aList().filter(a=>a.flag!=='L'&&ast[a.p]&&ast[a.p]!=='na'&&(ast[a.p]==='off')!==aMute.has(a.p)).length:0;
-  $('bANotif').disabled=!ok||!ast||!aNotifOk()||!ch;$('bANotif').textContent=tr('Wyślij zmiany powiadomień do urządzenia','Send notification changes to the device')+(ch?' ('+ch+')':'');$('bANone').disabled=!ok||!ast||!ch;
-  const nd=[...aDel].filter(p=>scan&&scan.inst.has(p)).length;$('bADel').disabled=!ok||!nd;$('bADel').textContent=tr('Odinstaluj zaznaczone','Uninstall selected')+(nd?' ('+nd+')':'');
-  $('bAAllOn').disabled=!ok||!ast||!aNotifOk()||!aList().some(a=>ast[a.p]==='off')}
-async function aRead(){
-  if(!adb||!scan)return;busy=true;setConn();$('aMsg').textContent=tr('Odczytuję stan powiadomień…','Reading notification state…');
-  try{const list=aList().map(a=>a.p);ast={};
-    if(aNotifOk()){for(let i=0;i<list.length;i+=40){const ch=list.slice(i,i+40);
-        const out=await adb.shell(ch.map(p=>'echo "@@'+p+'";dumpsys package '+p+' | grep -m1 "android.permission.POST_NOTIFICATIONS: granted"').join(';'),120);
-        for(const part of out.split('@@').slice(1)){const nl=part.indexOf('\n'),p=(nl<0?part:part.slice(0,nl)).trim(),m=/granted=(true|false)/.exec(part);ast[p]=m?(m[1]==='true'?'on':'off'):'na'}}}
+function aBtns(){if(!$('bNSug'))return;const ok=!!(adb&&scan&&!busy);$('bNSug').disabled=!scan||!ast||!aNotifOk();
+  $('bAAllOn').disabled=!ok||!ast||!aNotifOk()||!allItems().some(i=>ast[i[0]]==='off')}
+function aRender(){aBtns()}
+/* Stan powiadomień wszystkich pakietów jednym poleceniem (dumpsys filtrowany na urządzeniu), w razie problemu – pakiet po pakiecie */
+async function nRead(){if(!adb||!scan)return;nBusy=true;busy=true;setConn();ast={};keepOpen();
+  const list=allItems().map(i=>i[0]),M=$('nMsg');M.textContent=tr('Odczytuję stan powiadomień…','Reading notification state…');
+  try{
+    if(aNotifOk()){
+      try{const out=await adb.shell("dumpsys package packages 2>/dev/null | grep -E '^  Package \\[|android.permission.POST_NOTIFICATIONS: granted='",180);let cur=null;
+        for(const l of out.split('\n')){const m=/^  Package \[([^\]]+)\]/.exec(l);if(m){cur=m[1];continue}const g=/POST_NOTIFICATIONS: granted=(true|false)/.exec(l);if(g&&cur&&ast[cur]===undefined)ast[cur]=g[1]==='true'?'on':'off'}}catch(e){}
+      if(!Object.keys(ast).length){const sl=uItems().map(i=>i[0]).concat(items().filter(i=>AMAP.has(i[0])).map(i=>i[0]));
+        for(let i=0;i<sl.length;i+=40){const ch=sl.slice(i,i+40);M.textContent=tr('Odczytuję stan powiadomień… ','Reading notification state… ')+i+' / '+sl.length;
+          const out=await adb.shell(ch.map(p=>'echo "@@'+p+'";dumpsys package '+p+' | grep -m1 "android.permission.POST_NOTIFICATIONS: granted"').join(';'),120);
+          for(const part of out.split('@@').slice(1)){const nl=part.indexOf('\n'),p=(nl<0?part:part.slice(0,nl)).trim(),m=/granted=(true|false)/.exec(part);if(m)ast[p]=m[1]==='true'?'on':'off'}}}
+      list.forEach(p=>{if(ast[p]===undefined)ast[p]='na'})}
     else list.forEach(p=>ast[p]='old');
-    aMute=new Set(Object.keys(ast).filter(p=>ast[p]==='off'));aDel=new Set();
-    $('aMsg').textContent=tr('Pobieram ikony aplikacji…','Fetching app icons…');await aIcons(list);if(scan)keepOpen();
-    const n=aList();$('aMsg').textContent=tr('Aplikacji: ','Apps: ')+n.length+tr(' (zainstalowane przez Ciebie: ',' (installed by you: ')+n.filter(a=>a.user).length+tr(', wyciszone: ',', silenced: ')+aMute.size+')'+(aNotifOk()?'':tr('. Android starszy niż 13 – wyciszaj przyciskiem „Ustawienia” przy aplikacji.','. Android older than 13 – silence with the “Settings” button next to each app.'));
-    log(tr('Aplikacje: odczytano ','Apps: read ')+n.length);
-  }catch(e){$('aMsg').textContent=tr('Błąd: ','Error: ')+e.message;ast=null}
-  busy=false;setConn();aRender()}
-function aRender(){if(!aDel)return;
-  const box=$('aCats');
-  $('bAChk').textContent=ast?tr('Odczytaj ponownie','Read again'):tr('Odczytaj aplikacje','Read apps');$('bASug').textContent=tr('Wyłącz sugerowane','Turn off suggested');$('bANone').textContent=tr('Cofnij zmiany','Undo changes');$('bAAllOn').textContent=tr('Włącz z powrotem wszystkie powiadomienia','Turn all notifications back on');
-  if(!ast){box.innerHTML='<div class="empty">'+(scan?tr('Kliknij „Odczytaj aplikacje”.','Click “Read apps”.'):isTv()?tr('Najpierw zeskanuj telewizor (krok 3).','Scan the TV first (step 3).'):tr('Najpierw zeskanuj telefon (krok 3).','Scan the phone first (step 3).'))+'</div>';aBtns();return}
-  const list=aList(),old=!aNotifOk();
-  box.innerHTML=Object.keys(ACATS).map(c=>{const its=list.filter(a=>a.cat===c).sort((a,b)=>(aName(a.p)||a.p).localeCompare(aName(b.p)||b.p));if(!its.length)return '';
-    const mutable=its.filter(a=>a.flag!=='L'&&ast[a.p]!=='na'),anyOn=mutable.some(a=>!aMute.has(a.p));
-    return '<details class="cat c-a'+c+'" open><summary>'+(old?'':'<input type="checkbox" role="switch" class="sw" data-acat="'+c+'"'+(anyOn?' checked':'')+(mutable.length?'':' disabled')+' title="'+tr('Powiadomienia całej kategorii: włącz / wyłącz','Notifications for the whole category: on / off')+'" aria-label="'+tr('Powiadomienia całej kategorii','Notifications for the whole category')+'">')+'<h3>'+esc(tr(ACATS[c][0],ACATS[c][1]))+'</h3><span class="cnt">'+its.length+'</span></summary><div class="arow ahead"><span>'+tr('Aplikacja','App')+'</span><span>'+tr('Teraz','Now')+'</span><span>'+tr('Zalecamy','We recommend')+'</span><span>'+tr('Po wysłaniu','After sending')+'</span><span></span></div>'+
-     its.map(a=>{const s=ast[a.p],nm=aName(a.p);
-       const tgt=aMute.has(a.p)?'off':'on',chg=!old&&(s==='on'||s==='off')&&a.flag!=='L'&&tgt!==s,lab=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off');
-       const on=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off'),cell=(l,v,c)=>'<span class="'+(c?'crec '+c:'cnow')+'">'+v+'</span>';
-       const now=a.flag==='L'?'🔒 '+tr('zawsze włączone','always on'):s==='on'||s==='off'?on(s):s==='na'?tr('nie wysyła','sends none'):'–';
-       const rec=a.flag==='L'||s==='na'?cell(tr('Zalecamy','We recommend'),tr('nic do zmiany','nothing to change'),'r-no'):a.flag==='S'?cell(tr('Zalecamy','We recommend'),tr('wyłączyć','turn off'),'r-rm'):a.flag==='I'?cell(tr('Zalecamy','We recommend'),tr('zostawić – ważne','keep – important'),'r-keep'):cell(tr('Zalecamy','We recommend'),tr('według uznania','your choice'),'r-no');
-       const after=a.flag==='L'||s==='na'?'<span></span>':old?'<span><button class="btn mini" style="margin:0" data-aset="'+esc(a.p)+'">'+tr('Ustawienia','Settings')+'</button></span>':'<label class="aft"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(a.p)+'"'+(tgt==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia po wysłaniu: ','Notifications after sending: ')+esc(nm||a.p)+'">'+on(tgt)+'</label>';
-       const strip=cell(0,now)+rec+after;
-       const del=a.user?'<label><input type="checkbox" data-adel="'+esc(a.p)+'"'+(aDel.has(a.p)?' checked':'')+'>'+tr('Odinstaluj','Uninstall')+'</label>':'<span class="sysl" title="'+tr('Aplikacja systemowa – usuwanie w kroku 3','System app – remove it in step 3')+'">'+tr('systemowa','system')+'</span>';
-       return '<div class="arow'+(chg?' changed':'')+'"><div>'+icoHtml(a.p,nm)+'<div><span class="nm">'+esc(nm||a.p)+'</span> '+(nm?'<span class="mono">'+esc(a.p)+'</span>':'')+'</div></div>'+strip+del+'</div>'}).join('')+'</details>'}).join('')||'<div class="empty">'+tr('Brak aplikacji.','No apps.')+'</div>';
-  aBtns()}
-$('aCats').addEventListener('change',async e=>{const t=e.target;
-  if(t.dataset.amute){const p=t.dataset.amute,off=!t.checked;if(off&&aFlag(p)==='I'&&!aMute.has(p)&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('Ta aplikacja wysyła zwykle ważne powiadomienia (np. kody BLIK, informacje o paczce, wiadomości). Na pewno wyłączyć?','This app usually sends important notifications (e.g. BLIK codes, parcel updates, messages). Turn them off anyway?')+'</p>',[p],tr('Wyłącz','Turn off'))){t.checked=true;return}off?aMute.add(p):aMute.delete(p);aRender()}
-  else if(t.dataset.adel){t.checked?aDel.add(t.dataset.adel):aDel.delete(t.dataset.adel);aBtns()}
-  else if(t.dataset.acat){const its=aList().filter(a=>a.cat===t.dataset.acat&&a.flag!=='L'&&ast[a.p]!=='na');
-    const off=!t.checked;if(off&&its.some(a=>a.flag==='I'&&!aMute.has(a.p))&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('W tej kategorii są aplikacje z ważnymi powiadomieniami. Wyłączyć powiadomienia wszystkich?','This category has apps with important notifications. Turn them all off?')+'</p>',its.filter(a=>a.flag==='I').map(a=>a.p),tr('Wyłącz wszystkie','Turn all off'))){t.checked=true;return}
-    its.forEach(a=>off?aMute.add(a.p):aMute.delete(a.p));aRender()}});
-$('aCats').addEventListener('click',async e=>{const b=e.target.closest('[data-aset]');if(!b||!adb||busy)return;e.preventDefault();
-  try{await adb.shell('am start -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE '+b.dataset.aset+' 2>&1',20);$('aMsg').textContent=tr('Otwarto ustawienia powiadomień na urządzeniu.','Opened notification settings on the device.')}catch(er){$('aMsg').textContent=er.message}});
-$('bAChk').onclick=aRead;
-$('bASug').onclick=()=>{aList().forEach(a=>{if(a.flag==='S'&&ast[a.p]&&ast[a.p]!=='na')aMute.add(a.p)});aRender()};
-$('bANone').onclick=()=>{aMute=new Set(Object.keys(ast||{}).filter(p=>ast[p]==='off'));aRender()};
+    aMute=new Set(list.filter(p=>ast[p]==='off'));nBusy=false;keepOpen();
+    M.textContent=tr('Pobieram ikony aplikacji…','Fetching app icons…');
+    await aIcons(uItems().map(i=>i[0]).concat(items().filter(i=>AMAP.has(i[0])).map(i=>i[0])));
+    const nu=uItems().length,off=list.filter(p=>ast[p]==='off').length;
+    M.textContent=tr('Twoich aplikacji: ','Your apps: ')+nu+tr(' · systemowych: ',' · system: ')+items().length+tr(' · z wyłączonymi powiadomieniami: ',' · with notifications off: ')+off+(aNotifOk()?'':tr('. Android starszy niż 13 – powiadomienia wyłączysz przyciskiem „Ustawienia” przy aplikacji.','. Android older than 13 – turn notifications off with the “Settings” button next to each app.'));
+    log(tr('Powiadomienia: odczytano ','Notifications: read ')+list.length+tr(' aplikacji',' apps'));
+  }catch(e){M.textContent=tr('Nie udało się odczytać powiadomień: ','Could not read notifications: ')+(e.message||e);if(!Object.keys(ast||{}).length)ast=null}
+  nBusy=false;busy=false;setConn();if(scan)keepOpen()}
 function aAsk(title,html,list,go){return new Promise(res=>{let d=$('aDlg');
   if(!d){d=document.createElement('dialog');d.id='aDlg';d.className='dlg unk';d.innerHTML='<p class="dh" id="aT"></p><div class="db"><div id="aB"></div><ul id="aL"></ul></div><div class="df"><button class="btn" id="aNo"></button><button class="btn pri" id="aGo"></button></div>';document.body.appendChild(d)}
   $('aT').textContent='⚠ '+title;$('aB').innerHTML=html;$('aL').innerHTML=list.map(p=>'<li><b>'+esc(aName(p)||'')+'</b> <span class="mono">'+esc(p)+'</span></li>').join('');$('aL').hidden=!list.length;
   $('aGo').textContent=go;$('aNo').textContent=tr('Anuluj','Cancel');const end=v=>{d.close();res(v)};$('aGo').onclick=()=>end(true);$('aNo').onclick=()=>end(false);d.oncancel=e=>{e.preventDefault();end(false)};d.showModal()})}
 const NP='android.permission.POST_NOTIFICATIONS';
-function aWk(i,n,head,pkg){$('aWork').innerHTML='<div class="bar"><i style="width:'+Math.round(100*i/n)+'%"></i></div><div class="workbox on"><span class="spin" aria-hidden="true"></span><span><b>'+head+' '+i+tr(' z ',' of ')+n+'</b>'+(pkg?'<span class="mono" style="font-size:13px">'+esc(pkg)+'</span> – ':'')+tr('nie odłączaj kabla.','keep the cable connected.')+'</span></div>';}
+function nCmd(p,off){return off?'pm revoke '+p+' '+NP+' 2>&1;pm set-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1':'pm clear-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1;pm grant '+p+' '+NP+' 2>&1'}
+function aWk(i,n,head,pkg){$('aWork').innerHTML='<div class="bar"><i style="width:'+Math.round(100*i/n)+'%"></i></div><div class="workbox on"><span class="spin" aria-hidden="true"></span><span><b>'+head+' '+i+tr(' z ',' of ')+n+'</b>'+(pkg?'<span class="mono" style="font-size:13px">'+esc(pkg)+'</span> – ':'')+(isTv()?tr('nie wyłączaj telewizora.','keep the TV on.'):tr('nie odłączaj kabla.','keep the cable connected.'))+'</span></div>';}
 function aDone(txt,ok,bad){$('aWork').innerHTML='<div class="donebox'+(bad?' bad':'')+'"><i>'+(bad?'!':'✓')+'</i><span><b>'+txt+ok+'</b>'+(bad?tr(' · błędów: ',' · errors: ')+bad+tr(' (szczegóły w dzienniku, krok 4)',' (details in the log, step 4)'):'')+' <span style="color:var(--mute)">· '+new Date().toLocaleTimeString(lang==='en'?'en-GB':'pl-PL',{hour:'2-digit',minute:'2-digit'})+'</span></span></div>';$('aWork').scrollIntoView({block:'nearest',behavior:'smooth'})}
-async function aNotifApply(targets){busy=true;setConn();let ok=0,bad=0,i=0;const n=targets.length;aWk(0,n,tr('Wysyłam zmiany powiadomień do urządzenia:','Sending notification changes to the device:'));
-  for(const [p,off] of targets){aWk(i,n,tr('Wysyłam zmiany powiadomień do urządzenia:','Sending notification changes to the device:'),p);try{const o=await adb.shell(off?'pm revoke '+p+' '+NP+' 2>&1;pm set-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1':'pm clear-permission-flags '+p+' '+NP+' user-set user-fixed 2>&1;pm grant '+p+' '+NP+' 2>&1',30);
-      if(/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o)){bad++;log((off?tr('Wycisz ','Silence '):tr('Włącz ','Enable '))+p+': '+o.trim())}else{ok++;log((off?'🔕 ':'🔔 ')+p)}}catch(e){bad++;log(p+': '+e.message)}i++}
-  aWk(n,n,tr('Wysłano, sprawdzam stan na urządzeniu –','Sent, checking the state on the device –'));busy=false;await aRead();aDone(tr('Wysłano do urządzenia – zmienione aplikacje: ','Sent to the device – apps changed: '),ok,bad)}
-$('bANotif').onclick=()=>{const t=aList().filter(a=>a.flag!=='L'&&ast[a.p]&&ast[a.p]!=='na'&&(ast[a.p]==='off')!==aMute.has(a.p)).map(a=>[a.p,aMute.has(a.p)]);if(t.length)aNotifApply(t)};
-$('bAAllOn').onclick=async()=>{const t=aList().filter(a=>ast[a.p]==='off').map(a=>[a.p,false]);if(!t.length)return;
-  if(!await aAsk(tr('Włączyć wszystkie powiadomienia?','Turn all notifications on?'),'<p>'+tr('Te aplikacje znów będą mogły wysyłać powiadomienia:','These apps will be able to send notifications again:')+'</p>',t.map(x=>x[0]),tr('Włącz','Turn on')))return;
-  aMute=new Set();aNotifApply(t)};
-$('bADel').onclick=async()=>{const list=[...aDel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p));if(!list.length)return;
-  if(!await aAsk(tr('Odinstalować aplikacje?','Uninstall apps?'),'<p>'+tr('Te aplikacje zostaną <b>odinstalowane razem z danymi</b> (zalogowanie, zapisane gry, ustawienia). Przywrócisz je tylko instalując ponownie ze Sklepu Play.','These apps will be <b>uninstalled together with their data</b> (sign-ins, game saves, settings). You can only get them back by reinstalling from the Play Store.')+'</p>',list,tr('Odinstaluj','Uninstall')))return;
+$('bAAllOn').onclick=async()=>{if(!ast||busy)return;const t=allItems().filter(i=>ast[i[0]]==='off').map(i=>i[0]);if(!t.length)return;
+  if(!await aAsk(tr('Włączyć wszystkie powiadomienia?','Turn all notifications on?'),'<p>'+tr('Te aplikacje znów będą mogły wysyłać powiadomienia:','These apps will be able to send notifications again:')+'</p>',t,tr('Włącz','Turn on')))return;
   busy=true;setConn();let ok=0,bad=0,i=0;
-  for(const p of list){aWk(i++,list.length,tr('Odinstalowuję:','Uninstalling:'),p);try{const o=await adb.shell('pm uninstall '+p+' 2>&1',60);if(/Success/.test(o)){ok++;scan.inst.delete(p);scan.all&&scan.all.delete&&scan.all.delete(p);aDel.delete(p);log('🗑 '+p)}else{bad++;log(tr('Odinstaluj ','Uninstall ')+p+': '+o.trim())}}catch(e){bad++;log(p+': '+e.message)}}
-  busy=false;setConn();render();aRender();aDone(tr('Odinstalowano aplikacji: ','Apps uninstalled: '),ok,bad)};
-aRender();
+  for(const p of t){aWk(i++,t.length,tr('Włączam powiadomienia:','Turning notifications on:'),p);try{const o=await adb.shell(nCmd(p,false),30);if(/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o)){bad++;log(tr('Włącz powiadomienia ','Enable notifications ')+p+': '+o.trim())}else{ok++;ast[p]='on';aMute.delete(p);log('🔔 '+p)}}catch(e){bad++;log(p+': '+e.message)}}
+  busy=false;setConn();if(scan)keepOpen();aDone(tr('Włączono powiadomienia aplikacji: ','Notifications turned on for apps: '),ok,bad)};
+aBtns();
 
 </script>
 </body>
