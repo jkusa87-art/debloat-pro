@@ -69,23 +69,36 @@ Na czas kopii Debloat Pro oddaje telefon. Po zakończeniu wróć do tej karty i 
 
 ---
 
-## Krok 3. Skanuj i wybierz, co usunąć
+## Krok 3. Skanuj i wybierz: aplikacje i powiadomienia
 
 1. Kliknij **Skanuj telefon**. Skanowanie tylko czyta listę aplikacji i **niczego nie zmienia**.
-2. Aplikacje pojawią się w grupach, np. „Śledzenie i telemetria”, „Gry i sklepy z grami”, „Zbędne aplikacje producenta”, „Zbędne aplikacje Google”.
+2. Lista ma dwie części:
+   - **Aplikacje systemowe** – wgrane fabrycznie, w grupach, np. „Śledzenie i telemetria”, „Gry i sklepy z grami”, „Zbędne aplikacje producenta”, „Zbędne aplikacje Google”,
+   - **Twoje aplikacje** – zainstalowane przez Ciebie, także gry, w grupach, np. „Komunikatory i poczta”, „Zakupy”, „Gry”.
+
+   Przełącznikiem **Wszystkie / Systemowe / Twoje aplikacje** obok wyszukiwarki pokażesz tylko jedną część.
+3. Zaraz po skanowaniu strona odczytuje stan powiadomień i ikony aplikacji. Trwa to kilka–kilkanaście sekund.
 
 ![Krok 3 – lista aplikacji](docs/img/04-skanuj.webp)
 
 ### Jak czytać listę
 
-Każdy wiersz to jedna aplikacja:
+Każdy wiersz to jedna aplikacja. Lewa część dotyczy samej aplikacji:
 
 - **Teraz** – jak jest teraz w telefonie (włączona / wyłączona).
 - **Zalecamy** – co radzi strona, np. „usuń”, „zostaw, jeśli używasz”, „zostaw – krytyczna”.
 - **Po wykonaniu** – trzy przyciski. Ty decydujesz, jak ma być **po kliknięciu „Zastosuj zmiany”** w kroku 4:
   - **Włączona** – nic się nie zmienia,
   - **Wyłączona** – aplikacja zostaje w telefonie, ale nie działa i nie pokazuje powiadomień. Najbezpieczniejsza opcja,
-  - **Usunięta** – aplikacja znika dla Ciebie. Da się ją przywrócić w kroku 7.
+  - **Usunięta** – aplikacja znika dla Ciebie. Aplikację systemową da się przywrócić w kroku 6. Twoją aplikację strona odinstaluje **razem z danymi** – wróci tylko po ponownej instalacji ze Sklepu Play, dlatego przed wykonaniem zapyta o potwierdzenie.
+
+Prawa część (🔔) dotyczy powiadomień:
+
+- **🔔 Teraz** – czy aplikacja może teraz wysyłać powiadomienia.
+- **🔔 Zalecamy** – np. „wyłączyć” przy grach i sklepach, „zostawić – ważne” przy bankach, paczkach i komunikatorach (kody BLIK, paczki, wiadomości).
+- **🔔 Po wykonaniu** – przełącznik: zielony to włączone, szary to wyłączone. Przycisk **Wyłącz sugerowane powiadomienia** ustawia na szaro wszystko, co strona uważa za zbędne. Przy kategoriach Twoich aplikacji jest też **Wycisz wszystkie**.
+
+Wyłączanie powiadomień działa na Androidzie 13 i nowszym. Na starszym przycisk **Ustawienia** otwiera ustawienia powiadomień tej aplikacji na telefonie. Telefonu (dzwonienia), SMS-ów, budzika i aplikacji krytycznych nie da się wyciszyć – to celowe. Jeśli aplikacja będzie wyłączona albo usunięta, jej powiadomienia „nie dotyczą”.
 
 Wiersze, które zmieniłeś, są podświetlone. Zaznacz **Pokaż opisy**, żeby przy każdej aplikacji zobaczyć, do czego służy.
 
@@ -103,7 +116,7 @@ Wiersze, które zmieniłeś, są podświetlone. Zaznacz **Pokaż opisy**, żeby 
 
 Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje. Przejrzyj listę i ustaw **Włączona** przy aplikacjach, których używasz, np. przy Bixby, jeśli z niego korzystasz.
 
-**Cofnij wszystkie zmiany** przywraca listę do stanu z telefonu, czyli nic nie zostanie zmienione.
+**Cofnij wszystkie zmiany** przywraca listę i przełączniki powiadomień do stanu z telefonu, czyli nic nie zostanie zmienione.
 
 ### Ustawienia systemu (pod listą)
 
@@ -114,7 +127,7 @@ Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje.
 
 ### Wyślij raport (dobrowolne)
 
-Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudować bazę. Kliknij **Wyślij raport** (u góry kroku 3, pod listą albo w kroku 7). Najpierw zobaczysz, co dokładnie zostanie wysłane: tylko model, wersja Androida i nazwy pakietów systemowych. **Bez Twoich zdjęć, kontaktów, numeru seryjnego i konta.** Raport otworzy się jako zgłoszenie na GitHubie. Wystarczy kliknąć tam **Create**. Do tego potrzebne jest darmowe konto GitHub.
+Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudować bazę. Kliknij **Wyślij raport** (u góry kroku 3, pod listą albo w kroku 6). Najpierw zobaczysz, co dokładnie zostanie wysłane: tylko model, wersja Androida i nazwy pakietów systemowych. **Bez Twoich zdjęć, kontaktów, numeru seryjnego i konta.** Raport otworzy się jako zgłoszenie na GitHubie. Wystarczy kliknąć tam **Create**. Do tego potrzebne jest darmowe konto GitHub.
 
 ![Wyślij raport](docs/img/05-raport.webp)
 
@@ -122,7 +135,7 @@ Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudowa�
 
 ## Krok 4. Wykonaj
 
-1. Strona pokazuje, ile aplikacji zostanie usuniętych.
+1. Strona pokazuje, ile aplikacji zostanie usuniętych, wyłączonych i ile powiadomień się zmieni.
 2. Kliknij **Zastosuj zmiany**.
 3. Poczekaj, aż pasek dojdzie do końca i pojawi się napis „Gotowe”. **Nie odłączaj kabla** w trakcie.
 4. Jeśli zaznaczyłeś restart, telefon się uruchomi ponownie.
@@ -149,32 +162,17 @@ Przycisk **Kopia zapasowa** przy Zdjęciach Google otwiera ustawienia kopii zdj�
 
 ---
 
-## Krok 6. Twoje aplikacje i powiadomienia (opcjonalnie)
-
-Tu wyciszysz powiadomienia uciążliwych aplikacji (gier, sklepów, YouTube'a) i odinstalujesz aplikacje, które sam kiedyś zainstalowałeś, a już ich nie potrzebujesz.
-
-![Krok 6 – powiadomienia](docs/img/08-powiadomienia.webp)
-
-- **Przełącznik** przy aplikacji: zielony oznacza, że powiadomienia są włączone, a szary, że wyłączone.
-- **Wyłącz sugerowane** wycisza to, co strona uważa za zbędne. Banki, paczkomaty i komunikatory nie są sugerowane, bo ich powiadomienia bywają ważne (kody BLIK, paczki, wiadomości).
-- Nic się nie zmienia, dopóki nie klikniesz **Wyślij zmiany powiadomień do urządzenia**.
-- **Odinstaluj** (zaznacz i kliknij **Odinstaluj zaznaczone**) usuwa aplikację razem z danymi. Cofnąć to można tylko, instalując ją ponownie ze Sklepu Play.
-- **Włącz z powrotem wszystkie powiadomienia** cofa wyciszenie.
-
-Telefonu (dzwonienia), SMS-ów i budzika nie da się wyciszyć. To celowe.
-
----
-
-## Krok 7. Przywracanie – gdy coś przestało działać
+## Krok 6. Przywracanie – gdy coś przestało działać
 
 Jeśli po zmianach coś nie działa (np. brakuje jakiejś funkcji), możesz to łatwo cofnąć.
 
-![Krok 7 – przywracanie](docs/img/09-przywracanie.webp)
+![Krok 6 – przywracanie](docs/img/09-przywracanie.webp)
 
 - **Pokaż usunięte** wyświetla listę usuniętych aplikacji. Przy każdej jest przycisk **Przywróć**.
 - **Przywróć wszystkie** przywraca wszystko naraz.
 - **Cofnij ostatnią sesję** przywraca dokładnie to, co usunąłeś ostatnim razem. Strona zapamiętuje to w przeglądarce.
 - **Pobierz listę sesji** zapisuje listę usuniętych aplikacji do pliku na wszelki wypadek.
+- **Włącz z powrotem wszystkie powiadomienia** cofa wyciszenie powiadomień z kroku 3.
 
 Przywracanie działa bez internetu, bo aplikacje nie są kasowane z telefonu, tylko ukrywane.
 
@@ -207,7 +205,7 @@ Jeśli to nie pomoże, ostateczność to przywrócenie ustawień fabrycznych. Wt
 - W Opcjach programisty włącz też **Debugowanie USB (ustawienia zabezpieczeń)**. Wymaga karty SIM i konta Mi.
 
 **Usunąłem coś i brakuje mi funkcji.**
-- Krok 7 → **Pokaż usunięte** → **Przywróć** przy tej aplikacji. Nie wiesz, która to? Kliknij **Cofnij ostatnią sesję**.
+- Krok 6 → **Pokaż usunięte** → **Przywróć** przy tej aplikacji. Nie wiesz, która to? Kliknij **Cofnij ostatnią sesję**.
 
 **Czy to bezpieczne dla gwarancji?**
 - Tak. Nie jest potrzebny root ani odblokowanie bootloadera. Aplikacje są tylko ukrywane dla użytkownika, a reset do ustawień fabrycznych przywraca wszystko.
