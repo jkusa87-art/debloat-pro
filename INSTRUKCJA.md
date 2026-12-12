@@ -87,10 +87,10 @@ Każdy wiersz to jedna aplikacja. Lewa część dotyczy samej aplikacji:
 
 - **Teraz** – jak jest teraz w telefonie (włączona / wyłączona).
 - **Zalecamy** – co radzi strona, np. „usuń”, „zostaw, jeśli używasz”, „zostaw – krytyczna”.
-- **Po wykonaniu** – trzy przyciski. Ty decydujesz, jak ma być **po kliknięciu „Zastosuj zmiany”** w kroku 4:
-  - **Włączona** – nic się nie zmienia,
-  - **Wyłączona** – aplikacja zostaje w telefonie, ale nie działa i nie pokazuje powiadomień. Najbezpieczniejsza opcja,
-  - **Usunięta** – aplikacja znika dla Ciebie. Aplikację systemową da się przywrócić w kroku 6. Twoją aplikację strona odinstaluje **razem z danymi** – wróci tylko po ponownej instalacji ze Sklepu Play, dlatego przed wykonaniem zapyta o potwierdzenie.
+- **Po wykonaniu** – przełącznik i przycisk **🗑 Usuń**. Ty decydujesz, jak ma być **po kliknięciu „Zastosuj zmiany”** w kroku 4:
+  - przełącznik zielony – **włączona**, nic się nie zmienia,
+  - przełącznik szary – **wyłączona**, aplikacja zostaje w telefonie, ale nie działa i nie pokazuje powiadomień. Najbezpieczniejsza opcja,
+  - **🗑 Usuń** (przycisk robi się czerwony) – **usunięta**, aplikacja znika dla Ciebie. **↶ Cofnij** odwołuje usunięcie. Aplikację systemową da się przywrócić w kroku 6. Twoją aplikację strona odinstaluje **razem z danymi** – wróci tylko po ponownej instalacji ze Sklepu Play, dlatego przed wykonaniem zapyta o potwierdzenie.
 
 Prawa część (🔔) dotyczy powiadomień:
 
@@ -114,7 +114,7 @@ Wiersze, które zmieniłeś, są podświetlone. Zaznacz **Pokaż opisy**, żeby 
 
 ### Najprostszy sposób dla początkujących
 
-Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje. Przejrzyj listę i ustaw **Włączona** przy aplikacjach, których używasz, np. przy Bixby, jeśli z niego korzystasz.
+Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje. Przejrzyj listę i przy aplikacjach, których używasz, kliknij **↶ Cofnij** (przełącznik zostanie zielony), np. przy Bixby, jeśli z niego korzystasz.
 
 **Cofnij wszystkie zmiany** przywraca listę i przełączniki powiadomień do stanu z telefonu, czyli nic nie zostanie zmienione.
 
