@@ -18,6 +18,7 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 - kategorie: śledzenie, reklamy, gry, aplikacje producenta, partnerów, Google, operatorów, diagnostyka,
 - w jednej liście **aplikacje systemowe i Twoje aplikacje (także gry)**: przy każdej stan, zalecenie i wybór (włączona / wyłączona / usunięta) oraz stan, zalecenie i przełącznik powiadomień (Android 13+),
 - **efekt czyszczenia** – porównanie „przed” i „po” (zajęty RAM, procesy w tle, pamięć, RAM zajmowany przez usunięte aplikacje) po ponownym połączeniu,
+- **pliki** – folder Pobrane i największe pliki w pamięci (ponad 20 MB, bez folderu `Android`) do przejrzenia i usunięcia, nic nie jest zaznaczone domyślnie,
 - blokada reklam w całym systemie przez Prywatny DNS (AdGuard), szybsze animacje, optymalizacja aplikacji,
 - wszystko jest odwracalne (`pm uninstall -k --user 0`, przywracanie przez `cmd package install-existing`),
 - darmowe, bez reklam, bez zbierania danych – komunikacja odbywa się tylko między przeglądarką a telefonem,

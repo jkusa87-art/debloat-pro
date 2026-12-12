@@ -125,6 +125,13 @@ Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje.
 - **Optymalizuj aplikacje** – telefon w tle „przelicza” aplikacje. Trwa to kilka do kilkunastu minut. **Nie odłączaj kabla.**
 - **Uruchom ponownie na końcu** – telefon sam się zrestartuje po zmianach. Zalecane.
 
+### Pliki: folder Pobrane i największe pliki (pod ustawieniami systemu)
+
+- **Folder Pobrane** pokazuje wszystkie pobrane pliki, od największego.
+- **Największe pliki (ponad 20 MB)** przeszukuje całą pamięć telefonu: galerię, filmy, WhatsAppa, muzykę. Widać pełną ścieżkę, np. `DCIM/Camera/VID_….mp4`, rozmiar i datę. Folder `Android` (dane gier i aplikacji) jest pomijany.
+- Nic nie jest zaznaczone. Zaznacz pliki sam albo użyj przycisków **Starsze niż 30 dni** czy **Pliki instalacyjne (APK)**.
+- Pliki znikają dopiero po kliknięciu **Zastosuj zmiany** w kroku 4 i potwierdzeniu w okienku. **Tego nie da się cofnąć** – zdjęcia i filmy znikną też z galerii, więc najpierw zrób kopię w Phone Backup.
+
 ### Wyślij raport (dobrowolne)
 
 Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudować bazę. Kliknij **Wyślij raport** (u góry kroku 3, pod listą albo w kroku 6). Najpierw zobaczysz, co dokładnie zostanie wysłane: tylko model, wersja Androida i nazwy pakietów systemowych. **Bez Twoich zdjęć, kontaktów, numeru seryjnego i konta.** Raport otworzy się jako zgłoszenie na GitHubie. Wystarczy kliknąć tam **Create**. Do tego potrzebne jest darmowe konto GitHub.
