@@ -441,6 +441,9 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
       <div><label for="oAnim" data-t="animL">Animacje</label><select id="oAnim">
         <option value="0.5" data-t="an1">Szybsze (0,5×)</option><option value="" data-t="nochg2">Bez zmian</option><option value="1" data-t="an2">Standardowe (1×)</option><option value="0" data-t="an3">Wyłączone</option></select>
         <div class="hint" data-t="animH">Krótsze animacje – telefon sprawia wrażenie dużo szybszego.</div></div>
+      <div class="m-phone"><label for="oFeed" data-t="feedL">Panel po lewej (Google Discover)</label><select id="oFeed">
+        <option value="off" data-t="feed1">Wyłącz</option><option value="" data-t="nochg3">Bez zmian</option><option value="on" data-t="feed2">Włącz z powrotem</option></select>
+        <div class="hint" id="feedH"></div></div>
       <div><label class="chk"><input type="checkbox" id="oDex" checked><span data-t="dexL">Optymalizuj aplikacje</span></label><div class="hint" data-t="dexH">Kompiluje aplikacje w tle (<span class="mono">bg-dexopt-job</span>). Trwa kilka–kilkanaście minut, nie odłączaj kabla.</div>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="oReboot" checked><span data-t="rebL">Uruchom ponownie na końcu</span></label></div>
     </div></div>
@@ -609,7 +612,7 @@ bmS:'Motorola, Nokia, Google Pixel and others',
 bm:'<li><b class="path">Settings → About phone</b> → tap <b>Build number</b> 7×.</li><li><b class="path">Settings → System → Developer options</b> → <b>USB debugging</b>.</li>',
 subTv:'Slim down an Android TV over Wi-Fi (ADB) – no cable',
 tagTv:'The same page for Android TV and Google TV sets (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). It connects to the TV over your home network through a small Windows program, Debloat Pro Connector, removes ads, tracking and bloatware, and can set the lightweight Projectivy launcher instead of the ad-filled home screen. Everything is reversible.',
-mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'6. Restore',dlH:'Files: Downloads and the largest files',dlL:'Free up space: old APK installers, archives, forgotten videos in the gallery or WhatsApp. The <span class="mono">Android</span> folder (game and app data) is skipped. <b>Deleting files cannot be undone</b> – they do not go to a bin, and photos and videos also disappear from the gallery. Tick only what you surely don’t need; make a backup first (Phone Backup). Nothing is ticked until you do it yourself.',bDlRead:'Downloads folder',bBigRead:'Largest files (over 20 MB)',dlAll:'Tick visible',dlOld:'Older than 30 days',dlApk:'Installer files (APK)',dlNone:'Untick all',gAll:'All',gSys:'System',gUsr:'Your apps',bNSug:'Turn off suggested notifications',bAAllOn:'Turn all notifications back on',infoH3:'Explanations – what the columns mean',l3n:'<b>Notifications.</b> The three right-hand columns are about notifications: the current state, the recommendation and the switch for <b>after running</b> (green – on, grey – off). Turning them off works over ADB on Android 13 and newer and can be undone (step 6 → “Turn all notifications back on”). Before Android 13 the system does not allow this over ADB – then the “⚙ Turn off” button opens the app’s notification settings on the phone. Phone, SMS, alarms and critical apps are locked, and banks, parcels and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).<br><br><b>Your apps</b> (installed by you, games included) can be disabled or removed. Removing uninstalls the app <b>together with its data</b> – it only comes back by reinstalling from the Play Store, so you will be asked to confirm before running. System apps are removed reversibly.',nA:'6. Apps & notifications',hA:'Your apps and notifications',lA:'Silence notifications from annoying apps (games, shops, YouTube, Chrome) and uninstall apps you no longer need. Apps are grouped by category. The phone dialer, SMS and alarms are locked – you cannot silence them. Banks, parcel lockers and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).',lA2:'The <b>switch</b> next to an app shows what its notifications will be <b>after sending to the phone</b>: green – on, grey – off. Each app shows the current state (<b>now</b>) and the <b>recommendation</b>; the <b>After sending</b> switch shows what will happen. Changed rows are highlighted. Nothing changes until you click <b>Send notification changes to the device</b>; “Undo changes” resets the switches to the phone’s current state.<br><br><b>Turning notifications off</b> works over ADB on Android 13 and newer and can be undone at any time (“Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device – switch them off there.<br><br><b>Uninstalling</b> applies only to apps you installed yourself; it removes the app together with its data and can only be undone by installing it again from the Play Store. System apps are removed in step 3.<br><br>Categories are recognised by a database of known apps and by package-name rules – anything unrecognised goes to “Other”.',
+mPhone:'Phone (USB)',mTv:'TV (Wi-Fi)',n1tv:'1. Debugging on the TV',n2tv:'2. Connector & connection',nL:'5. Launcher',n6:'6. Restore',feedL:'Left panel (Google Discover)',feed1:'Turn off',nochg3:'No change',feed2:'Turn back on',dlH:'Files: Downloads and the largest files',dlL:'Free up space: old APK installers, archives, forgotten videos in the gallery or WhatsApp. The <span class="mono">Android</span> folder (game and app data) is skipped. <b>Deleting files cannot be undone</b> – they do not go to a bin, and photos and videos also disappear from the gallery. Tick only what you surely don’t need; make a backup first (Phone Backup). Nothing is ticked until you do it yourself.',bDlRead:'Downloads folder',bBigRead:'Largest files (over 20 MB)',dlAll:'Tick visible',dlOld:'Older than 30 days',dlApk:'Installer files (APK)',dlNone:'Untick all',gAll:'All',gSys:'System',gUsr:'Your apps',bNSug:'Turn off suggested notifications',bAAllOn:'Turn all notifications back on',infoH3:'Explanations – what the columns mean',l3n:'<b>Notifications.</b> The three right-hand columns are about notifications: the current state, the recommendation and the switch for <b>after running</b> (green – on, grey – off). Turning them off works over ADB on Android 13 and newer and can be undone (step 6 → “Turn all notifications back on”). Before Android 13 the system does not allow this over ADB – then the “⚙ Turn off” button opens the app’s notification settings on the phone. Phone, SMS, alarms and critical apps are locked, and banks, parcels and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).<br><br><b>Your apps</b> (installed by you, games included) can be disabled or removed. Removing uninstalls the app <b>together with its data</b> – it only comes back by reinstalling from the Play Store, so you will be asked to confirm before running. System apps are removed reversibly.',nA:'6. Apps & notifications',hA:'Your apps and notifications',lA:'Silence notifications from annoying apps (games, shops, YouTube, Chrome) and uninstall apps you no longer need. Apps are grouped by category. The phone dialer, SMS and alarms are locked – you cannot silence them. Banks, parcel lockers and messengers are not suggested, because their notifications are often important (BLIK codes, parcels, messages).',lA2:'The <b>switch</b> next to an app shows what its notifications will be <b>after sending to the phone</b>: green – on, grey – off. Each app shows the current state (<b>now</b>) and the <b>recommendation</b>; the <b>After sending</b> switch shows what will happen. Changed rows are highlighted. Nothing changes until you click <b>Send notification changes to the device</b>; “Undo changes” resets the switches to the phone’s current state.<br><br><b>Turning notifications off</b> works over ADB on Android 13 and newer and can be undone at any time (“Turn all notifications back on”). On older Android the “Settings” button opens the app’s notification settings on the device – switch them off there.<br><br><b>Uninstalling</b> applies only to apps you installed yourself; it removes the app together with its data and can only be undone by installing it again from the Play Store. System apps are removed in step 3.<br><br>Categories are recognised by a database of known apps and by package-name rules – anything unrecognised goes to “Other”.',
 h1tv:'Turn on debugging on the TV',
 l1tv:'The TV needs Developer options and debugging turned on, and the Windows computer must be on the same home network (Wi-Fi or cable). No USB cable needed.',
 genTv:'<li>Open <b class="path">Settings → System → About</b> (older: <b class="path">Settings → Device Preferences → About</b>).</li><li>Highlight <b>Build</b> (Google TV: <b>Android TV OS build</b>) and press <b>OK on the remote 7 times</b> until you see “You are now a developer”.</li><li>Go back to <b class="path">Developer options</b> → turn on <b>USB debugging</b> (on some devices: <b>Network debugging</b>). Despite the name it also works over the network.</li><li>Find the TV’s IP address: <b class="path">Settings → Network & Internet → your network → IP address</b>. Ideally reserve it in your router so it doesn’t change.</li>',
@@ -1154,7 +1157,376 @@ const DB=[
 ["com.google.android.connectivity.resources","Zasoby łączności","crit","Ustawienia sieci Wi-Fi i komórkowej.","k","Connectivity resources","Wi-Fi and mobile network settings."],
 ["com.google.android.safetycenter.resources","Zasoby Centrum bezpieczeństwa","crit","Grafiki i teksty ekranu „Bezpieczeństwo i prywatność”.","k","Safety Center resources","Graphics and text for the Security & privacy screen."],
 ["com.google.android.documentsui.theme.pixel","Motyw okna plików (Pixel)","oem","Wygląd systemowego okna wyboru plików w stylu Pixela.","c","Files theme (Pixel)","Pixel look for the system file picker."],
-["com.google.android.configupdater", "Aktualizacja konfiguracji", "crit", "Aktualizacje certyfikatów i list bezpieczeństwa.", "k", "Config Updater", "Certificate and security list updates."]
+["com.google.android.configupdater", "Aktualizacja konfiguracji", "crit", "Aktualizacje certyfikatów i list bezpieczeństwa.", "k", "Config Updater", "Certificate and security list updates."],
+/* Z raportów #7 (Samsung Galaxy S20 FE, Android 13) i #8–#10 (Redmi Note 10 Pro, Android 12) */
+["android.autoinstalls.config.Xiaomi.qssi","Konfiguracja autoinstalacji (Xiaomi)","crit","Lista aplikacji instalowanych przy pierwszym uruchomieniu. Nie działa w tle – usunięcie nic nie daje.","k","Auto-install config (Xiaomi)","List of apps installed on first boot. Does not run in the background – removing gains nothing."],
+["android.autoinstalls.config.samsung","Konfiguracja autoinstalacji (Samsung)","crit","Lista aplikacji instalowanych przy pierwszym uruchomieniu. Nie działa w tle – usunięcie nic nie daje.","k","Auto-install config (Samsung)","List of apps installed on first boot. Does not run in the background – removing gains nothing."],
+["com.android.carrierconfig","Konfiguracja operatorów","crit","Ustawienia sieci komórkowej dla operatorów (VoLTE, APN, Wi-Fi Calling). Bez niej mogą nie działać połączenia i internet.","k","Carrier config","Mobile network settings per carrier (VoLTE, APN, Wi-Fi Calling). Without it calls and data may break."],
+["com.android.hotspot2.osulogin","Logowanie Passpoint (Hotspot 2.0)","aosp","Logowanie do publicznych sieci Wi-Fi Passpoint (lotniska, operatorzy). Rzadko używane.","c","Passpoint sign-in (Hotspot 2.0)","Sign-in to Passpoint public Wi-Fi (airports, carriers). Rarely used."],
+["com.android.internal.systemui.onehanded.gestural","Nakładka – tryb jednej ręki","crit","Zasoby gestu trybu jednej ręki. Nie działa w tle – zostaw.","k","Overlay – one-handed mode","Resources for the one-handed gesture. Does not run in the background – keep it."],
+["com.android.settings.intelligence","Wyszukiwarka i podpowiedzi Ustawień","crit","Wyszukiwanie w Ustawieniach i podpowiedzi. Bez niej wyszukiwarka Ustawień przestaje działać.","k","Settings search & suggestions","Search inside Settings and suggestions. Without it Settings search stops working."],
+["com.android.storagemanager","Menedżer pamięci","aosp","Systemowe „Zwolnij miejsce” i automatyczne czyszczenie kopii zdjęć.","c","Storage manager","System “Free up space” and automatic cleanup of backed-up photos."],
+["com.android.wallpapercropper","Kadrowanie tapety","aosp","Przycinanie zdjęcia przy ustawianiu tapety.","c","Wallpaper cropper","Crops a photo when setting a wallpaper."],
+["com.android.protips","Porady Androida (widżet)","aosp","Stary widżet z poradami. Nieużywany.","s","Android pro tips (widget)","Old tips widget. Unused."],
+["com.android.provision","Konfiguracja pierwszego uruchomienia","crit","Oznacza urządzenie jako skonfigurowane. Usunięcie może zablokować przycisk Home lub ekran startowy.","k","Device provisioning","Marks the device as set up. Removing it may break the Home button or the start screen."],
+["com.android.smspush","Wiadomości WAP Push","crit","Obsługa wiadomości konfiguracyjnych operatora (MMS, ustawienia internetu).","k","WAP Push SMS","Handles carrier configuration messages (MMS, data settings)."],
+["com.android.apps.tag","Tagi NFC","aosp","Odczyt naklejek NFC z linkami i wizytówkami.","c","NFC tags","Reads NFC stickers with links and business cards."],
+["com.android.uwb.resources","Zasoby UWB","crit","Ustawienia modułu Ultra Wideband. Nie działa w tle – zostaw.","k","UWB resources","Ultra Wideband module settings. Does not run in the background – keep it."],
+["com.android.stk2","Menu karty SIM (2)","crit","Usługi karty SIM w drugim gnieździe. Potrzebne niektórym operatorom.","k","SIM toolkit (2)","SIM services for the second slot. Needed by some carriers."],
+["com.android.wifi.dialog","Okna Wi-Fi","crit","Systemowe okna Wi-Fi (np. Wi-Fi Direct). Zostaw.","k","Wi-Fi dialogs","System Wi-Fi dialogs (e.g. Wi-Fi Direct). Keep it."],
+["com.android.wifi.resources","Zasoby Wi-Fi","crit","Ustawienia modułu Wi-Fi. Bez nich Wi-Fi może nie działać.","k","Wi-Fi resources","Wi-Fi module settings. Without them Wi-Fi may not work."],
+["com.android.wifi.resources.xiaomi","Zasoby Wi-Fi (Xiaomi)","crit","Ustawienia modułu Wi-Fi Xiaomi. Bez nich Wi-Fi może nie działać.","k","Wi-Fi resources (Xiaomi)","Xiaomi Wi-Fi module settings. Without them Wi-Fi may not work."],
+["com.google.android.networkstack.permissionconfig","Uprawnienia stosu sieciowego","crit","Część modułu sieciowego Google. Zostaw.","k","Network stack permissions","Part of Google’s network module. Keep it."],
+["com.google.android.ims","Usługi operatora (Carrier Services)","carrier","VoLTE, Wi-Fi Calling i czat RCS w Wiadomościach Google. Usuń tylko, jeśli tego nie używasz.","c","Carrier Services","VoLTE, Wi-Fi Calling and RCS chat in Google Messages. Remove only if you don’t use them."],
+["com.android.camera","Aparat (Xiaomi)","oem","Systemowa aplikacja aparatu. Usuń tylko, jeśli masz inny aparat.","c","Camera (Xiaomi)","System camera app. Remove only if you use another camera app."],
+["com.android.deskclock","Zegar (Xiaomi)","oem","Zegar, budzik i minutnik. Bez niego nie zadzwoni budzik.","c","Clock (Xiaomi)","Clock, alarm and timer. Without it alarms won’t ring."],
+["com.android.soundrecorder","Dyktafon (Xiaomi)","oem","Nagrywanie dźwięku. Zbędny, jeśli nie nagrywasz.","c","Recorder (Xiaomi)","Sound recorder. Not needed if you don’t record."],
+["com.android.thememanager","Motywy (Xiaomi)","oem","Sklep z motywami i tapetami, z reklamami. Bez niego nie zmienisz motywu ani czcionki.","c","Themes (Xiaomi)","Theme and wallpaper store with ads. Without it you can’t change theme or font."],
+["com.android.updater","Aktualizator systemu","crit","Pobiera i instaluje aktualizacje MIUI. Bez niego nie zaktualizujesz telefonu.","k","System updater","Downloads and installs MIUI updates. Without it you can’t update the phone."],
+["com.bsp.catchlog","Catchlog (Xiaomi)","debug","Narzędzie serwisowe do zbierania logów.","s","Catchlog (Xiaomi)","Service tool for collecting logs."],
+["com.dolby.daxservice","Dolby Atmos","oem","Efekty dźwięku Dolby. Bez niego znika ustawienie Dolby Atmos.","c","Dolby Atmos","Dolby sound effects. Without it the Dolby Atmos setting disappears."],
+["com.fido.asm","FIDO – uwierzytelnianie","crit","Logowanie odciskiem palca w aplikacjach (FIDO). Potrzebne bankom.","k","FIDO authenticator","Fingerprint sign-in for apps (FIDO). Needed by banks."],
+["com.fido.xiaomi.uafclient","FIDO – klient Xiaomi","crit","Logowanie odciskiem palca w aplikacjach (FIDO).","k","FIDO client (Xiaomi)","Fingerprint sign-in for apps (FIDO)."],
+["com.fingerprints.sensortesttool","Test czytnika linii papilarnych","debug","Narzędzie fabryczne do testu czytnika.","s","Fingerprint sensor test","Factory tool for testing the sensor."],
+["com.lbe.security.miui","Menedżer uprawnień MIUI","crit","Obsługuje okna uprawnień MIUI. Usunięcie psuje uprawnienia aplikacji.","k","MIUI permission manager","Handles MIUI permission dialogs. Removing it breaks app permissions."],
+["com.mi.android.globalFileexplorer","Menedżer plików (Xiaomi)","oem","Przeglądanie plików, z reklamami. Usuń, jeśli masz inny menedżer plików.","c","File Manager (Xiaomi)","File browser with ads. Remove if you have another file manager."],
+["com.mi.globallayout","Układ ekranu MIUI","crit","Zasoby układu launchera MIUI. Zostaw.","k","MIUI layout","MIUI launcher layout resources. Keep it."],
+["com.mi.healthglobal","Zdrowie (Xiaomi)","oem","Krokomierz i aktywność. Zbędny, jeśli z niego nie korzystasz.","c","Health (Xiaomi)","Step counter and activity. Not needed if you don’t use it."],
+["com.milink.service","MiLink / Cast","oem","Wyświetlanie ekranu na telewizorze i łączenie z urządzeniami Xiaomi.","c","MiLink / Cast","Screen casting and linking with Xiaomi devices."],
+["com.miui.aod","Always-on Display","oem","Ekran zawsze włączony (zegar przy wygaszonym ekranie).","c","Always-on Display","Clock on the dimmed screen."],
+["com.miui.audioeffect","Efekty dźwięku MIUI","crit","Korektor i efekty dźwięku systemu.","k","MIUI audio effects","System equalizer and sound effects."],
+["com.miui.audiomonitor","Monitor dźwięku MIUI","oem","Kontroluje aplikacje odtwarzające dźwięk w tle.","c","MIUI audio monitor","Monitors apps playing audio in the background."],
+["com.miui.cit","CIT – test sprzętu","debug","Menu testów fabrycznych (*#*#6484#*#*).","s","CIT hardware test","Factory test menu (*#*#6484#*#*)."],
+["com.miui.cleaner","Czyszczenie (Xiaomi)","oem","„Oczyszczacz” z reklamami. Zbędny – tę rolę pełni Debloat Pro.","c","Cleaner (Xiaomi)","“Cleaner” with ads. Not needed – Debloat Pro does this job."],
+["com.miui.cloudservice","Mi Cloud","oem","Kopia i synchronizacja z chmurą Xiaomi. Zostaw, jeśli jej używasz.","c","Mi Cloud","Backup and sync with Xiaomi cloud. Keep it if you use it."],
+["com.miui.cloudservice.sysbase","Mi Cloud – baza","oem","Część Mi Cloud.","c","Mi Cloud – base","Part of Mi Cloud."],
+["com.miui.core","MIUI Core","crit","Biblioteka systemu MIUI. Bez niej przestaje działać wiele aplikacji.","k","MIUI Core","MIUI system library. Many apps stop working without it."],
+["com.miui.core.internal.editor.services","MIUI Core – edytor","crit","Część biblioteki MIUI.","k","MIUI Core – editor","Part of the MIUI library."],
+["com.miui.core.internal.services","MIUI Core – usługi","crit","Część biblioteki MIUI.","k","MIUI Core – services","Part of the MIUI library."],
+["com.miui.extraphoto","Dodatki Galerii","oem","Efekty i edycja zdjęć w Galerii.","c","Gallery extras","Photo effects and editing in Gallery."],
+["com.miui.face","Odblokowanie twarzą","crit","Rozpoznawanie twarzy przy odblokowaniu.","k","Face unlock","Face recognition for unlocking."],
+["com.miui.freeform","Pływające okna","oem","Aplikacje w małym oknie.","c","Floating windows","Apps in a small floating window."],
+["com.miui.gallery","Galeria (Xiaomi)","oem","Systemowa galeria zdjęć. Usuń tylko, jeśli masz inną (np. Zdjęcia Google).","c","Gallery (Xiaomi)","System photo gallery. Remove only if you use another one (e.g. Google Photos)."],
+["com.miui.guardprovider","Ochrona MIUI (silnik)","crit","Skanowanie aplikacji w Zabezpieczeniach.","k","MIUI guard provider","App scanning in Security."],
+["com.miui.micloudsync","Synchronizacja Mi Cloud","oem","Synchronizacja kontaktów, notatek i galerii z Mi Cloud.","c","Mi Cloud Sync","Syncs contacts, notes and gallery with Mi Cloud."],
+["com.miui.mishare.connectivity","Mi Share","oem","Przesyłanie plików między telefonami Xiaomi.","c","Mi Share","File sharing between Xiaomi phones."],
+["com.miui.misound","Dźwięk MIUI","oem","Dopasowanie dźwięku do słuchawek.","c","MIUI sound","Headphone sound tuning."],
+["com.miui.miwallpaper","Tapety MIUI (usługa)","crit","Wyświetla tapetę. Usunięcie daje czarne tło.","k","MIUI wallpaper service","Displays the wallpaper. Removing it gives a black background."],
+["com.miui.notification","Powiadomienia MIUI","crit","Ustawienia powiadomień MIUI.","k","MIUI notifications","MIUI notification settings."],
+["com.miui.powerkeeper","Oszczędzanie baterii MIUI","crit","Zarządzanie baterią i działaniem w tle.","k","MIUI battery saver","Battery and background management."],
+["com.miui.qr","Skaner kodów QR","oem","Skanowanie kodów QR.","c","QR scanner","Scans QR codes."],
+["com.miui.rom","MIUI ROM","crit","Zasoby systemu MIUI.","k","MIUI ROM","MIUI system resources."],
+["com.miui.screenshot","Zrzuty ekranu","oem","Edycja i długie zrzuty ekranu.","c","Screenshots","Screenshot editing and long screenshots."],
+["com.miui.securityadd","Zabezpieczenia – dodatki","crit","Część aplikacji Zabezpieczenia.","k","Security add-ons","Part of the Security app."],
+["com.miui.securitycenter","Zabezpieczenia MIUI","crit","Uprawnienia, bateria, aplikacje. Bez niej MIUI nie działa poprawnie.","k","MIUI Security","Permissions, battery, apps. MIUI doesn’t work properly without it."],
+["com.miui.securitycore","Zabezpieczenia – rdzeń","crit","Drugi obszar, blokada aplikacji.","k","Security core","Second space, app lock."],
+["com.miui.system","System MIUI","crit","Zasoby systemu MIUI.","k","MIUI System","MIUI system resources."],
+["com.miui.wmsvc","Usługa okien MIUI","crit","Część systemu okien MIUI.","k","MIUI window service","Part of the MIUI window system."],
+["com.miuix.editor","MIUI X – edytor","crit","Biblioteka interfejsu MIUI.","k","MIUI X editor","MIUI UI library."],
+["com.modemdebug","Debugowanie modemu","debug","Narzędzie serwisowe modemu.","s","Modem debug","Modem service tool."],
+["com.swfp.factory","Test czytnika (fabryczny)","debug","Narzędzie fabryczne.","s","Fingerprint factory test","Factory tool."],
+["com.wdstechnology.android.kryten","Konfiguracja OMA (Kryten)","carrier","Ustawienia internetu od operatora przez SMS.","c","OMA config (Kryten)","Carrier data settings via SMS."],
+["com.xiaomi.account","Konto Xiaomi","crit","Konto Mi i Znajdź urządzenie. Usunięcie może zablokować telefon.","k","Xiaomi account","Mi account and Find device. Removing it may lock the phone."],
+["com.xiaomi.bluetooth","Bluetooth (Xiaomi)","crit","Obsługa Bluetooth MIUI.","k","Bluetooth (Xiaomi)","MIUI Bluetooth support."],
+["com.xiaomi.bttester","Test Bluetooth","debug","Narzędzie fabryczne.","s","Bluetooth tester","Factory tool."],
+["com.xiaomi.cameratools","Narzędzia aparatu","debug","Narzędzie serwisowe aparatu.","s","Camera tools","Camera service tool."],
+["com.xiaomi.finddevice","Znajdź urządzenie","crit","Lokalizacja i blokada zgubionego telefonu. Usunięcie może zablokować telefon.","k","Find device","Locates and locks a lost phone. Removing it may lock the phone."],
+["com.xiaomi.micloud.sdk","Mi Cloud SDK","oem","Biblioteka Mi Cloud.","c","Mi Cloud SDK","Mi Cloud library."],
+["com.xiaomi.misettings","Ustawienia MIUI","crit","Część Ustawień MIUI.","k","MIUI Settings","Part of MIUI Settings."],
+["com.xiaomi.mtb","MTB (test)","debug","Narzędzie fabryczne.","s","MTB (test)","Factory tool."],
+["com.xiaomi.powerchecker","Kontrola baterii","oem","Wykrywa aplikacje zużywające baterię.","c","Power checker","Detects battery-draining apps."],
+["com.xiaomi.simactivate.service","Aktywacja SIM (Xiaomi)","oem","Aktywacja konta Mi przez SIM.","c","SIM activation (Xiaomi)","Mi account activation via SIM."],
+["com.xiaomi.xmsf","Xiaomi Service Framework","crit","Powiadomienia push Xiaomi. Bez niego nie działa część aplikacji systemowych.","k","Xiaomi Service Framework","Xiaomi push notifications. Some system apps fail without it."],
+["com.xiaomi.xmsfkeeper","XMSF Keeper","oem","Pilnuje działania Xiaomi Service Framework.","c","XMSF Keeper","Keeps Xiaomi Service Framework running."],
+["de.telekom.tsc","Telekom – konfiguracja","carrier","Dodatek operatora Telekom.","c","Telekom config","Telekom carrier add-on."],
+["miui.systemui.plugin","Wtyczka paska MIUI","crit","Centrum sterowania i powiadomienia MIUI.","k","MIUI System UI plugin","MIUI control centre and notifications."],
+["org.codeaurora.ims","IMS (Qualcomm)","crit","VoLTE i połączenia przez Wi-Fi.","k","IMS (Qualcomm)","VoLTE and Wi-Fi calling."],
+["org.ifaa.aidl.manager","IFAA – płatności biometryczne","crit","Biometria w płatnościach (Chiny).","k","IFAA biometric payments","Biometrics for payments (China)."],
+["org.mipay.android.manager","Mi Pay – menedżer","oem","Płatności Xiaomi (nie działa w Polsce).","c","Mi Pay manager","Xiaomi payments (not available in Poland)."],
+["com.qti.confuridialer","Qualcomm – konferencje","crit","Połączenia konferencyjne IMS.","k","Qualcomm conference dialer","IMS conference calls."],
+["com.qti.diagservices","Qualcomm – diagnostyka","crit","Usługi diagnostyczne modemu.","k","Qualcomm diag services","Modem diagnostic services."],
+["com.qti.dpmserviceapp","Qualcomm – DPM","crit","Zarządzanie danymi komórkowymi.","k","Qualcomm DPM","Mobile data management."],
+["com.qti.phone","Qualcomm – telefon","crit","Rozszerzenia telefonii.","k","Qualcomm phone","Telephony extensions."],
+["com.qti.qualcomm.datastatusnotification","Qualcomm – stan danych","crit","Powiadomienia o danych komórkowych.","k","Qualcomm data status","Mobile data notifications."],
+["com.qti.qualcomm.deviceinfo","Qualcomm – informacje o urządzeniu","crit","Informacje o sprzęcie.","k","Qualcomm device info","Hardware info."],
+["com.qti.qualcomm.mstatssystemservice","Qualcomm – statystyki","crit","Statystyki modemu.","k","Qualcomm mstats","Modem statistics."],
+["com.qti.service.colorservice","Qualcomm – kolory ekranu","crit","Kalibracja kolorów ekranu.","k","Qualcomm color service","Display color calibration."],
+["com.qti.snapdragon.qdcm_ff","Qualcomm – kalibracja ekranu","crit","Kalibracja kolorów ekranu.","k","Qualcomm QDCM","Display color calibration."],
+["com.qti.xdivert","Qualcomm – przekierowania","crit","Przekierowanie połączeń przy dwóch SIM.","k","Qualcomm call divert","Call forwarding with dual SIM."],
+["com.qualcomm.atfwd","Qualcomm – polecenia AT","crit","Polecenia modemu.","k","Qualcomm AT forward","Modem commands."],
+["com.qualcomm.embms","Qualcomm – eMBMS","crit","Transmisje LTE Broadcast.","k","Qualcomm eMBMS","LTE Broadcast."],
+["com.qualcomm.location","Qualcomm – lokalizacja","crit","Lokalizacja GPS i sieć.","k","Qualcomm location","GPS and network location."],
+["com.qualcomm.qcrilmsgtunnel","Qualcomm – RIL","crit","Komunikacja z modemem.","k","Qualcomm RIL tunnel","Modem communication."],
+["com.qualcomm.qti.callfeaturessetting","Qualcomm – funkcje połączeń","crit","Ustawienia połączeń.","k","Qualcomm call features","Call settings."],
+["com.qualcomm.qti.cne","Qualcomm – CNE","crit","Wybór między Wi-Fi a siecią komórkową.","k","Qualcomm CNE","Chooses between Wi-Fi and mobile data."],
+["com.qualcomm.qti.dynamicddsservice","Qualcomm – dane przy dwóch SIM","crit","Przełączanie danych między kartami SIM.","k","Qualcomm dynamic DDS","Data switching between SIMs."],
+["com.qualcomm.qti.gpudrivers.sm6150.api30","Sterowniki GPU","crit","Aktualizowalne sterowniki karty graficznej.","k","GPU drivers","Updatable graphics drivers."],
+["com.qualcomm.qti.gpudrivers.kona.api30","Sterowniki GPU","crit","Aktualizowalne sterowniki karty graficznej.","k","GPU drivers","Updatable graphics drivers."],
+["com.qualcomm.qti.improvetouch.service","Qualcomm – dotyk","crit","Usprawnienia ekranu dotykowego.","k","Qualcomm touch","Touchscreen improvements."],
+["com.qualcomm.qti.ims","Qualcomm – IMS","crit","VoLTE i Wi-Fi Calling.","k","Qualcomm IMS","VoLTE and Wi-Fi Calling."],
+["com.qualcomm.qti.lpa","Qualcomm – eSIM","crit","Profile eSIM.","k","Qualcomm LPA","eSIM profiles."],
+["com.qualcomm.qti.performancemode","Qualcomm – tryb wydajności","crit","Zarządzanie wydajnością.","k","Qualcomm performance mode","Performance management."],
+["com.qualcomm.qti.poweroffalarm","Qualcomm – alarm przy wyłączonym","crit","Budzik, gdy telefon jest wyłączony.","k","Qualcomm power-off alarm","Alarm when the phone is off."],
+["com.qualcomm.qti.qcolor","Qualcomm – kolory","crit","Kalibracja kolorów ekranu.","k","Qualcomm qcolor","Display color calibration."],
+["com.qualcomm.qti.remoteSimlockAuth","Qualcomm – blokada SIM","crit","Blokada SIM operatora.","k","Qualcomm remote SIM lock","Carrier SIM lock."],
+["com.qualcomm.qti.ridemodeaudio","Qualcomm – dźwięk w trybie jazdy","crit","Dźwięk w trybie jazdy.","k","Qualcomm ride mode audio","Ride mode audio."],
+["com.qualcomm.qti.seccamservice","Qualcomm – bezpieczny aparat","crit","Bezpieczny aparat (np. twarz).","k","Qualcomm secure camera","Secure camera (e.g. face)."],
+["com.qualcomm.qti.server.wigig.tethering.rro","Qualcomm – WiGig","crit","Zasoby udostępniania WiGig.","k","Qualcomm WiGig tethering","WiGig tethering resources."],
+["com.qualcomm.qti.services.secureui","Qualcomm – bezpieczny ekran","crit","Bezpieczne wpisywanie PIN-ów.","k","Qualcomm secure UI","Secure PIN entry."],
+["com.qualcomm.qti.simcontacts","Qualcomm – kontakty SIM","crit","Kontakty z karty SIM.","k","Qualcomm SIM contacts","SIM card contacts."],
+["com.qualcomm.qti.telephonyservice","Qualcomm – telefonia","crit","Usługi telefonii.","k","Qualcomm telephony","Telephony services."],
+["com.qualcomm.qti.uim","Qualcomm – karta SIM","crit","Obsługa karty SIM.","k","Qualcomm UIM","SIM card support."],
+["com.qualcomm.qti.uimGbaApp","Qualcomm – uwierzytelnianie SIM","crit","Uwierzytelnianie przez SIM.","k","Qualcomm GBA","SIM authentication."],
+["com.qualcomm.qti.workloadclassifier","Qualcomm – klasyfikacja obciążenia","crit","Zarządzanie wydajnością.","k","Qualcomm workload classifier","Performance management."],
+["com.qualcomm.qti.xrcb","Qualcomm – XR","crit","Usługi XR.","k","Qualcomm XR","XR services."],
+["com.qualcomm.qti.xrvd.service","Qualcomm – XR wideo","crit","Usługi XR.","k","Qualcomm XR video","XR services."],
+["com.qualcomm.timeservice","Qualcomm – czas","crit","Synchronizacja czasu z modemem.","k","Qualcomm time service","Time sync with the modem."],
+["com.qualcomm.uimremoteclient","Qualcomm – zdalna SIM (klient)","crit","Zdalna karta SIM.","k","Qualcomm remote SIM client","Remote SIM."],
+["com.qualcomm.uimremoteserver","Qualcomm – zdalna SIM (serwer)","crit","Zdalna karta SIM.","k","Qualcomm remote SIM server","Remote SIM."],
+["com.qualcomm.wfd.service","Qualcomm – Miracast","crit","Wyświetlanie ekranu bezprzewodowo.","k","Qualcomm Wi-Fi Display","Wireless screen casting."],
+["vendor.qti.hardware.cacert.server","Qualcomm – certyfikaty","crit","Certyfikaty sprzętowe.","k","Qualcomm CA cert","Hardware certificates."],
+["vendor.qti.iwlan","Qualcomm – Wi-Fi Calling","crit","Połączenia przez Wi-Fi.","k","Qualcomm IWLAN","Wi-Fi Calling."],
+["com.diotek.sec.lookup.dictionary","Słownik (Samsung)","oem","Słownik do wyszukiwania słów w tekście.","s","Dictionary (Samsung)","Dictionary for looking up words."],
+["com.hiya.star","Hiya – identyfikacja dzwoniących","partner","Rozpoznawanie spamu w Smart Call Samsunga.","c","Hiya caller ID","Spam detection in Samsung Smart Call."],
+["com.knox.vpn.proxyhandler","Knox VPN proxy","crit","Część zabezpieczeń Knox.","k","Knox VPN proxy","Part of Knox security."],
+["com.microsoft.appmanager","Łącze z Windows","partner","Połączenie telefonu z komputerem z Windows.","c","Link to Windows","Connects the phone to a Windows PC."],
+["com.microsoft.skydrive","OneDrive","partner","Preinstalowana chmura Microsoftu. Zainstalujesz ponownie ze Sklepu Play.","s","OneDrive","Preinstalled Microsoft cloud. Reinstall from the Play Store if needed."],
+["com.monotype.android.font.foundation","Czcionka Foundation","oem","Dodatkowa czcionka systemowa.","c","Foundation font","Extra system font."],
+["com.monotype.android.font.samsungone","Czcionka SamsungOne","crit","Domyślna czcionka One UI. Zostaw.","k","SamsungOne font","Default One UI font. Keep it."],
+["com.osp.app.signin","Konto Samsung","crit","Logowanie do konta Samsung, Find My Mobile. Usunięcie może zablokować telefon.","k","Samsung account","Samsung account sign-in, Find My Mobile. Removing it may lock the phone."],
+["com.samsung.SMT","Samsung TTS","oem","Zamiana tekstu na mowę. Zostaw, jeśli nie masz Google TTS.","c","Samsung TTS","Text-to-speech. Keep it if you don’t have Google TTS."],
+["com.samsung.aasaservice","Samsung AASA","crit","Usługa systemowa One UI.","k","Samsung AASA","One UI system service."],
+["com.samsung.accessibility","Ułatwienia dostępu (Samsung)","crit","Ustawienia ułatwień dostępu.","k","Accessibility (Samsung)","Accessibility settings."],
+["com.samsung.adaptivebrightnessgo","Jasność adaptacyjna","oem","Uczenie się preferowanej jasności.","c","Adaptive brightness","Learns your preferred brightness."],
+["com.samsung.advp.imssettings","Ustawienia IMS","crit","VoLTE i Wi-Fi Calling.","k","IMS settings","VoLTE and Wi-Fi Calling."],
+["com.samsung.android.ConnectivityOverlay","Nakładka łączności","crit","Zasoby sieci. Zostaw.","k","Connectivity overlay","Network resources. Keep it."],
+["com.samsung.android.ConnectivityUxOverlay","Nakładka łączności (UX)","crit","Zasoby sieci. Zostaw.","k","Connectivity UX overlay","Network resources. Keep it."],
+["com.samsung.android.accessibility.talkback","TalkBack (Samsung)","oem","Czytnik ekranu dla niewidomych.","c","TalkBack (Samsung)","Screen reader for blind users."],
+["com.samsung.android.aircommandmanager","Air Command (S Pen)","oem","Menu rysika S Pen.","c","Air Command (S Pen)","S Pen menu."],
+["com.samsung.android.allshare.service.fileshare","Wi-Fi Direct – pliki","oem","Przesyłanie plików przez Wi-Fi Direct.","c","Wi-Fi Direct file share","File transfer over Wi-Fi Direct."],
+["com.samsung.android.allshare.service.mediashare","Udostępnianie multimediów","oem","Odtwarzanie na telewizorach (DLNA).","c","Media share","Playback on TVs (DLNA)."],
+["com.samsung.android.app.aodservice","Always On Display","oem","Zegar przy wygaszonym ekranie.","c","Always On Display","Clock on the dimmed screen."],
+["com.samsung.android.app.appsedge","Panel krawędzi – aplikacje","oem","Panel Edge z aplikacjami.","c","Apps edge","Edge panel with apps."],
+["com.samsung.android.app.camera.sticker.facearavatar.preload","Naklejki AR Emoji","oem","Naklejki awatarów AR.","s","AR Emoji stickers","AR avatar stickers."],
+["com.samsung.android.app.clipboardedge","Panel krawędzi – schowek","oem","Panel Edge ze schowkiem.","c","Clipboard edge","Edge panel with clipboard."],
+["com.samsung.android.app.cocktailbarservice","Panele krawędzi","oem","Usługa paneli Edge.","c","Edge panels","Edge panels service."],
+["com.samsung.android.app.contacts","Kontakty (Samsung)","crit","Systemowa aplikacja Kontakty.","k","Contacts (Samsung)","System Contacts app."],
+["com.samsung.android.app.dofviewer","Podgląd głębi zdjęć","oem","Edycja rozmycia tła zdjęć.","c","Depth viewer","Edits photo background blur."],
+["com.samsung.android.app.dressroom","Galeria tapet","oem","Podgląd tapet ze zdjęć.","s","Wallpaper gallery","Wallpaper preview from photos."],
+["com.samsung.android.app.earphonetypec","Słuchawki USB-C","oem","Obsługa słuchawek USB-C.","c","USB-C earphones","USB-C earphones support."],
+["com.samsung.android.app.galaxyfinder","Wyszukiwarka Finder","oem","Wyszukiwanie w telefonie.","c","Finder","Search on the phone."],
+["com.samsung.android.app.kfa","Samsung KFA","oem","Usługa systemowa Samsunga.","c","Samsung KFA","Samsung system service."],
+["com.samsung.android.app.omcagent","OMC Agent","carrier","Konfiguracja pod kraj i operatora, potrafi doinstalowywać aplikacje.","c","OMC Agent","Country and carrier configuration, may install apps."],
+["com.samsung.android.app.reminder","Przypomnienia (Samsung)","oem","Aplikacja Przypomnienia.","c","Reminder (Samsung)","Reminder app."],
+["com.samsung.android.app.settings.bixby","Ustawienia Bixby","oem","Ustawienia asystenta Bixby.","s","Bixby settings","Bixby assistant settings."],
+["com.samsung.android.app.sharelive","Quick Share","oem","Przesyłanie plików między urządzeniami.","c","Quick Share","File sharing between devices."],
+["com.samsung.android.app.smartcapture","Zrzuty ekranu (Samsung)","oem","Pasek edycji zrzutów ekranu.","c","Smart capture","Screenshot editing toolbar."],
+["com.samsung.android.app.soundpicker","Wybór dźwięku","crit","Wybieranie dzwonków i dźwięków.","k","Sound picker","Picks ringtones and sounds."],
+["com.samsung.android.app.taskedge","Panel krawędzi – zadania","oem","Panel Edge ze skrótami.","c","Tasks edge","Edge panel with shortcuts."],
+["com.samsung.android.app.telephonyui","Interfejs telefonii","crit","Ustawienia połączeń. Zostaw.","k","Telephony UI","Call settings. Keep it."],
+["com.samsung.android.app.telephonyui.esimclient","eSIM (Samsung)","crit","Obsługa eSIM.","k","eSIM (Samsung)","eSIM support."],
+["com.samsung.android.app.updatecenter","Aktualizacje aplikacji systemowych","oem","Aktualizacje aplikacji Samsunga.","c","Update center","Updates Samsung apps."],
+["com.samsung.android.appseparation","Oddzielne aplikacje","oem","Funkcja „Osobne aplikacje”.","c","App separation","“Separated apps” feature."],
+["com.samsung.android.audiomirroring","Dźwięk na innym urządzeniu","oem","Przesyłanie dźwięku.","c","Audio mirroring","Audio forwarding."],
+["com.samsung.android.authfw","Uwierzytelnianie (Samsung)","crit","Biometria dla aplikacji.","k","Auth framework","Biometrics for apps."],
+["com.samsung.android.aware.service","Samsung Aware","oem","Wykrywanie urządzeń w pobliżu.","c","Samsung Aware","Nearby device discovery."],
+["com.samsung.android.beaconmanager","Beacon manager","oem","Wykrywanie akcesoriów Galaxy.","c","Beacon manager","Detects Galaxy accessories."],
+["com.samsung.android.biometrics.app.setting","Ustawienia biometrii","crit","Odcisk palca i twarz.","k","Biometrics settings","Fingerprint and face."],
+["com.samsung.android.bluelightfilter","Filtr światła niebieskiego","oem","Komfort dla oczu.","c","Blue light filter","Eye comfort."],
+["com.samsung.android.brightnessbackupservice","Kopia jasności","oem","Kopia ustawień jasności.","c","Brightness backup","Brightness settings backup."],
+["com.samsung.android.calendar","Kalendarz (Samsung)","oem","Aplikacja kalendarza.","c","Calendar (Samsung)","Calendar app."],
+["com.samsung.android.callbgprovider","Tła połączeń","oem","Tła ekranu połączeń.","c","Call backgrounds","Call screen backgrounds."],
+["com.samsung.android.camerasdkservice","Aparat – SDK","crit","Usługa aparatu. Zostaw.","k","Camera SDK","Camera service. Keep it."],
+["com.samsung.android.cameraxservice","Aparat – CameraX","crit","Usługa aparatu. Zostaw.","k","CameraX service","Camera service. Keep it."],
+["com.samsung.android.cidmanager","CID manager","carrier","Konfiguracja operatora.","c","CID manager","Carrier configuration."],
+["com.samsung.android.cmfa.framework","CMFA","crit","Zabezpieczenia Samsunga.","k","CMFA","Samsung security."],
+["com.samsung.android.container","Kontener Knox","crit","Bezpieczny folder i profil służbowy.","k","Knox container","Secure folder and work profile."],
+["com.samsung.android.da.daagent","Dual Messenger","oem","Druga kopia komunikatorów.","c","Dual Messenger","Second copy of messengers."],
+["com.samsung.android.dck.timesync","Cyfrowy kluczyk – czas","oem","Synchronizacja dla Digital Key.","c","Digital Key time sync","Sync for Digital Key."],
+["com.samsung.android.dialer","Telefon (Samsung)","crit","Domyślna aplikacja do dzwonienia.","k","Phone (Samsung)","Default calling app."],
+["com.samsung.android.dsms","DSMS","crit","Zabezpieczenia systemu.","k","DSMS","System security."],
+["com.samsung.android.dynamiclock","Dynamiczny ekran blokady","oem","Zmienne tapety ekranu blokady.","c","Dynamic lock screen","Changing lock screen wallpapers."],
+["com.samsung.android.easysetup","Easy setup","oem","Parowanie akcesoriów Galaxy.","c","Easy setup","Pairs Galaxy accessories."],
+["com.samsung.android.emergency","Tryb awaryjny","crit","Tryb SOS i oszczędzania. Zostaw.","k","Emergency mode","SOS and saving mode. Keep it."],
+["com.samsung.android.fast","Bezpieczne Wi-Fi","oem","VPN Samsunga dla publicznych sieci.","c","Secure Wi-Fi","Samsung VPN for public networks."],
+["com.samsung.android.fmm","Find My Mobile","crit","Lokalizacja zgubionego telefonu.","k","Find My Mobile","Locates a lost phone."],
+["com.samsung.android.gru","GRU","oem","Usługa systemowa Samsunga.","c","GRU","Samsung system service."],
+["com.samsung.android.hdmapp","HDM","oem","Zarządzanie urządzeniem Samsunga.","c","HDM","Samsung device management."],
+["com.samsung.android.honeyboard","Klawiatura Samsung","crit","Domyślna klawiatura. Bez niej możesz nie wpisać PIN-u.","k","Samsung Keyboard","Default keyboard. Without it you may be unable to type a PIN."],
+["com.samsung.android.incall.contentprovider","Dane połączeń","crit","Część aplikacji Telefon.","k","In-call data","Part of the Phone app."],
+["com.samsung.android.incallui","Ekran połączenia","crit","Ekran rozmowy. Bez niego nie odbierzesz połączenia.","k","In-call UI","Call screen. Without it you can’t answer calls."],
+["com.samsung.android.inputshare","Udostępnianie klawiatury","oem","Mysz i klawiatura między urządzeniami.","c","Input share","Mouse and keyboard between devices."],
+["com.samsung.android.ipsgeofence","Geofencing","oem","Działania zależne od lokalizacji.","c","Geofencing","Location-based actions."],
+["com.samsung.android.keycustomizationinfobackupservice","Kopia ustawień klawiszy","oem","Kopia ustawień przycisku bocznego.","c","Key settings backup","Side key settings backup."],
+["com.samsung.android.kgclient","Knox Guard","crit","Blokada telefonów na raty. Usunięcie może zablokować telefon.","k","Knox Guard","Lock for financed phones. Removing it may lock the phone."],
+["com.samsung.android.knox.analytics.uploader","Analityka Knox","track","Wysyła statystyki do Samsunga.","s","Knox analytics","Sends statistics to Samsung."],
+["com.samsung.android.knox.attestation","Knox – atestacja","crit","Sprawdzanie integralności (banki).","k","Knox attestation","Integrity checks (banks)."],
+["com.samsung.android.knox.containercore","Knox – kontener","crit","Bezpieczny folder.","k","Knox container core","Secure folder."],
+["com.samsung.android.knox.kpecore","Knox – KPE","crit","Rdzeń Knox.","k","Knox KPE","Knox core."],
+["com.samsung.android.knox.pushmanager","Knox – push","crit","Powiadomienia Knox.","k","Knox push","Knox notifications."],
+["com.samsung.android.localeoverlaymanager","Nakładki języka","crit","Zasoby języków.","k","Locale overlays","Language resources."],
+["com.samsung.android.location","Lokalizacja (Samsung)","crit","Usługi lokalizacji.","k","Location (Samsung)","Location services."],
+["com.samsung.android.lool","Pielęgnacja urządzenia","crit","Bateria i pamięć w Ustawieniach.","k","Device care","Battery and storage in Settings."],
+["com.samsung.android.mapsagent","Agent map","oem","Lokalizacja dla aplikacji Samsunga.","c","Maps agent","Location for Samsung apps."],
+["com.samsung.android.mateagent","Galaxy Friends","oem","Społeczność Galaxy.","c","Galaxy Friends","Galaxy community."],
+["com.samsung.android.mcfds","MCF – urządzenia","oem","Łączenie urządzeń Galaxy.","c","MCF devices","Galaxy device linking."],
+["com.samsung.android.mcfserver","MCF – serwer","oem","Łączenie urządzeń Galaxy.","c","MCF server","Galaxy device linking."],
+["com.samsung.android.mdecservice","Połączenia na innych urządzeniach","oem","Dzwonienie z tabletu i komputera.","c","Call on other devices","Calls from tablet and PC."],
+["com.samsung.android.mdm","MDM","crit","Zarządzanie urządzeniem firmowym.","k","MDM","Corporate device management."],
+["com.samsung.android.mdx","Łącze z Windows (Samsung)","oem","Połączenie z komputerem.","c","Link to Windows (Samsung)","Connection to a PC."],
+["com.samsung.android.mdx.kit","MDX kit","oem","Łączenie urządzeń.","c","MDX kit","Device linking."],
+["com.samsung.android.mdx.quickboard","Media i urządzenia","oem","Panel urządzeń w pasku.","c","Media & devices","Device panel in quick settings."],
+["com.samsung.android.messaging","Wiadomości (Samsung)","crit","Domyślna aplikacja SMS.","k","Messages (Samsung)","Default SMS app."],
+["com.samsung.android.mobileservice","Samsung Social","oem","Udostępnianie i rodzina Samsung.","c","Samsung Social","Sharing and Samsung family."],
+["com.samsung.android.mtp","MTP","crit","Połączenie z komputerem (pliki).","k","MTP","PC file connection."],
+["com.samsung.android.net.wifi.wifiguider","Przewodnik Wi-Fi","crit","Diagnostyka Wi-Fi.","k","Wi-Fi guider","Wi-Fi diagnostics."],
+["com.samsung.android.networkdiagnostic","Diagnostyka sieci","crit","Diagnostyka sieci.","k","Network diagnostic","Network diagnostics."],
+["com.samsung.android.networkstack","Stos sieciowy","crit","Obsługa sieci.","k","Network stack","Network support."],
+["com.samsung.android.peripheral.framework","Akcesoria","crit","Obsługa akcesoriów.","k","Peripherals","Accessory support."],
+["com.samsung.android.photoremasterservice","Remaster zdjęć","oem","Poprawianie zdjęć w Galerii.","c","Photo remaster","Photo enhancement in Gallery."],
+["com.samsung.android.privacydashboard","Panel prywatności","crit","Uprawnienia w Ustawieniach.","k","Privacy dashboard","Permissions in Settings."],
+["com.samsung.android.privateshare","Prywatne udostępnianie","oem","Udostępnianie z ochroną.","c","Private share","Protected sharing."],
+["com.samsung.android.provider.filterprovider","Filtry aparatu","oem","Filtry zdjęć.","c","Filter provider","Photo filters."],
+["com.samsung.android.providers.contacts","Baza kontaktów","crit","Przechowuje kontakty.","k","Contacts storage","Stores contacts."],
+["com.samsung.android.providers.factory","Dane fabryczne","crit","Ustawienia fabryczne.","k","Factory provider","Factory settings."],
+["com.samsung.android.providers.media","Baza multimediów","crit","Indeks zdjęć i muzyki.","k","Media storage","Photo and music index."],
+["com.samsung.android.samsungpass","Samsung Pass","oem","Hasła i biometria.","c","Samsung Pass","Passwords and biometrics."],
+["com.samsung.android.samsungpassautofill","Samsung Pass – autouzupełnianie","oem","Wypełnianie haseł.","c","Samsung Pass autofill","Password autofill."],
+["com.samsung.android.samsungpositioning","Pozycjonowanie (Samsung)","crit","Lokalizacja.","k","Samsung positioning","Location."],
+["com.samsung.android.scloud","Samsung Cloud","oem","Kopia i synchronizacja.","c","Samsung Cloud","Backup and sync."],
+["com.samsung.android.scpm","SCPM","crit","Zasady konfiguracji Samsunga.","k","SCPM","Samsung config policies."],
+["com.samsung.android.scs","Wyszukiwanie (Samsung)","oem","Indeksowanie dla wyszukiwarki.","c","Search core","Indexing for search."],
+["com.samsung.android.sdk.handwriting","Pismo odręczne","oem","Rozpoznawanie pisma.","c","Handwriting","Handwriting recognition."],
+["com.samsung.android.sdk.ocr","OCR","oem","Rozpoznawanie tekstu ze zdjęć.","c","OCR","Text recognition in photos."],
+["com.samsung.android.sdm.config","SDM config","crit","Konfiguracja systemu.","k","SDM config","System configuration."],
+["com.samsung.android.secsoundpicker","Wybór dźwięku","crit","Wybieranie dźwięków.","k","Sound picker","Picks sounds."],
+["com.samsung.android.server.wifi.mobilewips","Ochrona Wi-Fi","crit","Wykrywanie niebezpiecznych sieci.","k","Wi-Fi protection","Detects unsafe networks."],
+["com.samsung.android.service.livedrawing","Live drawing","oem","Rysowanie na żywo (S Pen).","c","Live drawing","Live drawing (S Pen)."],
+["com.samsung.android.service.peoplestripe","Panel ludzi","oem","Panel Edge z kontaktami.","c","People edge","Edge panel with contacts."],
+["com.samsung.android.service.stplatform","SmartThings platforma","oem","Obsługa SmartThings.","c","SmartThings platform","SmartThings support."],
+["com.samsung.android.service.tagservice","Tagi NFC (Samsung)","oem","Odczyt naklejek NFC.","c","NFC tags (Samsung)","Reads NFC stickers."],
+["com.samsung.android.setting.multisound","Osobny dźwięk aplikacji","oem","Dźwięk aplikacji na innym urządzeniu.","c","Separate app sound","App sound on another device."],
+["com.samsung.android.shortcutbackupservice","Kopia skrótów","oem","Kopia ekranu startowego.","c","Shortcut backup","Home screen backup."],
+["com.samsung.android.singletake.service","Single Take","oem","Tryb aparatu Single Take.","c","Single Take","Single Take camera mode."],
+["com.samsung.android.sm.devicesecurity","Bezpieczeństwo urządzenia","crit","Skaner bezpieczeństwa.","k","Device security","Security scanner."],
+["com.samsung.android.smartcallprovider","Smart Call","oem","Identyfikacja dzwoniących.","c","Smart Call","Caller identification."],
+["com.samsung.android.smartface","Smart Stay","oem","Ekran nie gaśnie, gdy patrzysz.","c","Smart Stay","Screen stays on while you look."],
+["com.samsung.android.smartmirroring","Smart View","oem","Wyświetlanie ekranu na telewizorze.","c","Smart View","Screen mirroring to a TV."],
+["com.samsung.android.smartsuggestions","Inteligentne sugestie","oem","Podpowiedzi aplikacji.","c","Smart suggestions","App suggestions."],
+["com.samsung.android.smartswitchassistant","Smart Switch – asystent","oem","Przenoszenie danych.","c","Smart Switch assistant","Data transfer."],
+["com.samsung.android.spayfw","Samsung Pay – framework","oem","Płatności Samsung Pay.","c","Samsung Pay framework","Samsung Pay payments."],
+["com.samsung.android.sume.nn.service","Sume NN","oem","Przetwarzanie zdjęć (AI).","c","Sume NN","Photo processing (AI)."],
+["com.samsung.android.svcagent","Service agent","crit","Usługa systemowa.","k","Service agent","System service."],
+["com.samsung.android.svoiceime","Pisanie głosowe Samsung","oem","Dyktowanie na klawiaturze.","c","Samsung voice input","Keyboard dictation."],
+["com.samsung.android.themecenter","Centrum motywów","crit","Stosuje motywy i ikony. Zostaw.","k","Theme center","Applies themes and icons. Keep it."],
+["com.samsung.android.themestore","Galaxy Themes","oem","Sklep z motywami.","c","Galaxy Themes","Theme store."],
+["com.samsung.android.video","Odtwarzacz wideo (Samsung)","oem","Odtwarzacz filmów.","c","Video player (Samsung)","Video player."],
+["com.samsung.android.visualars","Visual ARS","oem","Interaktywne menu infolinii.","c","Visual ARS","Interactive hotline menu."],
+["com.samsung.android.vtcamerasettings","Ustawienia kamery w rozmowach","oem","Efekty w rozmowach wideo.","c","Video call camera settings","Video call effects."],
+["com.samsung.android.wallpaper.res","Tapety (zasoby)","crit","Domyślne tapety.","k","Wallpaper resources","Default wallpapers."],
+["com.samsung.android.wcmurlsnetworkstack","Sieć – adresy","crit","Część stosu sieciowego.","k","Network URLs","Part of the network stack."],
+["com.samsung.android.widget.pictureframe","Widżet ramki zdjęć","oem","Widżet ze zdjęciem.","s","Picture frame widget","Photo widget."],
+["com.samsung.android.wifi.p2paware.resources","Wi-Fi P2P – zasoby","crit","Zasoby Wi-Fi.","k","Wi-Fi P2P resources","Wi-Fi resources."],
+["com.samsung.android.wifi.resources","Wi-Fi – zasoby (Samsung)","crit","Bez nich Wi-Fi może nie działać.","k","Wi-Fi resources (Samsung)","Wi-Fi may not work without them."],
+["com.samsung.android.wifi.softap.resources","Hotspot – zasoby","crit","Zasoby hotspotu.","k","Hotspot resources","Hotspot resources."],
+["com.samsung.android.wifi.softapwpathree.resources","Hotspot WPA3 – zasoby","crit","Zasoby hotspotu.","k","Hotspot WPA3 resources","Hotspot resources."],
+["com.samsung.app.newtrim","Przycinanie wideo","oem","Edytor filmów.","c","Video trimmer","Video editor."],
+["com.samsung.clipboardsaveservice","Zapis schowka","oem","Historia schowka.","c","Clipboard save","Clipboard history."],
+["com.samsung.cmfa.AuthTouch","AuthTouch","crit","Zabezpieczenia.","k","AuthTouch","Security."],
+["com.samsung.cmh","Connected Media Hub","oem","Indeksowanie zdjęć dla Galerii.","c","Connected Media Hub","Photo indexing for Gallery."],
+["com.samsung.crane","Crane","oem","Usługa systemowa Samsunga.","c","Crane","Samsung system service."],
+["com.samsung.faceservice","Rozpoznawanie twarzy","crit","Odblokowanie twarzą.","k","Face service","Face unlock."],
+["com.samsung.gamedriver.sm8250","Sterownik GPU do gier","crit","Sterownik grafiki.","k","Game driver","Graphics driver."],
+["com.samsung.gpuwatchapp","GPUWatch","debug","Nakładka z wydajnością GPU.","s","GPUWatch","GPU performance overlay."],
+["com.samsung.ims.smk","IMS (Samsung)","crit","VoLTE.","k","IMS (Samsung)","VoLTE."],
+["com.samsung.internal.systemui.navbar.gestural_no_hint","Nakładka – gesty","crit","Zasoby gestów nawigacji.","k","Overlay – gestures","Navigation gesture resources."],
+["com.samsung.internal.systemui.navbar.sec_gestural","Nakładka – gesty","crit","Zasoby gestów nawigacji.","k","Overlay – gestures","Navigation gesture resources."],
+["com.samsung.internal.systemui.navbar.sec_gestural_no_hint","Nakładka – gesty","crit","Zasoby gestów nawigacji.","k","Overlay – gestures","Navigation gesture resources."],
+["com.samsung.ipservice","IP service","oem","Rozpoznawanie scen w zdjęciach.","c","IP service","Scene recognition in photos."],
+["com.samsung.klmsagent","Licencja Knox (KLMS)","crit","Licencje Knox.","k","Knox license (KLMS)","Knox licensing."],
+["com.samsung.knox.securefolder","Bezpieczny folder","oem","Zaszyfrowany folder. Zostaw, jeśli go używasz.","c","Secure Folder","Encrypted folder. Keep it if you use it."],
+["com.samsung.oda.service","ODA","oem","Usługa systemowa Samsunga.","c","ODA","Samsung system service."],
+["com.samsung.rcs","RCS (Samsung)","crit","Czat w Wiadomościach.","k","RCS (Samsung)","Chat in Messages."],
+["com.samsung.safetyinformation","Informacje o bezpieczeństwie","oem","Instrukcja bezpieczeństwa.","s","Safety information","Safety manual."],
+["com.samsung.sec.android.application.csc","CSC","crit","Ustawienia kraju i operatora.","k","CSC","Country and carrier settings."],
+["com.samsung.storyservice","Historie w Galerii","oem","Automatyczne albumy.","c","Story service","Automatic albums."],
+["com.samsung.vklayer.sm8250","Vulkan layer","crit","Sterownik grafiki.","k","Vulkan layer","Graphics driver."],
+["com.sec.android.CcInfo","CcInfo","crit","Informacje o operatorze.","k","CcInfo","Carrier info."],
+["com.sec.android.RilServiceModeApp","Tryb serwisowy RIL","crit","Menu serwisowe modemu.","k","RIL service mode","Modem service menu."],
+["com.sec.android.app.DataCreate","DataCreate (test)","debug","Narzędzie testowe.","s","DataCreate (test)","Test tool."],
+["com.sec.android.app.SecSetupWizard","Kreator konfiguracji","crit","Pierwsze uruchomienie.","k","Setup wizard","First boot setup."],
+["com.sec.android.app.apex","APEX","crit","Moduły systemu.","k","APEX","System modules."],
+["com.sec.android.app.applinker","App linker","oem","Łączenie aplikacji.","c","App linker","App linking."],
+["com.sec.android.app.billing","Płatności Samsung","oem","Płatności w Galaxy Store.","c","Samsung billing","Galaxy Store payments."],
+["com.sec.android.app.bluetoothagent","Bluetooth agent","crit","Obsługa Bluetooth.","k","Bluetooth agent","Bluetooth support."],
+["com.sec.android.app.camera","Aparat (Samsung)","oem","Systemowy aparat. Usuń tylko, jeśli masz inny.","c","Camera (Samsung)","System camera. Remove only if you use another."],
+["com.sec.android.app.chromecustomizations","Ustawienia Chrome (Samsung)","partner","Zakładki Samsunga w Chrome.","s","Chrome customizations","Samsung bookmarks in Chrome."],
+["com.sec.android.app.clockpackage","Zegar (Samsung)","oem","Zegar i budzik. Bez niego nie zadzwoni budzik.","c","Clock (Samsung)","Clock and alarm. Without it alarms won’t ring."],
+["com.sec.android.app.desktoplauncher","DeX – launcher","oem","Pulpit Samsung DeX.","c","DeX launcher","Samsung DeX desktop."],
+["com.sec.android.app.dexonpc","DeX na PC","oem","DeX na komputerze.","c","DeX on PC","DeX on a computer."],
+["com.sec.android.app.factorykeystring","Kody serwisowe","debug","Kody *#…# do testów.","s","Factory key strings","*#…# test codes."],
+["com.sec.android.app.hwmoduletest","Test sprzętu (*#0*#)","debug","Menu testu sprzętu.","s","Hardware test (*#0*#)","Hardware test menu."],
+["com.sec.android.app.magnifier","Lupa","oem","Powiększanie przez aparat.","c","Magnifier","Magnifies with the camera."],
+["com.sec.android.app.myfiles","Moje pliki","oem","Menedżer plików Samsunga.","c","My Files","Samsung file manager."],
+["com.sec.android.app.parser","Parser kodów","crit","Obsługa kodów *#…#.","k","Code parser","Handles *#…# codes."],
+["com.sec.android.app.personalization","Personalizacja","oem","Usługa personalizacji.","c","Personalization","Personalization service."],
+["com.sec.android.app.quicktool","Narzędzia (linijka, kompas)","oem","Zestaw narzędzi.","c","Quick tools","Tools (ruler, compass)."],
+["com.sec.android.app.safetyassurance","Safety assurance","crit","Ochrona urządzenia.","k","Safety assurance","Device protection."],
+["com.sec.android.app.samsungapps","Galaxy Store","oem","Sklep Samsunga, aktualizuje aplikacje Samsunga.","c","Galaxy Store","Samsung store, updates Samsung apps."],
+["com.sec.android.app.servicemodeapp","Tryb serwisowy","crit","Menu serwisowe.","k","Service mode","Service menu."],
+["com.sec.android.app.setupwizardlegalprovider","Kreator – teksty prawne","crit","Część kreatora konfiguracji.","k","Setup wizard legal","Part of the setup wizard."],
+["com.sec.android.app.soundalive","SoundAlive","oem","Korektor dźwięku.","c","SoundAlive","Sound equalizer."],
+["com.sec.android.app.ve.vebgm","Muzyka do edytora wideo","oem","Podkłady muzyczne.","s","Video editor music","Background music."],
+["com.sec.android.app.vepreload","Edytor wideo (Samsung)","oem","Edytor filmów.","c","Video editor (Samsung)","Video editor."],
+["com.sec.android.app.volumemonitorprovider","Monitor głośności","crit","Ochrona słuchu.","k","Volume monitor","Hearing protection."],
+["com.sec.android.app.wlantest","Test Wi-Fi","debug","Narzędzie testowe.","s","Wi-Fi test","Test tool."],
+["com.sec.android.autodoodle.service","AutoDoodle","oem","Animowane rysunki w aparacie.","c","AutoDoodle","Animated doodles in camera."],
+["com.sec.android.daemonapp","Pogoda (Samsung)","oem","Widżet pogody.","c","Weather (Samsung)","Weather widget."],
+["com.sec.android.desktopmode.uiservice","DeX – usługa","oem","Usługa DeX.","c","DeX service","DeX service."],
+["com.sec.android.dexsystemui","DeX – interfejs","oem","Interfejs DeX.","c","DeX UI","DeX UI."],
+["com.sec.android.easyMover.Agent","Smart Switch Agent","oem","Przenoszenie danych.","c","Smart Switch Agent","Data transfer."],
+["com.sec.android.easyonehand","Tryb jednej ręki","oem","Pomniejszony ekran.","c","One-handed mode","Shrunken screen."],
+["com.sec.android.emergencylauncher","Launcher awaryjny","crit","Ekran trybu awaryjnego.","k","Emergency launcher","Emergency mode screen."],
+["com.sec.android.gallery3d","Galeria (Samsung)","oem","Galeria zdjęć. Usuń tylko, jeśli masz inną.","c","Gallery (Samsung)","Photo gallery. Remove only if you use another."],
+["com.sec.android.iaft","IAFT","crit","Usługa systemowa.","k","IAFT","System service."],
+["com.sec.android.mimage.photoretouching","Edytor zdjęć","oem","Edycja zdjęć w Galerii.","c","Photo editor","Photo editing in Gallery."],
+["com.sec.android.provider.badge","Plakietki","crit","Liczniki na ikonach.","k","Badges","Icon badges."],
+["com.sec.android.provider.emergencymode","Tryb awaryjny – dane","crit","Część trybu awaryjnego.","k","Emergency mode data","Part of emergency mode."],
+["com.sec.android.sdhms","SDHMS","crit","Zarządzanie temperaturą i wydajnością.","k","SDHMS","Thermal and performance management."],
+["com.sec.android.smartfpsadjuster","Odświeżanie ekranu","crit","Płynne 120 Hz.","k","Smart FPS","Smooth 120 Hz."],
+["com.sec.android.soagent","Agent aktualizacji","oem","Aktualizacje oprogramowania.","c","Update agent","Software updates."],
+["com.sec.android.widgetapp.easymodecontactswidget","Widżet trybu łatwego","oem","Widżet kontaktów w trybie łatwym.","s","Easy mode widget","Easy mode contacts widget."],
+["com.sec.android.widgetapp.webmanual","Instrukcja obsługi","oem","Link do instrukcji.","s","User manual","Link to the manual."],
+["com.sec.app.RilErrorNotifier","Powiadomienia błędów RIL","crit","Komunikaty modemu.","k","RIL error notifier","Modem messages."],
+["com.sec.automation","Automatyzacja (Samsung)","crit","Usługa systemowa.","k","Automation (Samsung)","System service."],
+["com.sec.bcservice","BC service","crit","Komunikaty operatora.","k","BC service","Carrier messages."],
+["com.sec.enterprise.knox.cloudmdm.smdms","Knox Cloud MDM","oem","Rejestracja firmowa.","c","Knox Cloud MDM","Corporate enrolment."],
+["com.sec.enterprise.mdm.services.simpin","MDM – PIN SIM","crit","Część MDM.","k","MDM SIM PIN","Part of MDM."],
+["com.sec.epdg","ePDG","crit","Wi-Fi Calling.","k","ePDG","Wi-Fi Calling."],
+["com.sec.epdgtestapp","Test ePDG","debug","Narzędzie testowe.","s","ePDG test","Test tool."],
+["com.sec.facatfunction","Funkcje fabryczne","crit","Usługa systemowa.","k","Factory functions","System service."],
+["com.sec.factory.camera","Test aparatu","debug","Narzędzie fabryczne.","s","Camera test","Factory tool."],
+["com.sec.factory.cameralyzer","Analiza aparatu","debug","Narzędzie fabryczne.","s","Camera analyzer","Factory tool."],
+["com.sec.hearingadjust","Adapt Sound","oem","Dopasowanie dźwięku do słuchu.","c","Adapt Sound","Sound tuned to your hearing."],
+["com.sec.imslogger","IMS logger","debug","Logi IMS.","s","IMS logger","IMS logs."],
+["com.sec.imsservice","IMS service","crit","VoLTE i Wi-Fi Calling.","k","IMS service","VoLTE and Wi-Fi Calling."],
+["com.sec.location.nfwlocationprivacy","Prywatność lokalizacji","crit","Lokalizacja dla służb ratunkowych.","k","Location privacy","Location for emergency services."],
+["com.sec.location.nsflp2","Lokalizacja (NSFLP)","crit","Lokalizacja.","k","Location (NSFLP)","Location."],
+["com.sec.mhs.smarttethering","Auto Hotspot","oem","Hotspot między urządzeniami.","c","Auto Hotspot","Hotspot between devices."],
+["com.sec.modem.settings","Ustawienia modemu","crit","Ustawienia modemu.","k","Modem settings","Modem settings."],
+["com.sec.phone","Telefon (usługa)","crit","Usługa telefonii.","k","Phone service","Telephony service."],
+["com.sec.spp.push","Samsung Push","oem","Powiadomienia aplikacji Samsunga.","c","Samsung Push","Samsung app notifications."],
+["com.sec.sve","SVE","crit","Usługa wideo.","k","SVE","Video service."],
+["com.sec.unifiedwfc","Wi-Fi Calling","crit","Połączenia przez Wi-Fi.","k","Wi-Fi Calling","Wi-Fi calling."],
+["com.sec.usbsettings","Ustawienia USB","crit","Tryb USB.","k","USB settings","USB mode."],
+["com.sec.vsim.ericssonnsds.webapp","eSIM dla zegarka","carrier","Numer współdzielony z zegarkiem.","c","Watch eSIM","Shared number with a watch."],
+["com.sem.factoryapp","Aplikacja fabryczna","debug","Narzędzie fabryczne.","s","Factory app","Factory tool."],
+["com.skms.android.agent","SKMS","crit","Klucze bezpieczeństwa.","k","SKMS","Security keys."],
+["com.swiftkey.swiftkeyconfigurator","Konfigurator SwiftKey","partner","Ustawienia SwiftKey.","c","SwiftKey configurator","SwiftKey settings."],
+["com.touchtype.swiftkey","SwiftKey","partner","Klawiatura SwiftKey.","c","SwiftKey","SwiftKey keyboard."],
+["com.wsomacp","Konfiguracja OMA","carrier","Ustawienia internetu od operatora.","c","OMA config","Carrier data settings."],
+["com.wssyncmldm","Aktualizacje (FOTA)","crit","Pobiera aktualizacje systemu.","k","Software update (FOTA)","Downloads system updates."],
+["de.axelspringer.yana.zeropage","upday – wiadomości","partner","Panel z wiadomościami i reklamami.","s","upday news","News panel with ads."],
 ];
 
 /* Pakiety, których nie pokazujemy na liście – po usunięciu urządzenie przestaje działać (launchery obsługuje krok „Launcher”). */
@@ -1473,7 +1845,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-eff]
   if(b.dataset.eff==='x'){if(confirm(tr('Usunąć zapisany pomiar „przed”? Kolejny skan zapisze nowy.','Delete the saved “before” measurement? The next scan saves a new one.'))){effPut(null);effRender()}return}
   if(busy||!adb)return;b.disabled=true;b.textContent='…';await effAfter()});
 function phCur(){const p=Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{}),on=connState==='on'&&adb;phUpd(on?p['ro.product.manufacturer']||'':'',on?p['ro.product.marketname']||p['ro.product.model']||adb.model||'':'')}
-function renderSpec(){phCur();
+function feedKind(){const m=((scan||dinfo)&&Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{})['ro.product.manufacturer']||'').toLowerCase();return /xiaomi|redmi|poco/.test(m)?'mi':/oppo|oneplus|realme/.test(m)?'oppo':m?'other':''}
+function feedUi(){const k=feedKind(),sel=$('oFeed'),h=$('feedH');if(!sel)return;sel.disabled=k==='other';if(k==='other')sel.value='';
+  const st=scan&&scan.feed?(k==='mi'?scan.feed[0]:k==='oppo'?scan.feed[1]:''):'',now=k==='mi'?(st==='0'?tr('wyłączony','off'):st==='null'||st===''?'':tr('włączony','on')):k==='oppo'?(st==='0'?tr('wyłączony','off'):st==='null'||st===''?'':tr('włączony','on')):'';
+  h.innerHTML=(k==='other'?tr('Na tym telefonie nie da się tego przełączyć przez ADB. Przytrzymaj palec na pustym miejscu ekranu głównego → <b>Ustawienia ekranu głównego</b> → wyłącz <b>Google Discover</b> / „Przesuń, aby otworzyć Google” albo panel <b>Samsung Free</b>.','This phone does not allow switching it over ADB. Long-press an empty spot on the home screen → <b>Home screen settings</b> → turn off <b>Google Discover</b> / “Swipe to access Google” or the <b>Samsung Free</b> panel.'):tr('Kanał z wiadomościami po przesunięciu ekranu głównego w prawo. Aplikacja Google zostaje (wyszukiwarka i Asystent działają).','The news feed when you swipe the home screen right. The Google app stays (search and Assistant keep working).')+(now?' '+tr('Teraz: <b>','Now: <b>')+now+'</b>.':'')+(k==='mi'?' '+tr('Panel App Vault usuniesz na liście (kategoria „Reklamy”).','Remove the App Vault panel in the list (“Ads” category).'):''))}
+function renderSpec(){phCur();if(typeof feedUi==='function')feedUi();
   const out=h=>{$('spec').innerHTML=h;$('specTv').innerHTML=h};
   const dnsOk=!scan||+(scan.props['ro.build.version.sdk']||99)>=28;$('oDns').disabled=!dnsOk;if(!dnsOk)$('oDns').value='';
   $('dnsNa').hidden=dnsOk;
@@ -1507,11 +1883,11 @@ async function doScan(){
   busy=true;setConn();$('cats').innerHTML='<div class="empty">'+tr('Skanowanie…','Scanning…')+'</div>';
   try{
     const S='echo @@;';
-    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier;'+S+'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1',300);
-    const [pr,inst,all,sys,dis,mem,set,home]=out.split('@@\n');
+    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier;'+S+'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1;'+S+'settings get system open_personal_assistant;settings get secure assistant_screen_type;settings get secure assistant_screen_type_left_enable',300);
+    const [pr,inst,all,sys,dis,mem,set,home,feed]=out.split('@@\n');
     const props={};pr.replace(/\[([^\]]+)\]: \[([^\]]*)\]/g,(_,k,v)=>props[k]=v);
     const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
-    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home)};
+    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home),feed:(feed||'').trim().split('\n').map(x=>x.trim())};
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));act=new Map();
     ast=null;aMute=new Set();renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
@@ -1530,8 +1906,17 @@ function uVisible(cat){return uItems().filter(i=>i[2]===cat&&qMatch(i))}
 function grpSel(){const r=document.querySelector('#grp input:checked');return r?r.value:'all'}
 /* powiadomienia: ast – stan na urządzeniu (on/off/na – nie wysyła/old – Android < 13), aMute – co ma być wyłączone po wykonaniu */
 function nLock(i){return i[4]==='x'||i[4]==='k'||i[2]==='crit'||i[2]==='lock'||aFlag(i[0])==='L'}
-function nCan(i){const s=ast&&ast[i[0]];return !aOld()&&!nLock(i)&&(s==='on'||s==='off')&&pTgt(i[0])==='on'}
+function nCan(i){const s=ast&&ast[i[0]];return !nLock(i)&&(s==='on'||s==='off')&&pTgt(i[0])==='on'}
 function nChg(i){return nCan(i)&&(ast[i[0]]==='off')!==aMute.has(i[0])}
+/* Android < 13: przewodnik – otwiera po kolei ustawienia powiadomień zaznaczonych aplikacji na telefonie */
+async function nGuide(){const L=nChanges();if(!L.length)return;let i=0;
+  for(const [p,off] of L){i++;const it=itemMap().get(p),n=(it&&nm(it))||p;
+    try{let o=await adb.shell('input keyevent KEYCODE_WAKEUP;am start -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE '+p+' --es app_package '+p+' 2>&1',20);
+      if(/Error|Exception|unable/i.test(o))await adb.shell('am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:'+p+' 2>&1',20)}catch(e){}
+    const go=await aAsk(tr('Na telefonie: ','On the phone: ')+n+' ('+i+'/'+L.length+')','<p>'+tr('Na telefonie otworzyły się ustawienia powiadomień tej aplikacji. ','The app’s notification settings are open on the phone. ')+(off?tr('Stuknij przełącznik <b>Pokazuj powiadomienia</b>, żeby go <b>wyłączyć</b>.','Tap <b>Show notifications</b> to turn it <b>off</b>.'):tr('Stuknij przełącznik <b>Pokazuj powiadomienia</b>, żeby go <b>włączyć</b>.','Tap <b>Show notifications</b> to turn it <b>on</b>.'))+' '+tr('Potem kliknij Dalej.','Then click Next.')+'</p><p style="color:var(--mute);font-size:14px">'+tr('Nic się nie otworzyło? Odblokuj ekran telefonu.','Nothing opened? Unlock the phone’s screen.')+'</p>',[p],i<L.length?tr('Dalej','Next'):tr('Gotowe','Done'));
+    if(!go)break}
+  try{await adb.shell('input keyevent KEYCODE_HOME',10)}catch(e){}
+  await nRead(true);log(tr('Powiadomienia (przez Ustawienia telefonu): sprawdzono ','Notifications (via phone Settings): checked ')+i+'/'+L.length)}
 function nChanges(){return allItems().filter(nChg).map(i=>[i[0],aMute.has(i[0])])}
 function nCells(i,tg){const p=i[0],s=ast?ast[p]:undefined,f=aFlag(p),u=i[4]==='y',L='';
   const on=v=>v==='on'?'🔔 '+tr('włączone','on'):'🔕 '+tr('wyłączone','off'),blank='<span class="crec nrec r-no"></span><span></span>';
@@ -1543,7 +1928,6 @@ function nCells(i,tg){const p=i[0],s=ast?ast[p]:undefined,f=aFlag(p),u=i[4]==='y
   const gear=aOld()?'<button type="button" class="btn mini gear" data-aset="'+esc(p)+'" title="'+tr('Otwórz ustawienia powiadomień tej aplikacji na telefonie','Open this app’s notification settings on the phone')+'" aria-label="'+tr('Ustawienia powiadomień na telefonie','Notification settings on the phone')+'">⚙</button>':'';
   if(s==='blk')return '<span class="ncur" title="'+tr('Wyłączone w Ustawieniach telefonu – włączysz je tylko tam (przycisk ⚙)','Turned off in the phone’s Settings – you can only turn them on there (⚙ button)')+'">🔕 '+tr('wyłączone','off')+'</span>'+rh+'<span class="naft"><span class="nna">'+tr('w Ustawieniach','in Settings')+'</span>'+gear+'</span>';
   if(tg!=='on')return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<span class="nna" title="'+tr('Aplikacja będzie wyłączona lub usunięta','The app will be disabled or removed')+'">'+tr('nie dotyczy','n/a')+'</span>';
-  if(aOld())return '<span class="ncur">'+on(s==='blk'?'off':s)+'</span>'+rh+'<span class="naft"><button type="button" class="btn mini" data-aset="'+esc(p)+'" title="'+tr('Otwiera ustawienia powiadomień tej aplikacji na telefonie – przełącz je tam jednym stuknięciem','Opens this app’s notification settings on the phone – switch them there with one tap')+'">⚙ '+(s==='on'?tr('Wyłącz','Turn off'):tr('Włącz','Turn on'))+'</button></span>';
   const t=aMute.has(p)?'off':'on';
   return '<span class="ncur"'+L+'>'+on(s)+'</span>'+rh+'<span class="naft"><label class="naft"><input type="checkbox" role="switch" class="sw" data-amute="'+esc(p)+'"'+(t==='on'?' checked':'')+' aria-label="'+tr('Powiadomienia po wykonaniu: ','Notifications after running: ')+esc(nm(i)||p)+'">'+(t==='on'?tr('włączone','on'):tr('wyłączone','off'))+'</label>'+gear+'</span>'}
 function rowHtml(i){const p=i[0],u=!scan.sys.has(p),lk=i[4]==='x',cur=scan.dis.has(p)?'off':'on',tg=pTgt(p),noRm=rmBlocked()&&!u,chg=tg!==cur||!!ast&&nChg(i);
@@ -1568,7 +1952,7 @@ function render(){fixSel();
   const ns=items().filter(qMatch).length,nu=uItems().filter(qMatch).length;
   const head=(t,n,d)=>'<h3 class="grph">'+t+' <span class="cnt">'+n+'</span></h3><p class="grpd">'+d+'</p>';
   let html='';
-  if(ast&&aOld()&&scan)html='<div class="rmblk">'+tr('<b>Android ','<b>Android ')+esc(scan.props['ro.build.version.release']||'')+tr(':</b> przed Androidem 13 system nie pozwala wyłączać powiadomień przez ADB – tylko w Ustawieniach telefonu. Strona pokazuje ich stan i zalecenia, a przycisk <b>⚙ Wyłącz</b> przy aplikacji otwiera na odblokowanym telefonie ustawienia powiadomień danej aplikacji – przełącz je tam jednym stuknięciem, wróć tu i kliknij <b>Odśwież stan powiadomień</b>.',':</b> before Android 13 the system does not allow turning notifications off over ADB – only in the phone’s Settings. The page shows their state and recommendations, and the <b>⚙ Turn off</b> button next to an app opens the app’s notification settings on the unlocked phone – switch them there with one tap, come back and click <b>Refresh notification state</b>.')+' <button type="button" class="btn mini" data-nref="1">'+tr('Odśwież stan powiadomień','Refresh notification state')+'</button></div>';
+  if(ast&&aOld()&&scan){const ng=nChanges().length;html='<div class="rmblk">'+tr('<b>Android ','<b>Android ')+esc(scan.props['ro.build.version.release']||'')+tr(':</b> przed Androidem 13 system nie pozwala zmieniać powiadomień przez ADB. Zaznacz suwakami, co wyłączyć (albo kliknij „Wyłącz sugerowane powiadomienia”), a potem kliknij <b>Wyłącz zaznaczone na telefonie</b> – strona otworzy po kolei ustawienia powiadomień każdej aplikacji na odblokowanym telefonie, a Ty tylko stukniesz przełącznik i klikniesz <b>Dalej</b>.',':</b> before Android 13 the system does not allow changing notifications over ADB. Use the switches to mark what to turn off (or click “Turn off suggested notifications”), then click <b>Turn off marked on the phone</b> – the page opens each app’s notification settings on the unlocked phone in turn; you just tap the switch and click <b>Next</b>.')+'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button type="button" class="btn mini" data-nguide="1"'+(ng?'':' disabled')+' style="'+(ng?'background:var(--acc);border-color:var(--acc);color:#fff':'')+'">'+tr('Wyłącz zaznaczone na telefonie','Turn off marked on the phone')+(ng?' ('+ng+')':'')+'</button><button type="button" class="btn mini" data-nref="1">'+tr('Odśwież stan powiadomień','Refresh notification state')+'</button></div></div>'}
   if(g!=='usr'&&ns)html+=head(tr('Aplikacje systemowe','System apps'),ns,tr('Wgrane fabrycznie przez producenta, operatora i Google. Usuwane odwracalnie – przywrócisz je w kroku 6.','Preinstalled by the maker, the carrier and Google. Removed reversibly – restore them in step 6.'))+(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie (grupa „Twoje aplikacje” poniżej) nadal można odinstalować.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed (the “Your apps” group below) can still be uninstalled.')+'</div>':'')+sysHtml;
   if(g!=='sys'&&nu)html+=head(tr('Twoje aplikacje','Your apps'),nu,tr('Zainstalowane przez Ciebie, także gry. Możesz je wyłączyć, usunąć albo wyciszyć ich powiadomienia. Usunięcie odinstalowuje aplikację razem z danymi – wróci tylko po ponownej instalacji ze Sklepu Play.','Installed by you, games included. You can disable or remove them, or silence their notifications. Removing uninstalls the app together with its data – it only comes back by reinstalling from the Play Store.'))+usrHtml;
   $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();aBtns();
@@ -1576,8 +1960,8 @@ function render(){fixSel();
 function keepOpen(){const op=[...document.querySelectorAll('#cats details')].filter(d=>d.open).map(d=>d.dataset.k),had=document.querySelectorAll('#cats details').length;render();
   if(had)document.querySelectorAll('#cats details').forEach(d=>d.open=op.includes(d.dataset.k))}
 function actLists(){const dl=[],el=[];if(scan)for(const [p,v] of act){if(sel.has(p)||!scan.inst.has(p)||isProtected(p))continue;const d=scan.dis.has(p);if(v==='off'&&!d)dl.push(p);else if(v==='on'&&d)el.push(p)}return {dl,el}}
-function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0,{dl,el}=actLists(),nn=scan&&ast?nChanges().length:0,nu=scan?[...sel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
-  $('sumTxt').textContent=scan?(nu?tr('W tym Twoich aplikacji (odinstalowanie z danymi): ','Including your apps (uninstall with data): ')+nu+'. ':'')+(dl.length||el.length?tr('Do wyłączenia: ','To disable: ')+dl.length+tr(', do włączenia: ',', to enable: ')+el.length+'. ':'')+(nn?tr('Powiadomienia do zmiany: ','Notifications to change: ')+nn+'. ':'')+(typeof dlx!=='undefined'&&dlx.sel.size?tr('Pliki do usunięcia: ','Files to delete: ')+dlSelected().length+' ('+fsz(dlSelected().reduce((a,f)=>a+f.s,0))+'). ':'')+tr('Plus wybrane ustawienia systemu. Żeby zostawić aplikację, kliknij przy niej w kroku 3 „↶ Cofnij”.','Plus the chosen system settings. To keep an app, click “↶ Undo” next to it in step 3.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
+function updSum(){const n=scan?[...sel].filter(p=>scan.inst.has(p)).length:0,{dl,el}=actLists(),nn=scan&&ast&&!aOld()?nChanges().length:0,nu=scan?[...sel].filter(p=>scan.inst.has(p)&&!scan.sys.has(p)).length:0;$('sumN').textContent=n;$('pCount').textContent=$('pCountTv').textContent=scan?n:'–';
+  $('sumTxt').textContent=scan?(nu?tr('W tym Twoich aplikacji (odinstalowanie z danymi): ','Including your apps (uninstall with data): ')+nu+'. ':'')+(dl.length||el.length?tr('Do wyłączenia: ','To disable: ')+dl.length+tr(', do włączenia: ',', to enable: ')+el.length+'. ':'')+(nn?tr('Powiadomienia do zmiany: ','Notifications to change: ')+nn+'. ':'')+(scan&&ast&&aOld()&&nChanges().length?tr('Powiadomienia do zmiany na telefonie: ','Notifications to change on the phone: ')+nChanges().length+tr(' – kliknij „Wyłącz zaznaczone na telefonie” w kroku 3. ',' – click “Turn off marked on the phone” in step 3. '):'')+(typeof dlx!=='undefined'&&dlx.sel.size?tr('Pliki do usunięcia: ','Files to delete: ')+dlSelected().length+' ('+fsz(dlSelected().reduce((a,f)=>a+f.s,0))+'). ':'')+tr('Plus wybrane ustawienia systemu. Żeby zostawić aplikację, kliknij przy niej w kroku 3 „↶ Cofnij”.','Plus the chosen system settings. To keep an app, click “↶ Undo” next to it in step 3.'):(isTv()?tr('Najpierw zeskanuj telewizor.','Scan the TV first.'):tr('Najpierw zeskanuj telefon.','Scan the phone first.'));$('bRun').disabled=!adb||!scan||busy}
 async function want(list){
   list=list.filter(i=>i[4]!=='x'&&!sel.has(i[0]));
   const k=list.filter(i=>i[4]==='k'),u=list.filter(i=>i[4]==='u');let ok=list.filter(i=>i[4]!=='k'&&i[4]!=='u');
@@ -1647,8 +2031,9 @@ $('grp').addEventListener('change',()=>scan&&render());
 $('cats').addEventListener('change',async e=>{const t=e.target;if(!t.dataset.amute)return;const p=t.dataset.amute,off=!t.checked;
   if(off&&aFlag(p)==='I'&&!aMute.has(p)&&!await aAsk(tr('Ważne powiadomienia','Important notifications'),'<p>'+tr('Ta aplikacja wysyła zwykle ważne powiadomienia (np. kody BLIK, informacje o paczce, wiadomości). Na pewno wyłączyć?','This app usually sends important notifications (e.g. BLIK codes, parcel updates, messages). Turn them off anyway?')+'</p>',[p],tr('Wyłącz','Turn off'))){t.checked=true;return}
   off?aMute.add(p):aMute.delete(p);keepOpen()});
-$('cats').addEventListener('click',async e=>{const b=e.target.closest('[data-ncat],[data-aset],[data-nref]');if(!b)return;e.preventDefault();e.stopPropagation();
+$('cats').addEventListener('click',async e=>{const b=e.target.closest('[data-ncat],[data-aset],[data-nref],[data-nguide]');if(!b)return;e.preventDefault();e.stopPropagation();
   if(b.dataset.nref){if(!busy)nRead(true);return}
+  if(b.dataset.nguide){if(!busy&&adb)nGuide();return}
   if(b.dataset.aset){if(!adb)return;const t0=b.textContent,p=b.dataset.aset;b.disabled=true;b.textContent='…';
     for(let i=0;busy&&i<300;i++)await new Promise(r=>setTimeout(r,300));
     try{let o=await adb.shell('am start -a android.settings.APP_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE '+p+' --es app_package '+p+' 2>&1',20);
@@ -1708,7 +2093,7 @@ $('rGh').onclick=async()=>{const w=window.open('about:blank','_blank');let b=awa
 let armed=false;
 async function run(){
   const im=itemMap(),pa=[...sel].filter(p=>scan.inst.has(p)&&!isProtected(p)),usr=pa.filter(p=>!scan.sys.has(p)),pk=pa.filter(p=>scan.sys.has(p)).sort((a,b)=>((im.get(a)||[])[4]==='k')-((im.get(b)||[])[4]==='k'));
-  const kk=pk.map(p=>im.get(p)).filter(i=>i&&i[4]==='k'),{dl,el}=actLists(),nl=ast?nChanges():[];
+  const kk=pk.map(p=>im.get(p)).filter(i=>i&&i[4]==='k'),{dl,el}=actLists(),nl=ast&&!aOld()?nChanges():[];
   const dlf=dlSelected(),dls=dlf.reduce((a,f)=>a+f.s,0);let asked=false;
   if(kk.length&&!armed){if(!await warnDlg(kk,'k',true))return;asked=true}
   if(usr.length&&!armed){if(!await aAsk(tr('Odinstalować Twoje aplikacje?','Uninstall your apps?'),'<p>'+tr('Te aplikacje zainstalowane przez Ciebie zostaną <b>odinstalowane razem z danymi</b> (zalogowanie, zapisane gry, ustawienia). Przywrócisz je tylko instalując ponownie ze Sklepu Play.','These apps you installed will be <b>uninstalled together with their data</b> (sign-ins, game saves, settings). You can only get them back by reinstalling from the Play Store.')+'</p>',usr,tr('Odinstaluj i zastosuj','Uninstall and apply')))return;asked=true}
@@ -1717,8 +2102,8 @@ async function run(){
   if(asked)armed=true;
   if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+(pa.length+dlf.length)+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes')},5000);return}
   armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes');busy=true;setConn();$('bRun').disabled=true;
-  const dns=$('oDns').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
-  const steps=(dlf.length?1:0)+nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const dns=$('oDns').value,feed=isTv()||$('oFeed').disabled?'':$('oFeed').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
+  const steps=(dlf.length?1:0)+nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(feed?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
   const t0=Date.now(),wk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('workT').textContent=tr('Trwa praca w tle – ','Working in the background – ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);
   $('workT').textContent=tr('Trwa praca w tle – 0:00','Working in the background – 0:00');$('workS').textContent=isTv()?tr('Nie wyłączaj telewizora i nie zamykaj tej karty. To może chwilę potrwać – urządzenie się nie zawiesiło.','Keep the TV on and this tab open. This may take a while – the device has not frozen.'):tr('Nie odłączaj kabla i nie zamykaj tej karty. To może chwilę potrwać – telefon się nie zawiesił.','Keep the cable connected and this tab open. This may take a while – the phone has not frozen.');
   $('work').classList.add('on');$('prog').parentNode.classList.add('working');
@@ -1750,6 +2135,12 @@ async function run(){
       log('🧹 '+tr('Pliki: usunięto ','Files: deleted ')+fok+'/'+dlf.length+tr(', zwolniono ',', freed ')+fsz(fb));tick(tr('Usuwanie plików','Deleting files'));
       dlf.forEach(f=>dlx.all.delete(f.p));if(dlx.view)dlx.view=dlx.view.filter(f=>!dlx.sel.has(f.p));dlx.sel=new Set();dlRender()}
     if(dns){if(dns==='off')await adb.shell('settings put global private_dns_mode off');else await adb.shell('settings put global private_dns_mode hostname;settings put global private_dns_specifier '+dns);log('✔ '+tr('Prywatny DNS: ','Private DNS: ')+(dns==='off'?tr('wyłączony','off'):dns));tick(tr('Prywatny DNS','Private DNS'))}
+    if(feed){const k=feedKind(),off=feed==='off',hp=(scan.home||'').split('/')[0];
+      if(k==='mi')await adb.shell('settings put system open_personal_assistant '+(off?0:1)+' 2>&1');
+      else if(k==='oppo')await adb.shell(off?'settings put secure assistant_screen_type 0;settings put secure asistant_screen_type 0;settings put secure assistant_screen_type_left_enable 0':'settings put secure assistant_screen_type 2;settings put secure asistant_screen_type 2;settings put secure assistant_screen_type_left_enable 1');
+      if(hp&&!reb)await adb.shell('am force-stop '+hp+';am start -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1').catch(()=>{});
+      if(scan.feed)scan.feed[k==='mi'?0:1]=off?'0':k==='mi'?'1':'2';
+      log('✔ '+tr('Panel po lewej (Google Discover): ','Left panel (Google Discover): ')+(off?tr('wyłączony','off'):tr('włączony','on'))+tr(' – sprawdź, przesuwając ekran główny w prawo. Jeśli kanał nadal jest, wyłącz go w Ustawienia → Ekran główny.',' – check by swiping the home screen right. If the feed is still there, turn it off in Settings → Home screen.'));tick(tr('Panel po lewej','Left panel'));feedUi()}
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.')+(fb?tr(' Wyłączono zamiast usunięcia (blokada systemu): ',' Disabled instead of removed (system block): ')+fb+'.':''));
@@ -2083,7 +2474,7 @@ function aFlag(p){const a=AMAP.get(p);if(a&&a[3])return a[3];if(ALOCK.test(p))re
 function aName(p){const a=AMAP.get(p);return a?a[1]:''}
 var ast=null,aMute=new Set(),nBusy=false,aopsIgn=new Set();
 function aSdk(){return +((scan&&scan.props['ro.build.version.sdk'])||0)}function aNotifOk(){return true}function aOld(){return aSdk()<33}
-function aBtns(){if(!$('bNSug'))return;const ok=!!(adb&&scan&&!busy);$('bNSug').disabled=!scan||!ast||aOld();$('bNSug').title=aOld()?tr('Na Androidzie starszym niż 13 powiadomienia wyłącza się w Ustawieniach telefonu (przycisk ⚙ przy aplikacji)','On Android older than 13 notifications are turned off in the phone’s Settings (⚙ button next to the app)'):'';
+function aBtns(){if(!$('bNSug'))return;const ok=!!(adb&&scan&&!busy);$('bNSug').disabled=!scan||!ast;
   $('bAAllOn').disabled=!ok||!ast||(aOld()?!aopsIgn.size:!allItems().some(i=>ast[i[0]]==='off'))}
 function aRender(){aBtns()}
 /* Stan powiadomień wszystkich pakietów jednym poleceniem (dumpsys filtrowany na urządzeniu), w razie problemu – pakiet po pakiecie */

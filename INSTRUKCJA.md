@@ -98,7 +98,7 @@ Prawa część (🔔) dotyczy powiadomień:
 - **🔔 Zalecamy** – np. „wyłączyć” przy grach i sklepach, „zostawić – ważne” przy bankach, paczkach i komunikatorach (kody BLIK, paczki, wiadomości).
 - **🔔 Po wykonaniu** – przełącznik: zielony to włączone, szary to wyłączone. Przycisk **Wyłącz sugerowane powiadomienia** ustawia na szaro wszystko, co strona uważa za zbędne. Przy kategoriach Twoich aplikacji jest też **Wycisz wszystkie**.
 
-Na Androidzie 13 i nowszym strona wyłącza powiadomienia sama (przełącznik, zmiany wchodzą w kroku 4). Na starszym Androidzie system na to nie pozwala przez ADB – zamiast przełącznika jest przycisk **⚙ Wyłącz**, który otwiera na odblokowanym telefonie ustawienia powiadomień tej aplikacji. Przełącz je tam jednym stuknięciem, a potem kliknij na stronie **Odśwież stan powiadomień**. Telefonu (dzwonienia), SMS-ów, budzika i aplikacji krytycznych nie da się wyciszyć – to celowe. Jeśli aplikacja będzie wyłączona albo usunięta, jej powiadomienia „nie dotyczą”.
+Na Androidzie 13 i nowszym strona wyłącza powiadomienia sama (przełącznik, zmiany wchodzą w kroku 4). Na starszym Androidzie system nie pozwala zmieniać powiadomień przez ADB. Zaznacz suwakami, co wyłączyć, i kliknij **Wyłącz zaznaczone na telefonie** – strona otworzy po kolei ustawienia powiadomień każdej aplikacji na odblokowanym telefonie, a Ty stukasz przełącznik i klikasz **Dalej**. Na końcu strona sama sprawdzi stan. Przycisk **⚙** przy aplikacji otwiera jej ustawienia powiadomień pojedynczo. Telefonu (dzwonienia), SMS-ów, budzika i aplikacji krytycznych nie da się wyciszyć – to celowe. Jeśli aplikacja będzie wyłączona albo usunięta, jej powiadomienia „nie dotyczą”.
 
 Wiersze, które zmieniłeś, są podświetlone. Zaznacz **Pokaż opisy**, żeby przy każdej aplikacji zobaczyć, do czego służy.
 
@@ -123,6 +123,7 @@ Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje.
 - **Blokada reklam (Prywatny DNS)** – AdGuard blokuje reklamy w całym telefonie, w przeglądarce i w wielu aplikacjach. Nic nie trzeba instalować.
 - **Animacje** – „Szybsze (0,5×)” sprawia, że telefon wydaje się szybszy.
 - **Optymalizuj aplikacje** – telefon w tle „przelicza” aplikacje. Trwa to kilka do kilkunastu minut. **Nie odłączaj kabla.**
+- **Panel po lewej (Google Discover)** – wyłącza kanał z wiadomościami, który pojawia się po przesunięciu ekranu głównego w prawo. Aplikacja Google zostaje, więc wyszukiwarka i Asystent działają. Przez ADB działa na Xiaomi/Redmi/POCO oraz OPPO/OnePlus/realme; na innych telefonach strona podpowie, gdzie to wyłączyć ręcznie. Panel Xiaomi App Vault i Samsung Free usuniesz na liście (kategoria „Reklamy”).
 - **Uruchom ponownie na końcu** – telefon sam się zrestartuje po zmianach. Zalecane.
 
 ### Pliki: folder Pobrane i największe pliki (pod ustawieniami systemu)
