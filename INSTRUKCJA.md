@@ -144,6 +144,15 @@ Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudowa�
 
 W czarnym oknie (dzienniku) widać każdą zmianę. Przycisk **Pobierz dziennik** zapisuje go do pliku. Przyda się, gdy będziesz potrzebować pomocy.
 
+### Ile pamięci zwolniło czyszczenie?
+
+Przy skanowaniu i tuż przed zmianami strona zapisuje w przeglądarce pomiar **„przed”**: zajęty RAM, liczbę procesów w tle, zajętą pamięć wewnętrzną oraz ile RAM-u zajmowały aplikacje, które usuwasz lub wyłączasz. Po restarcie **połącz telefon ponownie** – w kroku 2, pod danymi telefonu, pojawi się karta **Efekt czyszczenia** z porównaniem „przed”, „teraz” i różnicą.
+
+- Zaraz po restarcie Android jeszcze uruchamia aplikacje w tle. Odczekaj kilka minut i kliknij **Zmierz ponownie**.
+- Jeśli telefon przed czyszczeniem działał kilka dni bez restartu, część różnicy RAM-u daje sam restart – strona o tym napisze.
+- Usuwanie aplikacji systemowych zwalnia głównie RAM i procesy. Pamięci wewnętrznej przybywa niewiele, bo pliki zostają w systemie (dzięki temu da się je przywrócić). Więcej miejsca zwalnia odinstalowanie Twoich aplikacji.
+- **Zacznij od nowa** kasuje zapisany pomiar – kolejny skan zapisze nowy.
+
 > Na Androidzie 17 (np. Pixel) system nie pozwala usuwać aplikacji systemowych bez tzw. roota. Strona wtedy je **wyłącza**. Efekt jest prawie taki sam.
 
 ---

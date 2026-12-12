@@ -203,6 +203,12 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2b2723);padding:1px 6px;bo
 .pbat #pBat{font-size:22px;font-weight:800;line-height:1.1}.pbat small{position:static;font-size:11px;color:var(--mute)}
 dl.spec dd small{color:var(--mute);font-weight:400}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:3px;max-width:220px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
+.eff:empty{display:none}.eff{margin-top:14px;border:1.5px solid var(--ok);border-radius:10px;padding:12px 14px;background:light-dark(#f2f8f2,#1b241c);font-size:15px}
+.eff h4{margin:0 0 8px;font-size:16px}.eff table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.eff th,.eff td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.eff th:first-child,.eff td:first-child{text-align:left;padding-left:0}
+.eff th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.eff td.dn{color:var(--ok);font-weight:800}.eff td.up{color:var(--warn);font-weight:700}
+.eff p{margin:8px 0 0;color:var(--mute);font-size:14px}.eff p b{color:var(--ink)}.eff .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.eff .btn{min-height:34px;padding:4px 12px;font-size:14px}
+.eff.wait{border-color:var(--line);background:var(--panel)}
 dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
 dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .err{color:var(--acc);font-weight:600}
@@ -243,7 +249,7 @@ html.wait .ptap{display:block;background:var(--acc);color:#fff;left:8px;right:8p
   <div class="sg">
     <div class="act">
 <div class="card devcard"><div class="phone tap" id="phTap" role="button" tabindex="0"><div class="pbat" id="pBatBox" hidden><span class="bi"><i id="pBatF"></i></span><span id="pBat"></span><small id="pBatS"></small></div><b id="pCount" hidden>–</b><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgT">Zezwolić na debugowanie USB?</p><p class="dk" data-t="dlgK">Odcisk cyfrowy klucza RSA komputera:<br>3A:9F:51:…:E4:C2</p><p class="dc"><i>✓</i><span data-t="dlgC">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN">Anuluj</span><span class="ok" data-t="dlgY">Zezwól</span></p></div></div><span class="pbig" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><span class="pl" id="phBigL">Połącz</span><span class="ps" id="phBigS">kliknij, potem zezwól na telefonie</span></span><span class="pmod"><span class="pb" id="phBrand"></span><span class="pm" id="phModel"></span></span><span class="ptap" id="phTapL"></span></div>
-      <div><dl class="spec" id="spec"></dl><p class="go" hidden><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled hidden data-t="bDisc">Rozłącz</button></p><p id="connMsg" class="lead" style="margin:10px 0 0"></p></div></div>
+      <div><dl class="spec" id="spec"></dl><div class="eff" id="eff"></div><p class="go" hidden><button class="btn pri" id="bConnect" data-t="bConnect">Połącz z telefonem</button><button class="btn" id="bDisc" disabled hidden data-t="bDisc">Rozłącz</button></p><p id="connMsg" class="lead" style="margin:10px 0 0"></p></div></div>
 <div class="repbox m-phone" id="pbBox" style="margin:16px 0 0"><p data-t="pbTxt"><b>Najpierw zrób kopię danych.</b> Zanim cokolwiek zmienisz, zapisz zdjęcia, kontakty, aplikacje i WhatsApp na dysk komputera – w nowej karcie, tym samym kablem. Debloat Pro na chwilę rozłączy telefon, a po kopii połączysz go ponownie.</p><button class="btn pri" id="bPB" data-t="bPB">Zrób kopię (Phone Backup) ↗</button></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
@@ -295,7 +301,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <button class="btn" id="bPair" disabled data-t="bPair">Sparuj</button></div></div></details>
 <p id="tvMsg" class="lead" style="margin:12px 0 0"></p></div>
 <div class="card devcard tv" style="margin-top:16px"><div class="tvbox"><div class="adbdlg" aria-hidden="true"><div><p class="dt" data-t="dlgTtv">Zezwolić na debugowanie?</p><p class="dc"><i>✓</i><span data-t="dlgC2">Zawsze zezwalaj z tego komputera</span></p><p class="db"><span data-t="dlgN2">Anuluj</span><span class="ok">OK</span></p></div></div><b id="pCountTv">–</b><small data-t="toRm2">do usunięcia</small></div>
-    <dl class="spec" id="specTv"></dl></div>
+    <dl class="spec" id="specTv"></dl><div class="eff" id="effTv"></div></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
 <p class="lead" data-t="l2tv">Przeglądarka nie potrafi sama połączyć się z telewizorem przez sieć, dlatego potrzebny jest mały program <b>Debloat Pro Connector</b> dla Windows. Pobiera oficjalne ADB od Google, łączy się z telewizorem i udostępnia go wyłącznie tej stronie – tylko na tym komputerze (127.0.0.1). Bez instalacji, bez reklam, bez zbierania danych.</p>
@@ -1372,6 +1378,7 @@ function applyLang(){
   if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+(isTv()?tr('Połącz się z telewizorem i kliknij „Skanuj telewizor”.','Connect to the TV and click “Scan TV”.'):tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.'))+'</div>';
   if(isTv())checkCon(true);renderHome();renderG();if(typeof aRender==='function')aRender();
   if($('rest').dataset.list!==undefined)showRemovedList();
+  if(typeof effRender==='function')effRender();
 }
 document.querySelectorAll('#modeSw button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode||busy)return;
   if(adb){const a=adb;adb=null;a.close()}scan=null;dinfo=null;['bRep','bRep2','bRep3'].forEach(i=>$(i).disabled=true);sel=new Set();act=new Map();rmBlk=false;removed=[];gst=null;ast=null;aMute=new Set();delete $('rest').dataset.list;$('rest').innerHTML='';connState='off';
@@ -1414,7 +1421,49 @@ async function devInfo(){if(!adb)return;const a=adb;
     const df=(o[2]||'').trim().split(/\s+/),cpu=(o[4]||'').trim().split('\n').map(Number).filter(x=>x>0);
     dinfo={p,b,df:df.length>=4?{t:+df[1],u:+df[2]}:null,wm:o[3]||'',cores:cpu[0]||0,fmax:Math.max(0,...cpu.slice(1)),mem:o[5]||'',up:+(o[6]||'').split(' ')[0]||0,cyc:+(o[7]||'').trim()||0};
   }catch(e){dinfo=null}
-  renderSpec()}
+  renderSpec();if(adb===a)effAfter()}
+/* ===== Efekt czyszczenia: pomiar przed (skan / tuż przed wykonaniem) i po (po ponownym połączeniu) ===== */
+const EFF_KEY='paker.debloat.effect';
+function effAll(){try{return JSON.parse(localStorage.getItem(EFF_KEY)||'{}')}catch(e){return {}}}
+function effSave(o){try{localStorage.setItem(EFF_KEY,JSON.stringify(o))}catch(e){}}
+function effKey(){const p=Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{});return (adb&&adb.dev&&adb.dev.serialNumber)||p['ro.serialno']||(adb&&adb.serial)||''}
+function effGet(){const k=effKey();return k?effAll()[k]||null:null}
+function effPut(r){const k=effKey();if(!k)return;const a=effAll();if(r)a[k]=r;else delete a[k];effSave(a)}
+async function measure(){if(!adb)return null;
+  const o=(await adb.shell('cat /proc/meminfo;echo @@;(ps -A 2>/dev/null||ps)|wc -l;echo @@;df -k /data 2>/dev/null|tail -1;echo @@;cat /proc/uptime',60)).split('@@\n');
+  const kb=k=>+((o[0]||'').match(new RegExp(k+':\\s+(\\d+)'))||[])[1]||0,df=(o[2]||'').trim().split(/\s+/);
+  return {at:Date.now(),memT:kb('MemTotal'),memA:kb('MemAvailable'),procs:Math.max(0,(+(o[1]||'').trim()||1)-1),dfT:df.length>=4?+df[1]:0,dfU:df.length>=4?+df[2]:0,up:+(o[3]||'').split(' ')[0]||0}}
+/* RAM (PSS) zajmowany teraz przez procesy wybranych pakietów */
+async function pssOf(pk){if(!adb||!pk.length)return {kb:0,n:0};const set=new Set(pk);let kb=0,n=0;
+  try{const o=await adb.shell('dumpsys meminfo 2>/dev/null',120),a=o.indexOf('Total PSS by process'),b=o.indexOf('Total PSS by OOM',a);
+    for(const l of o.slice(a<0?0:a,b<0?undefined:b).split('\n')){const m=/^\s*([\d,]+)K: ([\w.]+)(?::[\w.]+)? \(pid/.exec(l);if(m&&set.has(m[2])){kb+=+m[1].replace(/,/g,'');n++}}}catch(e){}
+  return {kb,n}}
+async function effBefore(force){if(!adb)return;const r=effGet();if(r&&r.run&&!force)return;try{const m=await measure();if(m)effPut({before:m})}catch(e){}}
+async function effAfter(){const r=effGet();if(!r||!r.run||!adb)return;try{const m=await measure();if(m){r.after=m;effPut(r)}}catch(e){}effRender()}
+function effRender(){const r=adb?effGet():null,boxes=[$('eff'),$('effTv')];
+  const put=(h,w)=>boxes.forEach(b=>{if(b){b.innerHTML=h;b.classList.toggle('wait',!!w)}});
+  if(!r||!r.run){put('');return}
+  const num=(x,d)=>x.toFixed(d).replace('.',lang==='en'?'.':','),gb=k=>num(k/1048576,1)+' GB',mb=k=>Math.round(k/1024)+' MB',sg=(x,f)=>(x>0?'+':x<0?'−':'±')+f(Math.abs(x));
+  const ago=s=>s<3600?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+tr(' dni',' days');
+  const B=r.before,A=r.after,dt=new Date(r.run.at).toLocaleString(lang==='en'?'en-GB':'pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+  const app=r.run.n?'<p>'+tr('Usunięte i wyłączone aplikacje: <b>','Removed and disabled apps: <b>')+r.run.n+'</b>'+(r.run.pss?tr(' – przed czyszczeniem miały uruchomionych <b>',' – before cleaning they had <b>')+r.run.procs+tr(' procesów</b> i zajmowały <b>',' processes</b> running, using <b>')+mb(r.run.pss)+tr(' RAM-u</b>.',' of RAM</b>.'):'.')+'</p>':'';
+  const btn='<div class="row"><button type="button" class="btn" data-eff="m">'+tr('Zmierz ponownie','Measure again')+'</button><button type="button" class="btn" data-eff="x">'+tr('Zacznij od nowa','Start over')+'</button></div>';
+  const h4='<h4>✨ '+tr('Efekt czyszczenia','Cleaning result')+' <small style="color:var(--mute);font-weight:400">· '+dt+'</small></h4>';
+  if(!A||A.at<r.run.at){put(h4+app+'<p>'+(isTv()?tr('Po restarcie połącz się z telewizorem ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect to the TV again – a before/after comparison will appear here.'):tr('Po restarcie połącz telefon ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect the phone again – a before/after comparison will appear here.'))+'</p>'+btn,true);return}
+  const row=(l,b,a,f,neg)=>{const d=a-b;return '<tr><td>'+l+'</td><td>'+f(b)+'</td><td>'+f(a)+'</td><td class="'+(d<0?'dn':d>0?'up':'')+'">'+sg(d,f)+'</td></tr>'};
+  let t='<table><tr><th></th><th>'+tr('Przed','Before')+'</th><th>'+tr('Teraz','Now')+'</th><th>'+tr('Różnica','Change')+'</th></tr>';
+  if(B.memT&&A.memT)t+=row(tr('RAM zajęty','RAM used'),B.memT-B.memA,A.memT-A.memA,gb);
+  if(B.procs&&A.procs)t+=row(tr('Procesy w tle','Processes'),B.procs,A.procs,x=>String(Math.round(x)));
+  if(B.dfU&&A.dfU)t+=row(tr('Pamięć zajęta','Storage used'),B.dfU,A.dfU,gb);
+  t+='</table>';
+  let note='<p>'+tr('Pomiar „przed”: ','“Before” measured: ')+ago(B.up)+tr(' od uruchomienia · „teraz”: ',' after boot · “now”: ')+ago(A.up)+tr(' od uruchomienia.',' after boot.');
+  if(A.up<300)note+=' <b>'+tr('Telefon działa dopiero kilka minut – Android jeszcze uruchamia aplikacje w tle. Kliknij „Zmierz ponownie” za kilka minut.','The device has only been on for a few minutes – Android is still starting background apps. Click “Measure again” in a few minutes.')+'</b>';
+  else if(B.up>4*A.up&&B.up>21600)note+=' '+tr('„Przed” było mierzone po długiej pracy bez restartu, „teraz” – niedługo po restarcie, więc część różnicy RAM-u to efekt samego restartu.','“Before” was measured after a long time without a reboot and “now” shortly after one, so part of the RAM difference comes from the reboot itself.');
+  note+=' '+tr('Usuwanie aplikacji systemowych zwalnia głównie RAM i procesy – ich pliki zostają w systemie, więc pamięć wewnętrzna zmienia się niewiele (więcej zwalnia odinstalowanie Twoich aplikacji).','Removing system apps mainly frees RAM and processes – their files stay in the system, so storage changes little (uninstalling your own apps frees more).')+'</p>';
+  put(h4+t+app+note+btn)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-eff]');if(!b)return;
+  if(b.dataset.eff==='x'){if(confirm(tr('Usunąć zapisany pomiar „przed”? Kolejny skan zapisze nowy.','Delete the saved “before” measurement? The next scan saves a new one.'))){effPut(null);effRender()}return}
+  if(busy||!adb)return;b.disabled=true;b.textContent='…';await effAfter()});
 function phCur(){const p=Object.assign({},dinfo?dinfo.p:{},scan?scan.props:{}),on=connState==='on'&&adb;phUpd(on?p['ro.product.manufacturer']||'':'',on?p['ro.product.marketname']||p['ro.product.model']||adb.model||'':'')}
 function renderSpec(){phCur();
   const out=h=>{$('spec').innerHTML=h;$('specTv').innerHTML=h};
@@ -1459,7 +1508,7 @@ async function doScan(){
     ast=null;aMute=new Set();renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=$('bRep2').disabled=$('bRep3').disabled=!scan;
-  if(scan&&adb)await nRead();
+  if(scan&&adb){await effBefore();await nRead()}
 }
 function items(){const out=[];for(const p of scan.inst){if(!scan.sys.has(p))continue;if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
 /* Twoje aplikacje (zainstalowane przez użytkownika): [pakiet, nazwa, kategoria ACATS, opis, 'y' (lub 'x' zablokowana), nazwa EN, opis EN, ocena z bazy] */
@@ -1641,6 +1690,9 @@ async function run(){
   const ses=pk.length?sessNew():null;
   let uok=0;
   try{
+    const tgt=pa.concat(dl);if(tgt.length){$('progTxt').textContent=tr('Mierzę pamięć przed czyszczeniem…','Measuring memory before cleaning…');
+      try{const m=await measure(),ps=await pssOf(tgt),old=effGet();effPut({before:old&&old.run&&!old.after?old.before:m,run:{at:Date.now(),n:tgt.length,pss:ps.kb,procs:ps.n}});
+        log('ℹ '+tr('Przed czyszczeniem: wybrane aplikacje (','Before cleaning: the chosen apps (')+tgt.length+tr(') zajmują ',') use ')+Math.round(ps.kb/1024)+tr(' MB RAM-u w ',' MB of RAM in ')+ps.n+tr(' procesach.',' processes.'))}catch(e){}}
     if(nl.length){let nok=0;for(const [p,off] of nl){const o=await adb.shell(nCmd(p,off),30),bad=/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o);
         if(bad)log('✘ '+(off?tr('Wycisz ','Silence '):tr('Włącz powiadomienia ','Enable notifications '))+p+': '+o.trim());else{nok++;ast[p]=off?'off':'on';log((off?'🔕 ':'🔔 ')+p)}tick(tr('Powiadomienia: ','Notifications: ')+p)}
       log(tr('Powiadomienia: zmieniono ','Notifications: changed ')+nok+'/'+nl.length+'.');
@@ -1663,7 +1715,7 @@ async function run(){
     $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+(ok+uok)+tr(' z ',' of ')+(pk.length+usr.length)+'.'+(nl.length?tr(' Zmieniono powiadomienia: ',' Notifications changed: ')+nl.length+'.':'')+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
-  ranOnce=true;busy=false;setConn();if(scan)keepOpen();
+  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();
 }
 /* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
 const SESS_KEY='paker.debloat.sessions';
