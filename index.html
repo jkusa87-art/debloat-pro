@@ -207,6 +207,7 @@ dl.spec dd small{color:var(--mute);font-weight:400}
 .eff h4{margin:0 0 8px;font-size:16px}.eff table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .eff th,.eff td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.eff th:first-child,.eff td:first-child{text-align:left;padding-left:0}
 .eff th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.eff td.dn{color:var(--ok);font-weight:800}.eff td.up{color:var(--warn);font-weight:700}
+.snc table+table{margin-top:10px}.snc{border-color:var(--line)}.eff.wait{border-style:dashed}
 .eff p{margin:8px 0 0;color:var(--mute);font-size:14px}.eff p b{color:var(--ink)}.eff .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.eff .btn{min-height:34px;padding:4px 12px;font-size:14px}
 .eff.wait{border-color:var(--line);background:var(--panel)}
 dl.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
@@ -479,6 +480,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
       <button class="btn pri" id="bRun" disabled></button>
       <div class="bar"><i id="prog"></i></div><div id="progTxt" class="lead" style="margin:0"></div>
       <div class="workbox" id="work" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span><b id="workT"></b><span id="workS"></span></span></div></div>
+<div class="eff snc" id="snc"></div>
 <div style="margin-top:16px"><pre class="log" id="log"></pre>
       <p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bLog" data-t="bLog">Pobierz dziennik</button><button class="btn" id="bCopy" data-t="bCopy">Kopiuj dziennik</button></p></div>
     </div>
@@ -1893,7 +1895,7 @@ async function doScan(){
     ast=null;aMute=new Set();renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=$('bRep2').disabled=$('bRep3').disabled=!scan;
-  if(scan&&adb){appSnap();await effBefore();await nRead()}
+  if(scan&&adb){appSnap();await effBefore();await nRead();await snAfterScan()}
 }
 function items(){const out=[];for(const p of scan.inst){if(!scan.sys.has(p))continue;if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
 /* Twoje aplikacje (zainstalowane przez użytkownika): [pakiet, nazwa, kategoria ACATS, opis, 'y' (lub 'x' zablokowana), nazwa EN, opis EN, ocena z bazy] */
@@ -2049,6 +2051,8 @@ $('cats').addEventListener('click',async e=>{const b=e.target.closest('[data-nca
 $('bNSug').onclick=()=>{allItems().forEach(i=>{if(aFlag(i[0])==='S'&&nCan(i))aMute.add(i[0])});keepOpen()};
 $('bAllSafe').onclick=()=>{sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]).concat([...sel].filter(p=>scan&&!scan.sys.has(p))));keepOpen()};
 $('bNone').onclick=()=>{sel=new Set();act=new Map();aMute=new Set(Object.keys(ast||{}).filter(p=>ast[p]==='off'));keepOpen()};
+let repMode='dev';
+function buildAny(){return repMode==='cmp'&&sn2Get()&&sn2Get().plan?buildCmpReport():buildReport()}
 function buildReport(){
   const p=scan.props,im=items(),g=r=>im.filter(i=>i[4]===r);
   const un=g('u').map(i=>i[0]).sort(),kr=g('k').filter(i=>!i[1]).map(i=>i[0]).sort();
@@ -2066,31 +2070,160 @@ function buildReport(){
    L('Pakiety systemowe nieopisane',un)+L('Pakiety uznane za krytyczne (heurystyka)',kr)+L('Pakiety systemowe usunięte lub odinstalowane dla użytkownika',gone)+
    '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n';
 }
-function repUpd(){$('rPrev').textContent=buildReport()}
+function repUpd(){$('rPrev').textContent=buildAny()}
 $('bRep2').onclick=$('bRep3').onclick=()=>$('bRep').click();
 $('bRep').onclick=()=>{
+  if(!(sn2Get()&&sn2Get().plan))repMode='dev';
   $('rT').textContent=tr('Raport dla twórcy strony (dobrowolny)','Report for the page author (voluntary)');
   $('rB').innerHTML=tr('<p>Raport pomoże dopisać do bazy pakiety Twojego urządzenia. Zawiera <b>tylko</b> to, co widzisz poniżej: model, wersję Androida i nazwy pakietów systemowych. <b>Nie zawiera</b> Twoich aplikacji, numeru seryjnego, adresu IP ani konta Google.</p><p>Opcjonalnie napisz, co usunąłeś i czy coś przestało działać – to najcenniejsza informacja.</p>','<p>The report helps add your device’s packages to the database. It contains <b>only</b> what you see below: model, Android version and names of system packages. It does <b>not</b> contain your apps, serial number, IP address or Google account.</p><p>Optionally write what you removed and whether anything stopped working – that is the most valuable information.</p>');
   $('rNote').placeholder=tr('Np. usunąłem Alexę i Philips App Gallery – wszystko działa. Po usunięciu X przestał działać…','E.g. removed Alexa and Philips App Gallery – everything works. After removing X, … stopped working');
   $('rGh').textContent=tr('Otwórz zgłoszenie na GitHubie','Open a GitHub issue');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
+  if(repMode==='cmp'){$('rT').textContent=tr('Raport przed i po czyszczeniu','Before / after cleaning report');$('rB').innerHTML=tr('<p>Raport pokazuje, które zmiany <b>faktycznie</b> zadziałały: co zamówiliśmy, jaki był stan przed, zaraz po zmianach i po restarcie – szczególnie dla powiadomień (uprawnienie, AppOps, kanał, aktywne powiadomienia). Zawiera model, wersję Androida i nazwy pakietów. <b>Nie zawiera</b> numeru seryjnego, adresu IP ani konta.</p>','<p>The report shows which changes <b>actually</b> worked: what we asked for and the state before, right after and after the reboot – especially for notifications (permission, AppOps, channel, active notifications). It contains the model, Android version and package names. It does <b>not</b> contain your serial number, IP address or account.</p>')}
   repUpd();$('rDlg').showModal();
 };
 $('rNote').addEventListener('input',repUpd);
-$('rClose').onclick=()=>$('rDlg').close();
-const repTitle=()=>{const p=scan.props;return 'Raport: '+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
-$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildReport());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
-$('rDl').onclick=()=>{const p=scan.props,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildReport()],{type:'text/plain'}));a.download=('debloat-raport-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('rClose').onclick=()=>{$('rDlg').close();repMode='dev'};
+const repTitle=()=>{const p=scan.props;return (repMode==='cmp'?'Raport przed i po: ':'Raport: ')+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
+$('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildAny());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
+$('rDl').onclick=()=>{const p=scan.props,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildAny()],{type:'text/plain'}));a.download=(repMode==='cmp'?'debloat-przed-po-':'debloat-raport-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 const GH_MAX=7200,ghUrl=b=>'https://github.com/jkusa87-art/debloat-pro/issues/new?title='+encodeURIComponent(repTitle())+'&body='+encodeURIComponent(b);
 async function packReport(t){const cs=new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(cs).arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function ghBody(){const full=buildReport();if(encodeURIComponent(full).length<=GH_MAX)return full;
+async function ghBody(){const full=buildAny();if(encodeURIComponent(full).length<=GH_MAX)return full;
   try{const k=full.indexOf('\n## '),head=k>0?full.slice(0,k):full,n=full.indexOf('\n## Uwagi użytkownika'),note=n>=0?full.slice(n):'',z=await packReport(full);
     const b=head+'\n'+note.replace(/^\n/,'\n')+'\n\n## Pełny raport (spakowany)\nLista pakietów była za długa na link, więc strona ją spakowała (deflate + base64url). Autor strony ją rozpakuje.\n```dp1\n'+z.replace(/(.{100})/g,'$1\n').trim()+'\n```\n';
     if(encodeURIComponent(b).length<=GH_MAX)return b}catch(e){}
   return null}
 $('rGh').onclick=async()=>{const w=window.open('about:blank','_blank');let b=await ghBody();
-  if(b===null){try{await navigator.clipboard.writeText(buildReport())}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
+  if(b===null){try{await navigator.clipboard.writeText(buildAny())}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
   else $('rMsg').textContent=tr('Otwarto zgłoszenie z gotowym raportem – kliknij tam „Create”.','Opened an issue with the report filled in – click “Create” there.');
   if(w){try{w.opener=null}catch(e){}w.location.href=ghUrl(b)}else window.open(ghUrl(b),'_blank','noopener')};
+
+/* ===== Przed / w trakcie / po: pełna migawka stanu telefonu i weryfikacja, co się faktycznie zmieniło ===== */
+const SN2_KEY='paker.debloat.snap2';let sn2Mem={},sn2Busy=false;
+function sn2All(){try{return Object.assign({},sn2Mem,JSON.parse(localStorage.getItem(SN2_KEY)||'{}'))}catch(e){return Object.assign({},sn2Mem)}}
+function sn2Get(){const k=effKey();return k?sn2All()[k]||null:null}
+function sn2Put(r){const k=effKey();if(!k)return;const a=sn2All();if(r){r.at=Date.now();a[k]=r;sn2Mem[k]=r}else{delete a[k];delete sn2Mem[k]}
+  const ks=Object.keys(a);if(ks.length>4){ks.sort((x,y)=>(a[x].at||0)-(a[y].at||0));ks.slice(0,ks.length-4).forEach(x=>delete a[x])}
+  try{localStorage.setItem(SN2_KEY,JSON.stringify(a))}catch(e){}}
+/* Jedna migawka: pakiety (zainstalowane / systemowe / wyłączone), powiadomienia z 3 źródeł (uprawnienie, AppOps, kanał powiadomień), aktywne powiadomienia, ustawienia i zasoby */
+async function snapRead(label){
+  const o=(await adb.shell("pm list packages;echo @@;pm list packages -u;echo @@;pm list packages -s;echo @@;pm list packages -d;echo @@;"+
+    "dumpsys package packages 2>/dev/null | grep -E '^  Package \\[|android.permission.POST_NOTIFICATIONS: granted=';echo @@;"+
+    "dumpsys appops 2>/dev/null | grep -E '^ *Package |POST_NOTIFICATION';echo @@;"+
+    "dumpsys notification 2>/dev/null | grep -E 'AppSettings: |Notification List|NotificationRecord\\(|Snoozed|Ranking|Archive';echo @@;"+
+    "settings get global private_dns_mode;settings get global private_dns_specifier;settings get global window_animation_scale;settings get global transition_animation_scale;settings get global animator_duration_scale;settings get system open_personal_assistant;settings get secure assistant_screen_type;echo @@;"+
+    "dumpsys battery 2>/dev/null | grep -E '^ *level'",300)).split('@@\n');
+  const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
+  const inst=pk(o[0]),all=pk(o[1]),sys=pk(o[2]),dis=pk(o[3]),P={};
+  const row=p=>P[p]||(P[p]=[inst.has(p)?1:0,sys.has(p)?1:0,dis.has(p)?1:0,'','','','',0]);
+  all.forEach(p=>row(p));inst.forEach(p=>row(p));
+  let cur=null;for(const l of (o[4]||'').split('\n')){const m=/^  Package \[([^\]]+)\]/.exec(l);if(m){cur=m[1];continue}
+    const g=/POST_NOTIFICATIONS: granted=(true|false)(?:, flags=\[([^\]]*)\])?/.exec(l);if(g&&cur&&P[cur]&&P[cur][3]===''){P[cur][3]=g[1]==='true'?'1':'0';P[cur][4]=(g[2]||'').trim()}}
+  cur=null;for(const l of (o[5]||'').split('\n')){const m=/^\s*Package ([\w.]+):/.exec(l);if(m){cur=m[1];continue}
+    const g=/POST_NOTIFICATION\W+(?:mode=)?(\w+)/.exec(l);if(g&&cur&&P[cur]&&!P[cur][5])P[cur][5]=g[1]}
+  let inList=false;for(const l of (o[6]||'').split('\n')){
+    if(/Notification List/.test(l)){inList=true;continue}if(/Snoozed|Ranking|Archive/.test(l)){inList=false;continue}
+    let m=/AppSettings: ([\w.]+) \(\d+\)(.*)/.exec(l);if(m){const im=/importance=(\w+)/.exec(m[2]);if(P[m[1]]&&im)P[m[1]][6]=im[1];continue}
+    if(inList&&/NotificationRecord\(/.test(l)){m=/pkg=([\w.]+) user=/.exec(l);if(m&&P[m[1]])P[m[1]][7]++}}
+  const st=(o[7]||'').split('\n').map(x=>x.trim()),bat=+((/level:\s*(\d+)/.exec(o[8]||''))||[])[1]||0,ms=await measure();
+  return {at:Date.now(),label,bat,ms,set:{dnsM:st[0]||'',dnsH:st[1]||'',an:[st[2]||'',st[3]||'',st[4]||''],feed:[st[5]||'',st[6]||'']},p:P}}
+/* Faktyczny stan powiadomień aplikacji: wyłączone, jeśli którekolwiek z trzech źródeł mówi „nie” */
+function nEff(r){if(!r||!r[0])return 'na';const perm=r[3],op=r[5],imp=r[6];
+  if(perm==='0'||/^(ignore|deny|errored)$/.test(op)||imp==='NONE')return 'off';if(perm==='1'||op||imp)return 'on';return 'na'}
+function pEff(r){return !r||!r[0]?'rm':r[2]?'off':'on'}
+const sTxt={rm:['usunięta','removed'],off:['wyłączona','disabled'],on:['włączona','enabled'],na:['brak danych','no data']};
+const sT=v=>tr(...(sTxt[v]||[v,v]));
+function sSet(S,it){if(!S)return null;const s=S.set;
+  if(it.n==='dns'){return it.w==='off'?(s.dnsM==='off'?'ok':'no'):(s.dnsM==='hostname'&&s.dnsH===it.w?'ok':'no')}
+  if(it.n==='anim'){return s.an.every(x=>+x===+it.w)?'ok':'no'}
+  if(it.n==='feed'){const off=it.w==='off';return it.kd==='mi'?(s.feed[0]===(off?'0':'1')?'ok':'no'):(s.feed[1]===(off?'0':'2')?'ok':'no')}
+  return null}
+/* Porównanie: dla każdej zamówionej zmiany – co zamówiliśmy, co było zaraz po i co jest teraz */
+function cmpSnap(s){if(!s||!s.before||!s.plan)return null;const B=s.before,M=s.mid,A=s.after,res=[];
+  const okP=(S,it)=>{if(!S)return null;if(it.k==='s'){const v=it.n==='feed'&&it.kd!=='mi'&&it.kd!=='oppo'?null:sSet(S,it);return v===null?null:v==='ok'}const r=S.p[it.p];
+    if(it.k==='n'){const e=nEff(r);return e==='na'?null:e===it.w}
+    const e=pEff(r);return it.w==='rm'?e==='rm':it.w==='off'?(e==='off'||e==='rm'):e==='on'}
+  for(const it of s.plan.items){const m=okP(M,it),a=okP(A,it),last=A?a:m;let v;
+    if(last===null)v='wait';else if(last){v=(it.k==='p'&&it.w==='rm'&&A&&pEff(A.p[it.p])==='off')?'part':'ok'}
+    else v=(M&&m&&A)?'back':(M&&!m&&!A)?'fail':(M&&!m)?'fail':'fail';
+    if(it.k==='p'&&it.w==='rm'&&last&&(A||M)&&pEff((A||M).p[it.p])==='off')v='part';
+    res.push({it,v,m,a,before:it.k==='s'?null:(it.k==='n'?nEff(B.p[it.p]):pEff(B.p[it.p]))})}
+  return res}
+function snEvidence(S,p){const r=S&&S.p[p];if(!r)return '–';
+  return 'perm='+(r[3]==='1'?'tak':r[3]==='0'?'nie':'?')+(r[4]?' ['+r[4]+']':'')+' · appops='+(r[5]||'?')+' · kanał='+(r[6]||'domyślny')+' · aktywne='+r[7]}
+function snName(p){try{return (typeof aName==='function'&&aName(p))||''}catch(e){return ''}}
+function snDiffOther(s){if(!s||!s.before)return [];const T=s.after||s.mid;if(!T)return [];const plan=new Set(s.plan.items.filter(i=>i.p).map(i=>i.p+(i.k==='n'?'|n':'|p')));const out=[];
+  for(const p of Object.keys(Object.assign({},s.before.p,T.p))){const a=s.before.p[p],b=T.p[p],ea=pEff(a),eb=pEff(b);
+    if(ea!==eb&&!plan.has(p+'|p'))out.push({p,t:'p',a:ea,b:eb});
+    const na=nEff(a),nb=nEff(b);if(na!==nb&&na!=='na'&&nb!=='na'&&!plan.has(p+'|n'))out.push({p,t:'n',a:na,b:nb})}
+  return out}
+const snNum=(x,d)=>x.toFixed(d).replace('.',lang==='en'?'.':',');
+function snRes(s){const B=s.before,T=s.after||s.mid;if(!T||!B)return '';const g=k=>snNum(k/1048576,1)+' GB',row=(l,a,b,f)=>{const d=b-a;return '<tr><td>'+l+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td><td class="'+(d<0?'dn':d>0?'up':'')+'">'+(d>0?'+':d<0?'−':'±')+f(Math.abs(d))+'</td></tr>'};
+  let t='<table><tr><th></th><th>'+tr('Przed','Before')+'</th><th>'+(s.after?tr('Po','After'):tr('Zaraz po','Just after'))+'</th><th>'+tr('Różnica','Change')+'</th></tr>';
+  const a=B.ms,b=T.ms;if(a&&b){if(a.memT&&b.memT)t+=row(tr('RAM zajęty','RAM used'),a.memT-a.memA,b.memT-b.memA,g);if(a.procs&&b.procs)t+=row(tr('Procesy w tle','Processes'),a.procs,b.procs,x=>String(Math.round(x)))}
+  const cnt=(S,f)=>Object.values(S.p).filter(f).length;
+  t+=row(tr('Zainstalowane pakiety','Installed packages'),cnt(B,r=>r[0]),cnt(T,r=>r[0]),x=>String(x));
+  t+=row(tr('Wyłączone pakiety','Disabled packages'),cnt(B,r=>r[0]&&r[2]),cnt(T,r=>r[0]&&r[2]),x=>String(x));
+  t+=row(tr('Aplikacje z wyłączonymi powiadomieniami','Apps with notifications off'),cnt(B,r=>nEff(r)==='off'),cnt(T,r=>nEff(r)==='off'),x=>String(x));
+  t+=row(tr('Aktywne powiadomienia','Active notifications'),cnt(B,r=>r[7]>0),cnt(T,r=>r[7]>0),x=>String(x));
+  return t+'</table>'}
+const vIcon={ok:'✔',part:'◐',back:'↩',fail:'✘',wait:'…'};
+function vText(r){const it=r.it,w=it.k==='n'?(it.w==='off'?tr('wyłączyć powiadomienia','turn notifications off'):tr('włączyć powiadomienia','turn notifications on')):it.k==='s'?tr('ustawienie: ','setting: ')+({dns:tr('Prywatny DNS','Private DNS'),anim:tr('animacje','animations'),feed:tr('panel po lewej','left panel')})[it.n]:it.w==='rm'?tr('usunąć','remove'):it.w==='off'?tr('wyłączyć','disable'):tr('włączyć','enable');return w}
+function snRender(){const b=$('snc');if(!b)return;const s=adb?sn2Get():null;
+  if(!s||!s.plan||!s.before){b.innerHTML='';b.classList.remove('wait');return}
+  const R=cmpSnap(s),dt=new Date(s.plan.at).toLocaleString(lang==='en'?'en-GB':'pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+  const cnt=v=>R.filter(r=>r.v===v).length,bad=R.filter(r=>r.v==='fail'||r.v==='back'),waiting=!s.after;
+  let h='<h4>🔍 '+tr('Co faktycznie się zmieniło','What actually changed')+' <small style="color:var(--mute);font-weight:400">· '+dt+'</small></h4>';
+  if(waiting)h+='<p>'+(s.mid?tr('Pokazuję stan <b>zaraz po zmianach</b>. ','Showing the state <b>right after the changes</b>. '):'')+tr('Po restarcie połącz telefon i kliknij „Skanuj” – strona sama odczyta stan „po” i sprawdzi, czy zmiany się utrzymały (część aplikacji potrafi odzyskać powiadomienia po restarcie).','After the reboot reconnect and click “Scan” – the page reads the “after” state and checks whether the changes stuck (some apps get notifications back after a reboot).')+'</p>';
+  h+='<p><b>'+cnt('ok')+'</b> '+tr('z ','of ')+R.length+tr(' zmian się powiodło',' changes worked')+(cnt('part')?' · <b>'+cnt('part')+'</b> '+tr('wyłączone zamiast usuniętych','disabled instead of removed'):'')+(cnt('back')?' · <b style="color:var(--warn)">'+cnt('back')+'</b> '+tr('cofnęło się po restarcie','reverted after reboot'):'')+(cnt('fail')?' · <b style="color:var(--bad,#c33)">'+cnt('fail')+'</b> '+tr('nie zadziałało','did not work'):'')+'</p>';
+  const nf=bad.filter(r=>r.it.k==='n');
+  if(nf.length)h+='<p>🔕 <b>'+nf.length+'</b> '+tr('aplikacji ma wciąż włączone powiadomienia mimo naszej zmiany. Szczegóły (uprawnienie, AppOps, kanał, aktywne powiadomienia) są w raporcie.','apps still have notifications on despite our change. Details (permission, AppOps, channel, active notifications) are in the report.')+'</p>';
+  if(bad.length){h+='<table><tr><th>'+tr('Zmiana','Change')+'</th><th>'+tr('Wynik','Result')+'</th></tr>'+bad.slice(0,12).map(r=>'<tr><td style="white-space:normal">'+esc(vText(r))+': <b>'+esc(r.it.p?(snName(r.it.p)||r.it.p):(r.it.n+' → '+r.it.w))+'</b></td><td>'+vIcon[r.v]+' '+(r.v==='back'?tr('cofnięte','reverted'):tr('nie zadziałało','failed'))+'</td></tr>').join('')+(bad.length>12?'<tr><td colspan="2">… +'+(bad.length-12)+'</td></tr>':'')+'</table>'}
+  h+=snRes(s);
+  const oth=snDiffOther(s);if(oth.length)h+='<p>'+tr('Poza naszą listą zmieniło się jeszcze: <b>','Besides our list, also changed: <b>')+oth.length+'</b> '+tr('pozycji (w raporcie).','items (in the report).')+'</p>';
+  h+='<div class="row"><button type="button" class="btn" data-sn="read">'+(s.after?tr('Odczytaj stan ponownie','Read the state again'):tr('Odczytaj stan „po” teraz','Read the “after” state now'))+'</button><button type="button" class="btn pri" data-sn="rep">'+tr('Raport przed i po','Before / after report')+'</button><button type="button" class="btn" data-sn="json">'+tr('Pobierz dane (JSON)','Download data (JSON)')+'</button><button type="button" class="btn" data-sn="x">'+tr('Zacznij od nowa','Start over')+'</button></div>';
+  b.innerHTML=h;b.classList.toggle('wait',waiting)}
+/* Raport przed/po (markdown, do zgłoszenia na GitHubie) */
+function buildCmpReport(){const s=sn2Get(),R=cmpSnap(s),p=scan.props,B=s.before,note=$('rNote').value.trim();
+  const ev=r=>r.it.k==='n'?'przed: '+snEvidence(B,r.it.p)+' | zaraz po: '+snEvidence(s.mid,r.it.p)+' | po: '+snEvidence(s.after,r.it.p):'';
+  const grp=(t,f)=>{const a=R.filter(f);return '\n## '+t+' ('+a.length+')\n'+(a.length?a.map(r=>'- '+(r.it.p||(r.it.n+' → '+r.it.w))+(r.it.k==='n'?' ['+(r.it.w==='off'?'oczekiwano: powiadomienia wyłączone':'oczekiwano: włączone')+']':r.it.k==='p'?' [oczekiwano: '+r.it.w+'; przed: '+pEff(B.p[r.it.p])+(s.mid?'; zaraz po: '+pEff(s.mid.p[r.it.p]):'')+(s.after?'; po: '+pEff(s.after.p[r.it.p]):'')+']':'')+(ev(r)?'\n  - '+ev(r):'')).join('\n'):'- brak')};
+  const T=s.after||s.mid,st=S=>S?S.set.dnsM+(S.set.dnsH?':'+S.set.dnsH:'')+' · anim '+S.set.an.join('/')+' · panel '+S.set.feed.join('/'):'–';
+  const m=S=>S&&S.ms?'RAM zajęty '+Math.round((S.ms.memT-S.ms.memA)/1024)+' MB, procesów '+S.ms.procs+', pakietów '+Object.values(S.p).filter(r=>r[0]).length+', z wył. powiadomieniami '+Object.values(S.p).filter(r=>nEff(r)==='off').length+', z aktywnymi powiadomieniami '+Object.values(S.p).filter(r=>r[7]>0).length+', bateria '+S.bat+'%':'–';
+  const oth=snDiffOther(s);
+  return '# Debloat Pro – raport przed i po czyszczeniu\n'+
+   '- Tryb: '+(isTv()?'telewizor (Wi-Fi)':'telefon (USB)')+'\n'+
+   '- Producent / marka: '+(p['ro.product.manufacturer']||'?')+' / '+(p['ro.product.brand']||'?')+'\n'+
+   '- Model: '+(p['ro.product.model']||'?')+'\n- Android: '+(p['ro.build.version.release']||'?')+' (SDK '+(p['ro.build.version.sdk']||'?')+')\n'+
+   '- Oprogramowanie: '+(p['ro.build.display.id']||'?')+'\n'+
+   '- Zamówione zmiany: '+R.length+' · powiodło się '+R.filter(r=>r.v==='ok').length+' · wyłączone zamiast usuniętych '+R.filter(r=>r.v==='part').length+' · cofnięte po restarcie '+R.filter(r=>r.v==='back').length+' · nie zadziałało '+R.filter(r=>r.v==='fail').length+(s.after?'':' · (brak stanu „po”: telefon nie był jeszcze skanowany po zmianach)')+'\n'+
+   '- Restart: '+(s.plan.reboot?'tak':'nie')+'\n'+
+   '\n## Stan ogólny\n- przed: '+m(B)+'\n- zaraz po: '+m(s.mid)+'\n- po: '+m(s.after)+'\n- ustawienia przed: '+st(B)+'\n- ustawienia po: '+st(T)+'\n'+
+   grp('Powiadomienia: nie zadziałało lub cofnięte',r=>r.it.k==='n'&&(r.v==='fail'||r.v==='back'))+
+   grp('Pakiety i ustawienia: nie zadziałało lub cofnięte',r=>r.it.k!=='n'&&(r.v==='fail'||r.v==='back'))+
+   grp('Wyłączone zamiast usuniętych (blokada systemu)',r=>r.v==='part')+
+   grp('Powiadomienia: zadziałało',r=>r.it.k==='n'&&r.v==='ok')+
+   '\n## Pozostałe pakiety usunięte lub zmienione (' +R.filter(r=>r.it.k==='p'&&r.v==='ok').length+')\n'+(R.filter(r=>r.it.k==='p'&&r.v==='ok').map(r=>'- '+r.it.p+' ('+r.it.w+')').join('\n')||'- brak')+
+   '\n\n## Zmiany spoza naszej listy ('+oth.length+')\n'+(oth.length?oth.slice(0,60).map(o=>'- '+o.p+' '+(o.t==='n'?'powiadomienia ':'pakiet ')+o.a+' → '+o.b).join('\n')+(oth.length>60?'\n- … +'+(oth.length-60):''):'- brak')+
+   '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n'}
+function snJson(){const s=sn2Get();if(!s)return;const p=scan?scan.props:{},a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,device:{model:p['ro.product.model'],android:p['ro.build.version.release'],sdk:p['ro.build.version.sdk'],build:p['ro.build.display.id']},cols:['inst','sys','dis','permPostNotif','permFlags','appopsPostNotif','channelImportance','activeNotifs'],plan:s.plan,before:s.before,mid:s.mid||null,after:s.after||null})],{type:'application/json'}));
+  a.download=('debloat-przed-po-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function snTake(label){if(!adb||sn2Busy)return;sn2Busy=true;const b=$('snc');
+  try{const S=await snapRead(label),s=sn2Get();if(!s)return;
+    if(label==='after'){s.after=S}else if(label==='mid'){s.mid=S}sn2Put(s);log('📸 '+tr('Zapisano stan „','State saved: “')+(label==='after'?tr('po','after'):tr('zaraz po zmianach','right after'))+tr('”.','”.'))}
+  catch(e){log(tr('Nie udało się odczytać stanu: ','Could not read the state: ')+(e.message||e))}
+  sn2Busy=false;snRender()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sn]');if(!b)return;const a=b.dataset.sn;
+  if(a==='x'){if(confirm(tr('Usunąć zapisany stan „przed” i „po”? Kolejny skan zapisze nowy.','Delete the saved “before” and “after” states? The next scan saves a new one.'))){sn2Put(null);snRender()}return}
+  if(a==='json'){snJson();return}
+  if(a==='rep'){repMode='cmp';$('bRep').click();return}
+  if(busy||!adb)return;b.disabled=true;b.textContent='…';busy=true;setConn();try{await snTake('after')}finally{busy=false;setConn()}});
+/* Po skanowaniu: jeśli zmiany były już zastosowane, to jest stan „po”; jeśli nie, to świeży stan „przed” */
+async function snAfterScan(){if(!adb||!scan)return;const s=sn2Get();
+  try{if(s&&s.plan&&(!s.after||s.after.at<s.plan.at)){await snTake('after');return}
+    if(s&&s.plan&&s.after)return;
+    const S=await snapRead('before');sn2Put({before:S});}catch(e){log(tr('Nie udało się zapisać stanu „przed”: ','Could not save the “before” state: ')+(e.message||e))}
+  snRender()}
 
 let armed=false;
 async function run(){
@@ -2106,6 +2239,8 @@ async function run(){
   armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes');busy=true;setConn();$('bRun').disabled=true;
   const dns=$('oDns').value,feed=isTv()||$('oFeed').disabled?'':$('oFeed').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
   const steps=(dlf.length?1:0)+nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(feed?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const plan=[];nl.forEach(([p,off])=>plan.push({k:'n',p,w:off?'off':'on'}));usr.concat(pk).forEach(p=>plan.push({k:'p',p,w:'rm'}));dl.forEach(p=>plan.push({k:'p',p,w:'off'}));el.forEach(p=>plan.push({k:'p',p,w:'on'}));
+  if(dns)plan.push({k:'s',n:'dns',w:dns});if(feed)plan.push({k:'s',n:'feed',w:feed,kd:feedKind()});if(anim)plan.push({k:'s',n:'anim',w:anim});
   const t0=Date.now(),wk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('workT').textContent=tr('Trwa praca w tle – ','Working in the background – ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);
   $('workT').textContent=tr('Trwa praca w tle – 0:00','Working in the background – 0:00');$('workS').textContent=isTv()?tr('Nie wyłączaj telewizora i nie zamykaj tej karty. To może chwilę potrwać – urządzenie się nie zawiesiło.','Keep the TV on and this tab open. This may take a while – the device has not frozen.'):tr('Nie odłączaj kabla i nie zamykaj tej karty. To może chwilę potrwać – telefon się nie zawiesił.','Keep the cable connected and this tab open. This may take a while – the phone has not frozen.');
   $('work').classList.add('on');$('prog').parentNode.classList.add('working');
@@ -2114,6 +2249,8 @@ async function run(){
   const ses=pk.length?sessNew():null;
   let uok=0;
   try{
+    if(plan.length){$('progTxt').textContent=tr('Zapisuję stan telefonu przed zmianami…','Saving the phone state before the changes…');
+      try{const b=await snapRead('before');sn2Put({before:b,plan:{at:Date.now(),items:plan,reboot:reb}});log('📸 '+tr('Zapisano stan „przed” (pakiety, powiadomienia, ustawienia).','Saved the “before” state (packages, notifications, settings).'))}catch(e){log(tr('Nie udało się zapisać stanu „przed”: ','Could not save the “before” state: ')+(e.message||e))}}
     const tgt=pa.concat(dl);if(tgt.length){$('progTxt').textContent=tr('Mierzę pamięć przed czyszczeniem…','Measuring memory before cleaning…');
       try{const m=await measure(),ps=await pssOf(tgt),old=effGet();effPut({before:old&&old.run&&!old.after?old.before:m,run:{at:Date.now(),n:tgt.length,pss:ps.kb,procs:ps.n}});
         log('ℹ '+tr('Przed czyszczeniem: wybrane aplikacje (','Before cleaning: the chosen apps (')+tgt.length+tr(') zajmują ',') use ')+Math.round(ps.kb/1024)+tr(' MB RAM-u w ',' MB of RAM in ')+ps.n+tr(' procesach.',' processes.'))}catch(e){}}
@@ -2144,6 +2281,7 @@ async function run(){
       if(scan.feed)scan.feed[k==='mi'?0:1]=off?'0':k==='mi'?'1':'2';
       log('✔ '+tr('Panel po lewej (Google Discover): ','Left panel (Google Discover): ')+(off?tr('wyłączony','off'):tr('włączony','on'))+tr(' – sprawdź, przesuwając ekran główny w prawo. Jeśli kanał nadal jest, wyłącz go w Ustawienia → Ekran główny.',' – check by swiping the home screen right. If the feed is still there, turn it off in Settings → Home screen.'));tick(tr('Panel po lewej','Left panel'));feedUi()}
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
+    if(plan.length&&sn2Get()&&sn2Get().plan){$('progTxt').textContent=tr('Sprawdzam, co się faktycznie zmieniło…','Checking what actually changed…');try{const m=await snapRead('mid'),s=sn2Get();s.mid=m;sn2Put(s);log('📸 '+tr('Zapisano stan „zaraz po zmianach”.','Saved the “right after” state.'))}catch(e){log(tr('Nie udało się odczytać stanu po zmianach: ','Could not read the state after the changes: ')+(e.message||e))}}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.')+(fb?tr(' Wyłączono zamiast usunięcia (blokada systemu): ',' Disabled instead of removed (system block): ')+fb+'.':''));
     if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 6 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 6 → “Undo last session” / “Rescue mode”).'))}
@@ -2151,7 +2289,7 @@ async function run(){
     $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+(ok+uok)+tr(' z ',' of ')+(pk.length+usr.length)+'.'+(nl.length?tr(' Zmieniono powiadomienia: ',' Notifications changed: ')+nl.length+'.':'')+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
-  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();
+  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();snRender();
 }
 /* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
 const SESS_KEY='paker.debloat.sessions';
