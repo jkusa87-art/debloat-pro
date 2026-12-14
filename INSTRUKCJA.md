@@ -206,6 +206,24 @@ Jeśli to nie pomoże, ostateczność to przywrócenie ustawień fabrycznych. Wt
 
 ---
 
+## „Co faktycznie się zmieniło” – sprawdzenie przed i po
+
+Strona sama porównuje stan telefonu, żeby było widać, czy czyszczenie naprawdę zadziałało. Nic nie trzeba włączać.
+
+1. **Przed** – tuż przed kliknięciem „Zastosuj zmiany” strona zapisuje stan: pakiety (zainstalowane, wyłączone), powiadomienia aplikacji (uprawnienie, AppOps, kanał, aktywne powiadomienia) i ustawienia.
+2. **Zaraz po** – po zmianach, przed restartem, strona czyta stan ponownie.
+3. **Po** – po restarcie połącz telefon i kliknij **Skanuj telefon**. Strona sama zapisze stan „po”.
+
+W kroku 4 pojawi się panel **Co faktycznie się zmieniło**: ile zmian się powiodło, które **cofnęły się po restarcie** (np. aplikacja sama odzyskała powiadomienia), a które **nie zadziałały** wcale. Pod spodem jest zestawienie RAM-u, procesów, pakietów i powiadomień przed i po.
+
+- **Raport przed i po** otwiera zgłoszenie na GitHubie z pełnym zestawieniem, razem z dowodami dla powiadomień (uprawnienie, AppOps, kanał, aktywne powiadomienia). Przed wysłaniem widzisz całą treść.
+- **Pobierz dane (JSON)** zapisuje surowe migawki do pliku.
+- **Zacznij od nowa** kasuje zapisany stan.
+
+Stan jest zapisywany tylko w Twojej przeglądarce. Nie zawiera numeru seryjnego ani konta.
+
+---
+
 ## Najczęstsze problemy
 
 **Przeglądarka nie widzi telefonu albo pisze, że jest zajęty.**
