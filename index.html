@@ -2072,6 +2072,7 @@ function buildReport(){
    L('Pakiety systemowe nieopisane',un)+L('Pakiety uznane za krytyczne (heurystyka)',kr)+L('Pakiety systemowe usunięte lub odinstalowane dla użytkownika',gone)+
    '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n';
 }
+function logClean(){const sr=String(effKey()||'');return logLines.filter(l=>!/^(Połączono|Connected)/.test(l)).slice(-250).map(l=>{let t=String(l).replace(/\b\d{1,3}(\.\d{1,3}){3}(:\d+)?\b/g,'x.x.x.x').replace(/\b[0-9A-Fa-f]{10,}\b/g,'***');if(sr.length>3)t=t.split(sr).join('***');return t})}
 function repUpd(){$('rPrev').textContent=buildAny()}
 $('bRep2').onclick=$('bRep3').onclick=()=>$('bRep').click();
 $('bRep').onclick=()=>{
@@ -2096,12 +2097,12 @@ function mailReport(){if(!scan)return;
   $('rMsg').textContent=tr('Pobrano pliki raportu i otwieram pocztę – dołącz pobrane pliki do wiadomości i wyślij.','Report files downloaded and your mail app is opening – attach the downloaded files and send.')}
 $('rMail').onclick=mailReport;
 const RQ_KEY='paker.debloat.rqOff',RQ_SEEN='paker.debloat.rqSeen';
-function rqOffer(){try{if(localStorage.getItem(RQ_KEY)||!adb||!scan)return;const s=sn2Get();if(!s||!s.plan||!s.after)return;
-    if(localStorage.getItem(RQ_SEEN)===String(s.plan.at))return;localStorage.setItem(RQ_SEEN,String(s.plan.at))}catch(e){return}
-  const R=cmpSnap(sn2Get()),n=r=>R.filter(x=>x.v===r).length;
-  $('rqT').textContent=tr('Wyślij raport, pomóż ulepszyć program','Send a report and help improve the program');
-  $('rqB').innerHTML=tr('<p>Skan po czyszczeniu jest gotowy: <b>'+n('ok')+'</b> z '+R.length+' zmian się powiodło'+(n('part')?', <b>'+n('part')+'</b> wyłączono zamiast usunąć':'')+(n('back')?', <b>'+n('back')+'</b> cofnęło się po restarcie':'')+(n('fail')?', <b>'+n('fail')+'</b> nie zadziałało':'')+'.</p><p>Raport zawiera stan <b>przed</b> i <b>po</b>, co faktycznie się udało, a co nie (z odpowiedzią systemu). Dzięki temu autor może poprawiać program. Jest <b>anonimowy</b>: model, wersja Androida i nazwy pakietów – bez numeru seryjnego, konta i adresu IP. Przed wysłaniem możesz go obejrzeć.</p>',
-    '<p>The scan after cleaning is done: <b>'+n('ok')+'</b> of '+R.length+' changes worked'+(n('part')?', <b>'+n('part')+'</b> disabled instead of removed':'')+(n('back')?', <b>'+n('back')+'</b> reverted after reboot':'')+(n('fail')?', <b>'+n('fail')+'</b> did not work':'')+'.</p><p>The report contains the state <b>before</b> and <b>after</b>, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>');
+function rqOffer(st){st=st||'after';let seen;try{if(localStorage.getItem(RQ_KEY)||!scan)return;const s=sn2Get();if(!s||!s.plan||!s.before||(st==='after'&&!s.after))return;
+    seen=JSON.parse(localStorage.getItem(RQ_SEEN)||'{}');if(seen.at!==s.plan.at)seen={at:s.plan.at};if(seen[st])return;seen[st]=1;localStorage.setItem(RQ_SEEN,JSON.stringify(seen))}catch(e){return}
+  const R=cmpSnap(sn2Get()),n=r=>R.filter(x=>x.v===r).length,md=st==='mid';
+  $('rqT').textContent=md?tr('Czyszczenie zakończone – wyślij raport','Cleaning finished – send a report'):tr('Skan po czyszczeniu gotowy – wyślij raport','Scan after cleaning is ready – send a report');
+  $('rqB').innerHTML=tr('<p>'+(md?'Czyszczenie zakończone':'Skan po czyszczeniu jest gotowy')+': <b>'+n('ok')+'</b> z '+R.length+' zmian się powiodło'+(n('part')?', <b>'+n('part')+'</b> wyłączono zamiast usunąć':'')+(n('back')?', <b>'+n('back')+'</b> cofnęło się po restarcie':'')+(n('fail')?', <b>'+n('fail')+'</b> nie zadziałało':'')+(n('wait')?', <b>'+n('wait')+'</b> czeka na odczyt po ponownym skanowaniu':'')+'.</p><p>Raport zawiera cały przebieg: stan <b>przed</b> i <b>po</b>, dziennik operacji oraz to, co faktycznie się udało, a co nie (z odpowiedzią systemu). Dzięki temu autor może poprawiać program. Jest <b>anonimowy</b>: model, wersja Androida i nazwy pakietów – bez numeru seryjnego, konta i adresu IP. Przed wysłaniem możesz go obejrzeć.</p>',
+    '<p>'+(md?'Cleaning finished':'The scan after cleaning is done')+': <b>'+n('ok')+'</b> of '+R.length+' changes worked'+(n('part')?', <b>'+n('part')+'</b> disabled instead of removed':'')+(n('back')?', <b>'+n('back')+'</b> reverted after reboot':'')+(n('fail')?', <b>'+n('fail')+'</b> did not work':'')+(n('wait')?', <b>'+n('wait')+'</b> waiting for the rescan':'')+'.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>');
   $('rqNoT').textContent=tr('Nie pytaj więcej','Don’t ask again');$('rqNo').checked=false;
   $('rqLater').textContent=tr('Nie teraz','Not now');$('rqView').textContent=tr('Zobacz raport','View report');$('rqSend').textContent=tr('Wyślij e-mailem','Send by e-mail');
   $('rqDlg').showModal()}
@@ -2216,7 +2217,7 @@ function buildCmpReport(){const s=sn2Get(),R=cmpSnap(s),p=scan.props,B=s.before,
   const grp=(t,f)=>{const a=R.filter(f);return '\n## '+t+' ('+a.length+')\n'+(a.length?a.map(r=>'- '+(r.it.p||(r.it.n+' → '+r.it.w))+(r.it.k==='n'?' ['+(r.it.w==='off'?'oczekiwano: powiadomienia wyłączone':'oczekiwano: włączone')+']':r.it.k==='p'?' [oczekiwano: '+r.it.w+'; przed: '+pEff(B.p[r.it.p])+(s.mid?'; zaraz po: '+pEff(s.mid.p[r.it.p]):'')+(s.after?'; po: '+pEff(s.after.p[r.it.p]):'')+']':'')+(ev(r)?'\n  - '+ev(r):'')+(r.it.o&&r.v!=='ok'?'\n  - odpowiedź systemu: '+r.it.o:'')).join('\n'):'- brak')};
   const T=s.after||s.mid,st=S=>S?S.set.dnsM+(S.set.dnsH?':'+S.set.dnsH:'')+' · anim '+S.set.an.join('/')+' · panel '+S.set.feed.join('/'):'–';
   const m=S=>S&&S.ms?'RAM zajęty '+Math.round((S.ms.memT-S.ms.memA)/1024)+' MB, procesów '+S.ms.procs+', pakietów '+Object.values(S.p).filter(r=>r[0]).length+', z wył. powiadomieniami '+Object.values(S.p).filter(r=>nEff(r)==='off').length+', z aktywnymi powiadomieniami '+Object.values(S.p).filter(r=>r[7]>0).length+', bateria '+S.bat+'%':'–';
-  const oth=snDiffOther(s);
+  const oth=snDiffOther(s),lgc=logClean(),lg=lgc.length?lgc:(s.plan.log||[]);
   return '# Debloat Pro – raport przed i po czyszczeniu\n'+
    '- Tryb: '+(isTv()?'telewizor (Wi-Fi)':'telefon (USB)')+'\n'+
    '- Producent / marka: '+(p['ro.product.manufacturer']||'?')+' / '+(p['ro.product.brand']||'?')+'\n'+
@@ -2231,6 +2232,7 @@ function buildCmpReport(){const s=sn2Get(),R=cmpSnap(s),p=scan.props,B=s.before,
    grp('Powiadomienia: zadziałało',r=>r.it.k==='n'&&r.v==='ok')+
    '\n## Pozostałe pakiety usunięte lub zmienione (' +R.filter(r=>r.it.k==='p'&&r.v==='ok').length+')\n'+(R.filter(r=>r.it.k==='p'&&r.v==='ok').map(r=>'- '+r.it.p+' ('+r.it.w+')').join('\n')||'- brak')+
    '\n\n## Zmiany spoza naszej listy ('+oth.length+')\n'+(oth.length?oth.slice(0,60).map(o=>'- '+o.p+' '+(o.t==='n'?'powiadomienia ':'pakiet ')+o.a+' → '+o.b).join('\n')+(oth.length>60?'\n- … +'+(oth.length-60):''):'- brak')+
+   '\n\n## Przebieg procesu (dziennik, bez numeru seryjnego i adresów IP)\n'+(lg.length?lg.map(l=>'    '+l).join('\n'):'    brak')+
    '\n\n## Uwagi użytkownika\n'+(note||'- brak')+'\n'}
 function snJson(){const s=sn2Get();if(!s)return;const p=scan?scan.props:{},a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,device:{model:p['ro.product.model'],android:p['ro.build.version.release'],sdk:p['ro.build.version.sdk'],build:p['ro.build.display.id']},cols:['inst','sys','dis','permPostNotif','permFlags','appopsPostNotif','channelImportance','activeNotifs'],plan:s.plan,before:s.before,mid:s.mid||null,after:s.after||null})],{type:'application/json'}));
@@ -2317,7 +2319,8 @@ async function run(){
     $('progTxt').textContent=tr('Gotowe – usunięto ','Done – removed ')+(ok+uok)+tr(' z ',' of ')+(pk.length+usr.length)+'.'+(nl.length?tr(' Zmieniono powiadomienia: ',' Notifications changed: ')+nl.length+'.':'')+(fb?tr(' Wyłączono zamiast usunięcia: ',' Disabled instead of removed: ')+fb+tr(' (system nie pozwala ich usunąć bez roota).',' (the system blocks removing them without root).'):'')+(reb?(isTv()?tr(' Telewizor się restartuje – po uruchomieniu połącz się ponownie.',' The TV is rebooting – reconnect when it is back.'):tr(' Telefon się restartuje.',' The phone is rebooting.')):'');
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
-  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();snRender();
+  try{const s2=sn2Get();if(s2&&s2.plan){s2.plan.log=logClean();sn2Put(s2)}}catch(e){}
+  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();snRender();setTimeout(()=>rqOffer('mid'),700);
 }
 /* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
 const SESS_KEY='paker.debloat.sessions';
