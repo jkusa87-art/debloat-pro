@@ -433,7 +433,7 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 <textarea id="rNote"></textarea><pre id="rPrev"></pre><p id="rMsg" class="lead" style="margin:8px 0 0"></p></div>
 <div class="df"><button class="btn" id="rClose"></button><button class="btn" id="rDl"></button><button class="btn" id="rCopy"></button><button class="btn" id="rGh"></button><button class="btn pri" id="rMail"></button></div></dialog>
 <dialog class="dlg" id="rqDlg"><p class="dh" id="rqT"></p><div class="db"><div id="rqB"></div><label style="display:block;margin-top:10px"><input type="checkbox" id="rqNo"> <span id="rqNoT"></span></label></div>
-<div class="df"><button class="btn" id="rqLater"></button><button class="btn" id="rqView"></button><button class="btn pri" id="rqSend"></button></div></dialog>
+<div class="df"><button class="btn" id="rqLater"></button><button class="btn" id="rqView"></button><button class="btn" id="rqGh"></button><button class="btn pri" id="rqSend"></button></div></dialog>
 <div class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:12px" data-t="sysH">Ustawienia systemu</h3>
     <div class="opts">
       <div><label for="oDns" data-t="dnsL">Blokada reklam (Prywatny DNS)</label><select id="oDns">
@@ -2080,7 +2080,7 @@ $('bRep').onclick=()=>{
   $('rT').textContent=tr('Raport dla twórcy strony (dobrowolny)','Report for the page author (voluntary)');
   $('rB').innerHTML=tr('<p>Raport pomoże dopisać do bazy pakiety Twojego urządzenia. Zawiera <b>tylko</b> to, co widzisz poniżej: model, wersję Androida i nazwy pakietów systemowych. <b>Nie zawiera</b> Twoich aplikacji, numeru seryjnego, adresu IP ani konta Google.</p><p>Opcjonalnie napisz, co usunąłeś i czy coś przestało działać – to najcenniejsza informacja.</p>','<p>The report helps add your device’s packages to the database. It contains <b>only</b> what you see below: model, Android version and names of system packages. It does <b>not</b> contain your apps, serial number, IP address or Google account.</p><p>Optionally write what you removed and whether anything stopped working – that is the most valuable information.</p>');
   $('rNote').placeholder=tr('Np. usunąłem Alexę i Philips App Gallery – wszystko działa. Po usunięciu X przestał działać…','E.g. removed Alexa and Philips App Gallery – everything works. After removing X, … stopped working');
-  $('rGh').textContent=tr('Zgłoszenie na GitHubie','GitHub issue');$('rMail').textContent=tr('Wyślij e-mailem','Send by e-mail');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
+  $('rGh').textContent=tr('Zgłoszenie na GitHubie','GitHub issue');$('rMail').textContent=tr('Wyślij przez Gmail','Send via Gmail');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
   if(repMode==='cmp'){$('rT').textContent=tr('Raport przed i po czyszczeniu','Before / after cleaning report');$('rB').innerHTML=tr('<p>Raport pokazuje, które zmiany <b>faktycznie</b> zadziałały: co zamówiliśmy, jaki był stan przed, zaraz po zmianach i po restarcie – szczególnie dla powiadomień (uprawnienie, AppOps, kanał, aktywne powiadomienia). Zawiera model, wersję Androida i nazwy pakietów. <b>Nie zawiera</b> numeru seryjnego, adresu IP ani konta.</p>','<p>The report shows which changes <b>actually</b> worked: what we asked for and the state before, right after and after the reboot – especially for notifications (permission, AppOps, channel, active notifications). It contains the model, Android version and package names. It does <b>not</b> contain your serial number, IP address or account.</p>')}
   repUpd();$('rDlg').showModal();
 };
@@ -2088,13 +2088,15 @@ $('rNote').addEventListener('input',repUpd);
 /* Wysyłka e-mailem: pobiera raport (tekst) i pełne dane (JSON), otwiera gotowego maila; załączniki dołącza użytkownik */
 const RMAIL='j.kusa87@gmail.com';
 function mailReport(){if(!scan)return;
-  const full=buildAny(),k=full.indexOf('\n## '),head=(k>0?full.slice(0,k):full).slice(0,1300),p=scan.props,a=document.createElement('a');
+  const w=window.open('about:blank','_blank'),full=buildAny(),p=scan.props,a=document.createElement('a');
   const nm=(repMode==='cmp'?'debloat-przed-po-':'debloat-raport-')+(p['ro.product.model']||'urzadzenie');
   a.href=URL.createObjectURL(new Blob([full],{type:'text/plain'}));a.download=nm.replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   if(repMode==='cmp'&&sn2Get())setTimeout(snJson,600);
-  const body=head+'\n\n'+tr('(Pobrane pliki raportu dołącz do tej wiadomości jako załączniki.)','(Attach the downloaded report files to this message.)')+'\n';
-  setTimeout(()=>{location.href='mailto:'+RMAIL+'?subject='+encodeURIComponent('Debloat Pro – '+repTitle())+'&body='+encodeURIComponent(body)},1200);
-  $('rMsg').textContent=tr('Pobrano pliki raportu i otwieram pocztę – dołącz pobrane pliki do wiadomości i wyślij.','Report files downloaded and your mail app is opening – attach the downloaded files and send.')}
+  /* Gmail: cała treść raportu w wiadomości, jeśli mieści się w adresie; inaczej początek + prośba o dołączenie pobranych plików */
+  let body=full,att=false;if(encodeURIComponent(full).length>6500){const k=full.indexOf('\n## ');body=(k>0?full.slice(0,k):full).slice(0,1500)+'\n\n'+tr('(Pełny raport jest w pobranych plikach – dołącz je do tej wiadomości jako załączniki.)','(The full report is in the downloaded files – attach them to this message.)')+'\n';att=true}
+  const u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(RMAIL)+'&su='+encodeURIComponent('Debloat Pro – '+repTitle())+'&body='+encodeURIComponent(body);
+  if(w){try{w.opener=null}catch(e){}w.location.href=u}else window.open(u,'_blank','noopener');
+  $('rMsg').textContent=att?tr('Otwarto Gmaila z początkiem raportu. Pełny raport pobrał się w plikach – dołącz je i wyślij.','Gmail opened with the start of the report. The full report was downloaded as files – attach them and send.'):tr('Otwarto Gmaila z gotowym raportem – kliknij „Wyślij”. Pliki raportu pobrały się też na dysk.','Gmail opened with the report filled in – click “Send”. The report files were also downloaded.')}
 $('rMail').onclick=mailReport;
 const RQ_KEY='paker.debloat.rqOff',RQ_SEEN='paker.debloat.rqSeen';
 function rqOffer(st){st=st||'after';let seen;try{if(localStorage.getItem(RQ_KEY)||!scan)return;const s=sn2Get();if(!s||!s.plan||!s.before||(st==='after'&&!s.after))return;
@@ -2104,12 +2106,13 @@ function rqOffer(st){st=st||'after';let seen;try{if(localStorage.getItem(RQ_KEY)
   $('rqB').innerHTML=tr('<p>'+(md?'Czyszczenie zakończone':'Skan po czyszczeniu jest gotowy')+': <b>'+n('ok')+'</b> z '+R.length+' zmian się powiodło'+(n('part')?', <b>'+n('part')+'</b> wyłączono zamiast usunąć':'')+(n('back')?', <b>'+n('back')+'</b> cofnęło się po restarcie':'')+(n('fail')?', <b>'+n('fail')+'</b> nie zadziałało':'')+(n('wait')?', <b>'+n('wait')+'</b> czeka na odczyt po ponownym skanowaniu':'')+'.</p><p>Raport zawiera cały przebieg: stan <b>przed</b> i <b>po</b>, dziennik operacji oraz to, co faktycznie się udało, a co nie (z odpowiedzią systemu). Dzięki temu autor może poprawiać program. Jest <b>anonimowy</b>: model, wersja Androida i nazwy pakietów – bez numeru seryjnego, konta i adresu IP. Przed wysłaniem możesz go obejrzeć.</p>',
     '<p>'+(md?'Cleaning finished':'The scan after cleaning is done')+': <b>'+n('ok')+'</b> of '+R.length+' changes worked'+(n('part')?', <b>'+n('part')+'</b> disabled instead of removed':'')+(n('back')?', <b>'+n('back')+'</b> reverted after reboot':'')+(n('fail')?', <b>'+n('fail')+'</b> did not work':'')+(n('wait')?', <b>'+n('wait')+'</b> waiting for the rescan':'')+'.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>');
   $('rqNoT').textContent=tr('Nie pytaj więcej','Don’t ask again');$('rqNo').checked=false;
-  $('rqLater').textContent=tr('Nie teraz','Not now');$('rqView').textContent=tr('Zobacz raport','View report');$('rqSend').textContent=tr('Wyślij e-mailem','Send by e-mail');
+  $('rqLater').textContent=tr('Nie teraz','Not now');$('rqView').textContent=tr('Zobacz raport','View report');$('rqGh').textContent=tr('Przez GitHub','Via GitHub');$('rqSend').textContent=tr('Wyślij przez Gmail','Send via Gmail');
   $('rqDlg').showModal()}
 const rqEnd=()=>{if($('rqNo').checked)try{localStorage.setItem(RQ_KEY,'1')}catch(e){};$('rqDlg').close()};
 $('rqLater').onclick=rqEnd;
-$('rqView').onclick=()=>{rqEnd();repMode='cmp';$('bRep').click()};
-$('rqSend').onclick=()=>{rqEnd();repMode='cmp';$('bRep').click();mailReport()};
+$('rqView').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick()};
+$('rqGh').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick();$('rGh').click()};
+$('rqSend').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick();mailReport()};
 $('rClose').onclick=()=>{$('rDlg').close();repMode='dev'};
 const repTitle=()=>{const p=scan.props;return (repMode==='cmp'?'Raport przed i po: ':'Raport: ')+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
 $('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildAny());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
@@ -2245,7 +2248,7 @@ async function snTake(label){if(!adb||sn2Busy)return;sn2Busy=true;const b=$('snc
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sn]');if(!b)return;const a=b.dataset.sn;
   if(a==='x'){if(confirm(tr('Usunąć zapisany stan „przed” i „po”? Kolejny skan zapisze nowy.','Delete the saved “before” and “after” states? The next scan saves a new one.'))){sn2Put(null);snRender()}return}
   if(a==='json'){snJson();return}
-  if(a==='rep'){repMode='cmp';$('bRep').click();return}
+  if(a==='rep'){repMode='cmp';$('bRep').onclick();return}
   if(busy||!adb)return;b.disabled=true;b.textContent='…';busy=true;setConn();try{await snTake('after')}finally{busy=false;setConn()}});
 /* Po skanowaniu: jeśli zmiany były już zastosowane, to jest stan „po”; jeśli nie, to świeży stan „przed” */
 async function snAfterScan(){if(!adb||!scan)return;const s=sn2Get();
