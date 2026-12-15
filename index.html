@@ -2320,7 +2320,7 @@ async function run(){
   }catch(e){log(tr('Błąd: ','Error: ')+(e.message||e));$('progTxt').textContent=tr('Przerwano: ','Aborted: ')+(e.message||e)}
   clearInterval(wk);$('work').classList.remove('on');$('prog').parentNode.classList.remove('working');
   try{const s2=sn2Get();if(s2&&s2.plan){s2.plan.log=logClean();sn2Put(s2)}}catch(e){}
-  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();snRender();setTimeout(()=>rqOffer('mid'),700);
+  ranOnce=true;busy=false;setConn();if(scan)keepOpen();effRender();snRender();
 }
 /* ===== Sesje usuwania + tryb ratunkowy (pętla rozruchowa) ===== */
 const SESS_KEY='paker.debloat.sessions';
