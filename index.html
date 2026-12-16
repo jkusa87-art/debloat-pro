@@ -307,7 +307,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <dl class="spec" id="specTv"></dl><div class="eff" id="effTv"></div></div>
     </div>
     <aside class="info"><p class="infoh" data-t="infoH">Objaśnienia</p>
-<p class="lead" data-t="l2tv">Przeglądarka nie potrafi sama połączyć się z telewizorem przez sieć, dlatego potrzebny jest mały program <b>Debloat Pro Connector</b> dla Windows. Pobiera oficjalne ADB od Google, łączy się z telewizorem i udostępnia go wyłącznie tej stronie – tylko na tym komputerze (127.0.0.1). Bez instalacji, bez reklam, bez zbierania danych.</p>
+<p class="lead" data-t="l2tv">Przeglądarka nie potrafi sama połączyć się z telewizorem przez sieć, dlatego potrzebny jest mały program <b>Debloat Pro Connector</b> dla Windows. Pobiera oficjalne ADB od Google, łączy się z telewizorem i udostępnia go wyłącznie tej stronie – tylko na tym komputerze (127.0.0.1). Darmowy, bez instalacji.</p>
 <ol class="how" data-t="cTv">
       <li>Pobierz <b>Debloat Pro Connector</b> (ZIP) i rozpakuj go w dowolnym folderze.</li>
       <li>Uruchom <b>DebloatProConnector.exe</b>. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b> (program nie ma płatnego podpisu cyfrowego). Przy pierwszym uruchomieniu pobierze ADB od Google (ok. 7 MB). Nie zamykaj jego okna.</li>
@@ -594,7 +594,7 @@ input.sw:focus-visible{outline:3px solid var(--brand);outline-offset:2px}input.s
 </div></section>
 
 <style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}</style>
-<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy, bez reklam, bez zbierania danych – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a> · <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" style="color:inherit" data-t="howtoF">Instrukcja dla początkujących</a></div></footer>
+<footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a> · <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" style="color:inherit" data-t="howtoF">Instrukcja dla początkujących</a></div></footer>
 
 <script>
 let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||((navigator.language||'').toLowerCase().startsWith('pl')?'pl':'en')}catch(e){}
@@ -606,7 +606,7 @@ const isTv=()=>mode==='tv';
 /* ===== EN dla stałych tekstów (PL jest w HTML) ===== */
 const EN={
 sub:'Remove ads and bloatware via USB debugging (ADB)',
-tag:'A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, no ads, nothing to install. Everything is reversible.',
+tag:'A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free, nothing to install. Everything is reversible.',
 n1:'1. USB debugging',n2:'2. Connect',n3:'3. Apps & notifications',n4:'4. Run',nG:'5. Google apps',
 h1:'Turn on USB debugging on the phone',
 l1:'USB debugging lets a computer send commands to the phone (ADB). First unlock the hidden “Developer options”, then turn debugging on there.',
@@ -670,7 +670,7 @@ gPhotos:'<li><b>Google Photos – backup:</b> the “Backup” button next to Ph
 infoH:'How it works',sA:'A. Program on the computer',sB:'B. Choose the TV',
 h5:'Restore',l5:'System apps that are still on the device but were removed for the user (by this app or another tool). Restoring works offline (<span class="mono">cmd package install-existing</span>).',
 bRest:'Show removed',bRestAll:'Restore all',
-foot:'Debloat Pro for Android by Paker. Free, no ads, no data collection – everything happens between your browser and the device (in TV mode through the Connector on your computer). The ADB key is stored in this browser (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).'
+foot:'Debloat Pro for Android by Paker. Free – everything happens between your browser and the device (in TV mode through the Connector on your computer). The ADB key is stored in this browser (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).'
 };
 const PL={};document.querySelectorAll('[data-t]').forEach(e=>PL[e.dataset.t]=e.innerHTML);
 

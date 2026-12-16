@@ -21,7 +21,7 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 - **pliki** – folder Pobrane i największe pliki w pamięci (ponad 20 MB, bez folderu `Android`) do przejrzenia i usunięcia, nic nie jest zaznaczone domyślnie,
 - blokada reklam w całym systemie przez Prywatny DNS (AdGuard), szybsze animacje, optymalizacja aplikacji,
 - wszystko jest odwracalne (`pm uninstall -k --user 0`, przywracanie przez `cmd package install-existing`),
-- darmowe, bez reklam, bez zbierania danych – komunikacja odbywa się tylko między przeglądarką a telefonem,
+- darmowe – komunikacja odbywa się tylko między przeglądarką a telefonem,
 - **tryb Telewizor (Wi-Fi)** – Android TV i Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast) przez Debloat Pro Connector, z parowaniem kodem (Android 11+), bazą bloatware telewizorów i ustawianiem launchera Projectivy (odwracalnie),
 - **aplikacje Google i domyślne** (telefon) – Telefon, Kontakty, Wiadomości, Chrome i Zdjęcia Google: przywracanie, instalacja przez Sklep Play na telefonie, ustawianie jako domyślne,
 - język polski i angielski.
