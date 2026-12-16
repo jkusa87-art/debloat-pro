@@ -7,7 +7,7 @@
 //     tylko na tym komputerze (http://127.0.0.1:8766), z kontrolą pochodzenia (CORS)
 //     i obsługą Private Network Access / Local Network Access w Chrome.
 //
-// Bez instalacji, bez reklam, bez zbierania danych. Zamknięcie okna kończy pracę.
+// Darmowy, bez instalacji. Zamknięcie okna kończy pracę.
 package main
 
 import (
