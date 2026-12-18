@@ -291,7 +291,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div class="sg">
     <div class="act">
 <div class="card"><p class="substep" data-t="sA">A. Program na komputerze</p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="connector/DebloatProConnector.zip" download data-t="bDlCon">Pobierz Connector (Windows, ZIP)</a><button class="btn" id="bConChk" data-t="bConChk">Sprawdź ponownie</button></p>
-<p class="cstat" id="cStat"><i></i><span id="cStatTxt"></span></p></div>
+<p class="cstat" id="cStat"><i></i><span id="cStatTxt"></span></p>
+<div id="conPair" hidden><label for="conCode" id="conCodeLabel">Kod sesji z okna Connectora</label><div class="field"><div><input id="conCode" type="password" maxlength="32" autocomplete="off" spellcheck="false"></div><button class="btn pri" id="bConPair">Zatwierdź kod</button></div></div></div>
 <div class="card" style="margin-top:16px"><p class="substep" data-t="sB">B. Wybierz telewizor</p><p style="margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="bFind" disabled data-t="bFind">Szukaj telewizorów w sieci</button><span id="findMsg" class="lead" style="margin:0;font-size:15px"></span></p>
 <div id="tvFound"></div>
 <details class="brand" id="manualBox"><summary data-t="manS">Wpisz adres ręcznie</summary><div>
@@ -1637,31 +1638,49 @@ class Adb{
 
 
 /* ===== Telewizor przez Wi-Fi: Debloat Pro Connector (http://127.0.0.1:8766) ===== */
-const CON='http://127.0.0.1:8766';let conInfo=null,conTimer=null;
+const CON='http://127.0.0.1:8766';let conInfo=null,conTimer=null,conSession='';
 async function capi(path,body,ms){
+  if(path!=='/v1/hello'&&(!conSession||!conInfo))throw new Error(tr('Najpierw zatwierdź kod sesji Connectora.','Confirm the Connector session code first.'));
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||15000);
-  try{const r=await fetch(CON+path,{method:body?'POST':'GET',headers:{'X-Debloat-Pro':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
-    const j=await r.json().catch(()=>({error:'HTTP '+r.status}));j.status=r.status;return j}
+  try{const r=await fetch(CON+path,{method:body?'POST':'GET',headers:{'X-Debloat-Pro':'1','Content-Type':'application/json',...(conSession?{'X-Debloat-Session':conSession}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
+    const j=await r.json().catch(()=>({error:'HTTP '+r.status}));j.status=r.status;
+    if(r.status===401){conSession='';conInfo=null;setConn();void checkCon(true)}
+    return j}
   finally{clearTimeout(t)}
 }
 class NetAdb{
   constructor(serial){this.serial=serial;this.net=true;this.alive=true;this.model=''}
   async shell(cmd,timeout){
-    const t=timeout||900,r=await capi('/v1/shell',{serial:this.serial,cmd,timeout:t},(t+15)*1000);
+    const t=timeout||900,r=await capi('/v2/shell',{serial:this.serial,cmd,timeout:t},(t+15)*1000);
     if(r.lost||r.status===502){if(this.alive){this.alive=false;onLost(new Error(r.state==='unauthorized'?tr('brak zgody na TV','not authorised on the TV'):tr('telewizor nie odpowiada','the TV does not respond')))}throw new Error((r.out||r.error||'').trim()||'lost')}
     if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));
     return (r.out||'').replace(/\r+\n/g,'\n');
   }
-  run(service){if(service==='reboot:')return capi('/v1/reboot',{serial:this.serial});return Promise.reject(new Error('unsupported'))}
+  run(service){if(service==='reboot:')return capi('/v2/reboot',{serial:this.serial});return Promise.reject(new Error('unsupported'))}
   async close(){this.alive=false}
 }
 async function checkCon(quiet){
-  let ok=false;
-  try{conInfo=await capi('/v1/hello',null,3000);ok=conInfo&&conInfo.app==='debloat-pro-connector'}catch(e){conInfo=null}
-  if(!ok)conInfo=null;
+  const attempt=conSession;let h=null;
+  try{h=await capi('/v1/hello',null,3000)}catch(e){}
+  if(attempt!==conSession)return !!conInfo;
+  const detected=!!(h&&h.app==='debloat-pro-connector'),supported=detected&&h.sessionRequired===true;
+  const ok=!!(supported&&h.authenticated===true&&conSession);
+  conInfo=ok?h:null;
+  if(!ok)conSession='';
+  $('conPair').hidden=!supported||ok;
+  $('conCodeLabel').textContent=tr('Kod sesji z okna Connectora','Session code from the Connector window');
+  $('bConPair').textContent=tr('Zatwierdź kod','Confirm code');
   $('cStat').className='cstat '+(ok?'on':'off');
-  $('cStatTxt').textContent=ok?tr('Connector działa','Connector is running')+' ('+conInfo.version+', ADB '+conInfo.adbVersion+')':tr('Connector nie działa – pobierz go i uruchom DebloatProConnector.exe. Jeśli działa, a strona go nie widzi, zezwól Chrome na dostęp do aplikacji na tym urządzeniu (ikona po lewej stronie paska adresu).','Connector is not running – download it and run DebloatProConnector.exe. If it is running but the page can’t see it, allow Chrome to access apps on this device (icon on the left of the address bar).');
+  $('cStatTxt').textContent=ok?tr('Connector połączony','Connector connected')+' ('+h.version+', ADB '+h.adbVersion+')':
+    supported?tr('Wpisz 32-znakowy kod z okna Connectora. Przy wygaśnięciu uruchom go ponownie.','Enter the 32-character code from the Connector window. Restart it when expired.'):
+    detected?tr('Zaktualizuj Connector — wymagana wersja z kodem sesji.','Update the Connector — session-code version required.'):
+    tr('Connector nie działa lub przeglądarka nie zezwala na dostęp do sieci lokalnej.','Connector is not running or the browser denies local network access.');
   setConn();if(ok&&isTv()&&!adb&&!busy&&!autoFound){autoFound=true;findTv()}return ok;
+}
+async function approveConnector(code){
+  const value=String(code||'').trim().toLowerCase();
+  if(!/^[a-f0-9]{32}$/.test(value))return false;
+  conSession=value;return checkCon();
 }
 function conPoll(){clearInterval(conTimer);if(isTv())conTimer=setInterval(()=>{if(!conInfo&&!document.hidden)checkCon(true)},4000)}
 async function connectTv(){
@@ -1670,15 +1689,15 @@ async function connectTv(){
   try{localStorage.setItem('paker.debloat.tvip',raw)}catch(e){}
   busy=true;setConn('busy');$('tvMsg').textContent=tr('Łączenie… jeśli na telewizorze pojawi się pytanie o zgodę na debugowanie, zaznacz „Zawsze zezwalaj” i wybierz OK.','Connecting… if the TV asks to allow debugging, tick “Always allow” and choose OK.');
   try{
-    let r=await capi('/v1/connect',{addr:raw},40000),serial=r.serial||raw,st=r.state;
+    let r=await capi('/v2/connect',{addr:raw},40000),serial=r.serial||raw,st=r.state;
     if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));
     // czekamy na zgodę na TV (stan unauthorized → device), do 60 s
     for(let i=0;i<30&&st!=='device';i++){
       if(st==='unauthorized'||st==='authorizing')$('tvMsg').innerHTML='<b>'+tr('Na telewizorze zaakceptuj „Zezwolić na debugowanie?” – zaznacz „Zawsze zezwalaj z tego komputera” i wybierz OK.','On the TV accept “Allow debugging?” – tick “Always allow from this computer” and choose OK.')+'</b>';
       else if(!st&&i>2)break;
       await new Promise(f=>setTimeout(f,2000));
-      const d=await capi('/v1/devices');st=((d.devices||[]).find(x=>x.serial===serial)||{}).state;
-      if(!st&&i===3){r=await capi('/v1/connect',{addr:raw},40000);st=r.state}
+      const d=await capi('/v2/devices');st=((d.devices||[]).find(x=>x.serial===serial)||{}).state;
+      if(!st&&i===3){r=await capi('/v2/connect',{addr:raw},40000);st=r.state}
     }
     if(st!=='device')throw new Error((r.out||'')+(st?' ['+st+']':'')+' – '+tr('sprawdź adres IP, czy debugowanie jest włączone i czy komputer jest w tej samej sieci.','check the IP address, that debugging is on and that the computer is on the same network.'));
     const a=new NetAdb(serial);
@@ -1692,7 +1711,7 @@ async function pairTv(){
   const addr=$('pairAddr').value.trim(),code=$('pairCode').value.trim();
   if(!/:\d+$/.test(addr)||!/^\d{6}$/.test(code)){$('tvMsg').innerHTML='<span class="err">'+tr('Podaj adres z portem (np. 192.168.1.50:41234) i 6-cyfrowy kod z ekranu telewizora.','Enter the address with port (e.g. 192.168.1.50:41234) and the 6-digit code from the TV screen.')+'</span>';return}
   busy=true;setConn();$('tvMsg').textContent=tr('Parowanie…','Pairing…');
-  try{const r=await capi('/v1/pair',{addr,code},50000);
+  try{const r=await capi('/v2/pair',{addr,code},50000);
     $('tvMsg').innerHTML=r.ok?esc(tr('Sparowano. Teraz wpisz adres z portem z głównego ekranu Debugowania bezprzewodowego i kliknij Połącz.','Paired. Now type the address with port from the main Wireless debugging screen and click Connect.')):'<span class="err">'+esc(r.out||r.error||'?')+'</span>';
     if(r.ok){$('tvIp').value=addr.replace(/:\d+$/,'');$('tvIp').focus()}
   }catch(e){$('tvMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
@@ -1702,7 +1721,7 @@ async function pairTv(){
 let foundList=[],autoFound=false;
 async function findTv(){
   busy=true;setConn();$('findMsg').textContent=tr('Szukam… (do kilkunastu sekund)','Searching… (up to several seconds)');
-  try{const r=await capi('/v1/scan',{},90000);if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));foundList=r.devices||[];
+  try{const r=await capi('/v2/scan',{},90000);if(r.status!==200)throw new Error(r.error||('HTTP '+r.status));foundList=r.devices||[];
     $('findMsg').textContent=foundList.length?tr('Znaleziono: ','Found: ')+foundList.length:tr('Nic nie znaleziono. Sprawdź, czy telewizor jest włączony, ma włączone debugowanie i jest w tej samej sieci – albo wpisz adres ręcznie.','Nothing found. Check that the TV is on, debugging is enabled and it is on the same network – or type the address by hand.');
     if(!foundList.length)$('manualBox').open=true;
   }catch(e){$('findMsg').innerHTML='<span class="err">'+esc(e.name==='AbortError'?tr('Brak odpowiedzi od Connectora.','No response from the Connector.'):(e.message||e))+'</span>'}
@@ -1777,10 +1796,11 @@ document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{l
 function busyHelp(){return '<span id="busyFix" style="display:block;margin-top:10px"></span><span style="display:block;margin-top:8px;color:var(--ink);font-weight:400">'+tr('Ręcznie: naciśnij <b>Win+R</b>, wpisz <span class="mono">cmd</span> i w oknie wpisz <span class="mono">taskkill /IM adb.exe /F</span>. Potem odłącz i podłącz kabel i kliknij <b>Połącz z telefonem</b>.','Manually: press <b>Win+R</b>, type <span class="mono">cmd</span> and run <span class="mono">taskkill /IM adb.exe /F</span>. Then replug the cable and click <b>Connect phone</b>.')+'</span>'}
 async function busyCon(){
   let h;try{h=await capi('/v1/hello',null,1500)}catch(e){return}
-  if(!h||h.status!==200||!$('busyFix'))return;
+  if(!h||h.status!==200||h.sessionRequired!==true||!$('busyFix'))return;
   $('busyFix').innerHTML='<button class="btn pri" id="bRelease">'+tr('Zwolnij telefon (zatrzymaj ADB)','Release the phone (stop ADB)')+'</button>';
   $('bRelease').onclick=async()=>{const b=$('bRelease');b.disabled=true;
-    let r;try{r=await capi('/v1/release',{},20000)}catch(e){r=null}
+    if(!conInfo&&!await approveConnector(window.prompt(tr('Kod sesji z okna Connectora','Session code from the Connector window')))){b.disabled=false;return;}
+    let r;try{r=await capi('/v2/release',{},20000)}catch(e){r=null}
     $('busyFix').innerHTML=r&&r.status===200&&('out' in r)?'<span style="color:var(--ok)">'+tr('✔ Zwolniono. Odłącz i podłącz kabel, potem kliknij „Połącz z telefonem”.','✔ Released. Replug the cable, then click “Connect phone”.')+'</span>':'<span>'+tr('Twoja wersja Connectora tego nie potrafi – zamknij jego okno i użyj polecenia poniżej (albo pobierz nowy Connector w trybie Telewizor).','Your Connector version cannot do this – close its window and use the command below (or download the new Connector in TV mode).')+'</span>'};
 }
 async function connect(){
@@ -2433,8 +2453,9 @@ $('tvFound').addEventListener('click',e=>{const t=e.target;
   else if(t.dataset.pair){$('pairAddr').value=t.dataset.pair;const d=$('pairAddr').closest('details');d.open=true;$('manualBox').open=true;$('pairCode').focus()}});
 $('bFind').onclick=findTv;
 $('bConnTv').onclick=connectTv;$('bPair').onclick=pairTv;$('bConChk').onclick=()=>checkCon();
+$('bConPair').onclick=async()=>{const code=$('conCode').value;$('conCode').value='';if(!await approveConnector(code))$('cStatTxt').textContent=tr('Kod niepoprawny lub sesja wygasła.','Invalid code or expired session.');};
 $('tvIp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('bConnTv').disabled)connectTv()});
-$('bDiscTv').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close();if(a.net)capi('/v1/disconnect',{serial:a.serial}).catch(()=>{})}scan=null;renderSpec();setConn('off');$('tvMsg').textContent=tr('Rozłączono.','Disconnected.')};
+$('bDiscTv').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close();if(a.net)capi('/v2/disconnect',{serial:a.serial}).catch(()=>{})}scan=null;renderSpec();setConn('off');$('tvMsg').textContent=tr('Rozłączono.','Disconnected.')};
 try{$('tvIp').value=localStorage.getItem('paker.debloat.tvip')||''}catch(e){}
 $('bRun').onclick=run;
 $('bLog').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([logLines.join('\r\n')],{type:'text/plain'}));a.download='debloat-log.txt';a.click()};

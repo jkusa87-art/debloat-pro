@@ -41,7 +41,7 @@ Profesjonalne narzędzie serwisowe, a nie kolejny „cleaner”. Łączy się z 
 2. Pobierz [Debloat Pro Connector](https://jkusa87-art.github.io/debloat-pro/connector/DebloatProConnector.zip), rozpakuj i uruchom `DebloatProConnector.exe`.
 3. Na stronie przełącz na **Telewizor (Wi-Fi)**, wpisz adres IP telewizora i zaakceptuj debugowanie pilotem.
 
-Connector (kod w `connector/`, Go, bez zależności) pobiera oficjalne Platform-Tools od Google, nasłuchuje tylko na `127.0.0.1:8766` i odpowiada wyłącznie tej stronie (kontrola Origin/Host, CORS, Private Network Access).
+Connector (kod w `connector/`, Go, bez zależności) pobiera oficjalne Platform-Tools od Google, nasłuchuje tylko na `127.0.0.1:8766` i sprawdza Origin/Host (CORS, Private Network Access). Od wersji 1.3.0 dodatkowo wymaga losowego 32-znakowego kodu sesji widocznego w oknie Connectora. Wpisz go w kroku 2; nie udostępniaj innym osobom. Kod jest przechowywany w pamięci, wygasa po 8 godzinach lub zamknięciu programu i nie jest zapisywany w przeglądarce. Po wygaśnięciu uruchom Connector ponownie. Starsze wersje protokołu nie obsługują nowego API operacji ADB i wymagają aktualizacji. Kod chroni przed przypadkowym dostępem innej strony z tego samego originu, ale nie przed złośliwym kodem wykonywanym wewnątrz strony po zatwierdzeniu sesji.
 
 Wersja offline: pobierz `index.html`, `serwer.ps1` i `Uruchom.bat` i uruchom `Uruchom.bat` (Windows).
 
