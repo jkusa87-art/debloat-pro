@@ -14,6 +14,9 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"crypto/rand"
+	"crypto/subtle"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -36,17 +39,20 @@ import (
 )
 
 const (
-	version     = "1.2.0"
-	defaultPort = 8766
-	pageURL     = "https://jkusa87-art.github.io/debloat-pro/?tryb=tv"
-	toolsURL    = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+	version         = "1.3.0"
+	sessionLifetime = 8 * time.Hour
+	defaultPort     = 8766
+	pageURL         = "https://jkusa87-art.github.io/debloat-pro/?tryb=tv"
+	toolsURL        = "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
 )
 
 var (
-	adbPath    string
-	adbVersion string
-	port       int
-	origins    = map[string]bool{
+	adbPath        string
+	adbVersion     string
+	port           int
+	sessionCode    string
+	sessionExpires time.Time
+	origins        = map[string]bool{
 		"https://jkusa87-art.github.io": true,
 		"http://localhost:8765":         true,
 		"http://127.0.0.1:8765":         true,
@@ -104,21 +110,31 @@ func main() {
 		say("Uwaga: adb start-server: %v %s", err, strings.TrimSpace(out))
 	}
 
+	code := make([]byte, 16)
+	if _, err := rand.Read(code); err != nil {
+		say("Nie udało się wygenerować kodu sesji / Could not generate session code: %v", err)
+		return
+	}
+	sessionCode = hex.EncodeToString(code)
+	sessionExpires = time.Now().Add(sessionLifetime)
+	fmt.Println("Kod sesji / Session code:", sessionCode)
+	fmt.Println("Wpisz kod tylko na stronie Debloat Pro. Ważny 8 godzin lub do zamknięcia programu.")
+	fmt.Println("Enter the code only on the Debloat Pro page. Valid for 8 hours or until the Connector closes.")
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handleRoot)
 	mux.HandleFunc("/v1/hello", api(handleHello))
-	mux.HandleFunc("/v1/devices", api(handleDevices))
-	mux.HandleFunc("/v1/connect", api(handleConnect))
-	mux.HandleFunc("/v1/pair", api(handlePair))
-	mux.HandleFunc("/v1/disconnect", api(handleDisconnect))
-	mux.HandleFunc("/v1/shell", api(handleShell))
-	mux.HandleFunc("/v1/reboot", api(handleReboot))
-	mux.HandleFunc("/v1/mdns", api(handleMdns))
-	mux.HandleFunc("/v1/scan", api(handleScan))
-	mux.HandleFunc("/v1/release", api(handleRelease))
+	mux.HandleFunc("/v2/devices", api(handleDevices))
+	mux.HandleFunc("/v2/connect", api(handleConnect))
+	mux.HandleFunc("/v2/pair", api(handlePair))
+	mux.HandleFunc("/v2/disconnect", api(handleDisconnect))
+	mux.HandleFunc("/v2/shell", api(handleShell))
+	mux.HandleFunc("/v2/reboot", api(handleReboot))
+	mux.HandleFunc("/v2/mdns", api(handleMdns))
+	mux.HandleFunc("/v2/scan", api(handleScan))
+	mux.HandleFunc("/v2/release", api(handleRelease))
 	go releaseOnExit()
 
-	srv := &http.Server{Handler: guard(mux), ReadHeaderTimeout: 10 * time.Second}
+	srv := &http.Server{Handler: guard(mux), ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 30 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10}
 	say("Gotowe: http://127.0.0.1:%d – wróć do strony Debloat Pro. / Ready – go back to the page.", port)
 	if !noBrowser {
 		openBrowser(pageURL)
@@ -145,7 +161,7 @@ func guard(next http.Handler) http.Handler {
 			h.Set("Access-Control-Allow-Origin", origin)
 			h.Set("Vary", "Origin")
 			h.Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-			h.Set("Access-Control-Allow-Headers", "Content-Type, X-Debloat-Pro")
+			h.Set("Access-Control-Allow-Headers", "Content-Type, X-Debloat-Pro, X-Debloat-Session")
 			h.Set("Access-Control-Max-Age", "600")
 			// Private Network Access (starsze Chrome) – zgoda na żądania z publicznej strony do localhost.
 			if r.Header.Get("Access-Control-Request-Private-Network") == "true" {
@@ -160,16 +176,25 @@ func guard(next http.Handler) http.Handler {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
-		if strings.HasPrefix(r.URL.Path, "/v1/") {
+		if strings.HasPrefix(r.URL.Path, "/v1/") || strings.HasPrefix(r.URL.Path, "/v2/") {
 			// Tylko dozwolona strona + własny nagłówek (wymusza preflight CORS – brak „prostych” żądań CSRF).
 			if !allowed || r.Header.Get("X-Debloat-Pro") != "1" {
 				say("Odrzucono żądanie z %q (niedozwolona strona) / rejected origin", origin)
 				writeJSON(w, http.StatusForbidden, map[string]any{"error": "origin not allowed"})
 				return
 			}
+			// Hello bez kodu ujawnia tylko wersję protokołu, nigdy dane urządzeń.
+			if r.URL.Path != "/v1/hello" && !validSession(r.Header.Get("X-Debloat-Session")) {
+				writeJSON(w, http.StatusUnauthorized, map[string]any{"error": "session required or expired"})
+				return
+			}
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+func validSession(code string) bool {
+	return len(sessionCode) == 32 && time.Now().Before(sessionExpires) && subtle.ConstantTimeCompare([]byte(code), []byte(sessionCode)) == 1
 }
 
 func handleRoot(w http.ResponseWriter, r *http.Request) {
@@ -222,7 +247,11 @@ func str(b map[string]any, k string) string {
 /* ---------------- endpointy ---------------- */
 
 func handleHello(r *http.Request, b map[string]any) (int, any) {
-	return 200, map[string]any{"app": "debloat-pro-connector", "version": version, "adb": adbPath, "adbVersion": adbVersion, "os": runtime.GOOS}
+	result := map[string]any{"app": "debloat-pro-connector", "version": version, "sessionRequired": true, "authenticated": validSession(r.Header.Get("X-Debloat-Session"))}
+	if result["authenticated"] == true {
+		result["adbVersion"] = adbVersion
+	}
+	return 200, result
 }
 
 type device struct {
