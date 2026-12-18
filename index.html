@@ -81,7 +81,7 @@ nav.steps a{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(-
 nav.steps a:hover{border-color:var(--brand)}
 </style>
 <header><div class="wrap">
-  <div class="brandrow"><img class="logo" src="assets/debloat-pro.png" alt="" width="72" height="72">
+  <div class="brandrow"><img class="logo" id="appLogo" src="assets/debloat-pro.png" data-anim="assets/debloat-pro-anim.webp" alt="" width="72" height="72">
   <div>
 <h1>Debloat <small>Pro</small> <span class="by">for Android by Paker</span></h1>
   <p class="sub m-phone" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
@@ -411,6 +411,7 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 .dlrow.on{background:light-dark(#fff4e8,#33281d)}#dlList{max-height:380px;overflow:auto;border:1.5px solid var(--line);border-radius:8px;padding:0 8px}#dlList:empty{display:none}
 #dlCard .btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px}
+.empty .hero-ico{display:block;width:120px;height:120px;margin:0 auto 10px}
 </style>
 <section id="krok3"><div class="wrap">
   <p class="kicker" data-step="krok3"></p>
@@ -1782,7 +1783,7 @@ function applyLang(){
   if(!logLines.length)$('log').textContent=tr('Tu pojawi się dziennik operacji.','The operation log will appear here.');
   $('bRun').textContent=tr('Zastosuj zmiany','Apply changes');
   setConn();renderSpec();
-  if(scan)keepOpen();else $('cats').innerHTML='<div class="empty">'+(isTv()?tr('Połącz się z telewizorem i kliknij „Skanuj telewizor”.','Connect to the TV and click “Scan TV”.'):tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.'))+'</div>';
+  if(scan)keepOpen();else $('cats').innerHTML='<div class="empty"><img class="hero-ico" src="assets/debloat-pro-anim.webp" alt="">'+(isTv()?tr('Połącz się z telewizorem i kliknij „Skanuj telewizor”.','Connect to the TV and click “Scan TV”.'):tr('Podłącz telefon i kliknij „Skanuj telefon”.','Connect the phone and click “Scan phone”.'))+'</div>';
   if(isTv())checkCon(true);renderHome();renderG();if(typeof aRender==='function')aRender();
   if($('rest').dataset.list!==undefined)showRemovedList();
   if(typeof effRender==='function')effRender();
@@ -2739,5 +2740,9 @@ aBtns();
 
 </script>
 <script src="paker-ads.js" data-app="debloat-pro" defer></script>
+<script>/* animowana ikona programu: po najechaniu lub dotknięciu, jak na stronie i w Menedżerze */
+(function(){var l=document.getElementById('appLogo');if(!l)return;var s=l.src,a=l.dataset.anim;new Image().src=a;
+function on(){l.src=a}function off(){l.src=s}l.addEventListener('mouseenter',on);l.addEventListener('mouseleave',off);
+l.addEventListener('touchstart',function(){on();clearTimeout(l._t);l._t=setTimeout(off,4000)},{passive:true});})();</script>
 </body>
 </html>
