@@ -596,7 +596,15 @@ input.sw:focus-visible{outline:3px solid var(--brand);outline-offset:2px}input.s
   </div>
 </div></section>
 
-<style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}</style>
+<style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}
+/* PakerSoft: kontrast i czytelność sterowania */
+.btn.pri, .kicker .pill.cur, nav.steps a.cur, .lang button[aria-pressed=true],
+.num, .pbig, html.wait .ptap, .grp input:checked+span, #dlCard .btn[aria-pressed="true"] { color:#110b04 !important; }
+:root { --brand-ink:light-dark(#93390a,#fdba74); }
+.tag.k, #cats .trash.on, .seg .s-rm input:checked+span, dialog.dlg.crit .dh { color:light-dark(white,#110b04) !important; }
+.lead a { color:var(--brand-ink); }
+.lead a { color:light-dark(#93390a,#fdba74) !important; }
+</style>
 <footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a> · <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" style="color:inherit" data-t="howtoF">Instrukcja dla początkujących</a></div></footer>
 
 <script>
