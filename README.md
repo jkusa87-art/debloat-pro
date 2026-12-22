@@ -1,5 +1,7 @@
 # Debloat Pro for Android by Paker
 
+[English](README.en.md)
+
 **Usuń reklamy i zbędne aplikacje z Androida przez debugowanie USB (ADB) – prosto z przeglądarki.**
 *Remove ads and bloatware from Android via USB debugging (ADB) – right in your browser.*
 
@@ -51,11 +53,11 @@ A professional service tool, not another “cleaner”. It connects to the phone
 
 ## Licencja / License
 
-Kod tego projektu jest udostępniony na licencji **GNU GPL v3.0** (plik [`LICENSE`](LICENSE)). Możesz go używać, zmieniać i rozpowszechniać, ale kopie i przeróbki muszą pozostać otwarte na tej samej licencji i zachować informację o autorze: **pakersoft.com**.
+Kod tego projektu jest udostępniony na licencji **GNU GPL v3.0** (plik [`LICENSE.txt`](LICENSE.txt)). Możesz go używać, zmieniać i rozpowszechniać, ale kopie i przeróbki muszą pozostać otwarte na tej samej licencji i zachować informację o autorze: **pakersoft.com**.
 
 **Nazwa i grafika.** Nazwa „Debloat Pro for Android by Paker”, nazwa „Paker” oraz grafiki promocyjne (`assets/`) nie są objęte licencją GPL. Przeróbki i kopie nie mogą występować pod tą nazwą ani sugerować, że są oficjalną wersją autora – użyj własnej nazwy. Oficjalna strona: https://jkusa87-art.github.io/debloat-pro/. Ikony aplikacji mają własne zasady (patrz niżej).
 
-The code is released under the **GNU GPL v3.0** (see [`LICENSE`](LICENSE)). Copies and modified versions must stay open under the same licence and credit the author: **pakersoft.com**. The name “Debloat Pro for Android by Paker”, “Paker” and the promotional graphics (`assets/`) are not covered by the GPL: forks must use a different name and must not present themselves as the official version.
+The code is released under the **GNU GPL v3.0** (see [`LICENSE.txt`](LICENSE.txt)). Copies and modified versions must stay open under the same licence and credit the author: **pakersoft.com**. The name “Debloat Pro for Android by Paker”, “Paker” and the promotional graphics (`assets/`) are not covered by the GPL: forks must use a different name and must not present themselves as the official version.
 
 ## Ikony aplikacji
 Ikony konturowe pochodzą z projektu [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) (licencja Apache 2.0). Prawdziwe ikony strona odczytuje z aplikacji na podłączonym urządzeniu i nigdzie ich nie wysyła.
