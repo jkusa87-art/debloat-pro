@@ -2118,7 +2118,7 @@ $('bRep').onclick=()=>{
 };
 $('rNote').addEventListener('input',repUpd);
 /* Wysyłka e-mailem: pobiera raport (tekst) i pełne dane (JSON), otwiera gotowego maila; załączniki dołącza użytkownik */
-const RMAIL='j.kusa87@gmail.com';
+const RMAIL='pakersoft@gmail.com';
 function mailReport(){if(!scan)return;
   const w=window.open('about:blank','_blank'),full=buildAny(),p=scan.props,a=document.createElement('a');
   const nm=(repMode==='cmp'?'debloat-przed-po-':'debloat-raport-')+(p['ro.product.model']||'urzadzenie');
