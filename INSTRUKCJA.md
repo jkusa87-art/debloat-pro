@@ -256,6 +256,6 @@ Gdy skończysz, możesz wyłączyć **Debugowanie USB** w Opcjach programisty. P
 
 ---
 
-Pytania, błędy, propozycje: [zgłoszenia na GitHubie](https://github.com/jkusa87-art/debloat-pro/issues).
+Pytania, błędy, propozycje: [pakersoft@gmail.com](mailto:pakersoft@gmail.com).
 
 © 2026 PakerSoft (pakersoft.com) · licencja GPL-3.0

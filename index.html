@@ -436,9 +436,9 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 <div class="df"><button class="btn" id="wNo"></button><button class="btn pri" id="wGo"></button></div></dialog>
 <dialog class="dlg" id="rDlg"><p class="dh" id="rT"></p><div class="db"><div id="rB"></div>
 <textarea id="rNote"></textarea><pre id="rPrev"></pre><p id="rMsg" class="lead" style="margin:8px 0 0"></p></div>
-<div class="df"><button class="btn" id="rClose"></button><button class="btn" id="rDl"></button><button class="btn" id="rCopy"></button><button class="btn" id="rGh"></button><button class="btn pri" id="rMail"></button></div></dialog>
+<div class="df"><button class="btn" id="rClose"></button><button class="btn" id="rDl"></button><button class="btn" id="rCopy"></button><button class="btn pri" id="rMail"></button></div></dialog>
 <dialog class="dlg" id="rqDlg"><p class="dh" id="rqT"></p><div class="db"><div id="rqB"></div><label style="display:block;margin-top:10px"><input type="checkbox" id="rqNo"> <span id="rqNoT"></span></label></div>
-<div class="df"><button class="btn" id="rqLater"></button><button class="btn" id="rqView"></button><button class="btn" id="rqGh"></button><button class="btn pri" id="rqSend"></button></div></dialog>
+<div class="df"><button class="btn" id="rqLater"></button><button class="btn" id="rqView"></button><button class="btn pri" id="rqSend"></button></div></dialog>
 <div class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:12px" data-t="sysH">Ustawienia systemu</h3>
     <div class="opts">
       <div><label for="oDns" data-t="dnsL">Blokada reklam (Prywatny DNS)</label><select id="oDns">
@@ -2112,7 +2112,7 @@ $('bRep').onclick=()=>{
   $('rT').textContent=tr('Raport dla twórcy strony (dobrowolny)','Report for the page author (voluntary)');
   $('rB').innerHTML=tr('<p>Raport pomoże dopisać do bazy pakiety Twojego urządzenia. Zawiera <b>tylko</b> to, co widzisz poniżej: model, wersję Androida i nazwy pakietów systemowych. <b>Nie zawiera</b> Twoich aplikacji, numeru seryjnego, adresu IP ani konta Google.</p><p>Opcjonalnie napisz, co usunąłeś i czy coś przestało działać – to najcenniejsza informacja.</p>','<p>The report helps add your device’s packages to the database. It contains <b>only</b> what you see below: model, Android version and names of system packages. It does <b>not</b> contain your apps, serial number, IP address or Google account.</p><p>Optionally write what you removed and whether anything stopped working – that is the most valuable information.</p>');
   $('rNote').placeholder=tr('Np. usunąłem Alexę i Philips App Gallery – wszystko działa. Po usunięciu X przestał działać…','E.g. removed Alexa and Philips App Gallery – everything works. After removing X, … stopped working');
-  $('rGh').textContent=tr('Zgłoszenie na GitHubie','GitHub issue');$('rMail').textContent=tr('Wyślij przez Gmail','Send via Gmail');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
+  $('rMail').textContent=tr('Wyślij przez Gmail','Send via Gmail');$('rCopy').textContent=tr('Kopiuj','Copy');$('rDl').textContent=tr('Pobierz plik','Download file');$('rClose').textContent=tr('Zamknij','Close');$('rMsg').textContent='';
   if(repMode==='cmp'){$('rT').textContent=tr('Raport przed i po czyszczeniu','Before / after cleaning report');$('rB').innerHTML=tr('<p>Raport pokazuje, które zmiany <b>faktycznie</b> zadziałały: co zamówiliśmy, jaki był stan przed, zaraz po zmianach i po restarcie – szczególnie dla powiadomień (uprawnienie, AppOps, kanał, aktywne powiadomienia). Zawiera model, wersję Androida i nazwy pakietów. <b>Nie zawiera</b> numeru seryjnego, adresu IP ani konta.</p>','<p>The report shows which changes <b>actually</b> worked: what we asked for and the state before, right after and after the reboot – especially for notifications (permission, AppOps, channel, active notifications). It contains the model, Android version and package names. It does <b>not</b> contain your serial number, IP address or account.</p>')}
   repUpd();$('rDlg').showModal();
 };
@@ -2138,28 +2138,16 @@ function rqOffer(st){st=st||'after';let seen;try{if(localStorage.getItem(RQ_KEY)
   $('rqB').innerHTML=tr('<p>'+(md?'Czyszczenie zakończone':'Skan po czyszczeniu jest gotowy')+': <b>'+n('ok')+'</b> z '+R.length+' zmian się powiodło'+(n('part')?', <b>'+n('part')+'</b> wyłączono zamiast usunąć':'')+(n('back')?', <b>'+n('back')+'</b> cofnęło się po restarcie':'')+(n('fail')?', <b>'+n('fail')+'</b> nie zadziałało':'')+(n('wait')?', <b>'+n('wait')+'</b> czeka na odczyt po ponownym skanowaniu':'')+'.</p><p>Raport zawiera cały przebieg: stan <b>przed</b> i <b>po</b>, dziennik operacji oraz to, co faktycznie się udało, a co nie (z odpowiedzią systemu). Dzięki temu autor może poprawiać program. Jest <b>anonimowy</b>: model, wersja Androida i nazwy pakietów – bez numeru seryjnego, konta i adresu IP. Przed wysłaniem możesz go obejrzeć.</p>',
     '<p>'+(md?'Cleaning finished':'The scan after cleaning is done')+': <b>'+n('ok')+'</b> of '+R.length+' changes worked'+(n('part')?', <b>'+n('part')+'</b> disabled instead of removed':'')+(n('back')?', <b>'+n('back')+'</b> reverted after reboot':'')+(n('fail')?', <b>'+n('fail')+'</b> did not work':'')+(n('wait')?', <b>'+n('wait')+'</b> waiting for the rescan':'')+'.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>');
   $('rqNoT').textContent=tr('Nie pytaj więcej','Don’t ask again');$('rqNo').checked=false;
-  $('rqLater').textContent=tr('Nie teraz','Not now');$('rqView').textContent=tr('Zobacz raport','View report');$('rqGh').textContent=tr('Przez GitHub','Via GitHub');$('rqSend').textContent=tr('Wyślij przez Gmail','Send via Gmail');
+  $('rqLater').textContent=tr('Nie teraz','Not now');$('rqView').textContent=tr('Zobacz raport','View report');$('rqSend').textContent=tr('Wyślij przez Gmail','Send via Gmail');
   $('rqDlg').showModal()}
 const rqEnd=()=>{if($('rqNo').checked)try{localStorage.setItem(RQ_KEY,'1')}catch(e){};$('rqDlg').close()};
 $('rqLater').onclick=rqEnd;
 $('rqView').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick()};
-$('rqGh').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick();$('rGh').click()};
 $('rqSend').onclick=()=>{rqEnd();repMode='cmp';$('bRep').onclick();mailReport()};
 $('rClose').onclick=()=>{$('rDlg').close();repMode='dev'};
 const repTitle=()=>{const p=scan.props;return (repMode==='cmp'?'Raport przed i po: ':'Raport: ')+[(p['ro.product.manufacturer']||''),(p['ro.product.model']||'')].join(' ').trim()+' (Android '+(p['ro.build.version.release']||'?')+')'};
 $('rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(buildAny());$('rMsg').textContent=tr('Skopiowano do schowka.','Copied to clipboard.')}catch(e){$('rMsg').textContent=tr('Nie udało się skopiować – zaznacz tekst ręcznie.','Copy failed – select the text manually.')}};
 $('rDl').onclick=()=>{const p=scan.props,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildAny()],{type:'text/plain'}));a.download=(repMode==='cmp'?'debloat-przed-po-':'debloat-raport-'+(p['ro.product.model']||'urzadzenie')).replace(/[^A-Za-z0-9._-]+/g,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-const GH_MAX=7200,ghUrl=b=>'https://github.com/jkusa87-art/debloat-pro/issues/new?title='+encodeURIComponent(repTitle())+'&body='+encodeURIComponent(b);
-async function packReport(t){const cs=new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'));const u=new Uint8Array(await new Response(cs).arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function ghBody(){const full=buildAny();if(encodeURIComponent(full).length<=GH_MAX)return full;
-  try{const k=full.indexOf('\n## '),head=k>0?full.slice(0,k):full,n=full.indexOf('\n## Uwagi użytkownika'),note=n>=0?full.slice(n):'',z=await packReport(full);
-    const b=head+'\n'+note.replace(/^\n/,'\n')+'\n\n## Pełny raport (spakowany)\nLista pakietów była za długa na link, więc strona ją spakowała (deflate + base64url). Autor strony ją rozpakuje.\n```dp1\n'+z.replace(/(.{100})/g,'$1\n').trim()+'\n```\n';
-    if(encodeURIComponent(b).length<=GH_MAX)return b}catch(e){}
-  return null}
-$('rGh').onclick=async()=>{const w=window.open('about:blank','_blank');let b=await ghBody();
-  if(b===null){try{await navigator.clipboard.writeText(buildAny())}catch(e){}b=tr('Raport był za długi na link – został skopiowany do schowka. Wklej go tutaj (Ctrl+V).','The report was too long for a link – it was copied to the clipboard. Paste it here (Ctrl+V).');$('rMsg').textContent=tr('Raport skopiowany – na GitHubie wklej go w treść zgłoszenia (Ctrl+V).','Report copied – paste it into the issue body on GitHub (Ctrl+V).')}
-  else $('rMsg').textContent=tr('Otwarto zgłoszenie z gotowym raportem – kliknij tam „Create”.','Opened an issue with the report filled in – click “Create” there.');
-  if(w){try{w.opener=null}catch(e){}w.location.href=ghUrl(b)}else window.open(ghUrl(b),'_blank','noopener')};
 
 /* ===== Przed / w trakcie / po: pełna migawka stanu telefonu i weryfikacja, co się faktycznie zmieniło ===== */
 const SN2_KEY='paker.debloat.snap2';let sn2Mem={},sn2Busy=false;
