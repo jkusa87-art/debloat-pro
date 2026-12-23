@@ -65,8 +65,8 @@ header .logo{width:72px;height:72px;flex:none;border-radius:16px}
 header h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.01em}
 header h1 small{font-weight:800;font-size:.5em;color:var(--brand-ink);margin-left:4px;vertical-align:.45em;border:2px solid var(--brand);border-radius:8px;padding:0 7px}
 header h1 .by{font-weight:500;font-size:.4em;color:var(--mute);white-space:nowrap}
-header .sub{margin:6px 0 0;font-size:clamp(17px,2vw,20px);font-weight:700}
-header p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.intro .sub{margin:6px 0 0;font-size:clamp(17px,2vw,20px);font-weight:700}
+.intro p{margin:4px 0 0;color:var(--mute);max-width:60ch}
 .hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;white-space:nowrap}
 .chip i{width:10px;height:10px;border-radius:50%;background:#888}
@@ -80,18 +80,28 @@ nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
 nav.steps a{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav.steps a:hover{border-color:var(--brand)}
 </style>
+<style>
+/* nagłówek jak w programach Paker: ikona, nazwa i kółka w prawym rogu w jednym rzędzie; opis pod spodem na całą szerokość */
+header{padding:8px 0}header .brandrow{align-items:center;gap:12px;min-width:0}header .logo{width:44px;height:44px;border-radius:10px}
+header h1{font-size:clamp(21px,2.4vw,28px);line-height:1.15}header h1 .by{font-size:13px}
+.intro{padding:14px 0 12px}.intro .wrap{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.intro .sub{margin:0}
+@media(max-width:560px){header h1 .by{display:block;margin-top:1px}header .logo{width:40px;height:40px}header h1{font-size:20px}nav.steps{top:var(--hh,60px)}
+.intro .sub{font-size:16px}.intro p:not(.sub){font-size:14px}html{scroll-padding-top:calc(var(--hh,60px) + 60px)}}
+</style>
 <header><div class="wrap">
-  <div class="brandrow"><img class="logo" id="appLogo" src="assets/debloat-pro.png" data-anim="assets/debloat-pro-anim.webp" alt="" width="72" height="72">
+  <div class="brandrow"><img class="logo" id="appLogo" src="assets/debloat-pro.png" data-anim="assets/debloat-pro-anim.webp" alt="" width="44" height="44">
   <div>
-<h1>Debloat <small>Pro</small> <span class="by">for Android by Paker</span></h1>
-  <p class="sub m-phone" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
+<h1>Debloat <small>Pro</small> <span class="by">for Android by Paker</span></h1></div></div>
+</div></header>
+<div class="intro"><div class="wrap">
+  <div><p class="sub m-phone" data-t="sub">Usuń reklamy i zbędne aplikacje przez debugowanie USB (ADB)</p>
   <p class="sub m-tv" data-t="subTv">Odchudź telewizor z Androidem przez Wi-Fi (ADB) – bez kabla</p>
   <p class="m-tv" data-t="tagTv">Ta sama strona dla telewizorów z Android TV i Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Łączy się z telewizorem przez sieć domową za pomocą małego programu Debloat Pro Connector na Windows, usuwa reklamy, śledzenie i zbędne aplikacje, i może ustawić lekki launcher Projectivy zamiast ekranu z reklamami. Wszystko jest odwracalne.</p>
-  <p class="m-phone" data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div></div>
+  <p class="m-phone" data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div>
   <div class="hr"><span class="lang" role="group" aria-label="Urządzenie / Device" id="modeSw"><button data-mode="phone" aria-pressed="true" data-t="mPhone">Telefon (USB)</button><button data-mode="tv" aria-pressed="false" data-t="mTv">Telewizor (Wi-Fi)</button></span>
   <span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button></span>
   <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
-</div></header>
+</div></div>
 <nav class="steps"><div class="wrap">
   <a href="#krok1" class="m-phone" data-t="n1">1. Debugowanie USB</a><a href="#krok1tv" class="m-tv" data-t="n1tv">1. Debugowanie na TV</a><a href="#krok2" class="m-phone" data-t="n2">2. Połączenie</a><a href="#krok2tv" class="m-tv" data-t="n2tv">2. Connector i połączenie</a><a href="#krok3" data-t="n3">3. Aplikacje i powiadomienia</a><a href="#krok4" data-t="n4">4. Wykonanie</a><a href="#krokG" class="m-phone" data-t="nG">5. Aplikacje Google</a><a href="#krokL" class="m-tv" data-t="nL">5. Launcher</a><a href="#krok5" data-t="n6">6. Przywracanie</a>
 </div></nav>
