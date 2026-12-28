@@ -2,6 +2,7 @@
 /* Debloat Pro by Paker (Windows): strona Debloat Pro i pełna kopia telefonu (Phone Backup) w jednym oknie.
    Telefon obsługuje WebUSB, telewizor – PakerTvAdb.exe (Debloat Pro Connector) uruchamiany w tle dopiero, gdy jest potrzebny. */
 const { app, BrowserWindow, WebContentsView, ipcMain, Menu, shell, dialog, session, protocol, net } = require('electron');
+require('./menu-pol.js'); // Wklej pod prawym przyciskiem
 const path = require('path'), fs = require('fs'), http = require('http'), { spawn, execFile } = require('child_process'), { pathToFileURL } = require('url');
 const ORIGIN = 'app://paker', HOME = ORIGIN + '/debloat/index.html', BACKUP = ORIGIN + '/kopia/index.html';
 const WEB_BACKUP = /^https:\/\/(jkusa87-art\.github\.io|pakersoft\.com)\/phone-backup\//, WEB_HOME = /^https:\/\/(jkusa87-art\.github\.io|pakersoft\.com)\/debloat-pro\//;
