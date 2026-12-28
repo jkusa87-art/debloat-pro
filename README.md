@@ -1,24 +1,33 @@
 <!-- PAKER:START -->
-<p align="center"><a href="https://pakersoft.com/debloat-pro/"><img src=".github/readme/baner-pl.png" width="100%" alt="Debloat Pro for Android by Paker – usunie reklamy i zbędne aplikacje z Androida"></a></p>
+<p align="center"><a href="https://pakersoft.com/?app=debloat-pro"><img src=".github/readme/baner-pl.png" width="100%" alt="Debloat Pro na Androida by Paker – odchudza Androida przez USB (wersja testowa)"></a></p>
 
 <p align="center"><b>🇵🇱 Polski</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a></p>
 
 <p align="center">
+  <a href="https://github.com/jkusa87-art/debloat-pro/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/debloat-pro?label=pobierz&style=for-the-badge&color=f08a24" alt="Najnowsza wersja"></a>
+  <a href="https://github.com/jkusa87-art/debloat-pro/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/debloat-pro/total?label=pobrania&style=for-the-badge" alt="Liczba pobrań"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/licencja-GPL%20v3-green?style=for-the-badge" alt="GPL v3"></a>
-  <a href="https://pakersoft.com/debloat-pro/"><img src="https://img.shields.io/badge/strona-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
+  <img src="https://img.shields.io/badge/działa%20na-Windows-blue?style=for-the-badge" alt="Windows">
+  <a href="https://pakersoft.com/?app=debloat-pro"><img src="https://img.shields.io/badge/strona-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
-# Debloat Pro for Android by Paker
+# Debloat Pro na Androida by Paker
 
-**Usunie reklamy i zbędne aplikacje z Androida.**
+**Odchudza Androida przez USB (wersja testowa).**
 
-Podłącz telefon kablem USB i wybierz, co usunąć: reklamy, śledzenie i aplikacje wgrane przez producenta. Działa prosto w przeglądarce na komputerze, a każdą zmianę można cofnąć.
+Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie. Program na Windows ma też wbudowaną pełną kopię telefonu i obsługuje telewizory z Androidem przez Wi-Fi.
 
 ## 📥 Pobierz
 
-To strona, więc nic nie pobierasz ani nie instalujesz.
+Zawsze najnowsza wersja. Za darmo i bez konta.
 
-**[Otwórz w przeglądarce](https://pakersoft.com/debloat-pro/)**
+| System | Plik |
+|---|---|
+| **Windows 10 i 11** | [`DebloatPro-Windows.exe`](https://github.com/jkusa87-art/debloat-pro/releases/latest/download/DebloatPro-Windows.exe) |
+
+Windows może pokazać ostrzeżenie SmartScreen, bo pliki nie mają płatnego podpisu cyfrowego. Sumy kontrolne są w pliku `SHA256SUMS.txt` przy wydaniu.
+
+Bez instalowania: **[otwórz w przeglądarce](https://pakersoft.com/debloat-pro/)**.
 
 Wszystkie programy zainstalujesz i zaktualizujesz jednym kliknięciem w **[Menedżerze Paker](https://github.com/jkusa87-art/Paker-Menedzer)**.
 

@@ -1,24 +1,33 @@
 <!-- PAKER:START -->
-<p align="center"><a href="https://pakersoft.com/debloat-pro/"><img src=".github/readme/baner-en.png" width="100%" alt="Debloat Pro for Android by Paker – removes ads and bloatware from Android"></a></p>
+<p align="center"><a href="https://pakersoft.com/?app=debloat-pro"><img src=".github/readme/baner-en.png" width="100%" alt="Debloat Pro for Android by Paker – debloats Android over USB (test version)"></a></p>
 
 <p align="center"><a href="README.md">🇵🇱 Polski</a> &nbsp;|&nbsp; <b>🇬🇧 English</b></p>
 
 <p align="center">
+  <a href="https://github.com/jkusa87-art/debloat-pro/releases/latest"><img src="https://img.shields.io/github/v/release/jkusa87-art/debloat-pro?label=download&style=for-the-badge&color=f08a24" alt="Latest version"></a>
+  <a href="https://github.com/jkusa87-art/debloat-pro/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/debloat-pro/total?label=downloads&style=for-the-badge" alt="Downloads"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-GPL%20v3-green?style=for-the-badge" alt="GPL v3"></a>
-  <a href="https://pakersoft.com/debloat-pro/"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-blue?style=for-the-badge" alt="Windows">
+  <a href="https://pakersoft.com/?app=debloat-pro"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
 # Debloat Pro for Android by Paker
 
-**Removes ads and bloatware from Android.**
+**Debloats Android over USB (test version).**
 
-Connect the phone with a USB cable and choose what to remove: ads, tracking and preinstalled apps. Runs right in the browser on a computer, and every change can be undone.
+Browser tool: scans a phone over USB debugging and removes bloatware, ads and trackers. The Windows program also has a full phone backup built in and supports Android TVs over Wi-Fi.
 
 ## 📥 Download
 
-This is a web page, so there is nothing to download.
+Always the latest version. Free, no account needed.
 
-**[Open in the browser](https://pakersoft.com/debloat-pro/)**
+| System | File |
+|---|---|
+| **Windows 10 and 11** | [`DebloatPro-Windows.exe`](https://github.com/jkusa87-art/debloat-pro/releases/latest/download/DebloatPro-Windows.exe) |
+
+Windows may show a SmartScreen warning because the files have no paid digital signature. Checksums are in `SHA256SUMS.txt` next to the release.
+
+No installation: **[open in the browser](https://pakersoft.com/debloat-pro/)**.
 
 Install and update every program with one click in **[Paker App Manager](https://github.com/jkusa87-art/Paker-Menedzer)**.
 
