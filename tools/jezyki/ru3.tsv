@@ -1,0 +1,93 @@
+Tracking & telemetry	Слежка и телеметрия
+Services that collect and send data about how you use the device.	Службы, которые собирают и отправляют данные о том, как вы пользуетесь устройством.
+Ads	Реклама
+System ad engines, lock screens with ads and apps that show ads.	Системные рекламные модули, экраны блокировки с рекламой и приложения, показывающие рекламу.
+Games & game stores	Игры и магазины игр
+Preinstalled games, game centers and stores pushing games.	Предустановленные игры, игровые центры и магазины, навязывающие игры.
+Manufacturer bloatware	Лишние приложения производителя
+Manufacturer extras that duplicate Google features or are rarely used.	Дополнения производителя, которые дублируют функции Google или редко используются.
+Partner apps	Партнёрские приложения
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Установленные на заводе службы Facebook, Amazon, Netflix, установщики рекламы и т. п.
+Unneeded Google apps	Ненужные приложения Google
+Google apps the system works fine without.	Приложения Google, без которых система нормально работает.
+TV: recommendations, screensavers, maker add-ons	Телевизор: рекомендации, заставки, дополнения производителя
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Ряды «Рекомендуем», заставки, аналитика и дополнения производителя телевизора. Некоторые из них нужны – читайте описания.
+Carrier apps	Приложения операторов
+Carrier add-ons on phones bought from a mobile operator.	Дополнения операторов в телефонах, купленных у мобильного оператора.
+Diagnostic tools	Диагностические инструменты
+Loggers and test tools needlessly running in the background.	Средства журналирования и тестирования, которые зря работают в фоне.
+Android system extras	Дополнительные компоненты Android
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Компоненты Android, нужные только для отдельных функций: печати, VPN, резервных копий через ADB, синхронизации аккаунта Google. Читайте описания.
+Critical – may break the device	Критичные – могут нарушить работу устройства
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Компоненты системы, отвечающие за изображение, тюнер и каналы, пульт, Wi-Fi, настройки и обновления. После их удаления устройство может работать неправильно или не загрузиться. Выбор требует подтверждения.
+Other packages (undescribed)	Остальные пакеты (без описания)
+Everything else not in the database. Remove only if you know what you are doing.	Всё остальное, чего нет в базе. Удаляйте, только если знаете, что делаете.
+Locked – cannot be removed	Заблокированные – удалить нельзя
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Без них устройство не загрузится или вы потеряете с ним связь: лаунчер, Play Маркет и службы Google, настройки, установщик, пульт, входы телевизора, клавиатура. Страница не позволяет их удалять.
+Phone by Google	Телефон от Google
+Default calling app (the handset icon), with spam blocking.	Приложение для звонков по умолчанию (значок трубки) с блокировкой спама.
+Google Contacts	Google Контакты
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Контакты, синхронизированные с аккаунтом Google. «По умолчанию» означает, что контакты, открытые из других приложений, показываются в нём.
+Google Messages	Google Сообщения
+Default app for SMS and RCS chat.	Приложение по умолчанию для SMS и чатов RCS.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Браузер по умолчанию – ссылки открываются в Chrome.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Галерея с резервной копией в облаке. Копирование и качество настраиваются на телефоне (см. примечания).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Ваши приложения, исчезнувшие с предыдущего сканирования (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Эти пакеты <b>критичны для телевизора</b>. Их удаление может вызвать: отсутствие изображения или каналов, неработающий пульт, потерю Wi-Fi, сбой настроек или даже зависание на логотипе.</p><p>Если устройство перестанет загружаться, <b>восстановить его через эту страницу может быть невозможно</b> – поможет только сброс до заводских настроек (все данные и приложения будут стёрты).</p><p><b>Вы делаете это на свой страх и риск.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Эти пакеты <b>критичны для телефона</b>. Их удаление может вызвать: отсутствие изображения, потерю Wi-Fi, сбой настроек или даже зависание на логотипе.</p><p>Если устройство перестанет загружаться, <b>восстановить его через эту страницу может быть невозможно</b> – поможет только сброс до заводских настроек (все данные и приложения будут стёрты).</p><p><b>Вы делаете это на свой страх и риск.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Я понимаю, что телевизор может перестать работать, и делаю это на свой страх и риск.
+I understand the phone may stop working and I do this at my own risk.	Я понимаю, что телефон может перестать работать, и делаю это на свой страх и риск.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Все пакеты восстановлены (#). Телефон перезагружается – первая загрузка может занять #–# мин.
+Cleaning finished	Очистка завершена
+The scan after cleaning is done	Сканирование после очистки выполнено
+waiting for the rescan	ожидает повторного сканирования
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Отчёт содержит весь ход работы: состояние <b>до</b> и <b>после</b>, журнал операций, что действительно сработало, а что нет (с ответом системы), чтобы автор мог улучшить программу. Он <b>анонимный</b>: модель, версия Android и названия пакетов – без серийного номера, аккаунта и IP-адреса. Его можно прочитать перед отправкой.</p>
+Messengers & email	Мессенджеры и почта
+Social media	Социальные сети
+Shopping	Покупки
+Food & delivery	Еда и доставка
+Parcels & couriers	Посылки и курьеры
+Banking & payments	Банки и платежи
+Video, music & TV	Видео, музыка и ТВ
+Games	Игры
+Maps, transport & travel	Карты, транспорт и путешествия
+Work & office	Работа и офис
+Government & health	Госуслуги и здоровье
+Home, energy & network	Дом, энергия и сеть
+Phone & system	Телефон и система
+Other	Другое
+Camera (DCIM)	Камера (DCIM)
+Pictures and screenshots	Изображения и снимки экрана
+Movies	Фильмы
+Downloads	Загрузки
+Documents	Документы
+Music	Музыка
+Recordings	Записи
+MIUI recordings (recorder and calls)	Записи MIUI (диктофон и звонки)
+Sounds and recordings (older phones)	Звуки и записи (старые телефоны)
+Ringtones	Мелодии звонка
+Alarms	Будильники
+Notification sounds	Звуки уведомлений
+Podcasts	Подкасты
+Audiobooks	Аудиокниги
+Books	Книги
+Voice Recorder (Samsung)	Диктофон (Samsung)
+Call recordings	Записи звонков
+Telegram	Telegram
+Received via Bluetooth	Полученное по Bluetooth
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Профессиональный сервисный инструмент: подключается к телефону кабелем через ADB и удаляет системные рекламные модули, слежку и предустановленные приложения. Без фальшивой «очистки памяти», бесплатно. Всё можно вернуть.
+2. Connection	2. Подключение
+A. Network connection	A. Подключение к сети
+Back up the phone	Сделать копию телефона
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Сначала сделайте копию данных.</b> Прежде чем что-либо менять, сохраните фото, контакты, SMS, журнал вызовов, приложения и WhatsApp на диск компьютера. Копирование откроется в этом окне, а после возвращения телефон подключится сам.
+The program talks to the phone directly over USB – no need to install ADB.	Программа общается с телефоном напрямую по USB – устанавливать ADB не нужно.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	При первом подключении к телевизору программа скачивает официальный ADB от Google (около 7 МБ). Соединение работает только на этом компьютере.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Фото, видео, файлы, контакты, приложения и WhatsApp – прямо на диск компьютера, по кабелю, без облака. Восстановление на тот же или новый телефон.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	Отладка по USB позволяет компьютеру читать и записывать файлы на телефоне и отправлять ему команды (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Телефон, уже разрешённый в Debloat Pro, не спросит разрешения снова.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Бесплатно – всё происходит между этим компьютером и телефоном.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Возьмите <b>кабель для передачи данных</b> (не только для зарядки), лучше всего в задний порт компьютера, без концентратора.</li><li>Закройте программы, которые сами подключаются к телефонам: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Если у вас установлен ADB, выполните в терминале <span class="mono">adb kill-server</span>.</li><li>Нажмите <b>Подключить телефон</b>.</li><li>Телефон спросит <b>«Разрешить отладку по USB?»</b> – отметьте <b>«Всегда разрешать с этого компьютера»</b> и нажмите <b>Разрешить</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Бесплатно – всё происходит между этим компьютером и устройством. Ключ ADB хранится в программе (телефон) или в вашем профиле Windows (телевизор), поэтому в следующий раз устройство не спросит снова. База охватывает Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, партнёрские приложения и телевизоры Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+Search…	Поиск…
+”.	».

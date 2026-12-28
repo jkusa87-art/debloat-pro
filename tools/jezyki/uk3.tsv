@@ -1,0 +1,93 @@
+Tracking & telemetry	Стеження й телеметрія
+Services that collect and send data about how you use the device.	Служби, які збирають і надсилають дані про те, як ви користуєтеся пристроєм.
+Ads	Реклама
+System ad engines, lock screens with ads and apps that show ads.	Системні рекламні модулі, екрани блокування з рекламою та програми, що показують рекламу.
+Games & game stores	Ігри та магазини ігор
+Preinstalled games, game centers and stores pushing games.	Попередньо встановлені ігри, ігрові центри та магазини, що нав’язують ігри.
+Manufacturer bloatware	Зайві програми виробника
+Manufacturer extras that duplicate Google features or are rarely used.	Додатки виробника, які дублюють функції Google або рідко використовуються.
+Partner apps	Партнерські програми
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Установлені на заводі служби Facebook, Amazon, Netflix, інсталятори реклами тощо.
+Unneeded Google apps	Непотрібні програми Google
+Google apps the system works fine without.	Програми Google, без яких система нормально працює.
+TV: recommendations, screensavers, maker add-ons	Телевізор: рекомендації, заставки, додатки виробника
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Рядки «Рекомендовано», заставки, аналітика та додатки виробника телевізора. Деякі з них потрібні – читайте описи.
+Carrier apps	Програми операторів
+Carrier add-ons on phones bought from a mobile operator.	Додатки операторів у телефонах, куплених у мобільного оператора.
+Diagnostic tools	Діагностичні інструменти
+Loggers and test tools needlessly running in the background.	Засоби журналювання й тестування, які даремно працюють у фоні.
+Android system extras	Додаткові компоненти Android
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Компоненти Android, потрібні лише для певних функцій: друку, VPN, резервних копій через ADB, синхронізації облікового запису Google. Читайте описи.
+Critical – may break the device	Критичні – можуть порушити роботу пристрою
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Компоненти системи, що відповідають за зображення, тюнер і канали, пульт, Wi-Fi, налаштування та оновлення. Після їх видалення пристрій може працювати неправильно або не запуститися. Вибір потребує підтвердження.
+Other packages (undescribed)	Інші пакети (без опису)
+Everything else not in the database. Remove only if you know what you are doing.	Усе інше, чого немає в базі. Видаляйте, лише якщо знаєте, що робите.
+Locked – cannot be removed	Заблоковані – видалити не можна
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Без них пристрій не запуститься або ви втратите з ним зв’язок: лаунчер, Play Маркет і служби Google, налаштування, інсталятор, пульт, входи телевізора, клавіатура. Сторінка не дозволяє їх видаляти.
+Phone by Google	Телефон від Google
+Default calling app (the handset icon), with spam blocking.	Типова програма для дзвінків (значок слухавки) з блокуванням спаму.
+Google Contacts	Google Контакти
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Контакти, синхронізовані з обліковим записом Google. «Типова» означає, що контакти, відкриті з інших програм, показуються в ній.
+Google Messages	Google Повідомлення
+Default app for SMS and RCS chat.	Типова програма для SMS і чатів RCS.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Типовий браузер – посилання відкриваються в Chrome.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Галерея з резервною копією в хмарі. Копіювання та якість налаштовуються на телефоні (див. примітки).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Ваші програми, що зникли після попереднього сканування (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Ці пакети <b>критичні для телевізора</b>. Їх видалення може спричинити: відсутність зображення або каналів, непрацездатність пульта, втрату Wi-Fi, збій налаштувань або навіть зависання на логотипі.</p><p>Якщо пристрій перестане запускатися, <b>відновити його через цю сторінку може бути неможливо</b> – допоможе лише скидання до заводських налаштувань (усі дані та програми буде стерто).</p><p><b>Ви робите це на власний ризик.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Ці пакети <b>критичні для телефона</b>. Їх видалення може спричинити: відсутність зображення, втрату Wi-Fi, збій налаштувань або навіть зависання на логотипі.</p><p>Якщо пристрій перестане запускатися, <b>відновити його через цю сторінку може бути неможливо</b> – допоможе лише скидання до заводських налаштувань (усі дані та програми буде стерто).</p><p><b>Ви робите це на власний ризик.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Я розумію, що телевізор може перестати працювати, і роблю це на власний ризик.
+I understand the phone may stop working and I do this at my own risk.	Я розумію, що телефон може перестати працювати, і роблю це на власний ризик.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Усі пакети відновлено (#). Телефон перезапускається – перший запуск може тривати #–# хв.
+Cleaning finished	Очищення завершено
+The scan after cleaning is done	Сканування після очищення виконано
+waiting for the rescan	очікує на повторне сканування
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Звіт містить увесь перебіг: стан <b>до</b> і <b>після</b>, журнал операцій, що справді спрацювало, а що ні (з відповіддю системи), щоб автор міг удосконалити програму. Він <b>анонімний</b>: модель, версія Android і назви пакетів – без серійного номера, облікового запису та IP-адреси. Його можна прочитати перед надсиланням.</p>
+Messengers & email	Месенджери та пошта
+Social media	Соціальні мережі
+Shopping	Покупки
+Food & delivery	Їжа та доставка
+Parcels & couriers	Посилки та кур’єри
+Banking & payments	Банки та платежі
+Video, music & TV	Відео, музика й ТБ
+Games	Ігри
+Maps, transport & travel	Карти, транспорт і подорожі
+Work & office	Робота та офіс
+Government & health	Держпослуги та здоров’я
+Home, energy & network	Дім, енергія та мережа
+Phone & system	Телефон і система
+Other	Інше
+Camera (DCIM)	Камера (DCIM)
+Pictures and screenshots	Зображення та знімки екрана
+Movies	Фільми
+Downloads	Завантаження
+Documents	Документи
+Music	Музика
+Recordings	Записи
+MIUI recordings (recorder and calls)	Записи MIUI (диктофон і дзвінки)
+Sounds and recordings (older phones)	Звуки та записи (старіші телефони)
+Ringtones	Мелодії дзвінка
+Alarms	Будильники
+Notification sounds	Звуки сповіщень
+Podcasts	Подкасти
+Audiobooks	Аудіокниги
+Books	Книги
+Voice Recorder (Samsung)	Диктофон (Samsung)
+Call recordings	Записи дзвінків
+Telegram	Telegram
+Received via Bluetooth	Отримане через Bluetooth
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Професійний сервісний інструмент: підключається до телефона кабелем через ADB і видаляє системні рекламні модулі, стеження та попередньо встановлені програми. Без фальшивого «очищення пам’яті», безкоштовно. Усе можна повернути.
+2. Connection	2. Підключення
+A. Network connection	A. Підключення до мережі
+Back up the phone	Зробити копію телефона
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Спершу зробіть копію даних.</b> Перш ніж щось змінювати, збережіть фото, контакти, SMS, журнал викликів, програми та WhatsApp на диск комп’ютера. Копіювання відкриється в цьому вікні, а після повернення телефон підключиться сам.
+The program talks to the phone directly over USB – no need to install ADB.	Програма спілкується з телефоном безпосередньо через USB – установлювати ADB не потрібно.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Під час першого підключення до телевізора програма завантажує офіційний ADB від Google (близько 7 МБ). З’єднання працює лише на цьому комп’ютері.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Фото, відео, файли, контакти, програми та WhatsApp – просто на диск комп’ютера, кабелем, без хмари. Відновлення на той самий або новий телефон.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	Налагодження USB дозволяє комп’ютеру читати й записувати файли на телефоні та надсилати йому команди (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Телефон, уже дозволений у Debloat Pro, не питатиме дозволу знову.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Безкоштовно – усе відбувається між цим комп’ютером і телефоном.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Візьміть <b>кабель для передавання даних</b> (не лише для заряджання), найкраще в задній порт комп’ютера, без концентратора.</li><li>Закрийте програми, які самі підключаються до телефонів: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Якщо у вас установлено ADB, виконайте в терміналі <span class="mono">adb kill-server</span>.</li><li>Натисніть <b>Підключити телефон</b>.</li><li>Телефон запитає <b>«Дозволити налагодження USB?»</b> – позначте <b>«Завжди дозволяти з цього комп’ютера»</b> і торкніться <b>Дозволити</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Безкоштовно – усе відбувається між цим комп’ютером і пристроєм. Ключ ADB зберігається в програмі (телефон) або у вашому профілі Windows (телевізор), тож наступного разу пристрій не питатиме знову. База охоплює Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, партнерські програми та телевізори Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+Search…	Пошук…
+”.	».
