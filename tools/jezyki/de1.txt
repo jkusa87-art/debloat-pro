@@ -1,0 +1,400 @@
+0 ADB-Schnittstelle nicht gefunden – ist USB-Debugging eingeschaltet?
+1 Bestätige auf dem Handy: „USB-Debugging zulassen?“ – hake „Immer zulassen“ an und tippe auf Zulassen.
+2 USB-Lesefehler
+3 Bestätige zuerst den Sitzungscode des Connectors.
+4 auf dem Fernseher nicht freigegeben
+5 der Fernseher antwortet nicht
+6 Sitzungscode aus dem Connector-Fenster
+7 Code bestätigen
+8 Connector verbunden
+9 Gib den 32-stelligen Code aus dem Connector-Fenster ein. Ist er abgelaufen, starte den Connector neu.
+10 Aktualisiere den Connector – eine Version mit Sitzungscode ist nötig.
+11 Der Connector läuft nicht oder der Browser verweigert den Zugriff auf das lokale Netzwerk.
+12 Die TV-Verbindung konnte nicht gestartet werden. Prüfe das Internet (beim ersten Mal wird ADB von Google geladen) und klicke auf „Erneut prüfen“.
+13 Verbindung wird vorbereitet … beim ersten Mal wird ADB von Google geladen (ca. 7 MB).
+14 Bereit zum Verbinden
+15 Gib die IP-Adresse des Fernsehers ein.
+16 Verbinde … wenn der Fernseher nach dem Debugging fragt, hake „Immer zulassen“ an und wähle OK.
+17 Bestätige auf dem Fernseher „Debugging zulassen?“ – hake „Von diesem Computer immer zulassen“ an und wähle OK.
+18 prüfe die IP-Adresse, ob Debugging eingeschaltet ist und ob der Computer im selben Netzwerk ist.
+19 Verbunden mit
+20 Weiter zum Scannen.
+21 Über WLAN verbunden:
+22 Keine Antwort vom Connector.
+23 Gib die Adresse mit Port (z. B. 192.168.1.50:41234) und den 6-stelligen Code vom Fernseher ein.
+24 Kopple …
+25 Gekoppelt. Gib jetzt die Adresse mit Port vom Hauptbildschirm „Debugging über WLAN“ ein und klicke auf Verbinden.
+26 Suche … (kann einige Sekunden dauern)
+27 Gefunden:
+28 Nichts gefunden. Prüfe, ob der Fernseher an ist, Debugging eingeschaltet ist und er im selben Netzwerk ist – oder gib die Adresse von Hand ein.
+29 ADB im Netzwerk (Port 5555)
+30 Debugging über WLAN
+31 wartet auf Kopplung per Code
+32 schon mit diesem Computer verbunden
+33 Android-Gerät
+34 Koppeln
+35 Verbinden
+36 fertig ✓
+37 jetzt
+38 bei Bedarf
+39 später
+40 Schritt
+41 von
+42 sicher
+43 Vorsicht
+44 ohne Beschreibung
+45 kritisch
+46 gesperrt
+47 Fernseher
+48 Handy
+49 Verbunden
+50 Verbinde …
+51 Getrennt
+52 Nicht verbunden
+53 klicken, dann auf dem Handy zulassen
+54 Auf dem Handy zulassen ↑
+55 Trennen
+56 Die Verbindung zum Fernseher wurde unterbrochen
+57 Die Verbindung zum Handy wurde unterbrochen
+58 Name oder Paket suchen …
+59 Android-Fernseher über WLAN entschlacken (ADB)
+60 Werbung und überflüssige Apps per USB-Debugging entfernen (ADB)
+61 Fernseher scannen
+62 Handy scannen
+63 Hier erscheint das Protokoll.
+64 Änderungen anwenden
+65 Verbinde den Fernseher und klicke auf „Fernseher scannen“.
+66 Schließe das Handy an und klicke auf „Handy scannen“.
+67 Von Hand: Drücke <b>Win+R</b>, gib <span class="mono">cmd</span> ein und starte <span class="mono">taskkill /IM adb.exe /F</span>. Stecke dann das Kabel neu ein und klicke auf <b>Handy verbinden</b>.
+68 adb.exe schließen und verbinden
+69 Handy freigeben (ADB stoppen)
+70 ✔ Freigegeben. Stecke das Kabel neu ein und klicke dann auf „Handy verbinden“.
+71 Deine Connector-Version kann das nicht – schließe ihr Fenster und nutze den Befehl unten (oder lade im TV-Modus den neuen Connector).
+72 Dieser Browser unterstützt WebUSB nicht. Öffne diese Seite am Computer in Chrome, Edge oder Opera.
+73 Kein Gerät gewählt. War die Liste leer, prüfe das Kabel und ob USB-Debugging eingeschaltet ist.
+74 Verbinde … entsperre das Handy, falls es gesperrt ist.
+75 Das Handy wird von einem anderen Programm benutzt – meist vom ADB-Server (adb.exe), z. B. von Debloat Pro Connector, Android Studio oder scrcpy.
+76 Verbunden. Weiter zum Scannen.
+77 Verbunden:
+78 Kabel abgezogen
+79 Tage
+80 Entfernte und deaktivierte Apps: <b>
+81 – vor der Reinigung hatten sie <b>
+82 laufende Prozesse</b> und belegten <b>
+83 RAM</b>.
+84 Freier Speicher: vorher <b>
+85 , nachher <b>
+86 – freigegeben <b>
+87 Neu messen
+88 Von vorn beginnen
+89 Ergebnis der Reinigung
+90 Verbinde den Fernseher nach dem Neustart erneut – hier erscheint dann der Vergleich vorher/nachher.
+91 Verbinde das Handy nach dem Neustart erneut – hier erscheint dann der Vergleich vorher/nachher.
+92 Vorher
+93 Jetzt
+94 Änderung
+95 Belegter RAM
+96 Prozesse
+97 Belegter Speicher
+98 „Vorher“ gemessen:
+99 nach dem Start · „jetzt“:
+100 nach dem Start.
+101 Das Gerät läuft erst seit wenigen Minuten – Android startet noch Hintergrund-Apps. Klicke in ein paar Minuten auf „Neu messen“.
+102 „Vorher“ wurde lange nach dem letzten Neustart gemessen, „jetzt“ kurz danach. Ein Teil des RAM-Unterschieds kommt also vom Neustart selbst.
+103 Das Entfernen von System-Apps spart vor allem RAM und Prozesse – ihre Dateien bleiben im System, der Speicher ändert sich also kaum (mehr bringt das Deinstallieren eigener Apps).
+104 Gespeicherte „Vorher“-Messung löschen? Der nächste Scan speichert eine neue.
+105 aus
+106 an
+107 Dieses Handy lässt das Umschalten per ADB nicht zu. Tippe lange auf eine freie Stelle des Startbildschirms → <b>Einstellungen für Startbildschirm</b> → schalte <b>Google Discover</b> / „Wischen für Google“ oder <b>Samsung Free</b> aus.
+108 Der Nachrichten-Feed, der beim Wischen des Startbildschirms nach rechts erscheint. Die Google-App bleibt (Suche und Assistant funktionieren weiter).
+109 Jetzt: <b>
+110 Entferne die App-Vault-Seite in der Liste (Kategorie „Werbung“).
+111 Handy
+112 verbunden
+113 lese Daten …
+114 nicht verbunden
+115 Prozessor
+116 Kerne
+117 , bis
+118 · Patch
+119 RAM
+120 frei
+121 Speicher
+122 belegt von
+123 Bildschirm
+124 gut
+125 überhitzt
+126 defekt
+127 Überspannung
+128 kalt
+129 Akku
+130 wird geladen
+131 · voll
+132 Zustand:
+133 Zyklen
+134 Laufzeit
+135 seit dem letzten Neustart
+136 Pakete
+137 installiert,
+138 System
+139 Privates DNS
+140 Apps
+141 klicke in Schritt 3 auf „Scannen“
+142 Verbindung
+143 Scanne …
+144 Scan:
+145 Pakete, erkannt
+146 Scanfehler:
+147 Auf dem Handy:
+148 Die Benachrichtigungseinstellungen der App sind auf dem Handy geöffnet.
+149 Tippe auf <b>Benachrichtigungen anzeigen</b>, um sie <b>auszuschalten</b>.
+150 Tippe auf <b>Benachrichtigungen anzeigen</b>, um sie <b>einzuschalten</b>.
+151 Klicke dann auf Weiter.
+152 Nichts geöffnet? Entsperre den Bildschirm des Handys.
+153 Weiter
+154 Fertig
+155 Benachrichtigungen (über die Handy-Einstellungen): geprüft
+156 Diese Benachrichtigungen ändert die Seite nicht (Telefon, SMS, Wecker, kritische Apps)
+157 immer an
+158 keine Änderung
+159 Die App fragt nicht nach der Benachrichtigungserlaubnis
+160 sendet keine
+161 ausschalten
+162 behalten – wichtig
+163 deine Wahl
+164 Benachrichtigungseinstellungen dieser App auf dem Handy öffnen
+165 Benachrichtigungseinstellungen auf dem Handy
+166 In den Handy-Einstellungen ausgeschaltet – nur dort lassen sie sich einschalten (Taste ⚙)
+167 in den Einstellungen
+168 Die App wird deaktiviert oder entfernt
+169 Benachrichtigungen danach:
+170 Android erlaubt das Entfernen dieser App ohne Root nicht – sie lässt sich nur deaktivieren
+171 Deinstalliert die App samt ihren Daten
+172 Entfernt die App umkehrbar – in Schritt 6 wiederherstellbar
+173 App danach:
+174 Entfernen zurücknehmen
+175 Zurücknehmen
+176 Entfernen
+177 App – Zustand und Auswahl
+178 Benachrichtigungen dieser App
+179 App
+180 Empfehlung
+181 Danach
+182 deaktivieren:
+183 entfernen:
+184 Alle behalten
+185 Alle deaktivieren
+186 Alle entfernen
+187 zu entfernen / gesamt
+188 Alle stummschalten
+189 Benachrichtigungen einschalten
+190 Installiere sie wieder aus dem Play Store – Schritt 6 → „Kürzlich deinstallierte Apps“.
+191 <b>Android
+192 :</b> Vor Android 13 lässt das System das Ändern von Benachrichtigungen per ADB nicht zu. Markiere mit den Schaltern, was aus soll (oder klicke auf „Empfohlene Benachrichtigungen ausschalten“), und klicke dann auf <b>Markierte auf dem Handy ausschalten</b> – die Seite öffnet nacheinander die Benachrichtigungseinstellungen jeder App auf dem entsperrten Handy; du tippst nur auf den Schalter und klickst auf <b>Weiter</b>.
+193 Markierte auf dem Handy ausschalten
+194 Benachrichtigungen neu lesen
+195 System-Apps
+196 Vorinstalliert von Hersteller, Mobilfunkanbieter und Google. Das Entfernen ist umkehrbar – Wiederherstellung in Schritt 6.
+197 <b>Dieses Android erlaubt das Entfernen von System-Apps ohne Root nicht</b> (gesperrt seit Android 17). Statt sie zu entfernen, wird die Seite sie <b>deaktivieren</b> – sie starten nicht, laufen nicht im Hintergrund und verbrauchen weder RAM noch Akku; nur die Datei bleibt im Systemspeicher. Von dir installierte Apps (Gruppe „Deine Apps“ unten) lassen sich weiterhin deinstallieren.
+198 Deine Apps
+199 Von dir installiert, auch Spiele. Du kannst sie deaktivieren, entfernen oder ihre Benachrichtigungen stummschalten. Entfernen deinstalliert die App samt ihren Daten – zurück kommt sie nur durch Neuinstallation aus dem Play Store.
+200 Keine Treffer.
+201 Darunter deine Apps (Deinstallation mit Daten):
+202 Zu deaktivieren:
+203 , zu aktivieren:
+204 Zu ändernde Benachrichtigungen:
+205 Auf dem Handy zu ändernde Benachrichtigungen:
+206 – klicke in Schritt 3 auf „Markierte auf dem Handy ausschalten“.
+207 Zu löschende Dateien:
+208 Dazu die gewählten Systemeinstellungen. Um eine App zu behalten, klicke bei ihr in Schritt 3 auf „↶ Zurücknehmen“.
+209 Scanne zuerst den Fernseher.
+210 Scanne zuerst das Handy.
+211 das System erlaubt weder Entfernen noch Deaktivieren – sie bleibt ausgesetzt (läuft nicht und lässt sich nicht öffnen)
+212 das System erlaubt das Entfernen dieser App ohne Root nicht – sie bleibt deaktiviert
+213 entfernen, wenn unbenutzt
+214 deaktivieren
+215 entfernen
+216 behalten, wenn du sie nutzt
+217 behalten – kritisch
+218 behalten – ohne Beschreibung
+219 entfernt
+220 deaktiviert
+221 aktiviert
+222 Größte Dateien: <b>
+223 Downloads: <b>
+224 gesamt <b>
+225 Keine Dateien über 20 MB.
+226 Der Ordner Downloads ist leer.
+227 zum Löschen markiert (alle): <b>
+228 Suche die größten Dateien auf dem Gerät … (bis zu einer Minute)
+229 Lese den Ordner Downloads …
+230 Größte Dateien:
+231 Downloads: Dateien
+232 Fehler:
+233 Letzte Warnung vor dem Entfernen
+234 Achtung: Das kann das Gerät beschädigen
+235 Unbekannte Pakete – sei vorsichtig
+236 <p>Diese Pakete sind <b>nicht in unserer Datenbank</b> – wir wissen nicht sicher, was sie tun. Vielleicht sind sie überflüssig, vielleicht steuern sie aber wichtige Funktionen.</p><p>Entferne sie einzeln und prüfe nach jedem, ob alles funktioniert. Jede entfernte App lässt sich in Schritt 6 wiederherstellen, solange das Gerät startet.</p>
+237 Trotzdem entfernen
+238 Auf eigenes Risiko ändern
+239 Abbrechen
+240 Wichtige Benachrichtigungen
+241 Diese App sendet meist wichtige Benachrichtigungen (z. B. BLIK-Codes, Paketinfos, Nachrichten). Trotzdem ausschalten?
+242 Ausschalten
+243 Einstellungen konnten nicht geöffnet werden:
+244 Benachrichtigungseinstellungen auf dem Handy geöffnet:
+245 (entsperre den Bildschirm, falls du sie nicht siehst).
+246 In dieser Kategorie gibt es Apps mit wichtigen Benachrichtigungen. Alle ausschalten?
+247 Alle ausschalten
+248 Bericht für den Autor der Seite (freiwillig)
+249 <p>Der Bericht hilft, die Pakete deines Geräts in die Datenbank aufzunehmen. Er enthält <b>nur</b>, was du unten siehst: Modell, Android-Version und Namen der Systempakete. Er enthält <b>keine</b> eigenen Apps, keine Seriennummer, IP-Adresse und kein Google-Konto.</p><p>Schreib gern dazu, was du entfernt hast und ob danach etwas nicht mehr ging – das ist die wertvollste Information.</p>
+250 Z. B. Alexa und Philips App Gallery entfernt – alles funktioniert. Nach dem Entfernen von X ging … nicht mehr
+251 Mit Gmail senden
+252 Kopieren
+253 Datei herunterladen
+254 Schließen
+255 Bericht vor und nach der Reinigung
+256 <p>Der Bericht zeigt, welche Änderungen <b>wirklich</b> gewirkt haben: was wir angefordert haben und den Zustand vorher, direkt danach und nach dem Neustart – vor allem bei Benachrichtigungen (Berechtigung, AppOps, Kanal, aktive Benachrichtigungen). Er enthält Modell, Android-Version und Paketnamen. Er enthält <b>keine</b> Seriennummer, IP-Adresse und kein Konto.</p>
+257 (Der vollständige Bericht ist in den heruntergeladenen Dateien – hänge sie an diese Nachricht an.)
+258 Gmail wurde mit dem Anfang des Berichts geöffnet. Der vollständige Bericht wurde als Dateien heruntergeladen – hänge sie an und sende.
+259 Gmail wurde mit dem fertigen Bericht geöffnet – klicke auf „Senden“. Die Berichtsdateien wurden auch heruntergeladen.
+260 Reinigung beendet – Bericht senden
+261 Scan nach der Reinigung fertig – Bericht senden
+262 Nicht mehr fragen
+263 Nicht jetzt
+264 Bericht ansehen
+265 In die Zwischenablage kopiert.
+266 Kopieren fehlgeschlagen – markiere den Text von Hand.
+267 Nachher
+268 Direkt danach
+269 Installierte Pakete
+270 Deaktivierte Pakete
+271 Apps mit ausgeschalteten Benachrichtigungen
+272 Aktive Benachrichtigungen
+273 Benachrichtigungen ausschalten
+274 Benachrichtigungen einschalten
+275 Einstellung:
+276 Animationen
+277 linke Seite
+278 Ausschalten bei Inaktivität
+279 aktivieren
+280 Was sich wirklich geändert hat
+281 Angezeigt wird der Zustand <b>direkt nach den Änderungen</b>.
+282 Verbinde nach dem Neustart erneut und klicke auf „Scannen“ – die Seite liest den „Nachher“-Zustand und prüft, ob die Änderungen geblieben sind (bei manchen Apps kommen Benachrichtigungen nach dem Neustart zurück).
+283 von
+284 Änderungen haben gewirkt
+285 deaktiviert statt entfernt
+286 nach dem Neustart zurückgesetzt
+287 ohne Wirkung
+288 Apps haben trotz unserer Änderung noch Benachrichtigungen. Details (Berechtigung, AppOps, Kanal, aktive Benachrichtigungen) stehen im Bericht.
+289 Ergebnis
+290 zurückgesetzt
+291 fehlgeschlagen
+292 Außerhalb unserer Liste hat sich auch geändert: <b>
+293 Einträge (im Bericht).
+294 Zustand neu lesen
+295 „Nachher“-Zustand jetzt lesen
+296 Bericht vorher / nachher
+297 Daten herunterladen (JSON)
+298 Zustand gespeichert: „
+299 nachher
+300 direkt danach
+301 Zustand konnte nicht gelesen werden:
+302 Gespeicherte Zustände „vorher“ und „nachher“ löschen? Der nächste Scan speichert einen neuen.
+303 „Vorher“-Zustand konnte nicht gespeichert werden:
+304 Deine Apps deinstallieren?
+305 Diese von dir installierten Apps werden <b>samt ihren Daten deinstalliert</b> (Anmeldungen, Spielstände, Einstellungen). Zurück bekommst du sie nur durch Neuinstallation aus dem Play Store.
+306 Deinstallieren und anwenden
+307 Dateien löschen?
+308 </b> Dateien (
+309 ). <b>Das lässt sich nicht rückgängig machen</b> – die Dateien landen nicht im Papierkorb.
+310 Darunter sind Fotos oder Videos (<b>
+311 </b>) – sie verschwinden auch aus der Galerie. Wenn du kein Backup hast, klicke auf Abbrechen und erstelle eines in Phone Backup.
+312 Dateien löschen und anwenden
+313 Sicher? Klicke noch einmal (
+314 Arbeitet im Hintergrund –
+315 Arbeitet im Hintergrund – 0:00
+316 Lass den Fernseher an und diesen Tab offen. Das kann dauern – das Gerät ist nicht eingefroren.
+317 Lass das Kabel angeschlossen und diesen Tab offen. Das kann dauern – das Handy ist nicht eingefroren.
+318 Speichere den Zustand des Handys vor den Änderungen …
+319 „Vorher“-Zustand gespeichert (Pakete, Benachrichtigungen, Einstellungen).
+320 Messe den Speicher vor der Reinigung …
+321 Vor der Reinigung: Die gewählten Apps (
+322 ) belegen
+323 MB RAM in
+324 Prozessen.
+325 Stummschalten
+326 Benachrichtigungen einschalten
+327 Benachrichtigungen:
+328 Benachrichtigungen: geändert
+329 Xiaomi: Schalte in den Entwickleroptionen „USB-Debugging (Sicherheitseinstellungen)“ ein, verbinde das Handy neu, scanne erneut und klicke auf „Änderungen anwenden“.
+330 Deinstalliere:
+331 Deine Apps deinstalliert:
+332 Deaktiviere:
+333 Entferne:
+334 Aktiviere:
+335 Deaktiviert
+336 , aktiviert
+337 Dateien: gelöscht
+338 , freigegeben
+339 Dateien löschen
+340 Privates DNS:
+341 Linke Seite (Google Discover):
+342 – prüfe es, indem du den Startbildschirm nach rechts wischst. Ist der Feed noch da, schalte ihn unter Einstellungen → Startbildschirm aus.
+343 Linke Seite
+344 Animationen:
+345 Animationen
+346 Ausschalten bei Inaktivität:
+347 Ausschalten bei Inaktivität
+348 Prüfe, was sich wirklich geändert hat …
+349 Zustand „direkt danach“ gespeichert.
+350 Zustand nach den Änderungen konnte nicht gelesen werden:
+351 Leere den Cache aller Apps …
+352 App-Cache:
+353 freigegeben
+354 nichts zu leeren
+355 Cache geleert
+356 Freier Speicher: vorher
+357 , nachher
+358 Optimiere Apps – das dauert einige bis über zehn Minuten, lass den Fernseher an …
+359 Optimiere Apps – das dauert einige bis über zehn Minuten, lass das Kabel angeschlossen …
+360 Apps optimieren
+361 Optimierung:
+362 fertig
+363 Optimierung fertig
+364 Entfernt:
+365 Apps.
+366 Deaktiviert statt entfernt (vom System gesperrt):
+367 Liste der entfernten Pakete gespeichert (Schritt 6 → „Letzte Sitzung rückgängig“ / „Rettungsmodus“).
+368 Fernseher wird neu gestartet
+369 Handy wird neu gestartet
+370 Neustart
+371 Neustart
+372 Fertig – entfernt:
+373 Geänderte Benachrichtigungen:
+374 Deaktiviert statt entfernt:
+375 (das System erlaubt das Entfernen ohne Root nicht).
+376 Der Fernseher startet neu – verbinde ihn danach erneut.
+377 Das Handy startet neu.
+378 Abgebrochen:
+379 Wiederherstellen: adb shell cmd package install-existing <package>
+380 Letzte Sitzung rückgängig / Rettungsmodus
+381 Letzte Sitzung:
+382 entfernte Pakete
+383 Wenn das Handy nach dem Neustart <b>nicht startet</b> (landet im Recovery-Menü), schließe es an und klicke auf „Rettungsmodus“, wähle dann im Recovery <b>Reboot → Reboot to System</b>. Die Seite erwischt das Handy beim Start und stellt die Pakete wieder her – deine Daten bleiben. Wiederhole Reboot, bis der Balken voll ist.
+384 In diesem Browser ist keine Sitzung gespeichert. Der Rettungsmodus stellt dann die Pakete wieder her, die du unten eingibst.
+385 Letzte Sitzung rückgängig
+386 Sitzungsliste herunterladen
+387 Rettungsmodus stoppen
+388 Rettungsmodus
+389 Handy auswählen
+390 Dieser Browser unterstützt WebUSB nicht (nutze Chrome/Edge).
+391 Gib die Namen der wiederherzustellenden Pakete ein (durch Leerzeichen getrennt):
+392 Warte auf das Handy … Wähle im Recovery <b>Reboot → Reboot to System</b>. Wenn die Seite das Handy beim Start nicht findet, klicke auf „Handy auswählen“, während das Startlogo zu sehen ist.
+393 Stelle wieder her:
+394 Rettungsmodus: alles wiederhergestellt – Neustart.
+395 Gestoppt. Verbleibend:
+396 Wiederherstellen
+397 Keine entfernten System-Apps.
+398 Scanne das Handy nach dem Wiederherstellen erneut.
+399 Seit dem letzten Scan (

@@ -1,0 +1,382 @@
+400 ) fehlen deine Apps:
+401 Lese den Verlauf vom Handy …
+402 Deinstallationsverlauf:
+403 Deinstallierte Apps im Verlauf des Handys:
+404 Der Verlauf stammt aus dem Akku-Protokoll von Android – er reicht meist bis zur letzten vollen Ladung zurück. Er zeigt nicht, wer die App deinstalliert hat (du, eine andere App oder diese Seite). „Play Store“ öffnet die Seite der App auf dem Handy – tippe dort auf „Installieren“. Die vollständige Liste findest du auch im Play Store: Profil → Apps verwalten → Verwalten → „Nicht installiert“.
+405 Play Store
+406 Keine Deinstallationen verzeichnet.
+407 auf dem Handy geöffnet
+408 Für den Phone-Backup-Tab getrennt. Schließe nach dem Backup jenen Tab und klicke auf „Handy verbinden“.
+409 Handy an Phone Backup übergeben.
+410 Getrennt.
+411 Ungültiger Code oder abgelaufene Sitzung.
+412 Kopiert
+413 kein Standard (System fragt)
+414 Startbildschirm
+415 scanne zuerst den Fernseher (Schritt 3)
+416 installiert
+417 nicht installiert
+418 Vorheriger
+419 Play Store: Projectivy Launcher
+420 Auf dem Fernseher wurde der Play Store geöffnet – wähle mit der Fernbedienung „Installieren“ und klicke dann auf „Prüfen“.
+421 Projectivy ist installiert.
+422 Projectivy ist noch nicht installiert.
+423 Startbildschirm von Projectivy nicht gefunden – ist es installiert?
+424 Vorheriger Launcher:
+425 (von Hand rückgängig: cmd package set-home-activity
+426 Standard-Launcher:
+427 Werks-Launcher deaktiviert:
+428 Fertig – Projectivy ist der Standard-Startbildschirm. Drücke zur Kontrolle HOME auf der Fernbedienung.
+429 Eingestellt, aber das System zeigt noch auf einen anderen Startbildschirm. Hake „Auch den Werks-Launcher deaktivieren“ an und versuche es erneut oder schalte in den Projectivy-Einstellungen das Überschreiben des Launchers ein.
+430 Aktiviert:
+431 Launcher wiederhergestellt:
+432 Der vorherige Startbildschirm ist zurück. Projectivy kannst du in den App-Einstellungen des Fernsehers deinstallieren.
+433 aktualisiert
+434 Status
+435 entfernt – kommt offline zurück
+436 fehlt – aus dem Play Store installieren
+437 Standard
+438 nicht Standard
+439 Öffnet die Seite der App im Play Store. ADB kann nicht erkennen, ob es eine neuere Version gibt – zeigt der Store „Aktualisieren“, wartet ein Update; zeigt er nur „Öffnen“, ist die App aktuell.
+440 Öffnet die Seite der App im Play Store.
+441 Backup
+442 Google-Konto
+443 auf dem Handy vorhanden
+444 nicht erkannt – neuere Androids können das vor ADB verbergen. Funktioniert der Play Store nicht, melde dich unter Einstellungen → Konten an.
+445 schließe das Handy an und klicke auf „Prüfen“
+446 Play Store:
+447 Arbeite …
+448 Aktiviert:
+449 wähle Chrome auf dem Handy (Standard-Apps)
+450 Standard:
+451 Auf dem Handy wurde der Play Store geöffnet:
+452 – tippe auf Installieren, warte bis es fertig ist und klicke hier erneut auf „Installieren und als Standard festlegen“.
+453 Noch zu installieren:
+454 Konnte nicht als Standard festgelegt werden:
+455 – lege es von Hand fest: Einstellungen → Apps → Standard-Apps.
+456 Fertig – die gewählten Apps sind installiert und als Standard festgelegt.
+457 Google Fotos
+458 Backup-Einstellungen von Fotos auf dem Handy geöffnet: Schalte Backup ein und wähle unter Sicherungsqualität „Speicherplatz sparen“.
+459 Fotos auf dem Handy geöffnet: Profilbild → Fotos-Einstellungen → Backup → einschalten, Sicherungsqualität → „Speicherplatz sparen“.
+460 Auf dem Handy wurde der Play Store geöffnet. Gibt es die Taste „Aktualisieren“, tippe darauf; gibt es nur „Öffnen“, ist die App aktuell. Klicke dann auf Prüfen.
+461 Auf dem Handy wurde der Play Store geöffnet – tippe auf Installieren und klicke dann auf Prüfen.
+462 Lese den Zustand der Benachrichtigungen …
+463 Lese den Zustand der Benachrichtigungen …
+464 Lade App-Symbole …
+465 Deine Apps:
+466 · System:
+467 · mit ausgeschalteten Benachrichtigungen:
+468 Benachrichtigungen: gelesen
+469 Apps
+470 Benachrichtigungen konnten nicht gelesen werden:
+471 lass den Fernseher an.
+472 lass das Kabel angeschlossen.
+473 · Fehler:
+474 (Details im Protokoll, Schritt 4)
+475 Alle Benachrichtigungen einschalten?
+476 Diese Apps können dann wieder Benachrichtigungen senden:
+477 Einschalten
+478 Schalte Benachrichtigungen ein:
+479 Benachrichtigungen eingeschaltet, Apps:
+480 Werbung und überflüssige Apps per USB-Debugging entfernen (ADB)
+481 Ein professionelles Service-Werkzeug: verbindet sich per Kabel über ADB mit dem Handy und entfernt Werbedienste des Systems, Tracking und vorinstallierte Apps. Keine vorgetäuschte „Speicherreinigung“, kostenlos, ohne Installation. Alles ist umkehrbar.
+482 1. USB-Debugging
+483 2. Verbindung
+484 3. Apps und Benachrichtigungen
+485 4. Ausführen
+486 5. Google-Apps
+487 USB-Debugging auf dem Handy einschalten
+488 Mit USB-Debugging kann der Computer dem Handy Befehle senden (ADB). Schalte zuerst die verborgenen „Entwickleroptionen“ frei und dort dann das Debugging ein.
+489 <li>Öffne <b class="path">Einstellungen → Über das Telefon</b>.</li><li>Tippe <b>7-mal</b> auf die Build- / Versionsnummer, bis „Du bist jetzt Entwickler“ erscheint. Das Handy fragt eventuell nach der PIN.</li><li>Öffne die <b class="path">Entwickleroptionen</b> (der Weg hängt vom Hersteller ab – siehe unten).</li><li>Schalte <b>USB-Debugging</b> ein und bestätige die Warnung.</li>
+490 <li><b class="path">Einstellungen → Über das Telefon</b> → 7× auf <b>MIUI-Version</b> tippen (HyperOS: <b>OS-Version</b>).</li><li><b class="path">Einstellungen → Zusätzliche Einstellungen → Entwickleroptionen</b>.</li><li>Schalte <b>USB-Debugging</b> ein – MIUI lässt dich 10 s warten und mehrmals bestätigen.</li><li>„Über USB installieren“ und „USB-Debugging (Sicherheitseinstellungen)“ brauchst du nicht – zum Entfernen von Apps sind sie nicht nötig.</li>
+491 <li><b class="path">Einstellungen → Telefoninfo → Softwareinformationen</b> → 7× auf <b>Buildnummer</b> tippen.</li><li><b class="path">Einstellungen → Entwickleroptionen</b> (ganz unten) → <b>USB-Debugging</b>.</li><li>Ist die <b>Automatische Sperre</b> an (One UI 6+), schalte sie während der Arbeit aus – sie blockiert USB-Befehle.</li>
+492 <li><b class="path">Einstellungen → Über das Telefon</b> → 7× auf <b>Build-Nummer</b> tippen.</li><li><b class="path">Einstellungen → System & Aktualisierungen → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li><li>Schalte auch <b>„ADB-Debugging im Nur-Laden-Modus zulassen“</b> ein, falls vorhanden.</li>
+493 <li><b class="path">Einstellungen → Über das Gerät → Version</b> → 7× auf <b>Build-Nummer</b> tippen.</li><li><b class="path">Einstellungen → Zusätzliche Einstellungen → Entwickleroptionen</b> (OnePlus: <b class="path">System → Entwickleroptionen</b>) → <b>USB-Debugging</b>.</li>
+494 Motorola, Nokia, Google Pixel und andere
+495 <li><b class="path">Einstellungen → Über das Telefon</b> → 7× auf <b>Build-Nummer</b> tippen.</li><li><b class="path">Einstellungen → System → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li>
+496 Android-Fernseher über WLAN entschlacken (ADB) – ohne Kabel
+497 Dieselbe Seite für Fernseher mit Android TV und Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Sie verbindet sich über das Heimnetz mit dem Fernseher – mit dem kleinen Windows-Programm Debloat Pro Connector –, entfernt Werbung, Tracking und überflüssige Apps und kann statt des Startbildschirms voller Werbung den schlanken Launcher Projectivy einstellen. Alles ist umkehrbar.
+498 Handy (USB)
+499 Fernseher (WLAN)
+500 1. Debugging am Fernseher
+501 2. Connector und Verbindung
+502 5. Launcher
+503 6. Wiederherstellen
+504 Kürzlich deinstallierte Apps
+505 Linke Seite (Google Discover)
+506 Keine Änderung
+507 Wieder einschalten
+508 Dateien: Downloads und die größten Dateien
+509 Schaffe Platz: alte APK-Installationsdateien, Archive, vergessene Videos in der Galerie oder in WhatsApp. Der Ordner <span class="mono">Android</span> (Daten von Spielen und Apps) wird übersprungen. <b>Das Löschen von Dateien lässt sich nicht rückgängig machen</b> – sie landen nicht im Papierkorb, Fotos und Videos verschwinden auch aus der Galerie. Markiere nur, was du sicher nicht brauchst, und mach vorher ein Backup (Phone Backup). Nichts ist markiert, bis du es selbst tust.
+510 Ordner Downloads
+511 Größte Dateien (über 20 MB)
+512 Sichtbare markieren
+513 Älter als 30 Tage
+514 Installationsdateien (APK)
+515 Alle Markierungen aufheben
+516 Alle
+517 System
+518 Empfohlene Benachrichtigungen ausschalten
+519 Alle Benachrichtigungen wieder einschalten
+520 Erklärungen – was die Spalten bedeuten
+521 <b>Benachrichtigungen.</b> Die drei rechten Spalten betreffen Benachrichtigungen: aktueller Zustand, Empfehlung und der Schalter für <b>danach</b> (grün – an, grau – aus). Das Ausschalten geht per ADB ab Android 13 und lässt sich zurücknehmen (Schritt 6 → „Alle Benachrichtigungen wieder einschalten“). Vor Android 13 lässt das System das per ADB nicht zu – dann öffnet die Taste „⚙ Ausschalten“ die Benachrichtigungseinstellungen der App auf dem Handy. Telefon, SMS, Wecker und kritische Apps sind gesperrt; Banken, Pakete und Messenger werden nicht vorgeschlagen, weil ihre Benachrichtigungen oft wichtig sind (BLIK-Codes, Pakete, Nachrichten).<br><br><b>Deine Apps</b> (von dir installiert, auch Spiele) kannst du deaktivieren oder entfernen. Entfernen deinstalliert die App <b>samt ihren Daten</b> – zurück kommt sie nur durch Neuinstallation aus dem Play Store, deshalb wirst du vorher um Bestätigung gebeten. System-Apps werden umkehrbar entfernt.
+522 6. Apps und Benachrichtigungen
+523 Deine Apps und Benachrichtigungen
+524 Schalte Benachrichtigungen lästiger Apps stumm (Spiele, Shops, YouTube, Chrome) und deinstalliere Apps, die du nicht mehr brauchst. Die Apps sind nach Kategorien gruppiert. Telefon, SMS und Wecker sind gesperrt – sie lassen sich nicht stummschalten. Banken, Paketstationen und Messenger werden nicht vorgeschlagen, weil ihre Benachrichtigungen oft wichtig sind (BLIK-Codes, Pakete, Nachrichten).
+525 Der <b>Schalter</b> neben einer App zeigt, wie ihre Benachrichtigungen <b>nach dem Senden ans Handy</b> sein werden: grün – an, grau – aus. Bei jeder App siehst du den aktuellen Zustand (<b>jetzt</b>) und die <b>Empfehlung</b>; der Schalter <b>Nach dem Senden</b> zeigt, was passieren wird. Geänderte Zeilen sind hervorgehoben. Nichts ändert sich, bis du auf <b>Benachrichtigungsänderungen ans Gerät senden</b> klickst; „Änderungen zurücknehmen“ setzt die Schalter auf den aktuellen Zustand des Handys zurück.<br><br><b>Das Ausschalten von Benachrichtigungen</b> geht per ADB ab Android 13 und lässt sich jederzeit zurücknehmen („Alle Benachrichtigungen wieder einschalten“). Bei älterem Android öffnet die Taste „Einstellungen“ die Benachrichtigungseinstellungen der App auf dem Gerät – schalte sie dort aus.<br><br><b>Das Deinstallieren</b> betrifft nur Apps, die du selbst installiert hast; es entfernt die App samt ihren Daten und lässt sich nur durch Neuinstallation aus dem Play Store zurücknehmen. System-Apps werden in Schritt 3 entfernt.<br><br>Kategorien werden anhand einer Datenbank bekannter Apps und nach Paketnamen erkannt – Unbekanntes landet unter „Andere“.
+526 Debugging am Fernseher einschalten
+527 Am Fernseher müssen Entwickleroptionen und Debugging eingeschaltet sein, und der Windows-Computer muss im selben Heimnetz sein (WLAN oder Kabel). Ein USB-Kabel ist nicht nötig.
+528 <li>Öffne <b class="path">Einstellungen → System → Info</b> (ältere: <b class="path">Einstellungen → Geräteeinstellungen → Info</b>).</li><li>Markiere <b>Build</b> (Google TV: <b>Android TV OS-Build</b>) und drücke <b>7-mal OK auf der Fernbedienung</b>, bis „Du bist jetzt Entwickler“ erscheint.</li><li>Geh zurück zu den <b class="path">Entwickleroptionen</b> → schalte <b>USB-Debugging</b> ein (bei manchen Geräten: <b>Netzwerk-Debugging</b>). Trotz des Namens funktioniert es auch über das Netzwerk.</li><li>Finde die IP-Adresse des Fernsehers: <b class="path">Einstellungen → Netzwerk & Internet → dein Netzwerk → IP-Adresse</b>. Reserviere sie am besten im Router, damit sie sich nicht ändert.</li>
+529 <li>Android TV (etwa 2016–2021, Android 7–10): <b class="path">Einstellungen → Alle Einstellungen → Allgemeine Einstellungen → Android-Einstellungen</b> (bei manchen Modellen direkt <b class="path">Android-Einstellungen</b>) <b class="path">→ Geräteeinstellungen → Info</b> → <b>Build</b> 7×.</li><li>Zurück zu <b class="path">Geräteeinstellungen → Entwickleroptionen</b> → <b>USB-Debugging</b>. Der Fernseher lauscht dann auf Port <b>5555</b> – gib in Schritt 2 einfach die IP-Adresse ein.</li><li>Philips mit Google TV (ab 2022): siehe Abschnitt Google TV unten.</li>
+530 <li>Android TV (bis 2020): <b class="path">Einstellungen → Geräteeinstellungen → Info</b> → <b>Build</b> 7×, dann <b class="path">Geräteeinstellungen → Entwickleroptionen → USB-Debugging</b>.</li><li>Google TV (ab 2021): <b class="path">Einstellungen → System → Info</b> → <b>Android TV OS-Build</b> 7×, dann <b class="path">System → Entwickleroptionen → USB-Debugging</b>.</li><li>Entferne nicht Sonys Demo- oder Hotelmodus – ohne sie funktionieren die Einstellungen nicht mehr. Debloat Pro blendet sie in der Liste aus.</li>
+531 Google TV: TCL, Hisense, Chromecast mit Google TV, Google TV Streamer
+532 <li><b class="path">Einstellungen → System → Info</b> → <b>Android TV OS-Build</b> 7×.</li><li><b class="path">Einstellungen → System → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li><li>Ab Android 11: Klappt die Verbindung über Port 5555 nicht, schalte <b>Debugging über WLAN</b> ein, wähle <b>Gerät mit einem Kopplungscode koppeln</b> und nutze die Kopplung in Schritt 2.</li>
+533 <li><b class="path">Einstellungen → Geräteeinstellungen → Info</b> → <b>Build</b> 7× (bei Mi-TVs mit PatchWall öffnest du die Einstellungen auch mit der Menütaste der Fernbedienung).</li><li><b class="path">Geräteeinstellungen → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li><li>Neuere Mi-TVs mit Google TV: siehe Abschnitt Google TV.</li>
+534 Nvidia Shield und andere Boxen
+535 <li><b class="path">Einstellungen → Geräteeinstellungen → Info</b> → <b>Build</b> 7×.</li><li><b class="path">Geräteeinstellungen → Entwickleroptionen</b> → <b>Netzwerk-Debugging</b> (das Shield zeigt IP und Port) oder <b>USB-Debugging</b>.</li>
+536 Connector starten und mit dem Fernseher verbinden
+537 Ein Browser kann sich nicht selbst über das Netzwerk mit einem Fernseher verbinden, deshalb ist ein kleines Windows-Programm nötig: <b>Debloat Pro Connector</b>. Es lädt das offizielle ADB von Google, verbindet sich mit dem Fernseher und stellt ihn nur dieser Seite bereit – nur auf diesem Computer (127.0.0.1). Ohne Installation, ohne Werbung, ohne Datensammlung.
+538 <li>Lade <b>Debloat Pro Connector</b> (ZIP) herunter und entpacke ihn in einen beliebigen Ordner.</li><li>Starte <b>DebloatProConnector.exe</b>. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf <b>Weitere Informationen → Trotzdem ausführen</b> (das Programm hat keine kostenpflichtige Signatur). Beim ersten Start lädt es ADB von Google (ca. 7 MB). Lass sein Fenster offen.</li><li>Fragt Chrome, ob diese Seite auf <b>andere Apps und Dienste auf diesem Gerät</b> (oder dein lokales Netzwerk) zugreifen darf, klicke auf <b>Zulassen</b>.</li>
+539 Connector herunterladen (Windows, ZIP)
+540 Erneut prüfen
+541 Mit dem Fernseher verbinden
+542 IP-Adresse des Fernsehers
+543 Fernseher verbinden
+544 Fernseher im Netzwerk suchen
+545 Adresse von Hand eingeben
+546 Die Adresse findest du am Fernseher: Einstellungen → Netzwerk & Internet → dein Netzwerk → IP-Adresse. Port 5555 wird automatisch ergänzt.
+547 Der Fernseher muss an und im selben Netzwerk sein. Nach dem Klick auf <b>Verbinden</b> fragt der Fernseher <b>„Debugging zulassen?“</b> – hake <b>„Von diesem Computer immer zulassen“</b> an und wähle <b>OK</b> mit der Fernbedienung.
+548 Android 11+: Kopplung per Code (Debugging über WLAN)
+549 Am Fernseher: <b class="path">Entwickleroptionen → Debugging über WLAN → Gerät mit einem Kopplungscode koppeln</b>. Übertrage die Adresse mit Port und den 6-stelligen Code. Verbinde dich nach der Kopplung mit der Adresse vom Hauptbildschirm „Debugging über WLAN“ (der Port ist ein anderer als bei der Kopplung).
+550 Kopplungsadresse und Port
+551 Code
+552 zu entfernen
+553 Launcher ohne Werbung (Projectivy)
+554 Der Werks-Startbildschirm von Android TV / Google TV zeigt Werbung und „empfohlene“ Inhalte und braucht viel Speicher. <b>Projectivy Launcher</b> ist ein kostenloser, schlanker Startbildschirm aus dem Play Store. Die Einstellung ist umkehrbar – der vorherige Launcher wird im Protokoll und in diesem Browser gespeichert, und „Vorherigen Launcher wiederherstellen“ nimmt die Änderung zurück.
+555 <li>Klicke auf <b>Im Play Store öffnen</b> – auf dem Fernseher öffnet sich die Seite von Projectivy Launcher. Wähle <b>Installieren</b> mit der Fernbedienung.</li><li>Klicke auf <b>Prüfen</b>, dann auf <b>Projectivy als Standard festlegen</b>.</li><li>Drücke <b>HOME</b> auf der Fernbedienung. Erscheint noch der alte Bildschirm, hake unten das Deaktivieren des Werks-Launchers an oder schalte in den Projectivy-Einstellungen das Überschreiben des Launchers ein.</li>
+556 Im Play Store öffnen
+557 Prüfen
+558 Auch den Werks-Launcher deaktivieren (Vorsicht – nur, wenn HOME noch den alten Bildschirm öffnet; „Wiederherstellen“ nimmt es zurück)
+559 Projectivy als Standard festlegen
+560 Vorherigen Launcher wiederherstellen
+561 Handy anschließen
+562 Funktioniert am Computer in Chrome, Edge oder Opera. Die App spricht direkt über USB mit dem Handy – ADB muss nicht installiert werden.
+563 <li>Nimm ein <b>Datenkabel</b> (kein reines Ladekabel), am besten an einem Anschluss hinten am Computer, ohne Hub.</li><li>Schließe Programme, die sich selbst mit dem Handy verbinden: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Ist ADB installiert, gib in der Eingabeaufforderung <span class="mono">adb kill-server</span> ein.</li><li>Klicke auf <b>Handy verbinden</b> und wähle das Handy im Browserfenster.</li><li>Das Handy fragt <b>„USB-Debugging zulassen?“</b> – hake <b>„Von diesem Computer immer zulassen“</b> an und tippe auf <b>Zulassen</b>.</li>
+564 Handy verbinden
+565 USB-Debugging zulassen?
+566 Fingerabdruck des RSA-Schlüssels des Computers:<br>3A:9F:51:…:E4:C2
+567 Von diesem Computer immer zulassen
+568 Zulassen
+569 Debugging zulassen?
+570 Scannen und auswählen: Apps und Benachrichtigungen
+571 Der Scan liest nur Daten – er ändert nichts am Gerät. Die App liest Modell, Android-Version, Speicher und die Liste aller Pakete (<span class="mono">pm list packages</span>) und vergleicht sie mit einer Datenbank bekannter Apps. Angezeigt wird nur, was wirklich auf dem Gerät ist. Entferne das Häkchen bei allem, was du behalten willst.
+572 Nur sichere entfernen
+573 Alle Änderungen zurücknehmen
+574 Beschreibungen anzeigen
+575 <span><span class="tag s">sicher</span> standardmäßig auf „Entfernt“ gesetzt – beeinflusst das Gerät nicht</span><span><span class="tag c">Vorsicht</span> wird standardmäßig behalten – entferne oder deaktiviere es, wenn du es nicht nutzt</span><span><span class="tag u">ohne Beschreibung</span> nicht in der Datenbank – vor dem Entfernen erscheint eine Warnung</span><span><span class="tag k">kritisch</span> kann das Gerät beschädigen – Entfernen oder Deaktivieren erfordert die Bestätigung des Risikos</span><span><span class="tag x">🔒 gesperrt</span> für den Betrieb nötig – kann weder entfernt noch deaktiviert werden</span>
+576 Wähle für jede App, wie sie <b>danach</b> sein soll (Schritt 4). <b>Schalter</b>: grün – <b>aktiviert</b>, grau – <b>deaktiviert</b> (bleibt auf dem Handy, läuft aber nicht – einschalten kannst du sie hier oder in den Einstellungen). Taste <b>🗑 Entfernen</b> – <b>entfernt</b> (für den Benutzer weg, System-Apps in Schritt 6 wiederherstellbar); <b>↶ Zurücknehmen</b> hebt das Entfernen auf. Bei jeder App siehst du den aktuellen Zustand (<b>Jetzt</b>) und die <b>Empfehlung</b>. Geänderte Zeilen sind hervorgehoben.
+577 <b>Bericht (freiwillig).</b> Die Seite sendet nichts von selbst. Wenn du helfen willst, die Datenbank zu erweitern, klicke unter der Liste auf „Bericht senden“: Du siehst genau, was gesendet wird – nur Modell, Android-Version und Namen von Systempaketen, die nicht in der Datenbank sind. Keine deiner Apps, keine Seriennummer, keine IP-Adresse, kein Konto.
+578 Bericht senden
+579 <b>Freiwillig, aber für uns sehr nützlich.</b> Der Bericht hilft, die Pakete deines Geräts zu beschreiben, damit die Seite beim nächsten Mal weiß, was sich sicher entfernen lässt. Vor dem Senden siehst du genau, was er enthält.
+580 Nach 1 Stunde
+581 Nach 2 Stunden
+582 Nach 4 Stunden
+583 Nie
+584 Der Fernseher schaltet sich aus, wenn so lange niemand die Fernbedienung benutzt. Manche Modelle fragen vorher, ob du noch zuschaust, manche ignorieren diese Einstellung.
+585 Cache aller Apps leeren
+586 Entfernt nur temporäre Dateien. Anmeldungen, Einstellungen und deine Daten bleiben.
+587 Schaltet sich der Fernseher nachts von selbst ein, z. B. um 5 Uhr?
+588 <p>Meist weckt ihn eines davon. Prüfe sie der Reihe nach, eines pro Nacht:</p><ol class="how"><li><b>Einschalttimer</b>: Suche in den TV-Einstellungen nach „Timer“, „Wecker“ oder „Einschalttimer“ und schalte ihn aus.</li><li><b>Ein anderes HDMI-Gerät</b> (Receiver, Soundbar, Konsole): Schalte die HDMI-CEC-Steuerung aus, auch Bravia Sync, EasyLink oder T-Link genannt.</li><li><b>Nächtliche Updates</b>: Prüfe, ob ein Systemupdate wartet, und installiere es. Schalte automatische Updates in den Einstellungen aus, falls möglich.</li><li><b>Einschalten per Handy oder Lautsprecher</b>: Schalte „Über Netzwerk einschalten“, „Wake on LAN“ oder „Remote Start“ aus.</li></ol><p>Damit der Fernseher nicht bis zum Morgen läuft, stelle oben „Ausschalten bei Inaktivität“ ein.</p>
+589 Systemeinstellungen
+590 Werbeblocker (Privates DNS)
+591 AdGuard – Werbung und Tracker
+592 AdGuard Family – auch Inhalte für Erwachsene
+593 Privates DNS ausschalten
+594 Blockiert Werbung im ganzen System und in Apps, ohne etwas zu installieren.
+595 Schneller (0,5×)
+596 Standard (1×)
+597 Aus
+598 Privates DNS braucht Android 9 oder neuer – richte den Werbeblocker bei diesem Gerät im Router ein (z. B. AdGuard Home).
+599 Kürzere Animationen – das Handy wirkt deutlich schneller.
+600 Apps optimieren
+601 Kompiliert Apps im Hintergrund (<span class="mono">bg-dexopt-job</span>). Dauert einige bis über zehn Minuten – lass das Kabel angeschlossen.
+602 Am Ende neu starten
+603 Ausführen
+604 <b>Sichere zuerst deine Daten.</b> Speichere vor jeder Änderung Fotos, Kontakte, SMS, Anrufliste, Apps und WhatsApp auf der Festplatte des Computers – in einem neuen Tab, über dasselbe Kabel. Debloat Pro trennt das Handy kurz; verbinde es nach dem Backup erneut.
+605 Backup erstellen (Phone Backup) ↗
+606 Phone Backup by Paker – Handy-Backup über USB
+607 <b>Zum ersten Mal hier?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Schritt-für-Schritt-Anleitung mit Screenshots (Polnisch) ↗</a>
+608 Anleitung für Einsteiger (Polnisch)
+609 Apps werden mit <span class="mono">pm uninstall -k --user 0</span> entfernt: Für den Benutzer verschwinden sie, ihre Dateien bleiben aber im System, sodass sich jede in Schritt 6 wiederherstellen lässt – auch nach einem Neustart. Das Zurücksetzen auf Werkseinstellungen bringt alles zurück.
+610 Apps zu entfernen
+611 Protokoll herunterladen
+612 Protokoll kopieren
+613 Google-Apps und Standard-Apps
+614 Markiere, welche Google-Apps auf dem Handy sein und als Standard festgelegt werden sollen. Wurde eine System-App früher entfernt oder deaktiviert, kommt sie sofort und offline zurück. Fehlt sie, öffnet sich auf dem Handy ihre Seite im Play Store (mit dem Google-Konto, das schon auf dem Handy ist) – tippe nur auf <b>Installieren</b> oder <b>Aktualisieren</b> und klicke dann erneut auf <b>Installieren und als Standard festlegen</b>.
+615 Installieren und als Standard festlegen
+616 <li><b>Google Fotos – Backup:</b> Die Taste „Backup“ neben Fotos öffnet die App auf dem Handy. Tippe auf das <b>Profilbild</b> (oben rechts) → <b>Fotos-Einstellungen</b> → <b>Backup</b> → schalte <b>Backup</b> ein und wähle unter <b>Sicherungsqualität</b> die Option <b>Speicherplatz sparen</b> (geringere Qualität, mehr Platz im Konto).</li><li>Diese zwei Einstellungen von Fotos lassen sich per ADB nicht ändern – sie liegen in den privaten Daten der App.</li><li>Xiaomi / Redmi / POCO: Klappt das Festlegen der Standard-Apps nicht, schalte in den Entwickleroptionen <b>USB-Debugging (Sicherheitseinstellungen)</b> ein.</li>
+617 So funktioniert es
+618 A. Programm auf dem Computer
+619 B. Fernseher auswählen
+620 System-Apps, die noch auf dem Gerät sind, aber für den Benutzer entfernt wurden (von dieser App oder einem anderen Werkzeug). Das Wiederherstellen geht offline (<span class="mono">cmd package install-existing</span>).
+621 Entfernte anzeigen
+622 Alle wiederherstellen
+623 Debloat Pro for Android by Paker. Kostenlos – alles passiert zwischen deinem Browser und dem Gerät (im TV-Modus über den Connector auf deinem Computer). Der ADB-Schlüssel wird in diesem Browser (Handy) oder in deinem Windows-Profil (Fernseher) gespeichert, sodass das Gerät beim nächsten Mal nicht erneut fragt. Die Datenbank umfasst Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, Partner-Apps und Fernseher mit Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+624 Das Handy hat die Übertragung beendet
+625 Modell
+626 Seriennummer
+627 Das Handy ist belegt – ein anderer Tab oder ein anderes Programm hält die USB-Verbindung.
+628 <li><b>Ein anderer Tab in diesem Browser</b> mit Debloat Pro oder Phone Backup ist mit dem Handy verbunden – klicke dort auf <b>Trennen</b> oder schließe den Tab.</li><li><b>Der ADB-Server</b> (adb.exe – Debloat Pro Connector, Android Studio, scrcpy): Drücke <b>Win+R</b>, gib <span class="mono">cmd</span> ein und starte <span class="mono">taskkill /IM adb.exe /F</span>.</li><li>Stecke dann das Kabel neu ein und klicke auf <b>Handy verbinden</b>.</li>
+629 Verbunden. Prüfe, was auf dem Handy ist …
+630 Handy freigeben (ADB des Connectors stoppen)
+631 Das hat nicht geklappt – nutze den Befehl oben.
+632 Verbunden. Wähle, was kopiert werden soll, und geh zu Schritt 3.
+633 prüfe …
+634 Schließe das Handy an, um seinen Inhalt zu sehen.
+635 Dateien
+636 kein Zugriff
+637 keine
+638 Kein WhatsApp-Ordner im Speicher des Handys gefunden.
+639 Letztes Chat-Backup:
+640 Das Backup ist über einen Tag alt – erstelle in WhatsApp ein neues (Einstellungen → Chats → Chat-Backup → Sichern) und klicke auf „Handy erneut prüfen“.
+641 Ende-zu-Ende-verschlüsseltes Backup – zum Wiederherstellen brauchst du das Passwort oder den 64-stelligen Schlüssel.
+642 Keine msgstore-Datei – erstelle in WhatsApp ein lokales Backup (Einstellungen → Chats → Chat-Backup → Sichern).
+643 Filter geändert – scanne erneut.
+644 verbleibend ~
+645 übersprungen (schon vorhanden):
+646 Fehler:
+647 Stoppe …
+648 [Handymodell]
+649 Downloads\Handy-Backups
+650 Ordner ändern …
+651 Backup-Ordner wählen …
+652 Ordner gemerkt – die nächsten Backups landen automatisch hier. Chrome fragt eventuell einmal nach der Erlaubnis, Dateien zu bearbeiten – wähle <b>Bei jedem Besuch zulassen</b>.
+653 Standard: <b>Downloads → Handy-Backups</b>. Beim ersten Backup öffnet sich ein Fenster in Downloads – klicke auf <b>Neuer Ordner</b>, nenne ihn „Handy-Backups“, öffne ihn und klicke auf <b>Ordner auswählen</b>. Die Seite merkt ihn sich (Chrome erlaubt kein Speichern direkt in Downloads). Jeder andere Ordner geht auch, z. B. auf Laufwerk D:.
+654 Zum vorherigen Backup dieses Handys hinzufügen
+655 – nur neue Dateien werden kopiert. Entferne das Häkchen für ein neues Backup mit heutigem Datum.
+656 Keine Erlaubnis zum Schreiben in diesen Ordner – klicke auf „Ordner ändern …“.
+657 Nichts ausgewählt.
+658 Kontakte …
+659 Kontakte:
+660 (vereinfacht – ohne Fotos)
+661 Kontakte: Fehler –
+662 SMS und Anrufe (Hilfs-App) …
+663 SMS:
+664 , Anrufe:
+665 SMS und Anrufe: Fehler –
+666 Handy getrennt
+667 Backup fertig.
+668 Kopiert:
+669 Dateien (
+670 , übersprungen
+671 unverändert
+672 – siehe Protokoll
+673 Ordner:
+674 Gestoppt. Das bereits Kopierte bleibt – der nächste Start schließt das Backup ab.
+675 Ungültige Daten zum APK-Update.
+676 Hilfs-App konnte nicht geladen oder geprüft werden:
+677 Installation der Hilfs-App fehlgeschlagen:
+678 Xiaomi: Schalte in den Entwickleroptionen „Über USB installieren“ ein.
+679 Die installierte APK-Version ist älter als nötig.
+680 die App auf dem Handy hat nicht rechtzeitig geantwortet – sieh auf den Bildschirm des Handys.
+681 Die Hilfs-App exportiert SMS und Anrufe auf dem Handy …
+682 die App meldete einen Fehler (prüfe die Berechtigungen für SMS und Anrufliste in den App-Einstellungen)
+683 Bestätige auf dem Handy den Wechsel der Standard-SMS-App (Systemfenster); danach importiert die App die Daten von selbst …
+684 die App meldete einen Fehler – sieh in die App auf dem Handy
+685 In diesem Ordner ist kein Phone Backup (Datei backup.json).
+686 Mehrere Backups gefunden – nehme das neueste:
+687 Backup:
+688 vom
+689 Das verbundene Handy ist dasselbe, von dem das Backup stammt.
+690 Keine Dateien im Backup.
+691 Anrufe
+692 nicht auf dem Handy
+693 WhatsApp ist auf diesem Handy schon installiert. Wurde es bereits geöffnet und registriert, lösche nach dem Kopieren des Backups seine Daten (Einstellungen → Apps → WhatsApp → Daten löschen) oder installiere es neu – dann bietet es bei der Bestätigung der Nummer die Wiederherstellung an.
+694 Kontakte: Datei nach Download kopiert
+695 – der Import wurde auf dem Handy geöffnet, wähle das Konto und bestätige.
+696 – öffne Kontakte → Einstellungen → Importieren und wähle PhoneBackup_kontakty.vcf.
+697 SMS und Anrufe: von der Hilfs-App wiederhergestellt.
+698 <b>Gib jetzt die Standard-SMS-App zurück</b> (Phone Backup auf dem Handy → „Zur vorherigen SMS-App wechseln“).
+699 SMS und Anrufe:
+700 Dateien:
+701 kopiert
+702 schon auf dem Handy
+703 Installiere
+704 Apps: installiert
+705 Xiaomi: Schalte in den Entwickleroptionen „Über USB installieren“ ein und versuche es erneut.
+706 Diese App passt nicht zum Prozessor dieses Handys – hole sie aus dem Play Store.
+707 WhatsApp: Backup kopiert. Installiere (oder öffne) jetzt WhatsApp, bestätige dieselbe Nummer und wähle „Wiederherstellen“.
+708 Zeigt die Galerie nicht sofort alle Fotos, starte das Handy neu.
+709 Wiederherstellung fertig.
+710 Gestoppt. Der nächste Start überspringt, was schon auf dem Handy ist.
+711 das Handy hat den Start der Installation abgelehnt
+712 Ein Backup läuft – stoppen und zurückgehen?
+713 Dieser Browser unterstützt WebUSB oder das Speichern in Ordnern nicht. Öffne die Seite in <b>Chrome</b>, <b>Edge</b> oder <b>Opera</b> am Computer (Windows, macOS, Linux, ChromeOS).
+714 SMS und Anrufliste
+715 Über die kleine Hilfs-App <span class="mono">Phone Backup by Paker</span>, die die Seite selbst auf dem Handy installiert. Sie erstellt <span class="mono">sms.xml</span> und <span class="mono">calls.xml</span> (kompatibel mit „SMS Backup &amp; Restore“). Ohne MMS.
+716 Hilfs-App
+717 Entsperre das Handy – die App erscheint kurz auf dem Bildschirm. Beim ersten Mal installiert die Seite sie über das Kabel (Xiaomi: „Über USB installieren“ ist nötig).
+718 Die Seite installiert die Hilfs-App und lässt sie importieren. <b>Bestätige auf dem Handy</b> den vorübergehenden Wechsel der Standard-SMS-App. Doppelte werden übersprungen. Gib die Standard-SMS-App danach zurück (Taste in der App).
+719 SMS und Anrufe kopiert die Hilfs-App (<a href="android/" style="color:inherit">Quellcode</a>, <a href="PhoneBackupByPaker.apk" style="color:inherit">APK</a>) – sie funktioniert auch allein, ohne Computer.
+720 Android-Handy per USB-Debugging sichern (ADB)
+721 Fotos, Videos, Dateien, Kontakte, Apps und WhatsApp – direkt auf die Festplatte des Computers, per Kabel, ohne Cloud und ohne Installation. Wiederherstellung auf demselben oder einem neuen Handy.
+722 3. Backup
+723 4. Wiederherstellen
+724 5. Was nicht kopiert wird
+725 Schritt 1 von 4
+726 Schritt 2 von 4
+727 Schritt 3 von 4
+728 Schritt 4 von 4
+729 <li>Öffne <b class="path">Einstellungen → Über das Telefon</b>.</li><li>Tippe <b>7-mal</b> auf die Build- / Versionsnummer, bis „Du bist jetzt Entwickler“ erscheint.</li><li>Öffne die <b class="path">Entwickleroptionen</b> und schalte <b>USB-Debugging</b> ein.</li><li>Schließe das Handy mit einem Datenkabel an (kein reines Ladekabel).</li>
+730 <li><b class="path">Einstellungen → Über das Telefon</b> → 7× auf <b>MIUI-Version</b> tippen (HyperOS: <b>OS-Version</b>).</li><li><b class="path">Einstellungen → Zusätzliche Einstellungen → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li><li>Zum <b>Wiederherstellen von Apps</b> schalte auch <b>Über USB installieren</b> ein (MIUI verlangt ein angemeldetes Mi-Konto und eine SIM-Karte). Für das Backup selbst ist es nicht nötig.</li>
+731 <li><b class="path">Einstellungen → Telefoninfo → Softwareinformationen</b> → 7× auf <b>Buildnummer</b> tippen.</li><li><b class="path">Einstellungen → Entwickleroptionen</b> → <b>USB-Debugging</b>.</li><li>Schalte die <b>Automatische Sperre</b> (One UI 6+) während der Arbeit aus – sie blockiert Befehle über USB.</li>
+732 Andere Marken
+733 <li><b class="path">Einstellungen → Über das Telefon</b> → 7× auf <b>Build-Nummer</b> tippen.</li><li><b class="path">Einstellungen → System → Entwickleroptionen</b> (oder <b class="path">Zusätzliche Einstellungen</b>) → <b>USB-Debugging</b>.</li>
+734 Hinweise
+735 Mit USB-Debugging kann der Computer Dateien auf dem Handy lesen und schreiben und ihm Befehle senden (ADB). Die Seite funktioniert am Computer in Chrome, Edge oder Opera – ohne Installation.
+736 War dieses Handy in diesem Browser schon mit <a href="https://jkusa87-art.github.io/debloat-pro/">Debloat Pro</a> verbunden, fragt es nicht erneut nach der Erlaubnis – beide Seiten nutzen denselben ADB-Schlüssel.
+737 Wähle nach dem Klick das Handy aus der Liste. Das Handy fragt „USB-Debugging zulassen?“ – hake <b>Immer zulassen</b> an und tippe auf <b>Zulassen</b>.
+738 Meldet die Seite, dass das Handy belegt ist, schließe andere ADB-Programme (Android Studio, scrcpy, Debloat Pro Connector) oder gib in der Eingabeaufforderung <span class="mono">adb kill-server</span> ein.
+739 Nach dem Verbinden prüft die Seite, was auf dem Handy ist: Ordner mit Fotos und Dateien, Kontakte, Apps und WhatsApp. Sie liest nur – nichts wird geändert.
+740 Backup auf die Festplatte
+741 Das Backup kommt nach:
+742 Fotos, Videos und Dateien
+743 Kamera, Screenshots, Downloads, Dokumente, Musik und Aufnahmen.
+744 Vorschaubilder überspringen (.thumbnails)
+745 Dateien im Papierkorb überspringen
+746 Kontakte
+747 Auf dem Handy und in Konten gespeichert – in eine <span class="mono">.vcf</span>-Datei, die jedes Handy, Gmail und Outlook öffnet.
+748 Apps (APK-Dateien)
+749 Installationsdateien heruntergeladener Apps – um sie auf einem neuen Handy ohne Play Store zu installieren.
+750 <b>Ohne App-Daten.</b> Kopiert werden nur die Apps selbst – ohne Anmeldungen, Einstellungen, Verlauf und Spielstände. Android erlaubt deren Lesen ohne Root nicht. Melde dich nach dem Wiederherstellen in den Apps neu an (viele haben ein eigenes Cloud-Backup).
+751 Apps auswählen
+752 Keine
+753 Lokales Chat-Backup (Ordner <span class="mono">Databases</span> und <span class="mono">Backups</span>) und auf Wunsch Fotos, Videos und Sprachnachrichten aus Chats.
+754 mit Medien aus Chats (Ordner Media)
+755 Backup erstellen
+756 Handy erneut prüfen
+757 Stoppen
+758 Wähle einen Ordner auf der Festplatte des Computers oder auf einem externen Laufwerk. Die Seite legt darin einen Unterordner mit dem Namen des Handys an und speichert dort das Backup samt der Beschreibung <span class="mono">backup.json</span>.
+759 <b>Das Backup ist inkrementell:</b> Beim nächsten Mal werden im selben Ordner nur neue und geänderte Dateien kopiert. Du kannst auch stoppen und später fortsetzen.
+760 WhatsApp: Öffne vor dem Backup auf dem Handy <b class="path">WhatsApp → Einstellungen → Chats → Chat-Backup</b> und tippe auf <b>Sichern</b> – dann enthält das Backup die neuesten Nachrichten.
+761 Die Daten gehen nur zwischen Handy und Computer – nichts wird ins Internet gesendet.
+762 Auf demselben oder einem neuen Handy wiederherstellen
+763 Verbinde zuerst das Handy, auf dem du wiederherstellen willst (Schritt 2).
+764 Sie kommen mit dem ursprünglichen Datum in dieselben Ordner zurück. Schon vorhandene Dateien werden übersprungen.
+765 Die .vcf-Datei kommt in den Ordner Download, und das Handy öffnet den Kontaktimport – wähle das Konto und bestätige.
+766 Werden nacheinander installiert. Schon installierte Apps werden standardmäßig übersprungen. Ohne App-Daten.
+767 Das Chat-Backup kommt zurück nach <span class="mono">Android/media/com.whatsapp</span>. Mach das, <b>bevor du WhatsApp zum ersten Mal öffnest</b>, auf dem neuen Handy – installiere (oder öffne) es danach, bestätige dieselbe Nummer und wähle <b>Wiederherstellen</b>.
+768 Ausgewähltes wiederherstellen
+769 ← Zurück zu Debloat Pro
+770 Zieh das alte Handy ab, schließe das neue an, verbinde es in Schritt 2 und wähle den Backup-Ordner (den mit <span class="mono">backup.json</span> oder den Ordner darüber).
+771 Aus dem Backup installierte Apps sind als aus dem Play Store stammend markiert und aktualisieren sich später normal. Hat das neue Handy einen anderen Prozessor, lassen sich manche Apps eventuell nicht installieren – hole sie dann aus dem Play Store.
+772 Kontakte: Öffnet sich der Import nicht von selbst, öffne auf dem Handy <b class="path">Kontakte → Einstellungen → Importieren</b> und wähle <span class="mono">PhoneBackup_kontakty.vcf</span> aus dem Ordner Download.
+773 Was diese Version nicht kopieren kann
+774 <li><b>Passwörter</b> – Android erlaubt ihr Auslesen über USB nicht. Nutze die Synchronisierung im Google Passwortmanager (dasselbe Konto auf dem neuen Handy) oder exportiere sie von Hand: <b class="path">Google-Einstellungen → Passwortmanager → Einstellungen → Passwörter exportieren</b> (eine CSV-Datei – bewahre sie sicher auf und lösche sie nach dem Import).</li><li><b>App-Daten</b> (Anmeldungen, Einstellungen, Spielstände) – ohne Root nicht zugänglich. Kopiert werden nur die Apps selbst.</li><li><b>MMS, RCS und Nachrichtenanhänge</b> – die Hilfs-App kopiert nur den Text von SMS. WhatsApp-Fotos sind im WhatsApp-Backup, MMS und RCS (Google Messages) bleiben im Google-Backup (<b class="path">Einstellungen → Google → Backup</b>).</li><li><b>WhatsApp mit Ende-zu-Ende-Verschlüsselung</b> (<span class="mono">.crypt15</span>-Dateien) – das Backup wird übertragen, aber beim Wiederherstellen fragt WhatsApp nach dem Passwort oder dem 64-stelligen Schlüssel. Ohne ihn sind die Chats nicht lesbar. Es lässt sich nur für dieselbe Telefonnummer wiederherstellen.</li><li><b>Daten in <span class="mono">Android/data</span>-Ordnern anderer Apps</b> – werden nicht kopiert.</li>
+775 Protokoll
+776 ← Startseite
+777 Phone Backup by Paker. Kostenlos – alles passiert zwischen Browser und Handy. Der ADB-Schlüssel wird in diesem Browser gespeichert (gemeinsam mit Debloat Pro).
+778 Lizenz
+779 Quellcode
+780 Feedback senden
+781 <b>Zum ersten Mal hier?</b> <a href="https://github.com/jkusa87-art/phone-backup/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Schritt-für-Schritt-Anleitung mit Screenshots (Polnisch) ↗</a>

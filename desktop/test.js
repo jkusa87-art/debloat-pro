@@ -37,6 +37,12 @@ const shot = (p, n) => (process.env.ZRZUTY ? p.screenshot({ path: path.join(OUT,
   assert.ok(await view.evaluate(() => { const r = $('bBack').getBoundingClientRect(); return r.width > 80 && r.top > 0 && r.bottom < innerHeight; }), 'powrót na widoku'); assert.ok(!/przeglądar|nie instalujesz/.test(await view.evaluate(() => document.querySelector('[data-t=i1a]').innerText + document.querySelector('[data-t=foot]').innerText)));
   await view.click('#bBack', { noWaitAfter: true }).catch(() => {}); await until(() => !el.windows().some((w) => w.url().includes('/kopia/')), 'powrót');
   await main.click('#bPB'); await until(() => el.windows().some((w) => w.url().startsWith('app://paker/kopia/')), 'kopia drugi raz');
+  /* drugi język: cała aplikacja, także kopia w środku */
+  await el.windows().find((w) => w.url().includes('/kopia/')).click('#bBack', { noWaitAfter: true }).catch(() => {}); await until(() => !el.windows().some((w) => w.url().includes('/kopia/')), 'powrót 2');
+  await main.evaluate(() => document.querySelector('.lang [data-lang=de]').click()); await until(() => main.evaluate(() => $('bPB').textContent === 'Handy sichern'), 'niemiecki');
+  assert.deepEqual(await main.evaluate(() => Object.values(EN).filter((x) => /[a-z]{2}/i.test(x) && LX(x) === x && !/^(System|Connector|Standard|Android|Google|Nvidia|Code|Status)/.test(x) && LDICT.de[x] == null)), []);
+  await main.click('#bPB'); const deView = await until(() => el.windows().find((w) => w.url().startsWith('app://paker/kopia/')), 'kopia po niemiecku'); await until(() => deView.evaluate(() => document.getElementById('bBack') && $('bBack').textContent === '← Zurück zu Debloat Pro'), 'kopia: niemiecki');
+  assert.deepEqual(await deView.evaluate(() => Object.values(EN).filter((x) => /[a-z]{2}/i.test(x) && LDICT.de[x] == null)), []); await new Promise((r) => setTimeout(r, 600)); await shot(deView, '4-kopia-de.png'); await shot(main, '5-de.png');
   /* obce strony otwierają się w przeglądarce, nie w programie */
   await main.evaluate(() => { location.href = 'https://example.com/a'; }); await main.evaluate(() => { window.open('https://example.com/b'); window.open('file:///etc/passwd'); });
   await until(async () => (await el.evaluate(() => global.links)).length >= 2, 'linki'); assert.deepEqual((await el.evaluate(() => global.links)).sort(), ['https://example.com/a', 'https://example.com/b']); assert.equal(main.url(), 'app://paker/debloat/index.html');

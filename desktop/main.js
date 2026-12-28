@@ -64,7 +64,7 @@ function guard(wc, home) {
 }
 function openBackup(url) {
   if (kopia || !win) return;
-  const lang = /lang=en/.test(url) || !/from=debloat/.test(url) && !pl() ? 'en' : 'pl';
+  const lang = (/[?&]lang=([a-z]{2})\b/.exec(url) || [])[1] || (/from=debloat/.test(url) || pl() ? 'pl' : 'en');
   kopia = new WebContentsView({ webPreferences: web() }); kopia.setBackgroundColor('#0f1420'); const wc = kopia.webContents;
   guard(wc, false); win.contentView.addChildView(kopia); fit();
   wc.once('did-finish-load', () => setTimeout(() => { if (!wc.isDestroyed()) js(wc, CONNECT); }, 600)); // Debloat Pro najpierw oddaje telefon

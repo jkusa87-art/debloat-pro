@@ -1,0 +1,91 @@
+Tracking & telemetry	Tracking und Telemetrie
+Services that collect and send data about how you use the device.	Dienste, die Daten über deine Nutzung des Geräts sammeln und senden.
+Ads	Werbung
+System ad engines, lock screens with ads and apps that show ads.	Werbedienste des Systems, Sperrbildschirme mit Werbung und Apps, die Werbung zeigen.
+Games & game stores	Spiele und Spiele-Stores
+Preinstalled games, game centers and stores pushing games.	Vorinstallierte Spiele, Spielezentren und Stores, die Spiele bewerben.
+Manufacturer bloatware	Überflüssige Apps des Herstellers
+Manufacturer extras that duplicate Google features or are rarely used.	Extras des Herstellers, die Google-Funktionen doppeln oder selten genutzt werden.
+Partner apps	Partner-Apps
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Ab Werk installierte Dienste von Facebook, Amazon, Netflix, Werbe-Installer usw.
+Unneeded Google apps	Überflüssige Google-Apps
+Google apps the system works fine without.	Google-Apps, ohne die das System normal funktioniert.
+TV: recommendations, screensavers, maker add-ons	Fernseher: Empfehlungen, Bildschirmschoner, Extras des Herstellers
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Zeilen mit „Empfehlungen“, Bildschirmschoner, Analysedienste und Extras des TV-Herstellers. Manche werden gebraucht – lies die Beschreibungen.
+Carrier apps	Apps der Mobilfunkanbieter
+Carrier add-ons on phones bought from a mobile operator.	Extras der Mobilfunknetze auf Handys, die beim Anbieter gekauft wurden.
+Diagnostic tools	Diagnosewerkzeuge
+Loggers and test tools needlessly running in the background.	Protokoll- und Testwerkzeuge, die unnötig im Hintergrund laufen.
+Android system extras	Extras des Android-Systems
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Android-Teile, die nur für bestimmte Funktionen nötig sind: Drucken, VPN, Backups per ADB, Synchronisierung mit dem Google-Konto. Lies die Beschreibungen.
+Critical – may break the device	Kritisch – können das Gerät beschädigen
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Systemteile für Bild, Tuner und Sender, Fernbedienung, WLAN, Einstellungen und Updates. Ohne sie funktioniert das Gerät eventuell nicht mehr richtig oder startet nicht. Das Markieren erfordert eine Bestätigung.
+Other packages (undescribed)	Übrige Pakete (ohne Beschreibung)
+Everything else not in the database. Remove only if you know what you are doing.	Alles andere, was nicht in der Datenbank steht. Entferne es nur, wenn du weißt, was du tust.
+Locked – cannot be removed	Gesperrt – nicht entfernbar
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Ohne diese Pakete startet das Gerät nicht oder du verlierst den Kontakt zu ihm: Launcher, Play Store und Google-Dienste, Einstellungen, Installer, Fernbedienung, TV-Eingänge, Tastatur. Die Seite lässt das Entfernen nicht zu.
+Phone by Google	Telefon von Google
+Default calling app (the handset icon), with spam blocking.	Standard-App zum Telefonieren (Hörersymbol) mit Spam-Schutz.
+Google Contacts	Google Kontakte
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Mit dem Google-Konto synchronisierte Kontakte. „Standard“ heißt, dass aus anderen Apps geöffnete Kontakte hier erscheinen.
+Google Messages	Google Messages
+Default app for SMS and RCS chat.	Standard-App für SMS und RCS-Chat.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Standardbrowser – Links öffnen sich in Chrome.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Galerie mit Cloud-Backup. Backup und Qualität stellst du auf dem Handy ein (siehe Hinweise).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Seit dem letzten Scan verschwundene eigene Apps (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Diese Pakete sind <b>kritisch für den Fernseher</b>. Ihr Entfernen kann unter anderem dazu führen: kein Bild oder keine Sender, tote Fernbedienung, kein WLAN, defekte Einstellungen oder sogar Hängenbleiben beim Startlogo.</p><p>Startet das Gerät nicht mehr, ist <b>das Wiederherstellen über diese Seite eventuell unmöglich</b> – dann hilft nur das Zurücksetzen auf Werkseinstellungen (alle Daten und Apps werden gelöscht).</p><p><b>Du tust das auf eigene Verantwortung.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Diese Pakete sind <b>kritisch für das Handy</b>. Ihr Entfernen kann unter anderem dazu führen: kein Bild, kein WLAN, defekte Einstellungen oder sogar Hängenbleiben beim Startlogo.</p><p>Startet das Gerät nicht mehr, ist <b>das Wiederherstellen über diese Seite eventuell unmöglich</b> – dann hilft nur das Zurücksetzen auf Werkseinstellungen (alle Daten und Apps werden gelöscht).</p><p><b>Du tust das auf eigene Verantwortung.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Ich verstehe, dass der Fernseher danach eventuell nicht mehr funktioniert, und tue das auf eigene Verantwortung.
+I understand the phone may stop working and I do this at my own risk.	Ich verstehe, dass das Handy danach eventuell nicht mehr funktioniert, und tue das auf eigene Verantwortung.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Alle Pakete wiederhergestellt (#). Das Handy startet neu – der erste Start kann #–# Min. dauern.
+Cleaning finished	Reinigung beendet
+The scan after cleaning is done	Der Scan nach der Reinigung ist fertig
+waiting for the rescan	warten auf den nächsten Scan
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Der Bericht enthält den ganzen Ablauf: den Zustand <b>vorher</b> und <b>nachher</b>, das Protokoll und was wirklich geklappt hat und was nicht (mit der Antwort des Systems). So kann der Autor das Programm verbessern. Er ist <b>anonym</b>: Modell, Android-Version und Paketnamen – ohne Seriennummer, Konto und IP-Adresse. Du kannst ihn vor dem Senden ansehen.</p>
+Messengers & email	Messenger und E-Mail
+Social media	Soziale Medien
+Shopping	Einkaufen
+Food & delivery	Essen und Lieferung
+Parcels & couriers	Pakete und Kuriere
+Banking & payments	Banken und Zahlungen
+Video, music & TV	Video, Musik und TV
+Games	Spiele
+Maps, transport & travel	Karten, Verkehr und Reisen
+Work & office	Arbeit und Büro
+Government & health	Behörden und Gesundheit
+Home, energy & network	Zuhause, Energie und Netzwerk
+Phone & system	Telefon und System
+Other	Andere
+Camera (DCIM)	Kamera (DCIM)
+Pictures and screenshots	Bilder und Screenshots
+Movies	Filme
+Downloads	Downloads
+Documents	Dokumente
+Music	Musik
+Recordings	Aufnahmen
+MIUI recordings (recorder and calls)	MIUI-Aufnahmen (Rekorder und Anrufe)
+Sounds and recordings (older phones)	Töne und Aufnahmen (ältere Handys)
+Ringtones	Klingeltöne
+Alarms	Wecktöne
+Notification sounds	Benachrichtigungstöne
+Podcasts	Podcasts
+Audiobooks	Hörbücher
+Books	Bücher
+Voice Recorder (Samsung)	Diktiergerät (Samsung)
+Call recordings	Anrufaufnahmen
+Telegram	Telegram
+Received via Bluetooth	Über Bluetooth empfangen
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Ein professionelles Service-Werkzeug: verbindet sich per Kabel über ADB mit dem Handy und entfernt Werbedienste des Systems, Tracking und vorinstallierte Apps. Keine vorgetäuschte „Speicherreinigung“, kostenlos. Alles ist umkehrbar.
+2. Connection	2. Verbindung
+A. Network connection	A. Netzwerkverbindung
+Back up the phone	Handy sichern
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Sichere zuerst deine Daten.</b> Speichere vor jeder Änderung Fotos, Kontakte, SMS, Anrufliste, Apps und WhatsApp auf der Festplatte des Computers. Das Backup öffnet sich in diesem Fenster, und nach der Rückkehr verbindet sich das Handy von selbst.
+The program talks to the phone directly over USB – no need to install ADB.	Das Programm spricht direkt über USB mit dem Handy – ADB muss nicht installiert werden.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Bei der ersten Verbindung mit einem Fernseher lädt das Programm das offizielle ADB von Google (ca. 7 MB). Die Verbindung funktioniert nur auf diesem Computer.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Fotos, Videos, Dateien, Kontakte, Apps und WhatsApp – direkt auf die Festplatte des Computers, per Kabel, ohne Cloud. Wiederherstellung auf demselben oder einem neuen Handy.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	Mit USB-Debugging kann der Computer Dateien auf dem Handy lesen und schreiben und ihm Befehle senden (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Ein in Debloat Pro schon zugelassenes Handy fragt nicht erneut nach der Erlaubnis.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Kostenlos – alles passiert zwischen diesem Computer und dem Handy.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Nimm ein <b>Datenkabel</b> (kein reines Ladekabel), am besten an einem Anschluss hinten am Computer, ohne Hub.</li><li>Schließe Programme, die sich selbst mit dem Handy verbinden: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Ist ADB installiert, gib in der Eingabeaufforderung <span class="mono">adb kill-server</span> ein.</li><li>Klicke auf <b>Handy verbinden</b>.</li><li>Das Handy fragt <b>„USB-Debugging zulassen?“</b> – hake <b>„Von diesem Computer immer zulassen“</b> an und tippe auf <b>Zulassen</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Kostenlos – alles passiert zwischen diesem Computer und dem Gerät. Der ADB-Schlüssel wird im Programm (Handy) oder in deinem Windows-Profil (Fernseher) gespeichert, sodass das Gerät beim nächsten Mal nicht erneut fragt. Die Datenbank umfasst Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, Partner-Apps und Fernseher mit Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
