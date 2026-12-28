@@ -1,1 +1,8 @@
 connector/dist/
+desktop/node_modules/
+desktop/app/
+desktop/dist/
+desktop/PakerTvAdb.exe
+desktop/icon.png
+desktop/installer/uninstall-files.nsh
+desktop/installer/*.exe

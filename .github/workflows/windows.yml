@@ -1,0 +1,82 @@
+name: Program na Windows
+on:
+  pull_request:
+  push:
+    branches: ['test-*', 'wydaj-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: jkusa87-art/phone-backup, path: phone-backup }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.27.5', cache: false }
+      - run: go test ./... && go build -o "$RUNNER_TEMP/tv" .
+        working-directory: connector
+      - run: npm install && node node_modules/electron/install.js && node sync.js && PAKER_TV="$RUNNER_TEMP/tv" xvfb-run -a node test.js
+        working-directory: desktop
+        env: { PHONE_BACKUP: "${{ github.workspace }}/phone-backup" }
+  windows:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env: { PHONE_BACKUP: "${{ github.workspace }}/phone-backup" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: jkusa87-art/phone-backup, path: phone-backup }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.27.5', cache: false }
+      - name: Program i instalator
+        shell: pwsh
+        run: |
+          Set-Location connector
+          go build -trimpath -ldflags "-s -w" -o ..\desktop\PakerTvAdb.exe .; if ($LASTEXITCODE) { throw 'go' }
+          Set-Location ..\desktop
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF -like 'refs/heads/wydaj-v*' -and $env:GITHUB_REF_NAME -ne "wydaj-v$v") { throw 'gałąź i package.json mają różne wersje' }
+          "VERSION=$v" >> $env:GITHUB_ENV
+          npm install; if ($LASTEXITCODE) { throw 'npm' }
+          npm run dist:win; if ($LASTEXITCODE) { throw 'electron-builder' }
+          if (-not (Test-Path dist/win-unpacked/resources/PakerTvAdb.exe)) { throw 'brak PakerTvAdb.exe' }
+          if (-not (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+          node installer/generate-uninstall.js; if ($LASTEXITCODE) { throw 'lista plików' }
+          Set-Location installer
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /DVERSION=$v /DSRCDIR=..\dist\win-unpacked debloat-pro.nsi; if ($LASTEXITCODE) { throw 'makensis' }
+          Copy-Item "DebloatPro-Setup-$v.exe" ..\..\DebloatPro-Windows.exe
+      - name: Instalacja, uruchomienie i odinstalowanie
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\PakerDebloatPro'
+          $p = Start-Process .\DebloatPro-Windows.exe -ArgumentList '/S' -Wait -PassThru; if ($p.ExitCode) { throw "instalator: $($p.ExitCode)" }
+          $i = Get-ItemProperty $key; if ($i.DisplayVersion -ne $env:VERSION) { throw 'zła wersja' }
+          $app = Start-Process (Join-Path $i.InstallLocation 'Debloat Pro by Paker.exe') -PassThru; Start-Sleep 12
+          if ($app.HasExited) { throw "program zakończył się: $($app.ExitCode)" }
+          Stop-Process -Name 'Debloat Pro by Paker' -Force; Start-Sleep 2
+          Start-Process ($i.UninstallString.Trim('"')) -ArgumentList '/S' -Wait
+          for ($n = 0; $n -lt 30 -and (Test-Path $key); $n++) { Start-Sleep 1 }
+          if (Test-Path $key) { throw 'odinstalowanie nie usunęło wpisu' }
+      - uses: actions/upload-artifact@v4
+        with: { name: DebloatPro-Windows, path: DebloatPro-Windows.exe, if-no-files-found: error }
+  publish:
+    needs: windows
+    if: startsWith(github.ref, 'refs/heads/wydaj-v') && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: DebloatPro-Windows, path: dist }
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          tag="${GITHUB_REF_NAME#wydaj-}"
+          (cd dist && sha256sum DebloatPro-Windows.exe > SHA256SUMS.txt)
+          gh release create "$tag" --target "$GITHUB_SHA" --latest --title "Debloat Pro by Paker $tag" --notes "Program na Windows: odchudzanie telefonu (USB) i telewizora (Wi-Fi) oraz pełna kopia telefonu w jednym oknie." dist/*

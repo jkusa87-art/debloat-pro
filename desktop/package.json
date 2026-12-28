@@ -1,0 +1,16 @@
+{
+  "name": "debloat-pro-by-paker",
+  "version": "1.0.0",
+  "description": "Debloat Pro for Android by Paker",
+  "main": "main.js",
+  "author": "PakerSoft (https://pakersoft.com)",
+  "license": "GPL-3.0",
+  "scripts": { "sync": "node sync.js", "start": "node sync.js && electron .", "test": "node test.js", "dist:win": "node sync.js && electron-builder --win dir --x64 --publish never" },
+  "devDependencies": { "electron": "^45.8.2", "electron-builder": "^26.18.0", "playwright-core": "^1.50.0" },
+  "build": {
+    "appId": "com.pakersoft.debloatpro",
+    "productName": "Debloat Pro by Paker",
+    "files": ["main.js", "paker-folder.js", "preload.js", "icon.png", "app/**/*"],
+    "win": { "target": "dir", "icon": "installer/icon.ico", "extraResources": [{ "from": "PakerTvAdb.exe", "to": "PakerTvAdb.exe" }] }
+  }
+}

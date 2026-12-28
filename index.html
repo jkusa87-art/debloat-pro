@@ -48,6 +48,7 @@ section.cur{background:light-dark(#f1eee9,#1d1d20)}
 nav.steps a.cur{background:var(--brand);color:#fff}nav.steps a.done::before{content:"✓ ";color:var(--ok)}
 @media (min-width:901px){.wrap{max-width:1340px}.sg{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}}
 @media (max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}.info{position:static}}
+html.desk [data-t=bDlCon],html.desk [data-t=cTv]{display:none!important}
 html[data-mode=tv] .m-phone,html:not([data-mode=tv]) .m-tv{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #rest .item{grid-template-columns:minmax(0,1fr) auto!important;gap:6px 12px!important}#rest .item .an{grid-column:auto!important}#rest .item .btn{white-space:nowrap}
@@ -628,6 +629,8 @@ const tr=(pl,en)=>lang==='en'?en:pl;
 let mode='phone';try{const q=location.search+location.hash;mode=/tryb=tv|mode=tv|#tv\b/.test(q)?'tv':/tryb=(tel|phone)|mode=phone/.test(q)?'phone':(localStorage.getItem('paker.debloat.mode')||'phone')}catch(e){}
 document.documentElement.dataset.mode=mode;
 const isTv=()=>mode==='tv';
+/* program na komputer (desktop/): ta sama strona, a połączenie z telewizorem i kopię telefonu obsługuje program */
+const DESK=window.pakerDebloat||null;if(DESK)document.documentElement.classList.add('desk');
 /* ===== EN dla stałych tekstów (PL jest w HTML) ===== */
 const EN={
 sub:'Remove ads and bloatware via USB debugging (ADB)',
@@ -701,6 +704,18 @@ bRest:'Show removed',bRestAll:'Restore all',
 foot:'Debloat Pro for Android by Paker. Free – everything happens between your browser and the device (in TV mode through the Connector on your computer). The ADB key is stored in this browser (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).'
 };
 const PL={};document.querySelectorAll('[data-t]').forEach(e=>PL[e.dataset.t]=e.innerHTML);
+if(DESK){
+  Object.assign(PL,{tag:PL.tag.replace(', bez instalowania programów',''),n2tv:'2. Połączenie',h2tv:'Połącz się z telewizorem',sA:'A. Połączenie z siecią',bPB:'Zrób kopię telefonu',
+    pbTxt:'<b>Najpierw zrób kopię danych.</b> Zanim cokolwiek zmienisz, zapisz zdjęcia, kontakty, SMS-y, historię połączeń, aplikacje i WhatsApp na dysk komputera. Kopia otworzy się w tym oknie, a po powrocie telefon połączy się sam.',
+    l2:'Program rozmawia z telefonem bezpośrednio przez USB – nie trzeba instalować ADB.',conn:PL.conn.replace(' i wybierz telefon w okienku przeglądarki',''),
+    l2tv:'Przy pierwszym połączeniu z telewizorem program pobierze oficjalne ADB od Google (ok. 7 MB). Połączenie działa tylko na tym komputerze.',
+    foot:PL.foot.replace('między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze)','między tym komputerem a urządzeniem').replace('w tej przeglądarce (telefon)','w programie (telefon)')});
+  Object.assign(EN,{tag:EN.tag.replace(', free, nothing to install',', free'),n2tv:'2. Connection',h2tv:'Connect to the TV',sA:'A. Network connection',bPB:'Back up the phone',
+    pbTxt:'<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.',
+    l2:'The program talks to the phone directly over USB – no need to install ADB.',conn:EN.conn.replace(/ and (?:pick|choose|select) (?:the|your) phone in the browser[^.<]*/,''),
+    l2tv:'On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.',
+    foot:EN.foot.replace('between your browser and the device (in TV mode through the Connector on your computer)','between this computer and the device').replace('in this browser (phone)','in the program (phone)')});
+}
 
 /* ===== BAZA: [pakiet, nazwa PL, kategoria, opis PL, ryzyko s|c, nazwa EN, opis EN]  (* = prefiks) ===== */
 const CATS={
@@ -1668,13 +1683,13 @@ class Adb{
 
 
 /* ===== Telewizor przez Wi-Fi: Debloat Pro Connector (http://127.0.0.1:8766) ===== */
-const CON='http://127.0.0.1:8766';let conInfo=null,conTimer=null,conSession='';
+const CON=DESK?'/tv':'http://127.0.0.1:8766';let conInfo=null,conTimer=null,conSession='';
 async function capi(path,body,ms){
   if(path!=='/v1/hello'&&(!conSession||!conInfo))throw new Error(tr('Najpierw zatwierdź kod sesji Connectora.','Confirm the Connector session code first.'));
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||15000);
   try{const r=await fetch(CON+path,{method:body?'POST':'GET',headers:{'X-Debloat-Pro':'1','Content-Type':'application/json',...(conSession?{'X-Debloat-Session':conSession}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});
     const j=await r.json().catch(()=>({error:'HTTP '+r.status}));j.status=r.status;
-    if(r.status===401){conSession='';conInfo=null;setConn();void checkCon(true)}
+    if(r.status===401||(DESK&&r.status===503&&path!=='/v1/hello')){conSession='';conInfo=null;setConn();void checkCon(true)}
     return j}
   finally{clearTimeout(t)}
 }
@@ -1690,6 +1705,7 @@ class NetAdb{
   async close(){this.alive=false}
 }
 async function checkCon(quiet){
+  if(DESK)conSession='desk'; /* kod sesji zna tylko program */
   const attempt=conSession;let h=null;
   try{h=await capi('/v1/hello',null,3000)}catch(e){}
   if(attempt!==conSession)return !!conInfo;
@@ -1697,7 +1713,7 @@ async function checkCon(quiet){
   const ok=!!(supported&&h.authenticated===true&&conSession);
   conInfo=ok?h:null;
   if(!ok)conSession='';
-  $('conPair').hidden=!supported||ok;
+  $('conPair').hidden=!supported||ok||!!DESK;
   $('conCodeLabel').textContent=tr('Kod sesji z okna Connectora','Session code from the Connector window');
   $('bConPair').textContent=tr('Zatwierdź kod','Confirm code');
   $('cStat').className='cstat '+(ok?'on':'off');
@@ -1705,6 +1721,8 @@ async function checkCon(quiet){
     supported?tr('Wpisz 32-znakowy kod z okna Connectora. Przy wygaśnięciu uruchom go ponownie.','Enter the 32-character code from the Connector window. Restart it when expired.'):
     detected?tr('Zaktualizuj Connector — wymagana wersja z kodem sesji.','Update the Connector — session-code version required.'):
     tr('Connector nie działa lub przeglądarka nie zezwala na dostęp do sieci lokalnej.','Connector is not running or the browser denies local network access.');
+  if(DESK&&!ok)$('cStatTxt').textContent=h&&h.error==='failed'?tr('Nie udało się uruchomić połączenia z telewizorem. Sprawdź internet (za pierwszym razem trzeba pobrać ADB od Google) i kliknij „Sprawdź ponownie”.','Could not start the TV connection. Check the internet (ADB from Google has to be downloaded the first time) and click “Check again”.'):tr('Przygotowuję połączenie… za pierwszym razem pobieram ADB od Google (ok. 7 MB).','Preparing the connection… the first time ADB is downloaded from Google (about 7 MB).');
+  else if(DESK)$('cStatTxt').textContent=tr('Gotowe do połączenia','Ready to connect')+' (ADB '+h.adbVersion+')';
   setConn();if(ok&&isTv()&&!adb&&!busy&&!autoFound){autoFound=true;findTv()}return ok;
 }
 async function approveConnector(code){
@@ -1825,6 +1843,9 @@ document.querySelectorAll('.lang button[data-lang]').forEach(b=>b.onclick=()=>{l
 
 function busyHelp(){return '<span id="busyFix" style="display:block;margin-top:10px"></span><span style="display:block;margin-top:8px;color:var(--ink);font-weight:400">'+tr('Ręcznie: naciśnij <b>Win+R</b>, wpisz <span class="mono">cmd</span> i w oknie wpisz <span class="mono">taskkill /IM adb.exe /F</span>. Potem odłącz i podłącz kabel i kliknij <b>Połącz z telefonem</b>.','Manually: press <b>Win+R</b>, type <span class="mono">cmd</span> and run <span class="mono">taskkill /IM adb.exe /F</span>. Then replug the cable and click <b>Connect phone</b>.')+'</span>'}
 async function busyCon(){
+  if(DESK){if(!$('busyFix'))return;
+    $('busyFix').innerHTML='<button class="btn pri" id="bRelease">'+tr('Zamknij adb.exe i połącz','Close adb.exe and connect')+'</button>';
+    $('bRelease').onclick=async()=>{$('bRelease').disabled=true;await DESK.freeUsb();connect()};return}
   let h;try{h=await capi('/v1/hello',null,1500)}catch(e){return}
   if(!h||h.status!==200||h.sessionRequired!==true||!$('busyFix'))return;
   $('busyFix').innerHTML='<button class="btn pri" id="bRelease">'+tr('Zwolnij telefon (zatrzymaj ADB)','Release the phone (stop ADB)')+'</button>';
@@ -1834,6 +1855,7 @@ async function busyCon(){
     $('busyFix').innerHTML=r&&r.status===200&&('out' in r)?'<span style="color:var(--ok)">'+tr('✔ Zwolniono. Odłącz i podłącz kabel, potem kliknij „Połącz z telefonem”.','✔ Released. Replug the cable, then click “Connect phone”.')+'</span>':'<span>'+tr('Twoja wersja Connectora tego nie potrafi – zamknij jego okno i użyj polecenia poniżej (albo pobierz nowy Connector w trybie Telewizor).','Your Connector version cannot do this – close its window and use the command below (or download the new Connector in TV mode).')+'</span>'};
 }
 async function connect(){
+  if(DESK)await DESK.tvStop(); /* serwer ADB od telewizora trzymałby telefon na kablu */
   if(!navigator.usb){$('connMsg').innerHTML='<span class="err">'+tr('Ta przeglądarka nie obsługuje WebUSB. Otwórz tę stronę w Chrome, Edge lub Operze na komputerze.','This browser does not support WebUSB. Open this page in Chrome, Edge or Opera on a computer.')+'</span>';return}
   let dev;try{dev=await navigator.usb.requestDevice({filters:[{classCode:255,subclassCode:66,protocolCode:1}]})}catch(e){$('connMsg').textContent=tr('Nie wybrano urządzenia. Jeśli lista była pusta: sprawdź kabel i czy debugowanie USB jest włączone.','No device selected. If the list was empty: check the cable and that USB debugging is on.');return}
   busy=true;setConn('busy');$('connMsg').textContent=tr('Łączenie… jeśli telefon jest zablokowany, odblokuj go.','Connecting… unlock the phone if it is locked.');
@@ -2480,7 +2502,7 @@ $('bConnect').onclick=connect;
 $('bPB').onclick=async()=>{
   const w=window.open('https://jkusa87-art.github.io/phone-backup/?from=debloat'+(lang==='en'?'&lang=en':''),'paker-phone-backup');
   if(adb&&!adb.net){const a=adb;adb=null;try{await a.close()}catch(e){}setConn('off');renderSpec();
-    $('connMsg').textContent=tr('Rozłączono na czas kopii w Phone Backup. Po kopii zamknij tamtą kartę i kliknij „Połącz z telefonem”.','Disconnected for the Phone Backup tab. After the backup close that tab and click “Connect phone”.');
+    $('connMsg').textContent=DESK?'':tr('Rozłączono na czas kopii w Phone Backup. Po kopii zamknij tamtą kartę i kliknij „Połącz z telefonem”.','Disconnected for the Phone Backup tab. After the backup close that tab and click “Connect phone”.');
     log(tr('Telefon oddany do Phone Backup.','Phone handed over to Phone Backup.'))}
 };
 /* przy zamknięciu karty oddajemy telefon, żeby inne karty (Phone Backup) mogły się połączyć */
@@ -2492,7 +2514,7 @@ $('tvFound').addEventListener('click',e=>{const t=e.target;
   if(t.dataset.addr){$('tvIp').value=t.dataset.addr.replace(/:5555$/,'');connectTv()}
   else if(t.dataset.pair){$('pairAddr').value=t.dataset.pair;const d=$('pairAddr').closest('details');d.open=true;$('manualBox').open=true;$('pairCode').focus()}});
 $('bFind').onclick=findTv;
-$('bConnTv').onclick=connectTv;$('bPair').onclick=pairTv;$('bConChk').onclick=()=>checkCon();
+$('bConnTv').onclick=connectTv;$('bPair').onclick=pairTv;$('bConChk').onclick=async()=>{if(DESK&&!conInfo)await DESK.tvStop();checkCon()};
 $('bConPair').onclick=async()=>{const code=$('conCode').value;$('conCode').value='';if(!await approveConnector(code))$('cStatTxt').textContent=tr('Kod niepoprawny lub sesja wygasła.','Invalid code or expired session.');};
 $('tvIp').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('bConnTv').disabled)connectTv()});
 $('bDiscTv').onclick=async()=>{if(adb){const a=adb;adb=null;await a.close();if(a.net)capi('/v2/disconnect',{serial:a.serial}).catch(()=>{})}scan=null;renderSpec();setConn('off');$('tvMsg').textContent=tr('Rozłączono.','Disconnected.')};

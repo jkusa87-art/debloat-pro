@@ -1,0 +1,10 @@
+#!/bin/sh
+# Atrapa adb: jeden telewizor. Każde wywołanie trafia do $ADB_LOG.
+echo "$*" >> "${ADB_LOG:-/dev/null}"
+case "$*" in
+  version) echo "Android Debug Bridge version 1.0.41"; echo "Version 36.0.0-1";;
+  "devices -l") echo "List of devices attached"; echo "192.168.1.50:5555 device product:tv model:Test_TV device:tv";;
+  connect*) echo "connected to 192.168.1.50:5555";;
+  *"shell getprop ro.product.manufacturer"*) echo "Paker"; echo "Test TV";;
+esac
+exit 0
