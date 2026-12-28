@@ -1,0 +1,93 @@
+Tracking & telemetry	Rastreio e telemetria
+Services that collect and send data about how you use the device.	Serviços que recolhem e enviam dados sobre a forma como usa o dispositivo.
+Ads	Anúncios
+System ad engines, lock screens with ads and apps that show ads.	Módulos de publicidade do sistema, ecrãs de bloqueio com anúncios e apps que os mostram.
+Games & game stores	Jogos e lojas de jogos
+Preinstalled games, game centers and stores pushing games.	Jogos pré-instalados, centros de jogos e lojas que promovem jogos.
+Manufacturer bloatware	Apps desnecessárias do fabricante
+Manufacturer extras that duplicate Google features or are rarely used.	Extras do fabricante que duplicam funções da Google ou raramente são usados.
+Partner apps	Apps de parceiros
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Serviços do Facebook, Amazon, Netflix, instaladores de publicidade, etc. instalados de fábrica.
+Unneeded Google apps	Apps Google desnecessárias
+Google apps the system works fine without.	Apps Google sem as quais o sistema funciona bem.
+TV: recommendations, screensavers, maker add-ons	Televisor: recomendações, protetores de ecrã, extras do fabricante
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Filas de «Recomendados», protetores de ecrã, análise e extras do fabricante do televisor. Alguns são necessários – leia as descrições.
+Carrier apps	Apps de operadores
+Carrier add-ons on phones bought from a mobile operator.	Extras dos operadores em telemóveis comprados a um operador móvel.
+Diagnostic tools	Ferramentas de diagnóstico
+Loggers and test tools needlessly running in the background.	Registadores e ferramentas de teste que funcionam desnecessariamente em segundo plano.
+Android system extras	Extras do sistema Android
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Componentes do Android necessários só para funções específicas: impressão, VPN, cópias por ADB, sincronização da conta Google. Leia as descrições.
+Critical – may break the device	Críticos – podem danificar o dispositivo
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Componentes do sistema responsáveis pela imagem, sintonizador e canais, comando, Wi-Fi, definições e atualizações. Sem eles, o dispositivo pode funcionar mal ou não arrancar. A seleção exige confirmação.
+Other packages (undescribed)	Outros pacotes (sem descrição)
+Everything else not in the database. Remove only if you know what you are doing.	Tudo o resto que não está na base de dados. Remova só se souber o que está a fazer.
+Locked – cannot be removed	Bloqueados – não podem ser removidos
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Sem eles, o dispositivo não arranca ou perde o contacto com ele: launcher, Play Store e serviços Google, definições, instalador, comando, entradas do televisor, teclado. A página não permite removê-los.
+Phone by Google	Telefone da Google
+Default calling app (the handset icon), with spam blocking.	App de chamadas predefinida (o ícone do auscultador), com bloqueio de spam.
+Google Contacts	Contactos da Google
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Contactos sincronizados com a conta Google. «Predefinida» significa que os contactos abertos a partir de outras apps são mostrados nela.
+Google Messages	Mensagens da Google
+Default app for SMS and RCS chat.	App predefinida para SMS e conversas RCS.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Navegador predefinido – as ligações abrem no Chrome.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Galeria com cópia de segurança na nuvem. A cópia e a qualidade definem-se no telemóvel (veja as notas).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Apps suas que desapareceram desde a análise anterior (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Estes pacotes são <b>críticos para o televisor</b>. Removê-los pode causar: falta de imagem ou de canais, comando sem funcionar, perda do Wi-Fi, definições avariadas ou até bloqueio no logótipo de arranque.</p><p>Se o dispositivo deixar de arrancar, <b>restaurar através desta página pode ser impossível</b> – só a reposição de fábrica ajudará (todos os dados e apps serão apagados).</p><p><b>Faz isto por sua conta e risco.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Estes pacotes são <b>críticos para o telemóvel</b>. Removê-los pode causar: falta de imagem, perda do Wi-Fi, definições avariadas ou até bloqueio no logótipo de arranque.</p><p>Se o dispositivo deixar de arrancar, <b>restaurar através desta página pode ser impossível</b> – só a reposição de fábrica ajudará (todos os dados e apps serão apagados).</p><p><b>Faz isto por sua conta e risco.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Compreendo que o televisor pode deixar de funcionar e faço isto por minha conta e risco.
+I understand the phone may stop working and I do this at my own risk.	Compreendo que o telemóvel pode deixar de funcionar e faço isto por minha conta e risco.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Todos os pacotes restaurados (#). O telemóvel está a reiniciar – o primeiro arranque pode demorar #–# min.
+Cleaning finished	Limpeza concluída
+The scan after cleaning is done	A análise após a limpeza está feita
+waiting for the rescan	a aguardar a nova análise
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>O relatório contém todo o processo: o estado <b>antes</b> e <b>depois</b>, o registo de operações, o que funcionou realmente e o que não (com a resposta do sistema), para o autor poder melhorar o programa. É <b>anónimo</b>: modelo, versão do Android e nomes dos pacotes – sem número de série, conta ou endereço IP. Pode lê-lo antes de enviar.</p>
+Messengers & email	Mensagens e e-mail
+Social media	Redes sociais
+Shopping	Compras
+Food & delivery	Comida e entregas
+Parcels & couriers	Encomendas e transportadoras
+Banking & payments	Bancos e pagamentos
+Video, music & TV	Vídeo, música e TV
+Games	Jogos
+Maps, transport & travel	Mapas, transportes e viagens
+Work & office	Trabalho e escritório
+Government & health	Serviços públicos e saúde
+Home, energy & network	Casa, energia e rede
+Phone & system	Telefone e sistema
+Other	Outras
+Camera (DCIM)	Câmara (DCIM)
+Pictures and screenshots	Imagens e capturas de ecrã
+Movies	Filmes
+Downloads	Transferências
+Documents	Documentos
+Music	Música
+Recordings	Gravações
+MIUI recordings (recorder and calls)	Gravações MIUI (gravador e chamadas)
+Sounds and recordings (older phones)	Sons e gravações (telemóveis mais antigos)
+Ringtones	Toques
+Alarms	Alarmes
+Notification sounds	Sons de notificação
+Podcasts	Podcasts
+Audiobooks	Audiolivros
+Books	Livros
+Voice Recorder (Samsung)	Gravador de voz (Samsung)
+Call recordings	Gravações de chamadas
+Telegram	Telegram
+Received via Bluetooth	Recebidos por Bluetooth
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Uma ferramenta de assistência profissional: liga-se ao telemóvel por cabo através do ADB e remove os módulos de publicidade do sistema, o rastreio e as apps pré-instaladas. Sem falsas «limpezas de memória», grátis. Tudo é reversível.
+2. Connection	2. Ligação
+A. Network connection	A. Ligação de rede
+Back up the phone	Fazer cópia do telemóvel
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Faça primeiro uma cópia dos seus dados.</b> Antes de alterar seja o que for, guarde fotos, contactos, SMS, registo de chamadas, apps e WhatsApp no disco do computador. A cópia abre nesta janela e o telemóvel volta a ligar-se sozinho quando regressar.
+The program talks to the phone directly over USB – no need to install ADB.	O programa comunica diretamente com o telemóvel por USB – não é preciso instalar o ADB.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Na primeira ligação ao televisor, o programa transfere o ADB oficial da Google (cerca de 7 MB). A ligação só funciona neste computador.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Fotos, vídeos, ficheiros, contactos, apps e WhatsApp – diretamente para o disco do seu computador, por cabo, sem nuvem. Restaure no mesmo telemóvel ou num novo.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	A depuração USB permite que um computador leia e escreva ficheiros no telemóvel e lhe envie comandos (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Um telemóvel já autorizado no Debloat Pro não voltará a pedir autorização.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Grátis – tudo acontece entre este computador e o telemóvel.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Use um <b>cabo de dados</b> (não um só de carregamento), de preferência numa porta traseira do computador, sem hub.</li><li>Feche os programas que se ligam sozinhos aos telemóveis: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Se tiver o ADB instalado, execute <span class="mono">adb kill-server</span> num terminal.</li><li>Clique em <b>Ligar telemóvel</b>.</li><li>O telemóvel vai perguntar <b>«Permitir a depuração USB?»</b> – marque <b>«Permitir sempre a partir deste computador»</b> e toque em <b>Permitir</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Grátis – tudo acontece entre este computador e o dispositivo. A chave ADB fica guardada no programa (telemóvel) ou no seu perfil do Windows (televisor), por isso o dispositivo não voltará a perguntar. A base de dados abrange Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, apps de parceiros e televisores Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+Search…	Procurar…
+”.	».

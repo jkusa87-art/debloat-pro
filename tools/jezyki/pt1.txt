@@ -1,0 +1,400 @@
+0 Interface ADB não encontrada – a depuração USB está ativada?
+1 Confirme no telemóvel: «Permitir a depuração USB?» – marque «Permitir sempre» e toque em Permitir.
+2 Erro de leitura USB
+3 Confirme primeiro o código de sessão do Connector.
+4 sem autorização no televisor
+5 o televisor não responde
+6 Código de sessão da janela do Connector
+7 Confirmar código
+8 Connector ligado
+9 Introduza o código de 32 caracteres da janela do Connector. Se expirou, reinicie-o.
+10 Atualize o Connector – é necessária uma versão com código de sessão.
+11 O Connector não está em execução ou o navegador bloqueia o acesso à rede local.
+12 Não foi possível iniciar a ligação ao televisor. Verifique a Internet (na primeira vez é preciso transferir o ADB da Google) e clique em «Verificar novamente».
+13 A preparar a ligação… na primeira vez, o ADB é transferido da Google (cerca de 7 MB).
+14 Pronto para ligar
+15 Escreva o endereço IP do televisor.
+16 A ligar… se o televisor pedir para permitir a depuração, marque «Permitir sempre» e escolha OK.
+17 No televisor, aceite «Permitir depuração?» – marque «Permitir sempre a partir deste computador» e escolha OK.
+18 verifique o endereço IP, se a depuração está ativada e se o computador está na mesma rede.
+19 Ligado a
+20 Avance para a análise.
+21 Ligado por Wi-Fi:
+22 O Connector não responde.
+23 Introduza o endereço com a porta (p. ex. 192.168.1.50:41234) e o código de 6 dígitos do ecrã do televisor.
+24 A emparelhar…
+25 Emparelhado. Escreva agora o endereço com a porta do ecrã principal da Depuração sem fios e clique em «Ligar».
+26 A procurar… (até vários segundos)
+27 Encontrado:
+28 Nada encontrado. Verifique se o televisor está ligado, com a depuração ativada e na mesma rede – ou escreva o endereço à mão.
+29 ADB na rede (porta 5555)
+30 Depuração sem fios
+31 a aguardar emparelhamento por código
+32 já ligado a este computador
+33 Dispositivo Android
+34 Emparelhar
+35 Ligar
+36 concluído ✓
+37 agora
+38 se necessário
+39 mais tarde
+40 Passo
+41 de
+42 seguro
+43 cuidado
+44 sem descrição
+45 crítico
+46 bloqueado
+47 Televisor
+48 telemóvel
+49 Ligado
+50 A ligar…
+51 Desligado
+52 Não ligado
+53 clique e depois permita no telemóvel
+54 Permita no telemóvel ↑
+55 Desligar
+56 A ligação ao televisor perdeu-se
+57 A ligação ao telemóvel perdeu-se
+58 Procurar nome ou pacote…
+59 aliviar um televisor Android por Wi-Fi (ADB)
+60 remover anúncios e apps desnecessárias através da depuração USB (ADB)
+61 Analisar televisor
+62 Analisar telemóvel
+63 O registo de operações aparecerá aqui.
+64 Aplicar alterações
+65 Ligue-se ao televisor e clique em «Analisar televisor».
+66 Ligue o telemóvel e clique em «Analisar telemóvel».
+67 Manualmente: prima <b>Win+R</b>, escreva <span class="mono">cmd</span> e execute <span class="mono">taskkill /IM adb.exe /F</span>. Depois volte a ligar o cabo e clique em <b>Ligar telemóvel</b>.
+68 Fechar adb.exe e ligar
+69 Libertar o telemóvel (parar o ADB)
+70 ✔ Libertado. Volte a ligar o cabo e clique em «Ligar telemóvel».
+71 A sua versão do Connector não consegue fazer isto – feche a janela dele e use o comando abaixo (ou transfira o novo Connector no modo televisor).
+72 Este navegador não suporta WebUSB. Abra esta página no Chrome, Edge ou Opera num computador.
+73 Nenhum dispositivo selecionado. Se a lista estava vazia: verifique o cabo e se a depuração USB está ativada.
+74 A ligar… desbloqueie o telemóvel se estiver bloqueado.
+75 O telemóvel está ocupado com outro programa – normalmente o servidor ADB (adb.exe), iniciado p. ex. pelo Debloat Pro Connector, Android Studio ou scrcpy.
+76 Ligado. Avance para a análise.
+77 Ligado:
+78 cabo desligado
+79 dias
+80 Apps removidas e desativadas: <b>
+81 – antes da limpeza tinham <b>
+82 processos</b> em execução e usavam <b>
+83 de RAM</b>.
+84 Espaço livre: antes <b>
+85 , depois <b>
+86 – libertado <b>
+87 Medir novamente
+88 Recomeçar
+89 Resultado da limpeza
+90 Depois do reinício, volte a ligar-se ao televisor – aparecerá aqui uma comparação antes/depois.
+91 Depois do reinício, volte a ligar o telemóvel – aparecerá aqui uma comparação antes/depois.
+92 Antes
+93 Agora
+94 Diferença
+95 RAM usada
+96 Processos
+97 Armazenamento usado
+98 «Antes» medido:
+99 após o arranque · «agora»:
+100 após o arranque.
+101 O dispositivo está ligado há poucos minutos – o Android ainda está a iniciar apps em segundo plano. Clique em «Medir novamente» daqui a alguns minutos.
+102 «Antes» foi medido muito tempo depois do último reinício e «agora» pouco depois de um, por isso parte da diferença de RAM vem do próprio reinício.
+103 Remover apps do sistema liberta sobretudo RAM e processos – os ficheiros delas ficam no sistema, por isso o armazenamento muda pouco (desinstalar as suas próprias apps liberta mais).
+104 Eliminar a medição «antes» guardada? A próxima análise guardará uma nova.
+105 desativado
+106 ativado
+107 Este telemóvel não permite mudar isto por ADB. Toque longamente num espaço vazio do ecrã principal → <b>Definições do ecrã principal</b> → desative <b>Google Discover</b> / «Deslizar para aceder ao Google» ou o painel <b>Samsung Free</b>.
+108 O feed de notícias que aparece ao deslizar o ecrã principal para a direita. A app Google fica (a pesquisa e o Assistente continuam a funcionar).
+109 Agora: <b>
+110 Remova o painel App Vault na lista (categoria «Anúncios»).
+111 Telemóvel
+112 ligado
+113 a ler dados…
+114 não ligado
+115 Processador
+116 núcleos
+117 , até
+118 · correção
+119 RAM
+120 livres
+121 Armazenamento
+122 usados de
+123 Ecrã
+124 bom
+125 sobreaquecida
+126 avariada
+127 sobretensão
+128 fria
+129 Bateria
+130 a carregar
+131 · cheia
+132 estado:
+133 ciclos
+134 Tempo de atividade
+135 desde o último reinício
+136 Pacotes
+137 instalados,
+138 do sistema
+139 DNS privado
+140 Apps
+141 clique em «Analisar» no passo 3
+142 Ligação
+143 A analisar…
+144 Análise:
+145 pacotes, reconhecidos
+146 Erro de análise:
+147 No telemóvel:
+148 As definições de notificações da app estão abertas no telemóvel.
+149 Toque em <b>Mostrar notificações</b> para as <b>desativar</b>.
+150 Toque em <b>Mostrar notificações</b> para as <b>ativar</b>.
+151 Depois clique em «Seguinte».
+152 Não abriu nada? Desbloqueie o ecrã do telemóvel.
+153 Seguinte
+154 Concluído
+155 Notificações (através das definições do telemóvel): verificadas
+156 A página não altera estas notificações (telefone, SMS, alarmes, apps críticas)
+157 sempre ativadas
+158 sem alterações
+159 A app não pede autorização para enviar notificações
+160 não envia
+161 desativar
+162 manter – importante
+163 à sua escolha
+164 Abrir as definições de notificações desta app no telemóvel
+165 Definições de notificações no telemóvel
+166 Desativadas nas definições do telemóvel – só as pode ativar lá (botão ⚙)
+167 nas definições
+168 A app será desativada ou removida
+169 Notificações após a execução:
+170 O Android não permite remover esta app sem root – só pode ser desativada
+171 Desinstala a app juntamente com os dados
+172 Remove a app de forma reversível – pode restaurá-la no passo 6
+173 App após a execução:
+174 Anular a remoção
+175 Anular
+176 Remover
+177 App – estado e escolha
+178 Notificações desta app
+179 App
+180 Recomendamos
+181 Após a execução
+182 desativar:
+183 remover:
+184 Manter todas
+185 Desativar todas
+186 Remover todas
+187 a remover / total
+188 Silenciar todas
+189 Ativar notificações
+190 Reinstale-as a partir da Play Store – passo 6 → «Apps desinstaladas recentemente».
+191 <b>Android
+192 :</b> antes do Android 13, o sistema não permite alterar notificações por ADB. Marque com os interruptores o que quer desativar (ou clique em «Desativar notificações sugeridas») e depois clique em <b>Desativar as marcadas no telemóvel</b> – a página abre, uma a uma, as definições de notificações de cada app no telemóvel desbloqueado; basta tocar no interruptor e clicar em <b>Seguinte</b>.
+193 Desativar as marcadas no telemóvel
+194 Atualizar o estado das notificações
+195 Apps do sistema
+196 Pré-instaladas pelo fabricante, pelo operador e pela Google. Removidas de forma reversível – restaure-as no passo 6.
+197 <b>Este Android não permite remover apps do sistema sem root</b> (bloqueado desde o Android 17). Em vez de as remover, a página vai <b>desativá-las</b> – não arrancam, não funcionam em segundo plano e não gastam RAM nem bateria; só o ficheiro fica no armazenamento do sistema. As apps que instalou (o grupo «As suas apps» abaixo) continuam a poder ser desinstaladas.
+198 As suas apps
+199 Instaladas por si, jogos incluídos. Pode desativá-las, removê-las ou silenciar as notificações. Remover desinstala a app juntamente com os dados – só volta se a reinstalar a partir da Play Store.
+200 Nada corresponde.
+201 Incluindo as suas apps (desinstalar com dados):
+202 A desativar:
+203 , a ativar:
+204 Notificações a alterar:
+205 Notificações a alterar no telemóvel:
+206 – clique em «Desativar as marcadas no telemóvel» no passo 3.
+207 Ficheiros a eliminar:
+208 E ainda as definições do sistema escolhidas. Para manter uma app, clique em «↶ Anular» ao lado dela no passo 3.
+209 Analise primeiro o televisor.
+210 Analise primeiro o telemóvel.
+211 o sistema não permite removê-la nem desativá-la – fica suspensa (não funciona e não pode ser aberta)
+212 o sistema não permite remover esta app sem root – fica desativada
+213 remover se não usar
+214 desativar
+215 remover
+216 manter se usar
+217 manter – crítica
+218 manter – sem descrição
+219 removida
+220 desativada
+221 ativada
+222 Maiores ficheiros: <b>
+223 Transferências: <b>
+224 total <b>
+225 Não há ficheiros com mais de 20 MB.
+226 A pasta Transferências está vazia.
+227 marcados para eliminar (todos): <b>
+228 A procurar os maiores ficheiros no dispositivo… (pode demorar até um minuto)
+229 A ler a pasta Transferências…
+230 Maiores ficheiros:
+231 Transferências, ficheiros:
+232 Erro:
+233 Último aviso antes da remoção
+234 Atenção: isto pode danificar o dispositivo
+235 Pacotes desconhecidos – tenha cuidado
+236 <p>Estes pacotes <b>não estão na nossa base de dados</b> – não sabemos ao certo o que fazem. Podem ser desnecessários, mas também podem tratar de funções importantes.</p><p>Remova-os um a um e verifique de cada vez se tudo funciona. Qualquer app removida pode ser restaurada no passo 6, desde que o dispositivo arranque.</p>
+237 Remover mesmo assim
+238 Alterar por minha conta e risco
+239 Cancelar
+240 Notificações importantes
+241 Esta app costuma enviar notificações importantes (p. ex. códigos de pagamento, avisos de encomendas, mensagens). Desativá-las mesmo assim?
+242 Desativar
+243 Não foi possível abrir as definições:
+244 Definições de notificações abertas no telemóvel:
+245 (desbloqueie o ecrã se não as vir).
+246 Esta categoria tem apps com notificações importantes. Desativar todas?
+247 Desativar todas
+248 Relatório para o autor da página (voluntário)
+249 <p>O relatório ajuda a adicionar os pacotes do seu dispositivo à base de dados. Contém <b>apenas</b> o que vê abaixo: modelo, versão do Android e nomes dos pacotes do sistema. <b>Não</b> contém as suas apps, o número de série, o endereço IP nem a conta Google.</p><p>Se quiser, escreva o que removeu e se alguma coisa deixou de funcionar – é a informação mais valiosa.</p>
+250 P. ex. removi a Alexa e a Philips App Gallery – tudo funciona. Depois de remover X, … deixou de funcionar
+251 Enviar pelo Gmail
+252 Copiar
+253 Transferir ficheiro
+254 Fechar
+255 Relatório antes / depois da limpeza
+256 <p>O relatório mostra que alterações funcionaram <b>mesmo</b>: o que pedimos e o estado antes, logo depois e após o reinício – sobretudo nas notificações (autorização, AppOps, canal, notificações ativas). Contém o modelo, a versão do Android e os nomes dos pacotes. <b>Não</b> contém o número de série, o endereço IP nem a conta.</p>
+257 (O relatório completo está nos ficheiros transferidos – anexe-os a esta mensagem.)
+258 O Gmail abriu com o início do relatório. O relatório completo foi transferido em ficheiros – anexe-os e envie.
+259 O Gmail abriu com o relatório preenchido – clique em «Enviar». Os ficheiros do relatório também foram transferidos.
+260 Limpeza concluída – envie um relatório
+261 A análise após a limpeza está pronta – envie um relatório
+262 Não voltar a perguntar
+263 Agora não
+264 Ver relatório
+265 Copiado para a área de transferência.
+266 A cópia falhou – selecione o texto manualmente.
+267 Depois
+268 Logo depois
+269 Pacotes instalados
+270 Pacotes desativados
+271 Apps com notificações desativadas
+272 Notificações ativas
+273 desativar notificações
+274 ativar notificações
+275 definição:
+276 animações
+277 painel esquerdo
+278 desligar por inatividade
+279 ativar
+280 O que mudou realmente
+281 Estado mostrado: <b>logo após as alterações</b>.
+282 Depois do reinício, volte a ligar e clique em «Analisar» – a página lê o estado «depois» e verifica se as alterações se mantiveram (algumas apps recuperam as notificações após um reinício).
+283 de
+284 alterações funcionaram
+285 desativado em vez de removido
+286 revertido após o reinício
+287 não funcionou
+288 apps continuam com as notificações ativadas apesar da nossa alteração. Os detalhes (autorização, AppOps, canal, notificações ativas) estão no relatório.
+289 Resultado
+290 revertido
+291 falhou
+292 Além da nossa lista, também mudou: <b>
+293 itens (no relatório).
+294 Ler o estado novamente
+295 Ler agora o estado «depois»
+296 Relatório antes / depois
+297 Transferir dados (JSON)
+298 Estado guardado: «
+299 depois
+300 logo depois
+301 Não foi possível ler o estado:
+302 Eliminar os estados «antes» e «depois» guardados? A próxima análise guardará um novo.
+303 Não foi possível guardar o estado «antes»:
+304 Desinstalar as suas apps?
+305 Estas apps instaladas por si serão <b>desinstaladas juntamente com os dados</b> (sessões iniciadas, jogos guardados, definições). Só as pode recuperar reinstalando-as a partir da Play Store.
+306 Desinstalar e aplicar
+307 Eliminar ficheiros?
+308 </b> ficheiros (
+309 ). <b>Isto não pode ser anulado</b> – os ficheiros não vão para o lixo.
+310 Entre eles há fotos ou vídeos (<b>
+311 </b>) – também vão desaparecer da galeria. Se não tiver cópia, clique em «Cancelar» e faça uma no Phone Backup.
+312 Eliminar ficheiros e aplicar
+313 Tem a certeza? Clique novamente (
+314 A trabalhar em segundo plano –
+315 A trabalhar em segundo plano – 0:00
+316 Mantenha o televisor ligado e este separador aberto. Pode demorar um pouco – o dispositivo não bloqueou.
+317 Mantenha o cabo ligado e este separador aberto. Pode demorar um pouco – o telemóvel não bloqueou.
+318 A guardar o estado do telemóvel antes das alterações…
+319 Estado «antes» guardado (pacotes, notificações, definições).
+320 A medir a memória antes da limpeza…
+321 Antes da limpeza: as apps escolhidas (
+322 ) usam
+323 MB de RAM em
+324 processos.
+325 Silenciar
+326 Ativar notificações
+327 Notificações:
+328 Notificações: alteradas
+329 Xiaomi: ative «Depuração USB (Definições de segurança)» nas opções de programador, volte a ligar o telemóvel, analise-o de novo e clique em «Aplicar alterações».
+330 A desinstalar:
+331 As suas apps desinstaladas:
+332 A desativar:
+333 A remover:
+334 A ativar:
+335 Desativadas:
+336 , ativadas:
+337 Ficheiros eliminados:
+338 , libertado
+339 A eliminar ficheiros
+340 DNS privado:
+341 Painel esquerdo (Google Discover):
+342 – verifique deslizando o ecrã principal para a direita. Se o feed ainda lá estiver, desative-o em Definições → Ecrã principal.
+343 Painel esquerdo
+344 Animações:
+345 Animações
+346 Desligar por inatividade:
+347 Desligar por inatividade
+348 A verificar o que mudou realmente…
+349 Estado «logo depois» guardado.
+350 Não foi possível ler o estado após as alterações:
+351 A limpar a cache de todas as apps…
+352 Cache das apps:
+353 libertado
+354 nada para limpar
+355 Cache limpa
+356 Espaço livre: antes
+357 , depois
+358 A otimizar apps – demora de alguns minutos a mais de dez, mantenha o televisor ligado…
+359 A otimizar apps – demora de alguns minutos a mais de dez, mantenha o cabo ligado…
+360 a otimizar apps
+361 Otimização:
+362 concluída
+363 Otimização concluída
+364 Removidas
+365 apps.
+366 Desativadas em vez de removidas (bloqueio do sistema):
+367 Lista de pacotes removidos guardada (passo 6 → «Anular última sessão» / «Modo de recuperação»).
+368 A reiniciar o televisor
+369 A reiniciar o telemóvel
+370 Reinício
+371 reinício
+372 Concluído – removidas
+373 Notificações alteradas:
+374 Desativadas em vez de removidas:
+375 (o sistema impede a remoção sem root).
+376 O televisor está a reiniciar – volte a ligar-se quando estiver pronto.
+377 O telemóvel está a reiniciar.
+378 Interrompido:
+379 Restaurar: adb shell cmd package install-existing <package>
+380 Anular última sessão / modo de recuperação
+381 Última sessão:
+382 pacotes removidos
+383 Se o telemóvel <b>não arrancar</b> depois do reinício (volta ao menu recovery), ligue-o ao computador e clique em «Modo de recuperação»; depois escolha <b>Reboot → Reboot to System</b> no menu recovery. A página apanha o telemóvel durante o arranque e restaura os pacotes – os seus dados ficam. Repita Reboot até a barra ficar completa.
+384 Não há nenhuma sessão guardada neste navegador. O modo de recuperação restaurará então os pacotes que escrever abaixo.
+385 Anular última sessão
+386 Transferir a lista da sessão
+387 Parar o modo de recuperação
+388 Modo de recuperação
+389 Escolher o telemóvel
+390 Este navegador não suporta WebUSB (use Chrome/Edge).
+391 Escreva os nomes dos pacotes a restaurar (separados por espaços):
+392 A aguardar o telemóvel… No menu recovery, escolha <b>Reboot → Reboot to System</b>. Se a página nunca vir o telemóvel durante o arranque, clique em «Escolher o telemóvel» enquanto o logótipo é mostrado.
+393 A restaurar
+394 Modo de recuperação: tudo restaurado – a reiniciar.
+395 Parado. Restam:
+396 Restaurar
+397 Não há apps do sistema removidas.
+398 Volte a analisar o telemóvel depois de restaurar.
+399 Desde a análise anterior (

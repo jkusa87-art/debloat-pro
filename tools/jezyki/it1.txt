@@ -1,0 +1,400 @@
+0 Interfaccia ADB non trovata – il debug USB è attivo?
+1 Conferma sul telefono: «Consentire debug USB?» – spunta «Consenti sempre» e tocca Consenti.
+2 Errore di lettura USB
+3 Conferma prima il codice di sessione del Connector.
+4 non autorizzato sul televisore
+5 il televisore non risponde
+6 Codice di sessione dalla finestra del Connector
+7 Conferma codice
+8 Connector connesso
+9 Inserisci il codice di 32 caratteri della finestra del Connector. Se è scaduto, riavvialo.
+10 Aggiorna il Connector – serve una versione con codice di sessione.
+11 Il Connector non è in esecuzione o il browser blocca l’accesso alla rete locale.
+12 Impossibile avviare la connessione al televisore. Controlla Internet (la prima volta va scaricato ADB da Google) e fai clic su «Controlla di nuovo».
+13 Preparazione della connessione… la prima volta ADB viene scaricato da Google (circa 7 MB).
+14 Pronto per la connessione
+15 Scrivi l’indirizzo IP del televisore.
+16 Connessione… se il televisore chiede di consentire il debug, spunta «Consenti sempre» e scegli OK.
+17 Sul televisore accetta «Consentire debug?» – spunta «Consenti sempre da questo computer» e scegli OK.
+18 controlla l’indirizzo IP, che il debug sia attivo e che il computer sia sulla stessa rete.
+19 Connesso a
+20 Passa alla scansione.
+21 Connesso tramite Wi-Fi:
+22 Nessuna risposta dal Connector.
+23 Inserisci l’indirizzo con la porta (ad es. 192.168.1.50:41234) e il codice di 6 cifre mostrato sul televisore.
+24 Accoppiamento…
+25 Accoppiato. Ora scrivi l’indirizzo con la porta della schermata principale di Debug wireless e fai clic su «Connetti».
+26 Ricerca… (fino a qualche secondo)
+27 Trovato:
+28 Nessun risultato. Controlla che il televisore sia acceso, con il debug attivo e sulla stessa rete, oppure scrivi l’indirizzo a mano.
+29 ADB in rete (porta 5555)
+30 Debug wireless
+31 in attesa di accoppiamento con codice
+32 già connesso a questo computer
+33 Dispositivo Android
+34 Accoppia
+35 Connetti
+36 fatto ✓
+37 ora
+38 se serve
+39 più tardi
+40 Passo
+41 di
+42 sicuro
+43 cautela
+44 non descritto
+45 critico
+46 bloccato
+47 Televisore
+48 telefono
+49 Connesso
+50 Connessione…
+51 Disconnesso
+52 Non connesso
+53 fai clic, poi consenti sul telefono
+54 Consenti sul telefono ↑
+55 Disconnetti
+56 Connessione al televisore persa
+57 Connessione al telefono persa
+58 Cerca nome o pacchetto…
+59 alleggerire un televisore Android tramite Wi-Fi (ADB)
+60 rimuovere pubblicità e app superflue tramite debug USB (ADB)
+61 Scansiona televisore
+62 Scansiona telefono
+63 Qui comparirà il registro delle operazioni.
+64 Applica modifiche
+65 Connettiti al televisore e fai clic su «Scansiona televisore».
+66 Connetti il telefono e fai clic su «Scansiona telefono».
+67 A mano: premi <b>Win+R</b>, scrivi <span class="mono">cmd</span> ed esegui <span class="mono">taskkill /IM adb.exe /F</span>. Poi ricollega il cavo e fai clic su <b>Connetti telefono</b>.
+68 Chiudi adb.exe e connetti
+69 Libera il telefono (ferma ADB)
+70 ✔ Liberato. Ricollega il cavo, poi fai clic su «Connetti telefono».
+71 La tua versione del Connector non può farlo – chiudi la sua finestra e usa il comando qui sotto (oppure scarica il nuovo Connector in modalità televisore).
+72 Questo browser non supporta WebUSB. Apri questa pagina in Chrome, Edge o Opera su un computer.
+73 Nessun dispositivo selezionato. Se l’elenco era vuoto: controlla il cavo e che il debug USB sia attivo.
+74 Connessione… sblocca il telefono se è bloccato.
+75 Il telefono è occupato da un altro programma, di solito il server ADB (adb.exe), avviato ad es. da Debloat Pro Connector, Android Studio o scrcpy.
+76 Connesso. Passa alla scansione.
+77 Connesso:
+78 cavo scollegato
+79 giorni
+80 App rimosse e disattivate: <b>
+81 – prima della pulizia avevano <b>
+82 processi</b> in esecuzione e usavano <b>
+83 di RAM</b>.
+84 Spazio libero: prima <b>
+85 , dopo <b>
+86 – liberati <b>
+87 Misura di nuovo
+88 Ricomincia
+89 Risultato della pulizia
+90 Dopo il riavvio connettiti di nuovo al televisore – qui comparirà un confronto prima/dopo.
+91 Dopo il riavvio connetti di nuovo il telefono – qui comparirà un confronto prima/dopo.
+92 Prima
+93 Ora
+94 Variazione
+95 RAM usata
+96 Processi
+97 Memoria usata
+98 «Prima» misurato:
+99 dopo l’avvio · «ora»:
+100 dopo l’avvio.
+101 Il dispositivo è acceso solo da pochi minuti – Android sta ancora avviando app in background. Fai clic su «Misura di nuovo» tra qualche minuto.
+102 «Prima» è stato misurato dopo molto tempo senza riavvii e «ora» poco dopo un riavvio, quindi parte della differenza di RAM dipende dal riavvio stesso.
+103 La rimozione delle app di sistema libera soprattutto RAM e processi – i loro file restano nel sistema, quindi la memoria cambia poco (disinstallare le tue app ne libera di più).
+104 Eliminare la misurazione «prima» salvata? La prossima scansione ne salverà una nuova.
+105 disattivato
+106 attivo
+107 Questo telefono non permette di cambiarlo tramite ADB. Tieni premuto un punto vuoto della schermata Home → <b>Impostazioni schermata Home</b> → disattiva <b>Google Discover</b> / «Scorri per accedere a Google» o il pannello <b>Samsung Free</b>.
+108 Il feed di notizie che compare scorrendo la schermata Home verso destra. L’app Google resta (la ricerca e l’Assistente continuano a funzionare).
+109 Ora: <b>
+110 Rimuovi il pannello App Vault dall’elenco (categoria «Pubblicità»).
+111 Telefono
+112 connesso
+113 lettura dei dati…
+114 non connesso
+115 Processore
+116 core
+117 , fino a
+118 · patch
+119 RAM
+120 liberi
+121 Memoria
+122 usati su
+123 Schermo
+124 buono
+125 surriscaldata
+126 guasta
+127 sovratensione
+128 fredda
+129 Batteria
+130 in carica
+131 · carica
+132 stato:
+133 cicli
+134 Tempo di attività
+135 dall’ultimo riavvio
+136 Pacchetti
+137 installati,
+138 di sistema
+139 DNS privato
+140 App
+141 fai clic su «Scansiona» nel passo 3
+142 Connessione
+143 Scansione…
+144 Scansione:
+145 pacchetti, riconosciuti
+146 Errore di scansione:
+147 Sul telefono:
+148 Le impostazioni di notifica dell’app sono aperte sul telefono.
+149 Tocca <b>Mostra notifiche</b> per <b>disattivarle</b>.
+150 Tocca <b>Mostra notifiche</b> per <b>attivarle</b>.
+151 Poi fai clic su «Avanti».
+152 Non si è aperto nulla? Sblocca lo schermo del telefono.
+153 Avanti
+154 Fatto
+155 Notifiche (dalle impostazioni del telefono): controllate
+156 La pagina non modifica queste notifiche (telefono, SMS, sveglie, app critiche)
+157 sempre attive
+158 nessuna modifica
+159 L’app non chiede il permesso di inviare notifiche
+160 non ne invia
+161 disattivare
+162 mantenere – importante
+163 a tua scelta
+164 Apri sul telefono le impostazioni di notifica di questa app
+165 Impostazioni di notifica sul telefono
+166 Disattivate nelle impostazioni del telefono – puoi riattivarle solo lì (pulsante ⚙)
+167 nelle impostazioni
+168 L’app verrà disattivata o rimossa
+169 Notifiche dopo l’esecuzione:
+170 Android non permette di rimuovere questa app senza root – si può solo disattivare
+171 Disinstalla l’app insieme ai suoi dati
+172 Rimuove l’app in modo reversibile – puoi ripristinarla nel passo 6
+173 App dopo l’esecuzione:
+174 Annulla la rimozione
+175 Annulla
+176 Rimuovi
+177 App – stato e scelta
+178 Notifiche di questa app
+179 App
+180 Consigliamo
+181 Dopo l’esecuzione
+182 disattivare:
+183 rimuovere:
+184 Mantieni tutte
+185 Disattiva tutte
+186 Rimuovi tutte
+187 da rimuovere / totale
+188 Silenzia tutte
+189 Attiva notifiche
+190 Reinstallale dal Play Store – passo 6 → «App disinstallate di recente».
+191 <b>Android
+192 :</b> prima di Android 13 il sistema non permette di modificare le notifiche tramite ADB. Segna con gli interruttori che cosa disattivare (o fai clic su «Disattiva notifiche suggerite»), poi fai clic su <b>Disattiva le selezionate sul telefono</b> – la pagina aprirà una dopo l’altra, sul telefono sbloccato, le impostazioni di notifica di ogni app; ti basta toccare l’interruttore e fare clic su <b>Avanti</b>.
+193 Disattiva le selezionate sul telefono
+194 Aggiorna lo stato delle notifiche
+195 App di sistema
+196 Preinstallate dal produttore, dall’operatore e da Google. Rimosse in modo reversibile – ripristinale nel passo 6.
+197 <b>Questo Android non permette di rimuovere le app di sistema senza root</b> (bloccato da Android 17). Invece di rimuoverle, la pagina le <b>disattiverà</b> – non si avviano, non girano in background e non consumano RAM né batteria; nella memoria di sistema resta solo il file. Le app installate da te (il gruppo «Le tue app» qui sotto) si possono ancora disinstallare.
+198 Le tue app
+199 Installate da te, giochi compresi. Puoi disattivarle, rimuoverle o silenziarne le notifiche. La rimozione disinstalla l’app insieme ai suoi dati – torna solo reinstallandola dal Play Store.
+200 Nessuna corrispondenza.
+201 Comprese le tue app (disinstallazione con i dati):
+202 Da disattivare:
+203 , da attivare:
+204 Notifiche da modificare:
+205 Notifiche da modificare sul telefono:
+206 – fai clic su «Disattiva le selezionate sul telefono» nel passo 3.
+207 File da eliminare:
+208 Più le impostazioni di sistema scelte. Per mantenere un’app, fai clic su «↶ Annulla» accanto ad essa nel passo 3.
+209 Prima scansiona il televisore.
+210 Prima scansiona il telefono.
+211 il sistema non permette di rimuoverla né di disattivarla – resta sospesa (non funziona e non si può aprire)
+212 il sistema non permette di rimuovere questa app senza root – resta disattivata
+213 rimuovere se non la usi
+214 disattivare
+215 rimuovere
+216 mantenere se la usi
+217 mantenere – critica
+218 mantenere – non descritta
+219 rimossa
+220 disattivata
+221 attiva
+222 File più grandi: <b>
+223 Download: <b>
+224 totale <b>
+225 Nessun file più grande di 20 MB.
+226 La cartella Download è vuota.
+227 selezionati per l’eliminazione (tutti): <b>
+228 Ricerca dei file più grandi sul dispositivo… (può richiedere fino a un minuto)
+229 Lettura della cartella Download…
+230 File più grandi:
+231 Download, file:
+232 Errore:
+233 Ultimo avviso prima della rimozione
+234 Attenzione: questo può danneggiare il dispositivo
+235 Pacchetti sconosciuti – fai attenzione
+236 <p>Questi pacchetti <b>non sono nel nostro database</b> – non sappiamo con certezza che cosa facciano. Possono essere superflui, ma anche gestire funzioni importanti.</p><p>Rimuovili uno alla volta e controlla ogni volta che tutto funzioni. Qualsiasi app rimossa si può ripristinare nel passo 6 finché il dispositivo si avvia.</p>
+237 Rimuovi comunque
+238 Modifica a mio rischio
+239 Annulla
+240 Notifiche importanti
+241 Questa app di solito invia notifiche importanti (ad es. codici di pagamento, aggiornamenti sui pacchi, messaggi). Disattivarle comunque?
+242 Disattiva
+243 Impossibile aprire le impostazioni:
+244 Impostazioni di notifica aperte sul telefono:
+245 (sblocca lo schermo se non le vedi).
+246 In questa categoria ci sono app con notifiche importanti. Disattivarle tutte?
+247 Disattiva tutte
+248 Segnalazione per l’autore della pagina (facoltativa)
+249 <p>La segnalazione aiuta ad aggiungere al database i pacchetti del tuo dispositivo. Contiene <b>solo</b> ciò che vedi qui sotto: modello, versione di Android e nomi dei pacchetti di sistema. <b>Non</b> contiene le tue app, il numero di serie, l’indirizzo IP o l’account Google.</p><p>Se vuoi, scrivi che cosa hai rimosso e se qualcosa ha smesso di funzionare – è l’informazione più preziosa.</p>
+250 Ad es. rimossi Alexa e Philips App Gallery – funziona tutto. Dopo aver rimosso X, … ha smesso di funzionare
+251 Invia con Gmail
+252 Copia
+253 Scarica file
+254 Chiudi
+255 Rapporto prima / dopo la pulizia
+256 <p>Il rapporto mostra quali modifiche hanno funzionato <b>davvero</b>: che cosa abbiamo chiesto e lo stato prima, subito dopo e dopo il riavvio – soprattutto per le notifiche (permesso, AppOps, canale, notifiche attive). Contiene il modello, la versione di Android e i nomi dei pacchetti. <b>Non</b> contiene il numero di serie, l’indirizzo IP o l’account.</p>
+257 (Il rapporto completo è nei file scaricati – allegali a questo messaggio.)
+258 Si è aperto Gmail con l’inizio del rapporto. Il rapporto completo è stato scaricato in file – allegali e invia.
+259 Si è aperto Gmail con il rapporto compilato – fai clic su «Invia». Sono stati scaricati anche i file del rapporto.
+260 Pulizia terminata – invia un rapporto
+261 La scansione dopo la pulizia è pronta – invia un rapporto
+262 Non chiedere più
+263 Non ora
+264 Vedi rapporto
+265 Copiato negli appunti.
+266 Copia non riuscita – seleziona il testo a mano.
+267 Dopo
+268 Subito dopo
+269 Pacchetti installati
+270 Pacchetti disattivati
+271 App con notifiche disattivate
+272 Notifiche attive
+273 disattivare le notifiche
+274 attivare le notifiche
+275 impostazione:
+276 animazioni
+277 pannello sinistro
+278 spegnimento per inattività
+279 attivare
+280 Che cosa è cambiato davvero
+281 È mostrato lo stato <b>subito dopo le modifiche</b>.
+282 Dopo il riavvio riconnettiti e fai clic su «Scansiona» – la pagina leggerà lo stato «dopo» e controllerà se le modifiche sono rimaste (alcune app riottengono le notifiche dopo un riavvio).
+283 di
+284 modifiche hanno funzionato
+285 disattivato invece che rimosso
+286 annullato dopo il riavvio
+287 non ha funzionato
+288 app hanno ancora le notifiche attive nonostante la nostra modifica. I dettagli (permesso, AppOps, canale, notifiche attive) sono nel rapporto.
+289 Risultato
+290 annullato
+291 non riuscito
+292 Oltre al nostro elenco sono cambiati anche: <b>
+293 elementi (nel rapporto).
+294 Leggi di nuovo lo stato
+295 Leggi ora lo stato «dopo»
+296 Rapporto prima / dopo
+297 Scarica i dati (JSON)
+298 Stato salvato: «
+299 dopo
+300 subito dopo
+301 Impossibile leggere lo stato:
+302 Eliminare gli stati «prima» e «dopo» salvati? La prossima scansione ne salverà uno nuovo.
+303 Impossibile salvare lo stato «prima»:
+304 Disinstallare le tue app?
+305 Queste app installate da te verranno <b>disinstallate insieme ai loro dati</b> (accessi, salvataggi dei giochi, impostazioni). Potrai riaverle solo reinstallandole dal Play Store.
+306 Disinstalla e applica
+307 Eliminare i file?
+308 </b> file (
+309 ). <b>L’operazione non si può annullare</b> – i file non finiscono nel cestino.
+310 Tra questi ci sono foto o video (<b>
+311 </b>) – spariranno anche dalla galleria. Se non hai una copia, fai clic su «Annulla» e creane una in Phone Backup.
+312 Elimina i file e applica
+313 Sicuro? Fai clic di nuovo (
+314 Lavoro in background –
+315 Lavoro in background – 0:00
+316 Lascia il televisore acceso e questa scheda aperta. Può volerci un po’ – il dispositivo non si è bloccato.
+317 Lascia il cavo collegato e questa scheda aperta. Può volerci un po’ – il telefono non si è bloccato.
+318 Salvataggio dello stato del telefono prima delle modifiche…
+319 Stato «prima» salvato (pacchetti, notifiche, impostazioni).
+320 Misurazione della memoria prima della pulizia…
+321 Prima della pulizia: le app scelte (
+322 ) usano
+323 MB di RAM in
+324 processi.
+325 Silenzia
+326 Attiva notifiche
+327 Notifiche:
+328 Notifiche: modificate
+329 Xiaomi: attiva «Debug USB (Impostazioni di sicurezza)» nelle opzioni sviluppatore, ricollega il telefono, scansiona di nuovo e fai clic su «Applica modifiche».
+330 Disinstallazione:
+331 Le tue app disinstallate:
+332 Disattivazione:
+333 Rimozione:
+334 Attivazione:
+335 Disattivate:
+336 , attivate:
+337 File eliminati:
+338 , liberati
+339 Eliminazione dei file
+340 DNS privato:
+341 Pannello sinistro (Google Discover):
+342 – controlla scorrendo la schermata Home verso destra. Se il feed c’è ancora, disattivalo in Impostazioni → Schermata Home.
+343 Pannello sinistro
+344 Animazioni:
+345 Animazioni
+346 Spegnimento per inattività:
+347 Spegnimento per inattività
+348 Controllo di che cosa è cambiato davvero…
+349 Stato «subito dopo» salvato.
+350 Impossibile leggere lo stato dopo le modifiche:
+351 Svuotamento della cache di tutte le app…
+352 Cache delle app:
+353 liberati
+354 niente da svuotare
+355 Cache svuotata
+356 Spazio libero: prima
+357 , dopo
+358 Ottimizzazione delle app – richiede da alcuni minuti a oltre dieci, lascia il televisore acceso…
+359 Ottimizzazione delle app – richiede da alcuni minuti a oltre dieci, lascia il cavo collegato…
+360 ottimizzazione delle app
+361 Ottimizzazione:
+362 completata
+363 Ottimizzazione completata
+364 Rimosse
+365 app.
+366 Disattivate invece che rimosse (blocco del sistema):
+367 Elenco dei pacchetti rimossi salvato (passo 6 → «Annulla ultima sessione» / «Modalità di soccorso»).
+368 Riavvio del televisore
+369 Riavvio del telefono
+370 Riavvio
+371 riavvio
+372 Fatto – rimosse
+373 Notifiche modificate:
+374 Disattivate invece che rimosse:
+375 (il sistema ne impedisce la rimozione senza root).
+376 Il televisore si sta riavviando – riconnettiti quando sarà di nuovo acceso.
+377 Il telefono si sta riavviando.
+378 Interrotto:
+379 Ripristino: adb shell cmd package install-existing <package>
+380 Annulla ultima sessione / modalità di soccorso
+381 Ultima sessione:
+382 pacchetti rimossi
+383 Se dopo il riavvio il telefono <b>non si avvia</b> (torna al menu di recupero), collegalo e fai clic su «Modalità di soccorso», poi scegli <b>Reboot → Reboot to System</b> nel menu recovery. La pagina intercetta il telefono durante l’avvio e ripristina i pacchetti – i tuoi dati restano. Ripeti Reboot finché la barra non è completa.
+384 Nessuna sessione salvata in questo browser. La modalità di soccorso ripristinerà i pacchetti che scrivi qui sotto.
+385 Annulla ultima sessione
+386 Scarica l’elenco della sessione
+387 Ferma la modalità di soccorso
+388 Modalità di soccorso
+389 Scegli il telefono
+390 Questo browser non supporta WebUSB (usa Chrome/Edge).
+391 Scrivi i nomi dei pacchetti da ripristinare (separati da spazi):
+392 In attesa del telefono… Nel menu recovery scegli <b>Reboot → Reboot to System</b>. Se la pagina non vede il telefono durante l’avvio, fai clic su «Scegli il telefono» mentre è visibile il logo.
+393 Ripristino
+394 Modalità di soccorso: tutto ripristinato – riavvio.
+395 Fermato. Rimanenti:
+396 Ripristina
+397 Nessuna app di sistema rimossa.
+398 Scansiona di nuovo il telefono dopo il ripristino.
+399 Dalla scansione precedente (
