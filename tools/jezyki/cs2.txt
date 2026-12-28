@@ -1,0 +1,382 @@
+400 ) chybí vaše aplikace:
+401 Načítání historie z telefonu…
+402 Historie odinstalování:
+403 Odinstalované aplikace zaznamenané v historii telefonu:
+404 Historie pochází z protokolu baterie Androidu – obvykle sahá k poslednímu plnému nabití. Neukazuje, kdo aplikaci odinstaloval (vy, jiná aplikace nebo tato stránka). „Obchod Play“ otevře stránku aplikace v telefonu – klepněte tam na „Instalovat“. Úplný seznam je také v Obchodu Play: profil → Správa aplikací → Spravovat → „Nenainstalované“.
+405 Obchod Play
+406 Žádná zaznamenaná odinstalování.
+407 otevřeno v telefonu
+408 Odpojeno kvůli kartě Phone Backup. Po záloze tu kartu zavřete a klikněte na „Připojit telefon“.
+409 Telefon předán aplikaci Phone Backup.
+410 Odpojeno.
+411 Neplatný kód nebo vypršelá relace.
+412 Zkopírováno
+413 žádná výchozí (systém se ptá)
+414 Domovská obrazovka
+415 nejprve naskenujte televizor (krok 3)
+416 nainstalováno
+417 nenainstalováno
+418 Předchozí
+419 Obchod Play: Projectivy Launcher
+420 Na televizoru se otevřel Obchod Play – ovladačem zvolte „Instalovat“ a pak klikněte na „Zkontrolovat“.
+421 Projectivy je nainstalován.
+422 Projectivy ještě není nainstalován.
+423 Domovská aktivita Projectivy nenalezena – je nainstalován?
+424 Předchozí launcher:
+425 (ruční vrácení: cmd package set-home-activity
+426 Výchozí launcher:
+427 Vypnutý původní launcher:
+428 Hotovo – Projectivy je výchozí domovská obrazovka. Ověřte to tlačítkem HOME na ovladači.
+429 Nastaveno, ale systém stále ukazuje na jinou domovskou obrazovku. Zaškrtněte „Vypnout i původní launcher“ a zkuste to znovu, nebo v nastavení Projectivy zapněte přepsání launcheru.
+430 Zapnuto:
+431 Obnovený launcher:
+432 Předchozí domovská obrazovka je zpět. Projectivy můžete odinstalovat v nastavení aplikací televizoru.
+433 aktualizováno
+434 Stav
+435 odstraněna – vrátí se offline
+436 chybí – instalace z Obchodu Play
+437 výchozí
+438 není výchozí
+439 Otevře stránku aplikace v Obchodu Play. Přes ADB nelze zjistit, zda existuje novější verze – pokud Obchod zobrazí Aktualizovat, aktualizace čeká; pokud jen Otevřít, aplikace je aktuální.
+440 Otevře stránku aplikace v Obchodu Play.
+441 Záloha
+442 Účet Google
+443 v telefonu je
+444 nezjištěn – novější Androidy ho mohou před ADB skrývat. Pokud Obchod Play nefunguje, přihlaste se v Nastavení → Účty.
+445 připojte telefon a klikněte na „Zkontrolovat“
+446 Obchod Play:
+447 Pracuje se…
+448 Zapnuto
+449 v telefonu zvolte Chrome (Výchozí aplikace)
+450 Výchozí:
+451 V telefonu se otevřel Obchod Play:
+452 – klepněte na Instalovat, počkejte na dokončení a znovu zde klikněte na „Nainstalovat a nastavit jako výchozí“.
+453 Zbývá nainstalovat:
+454 Nepodařilo se nastavit jako výchozí:
+455 – nastavte ručně: Nastavení → Aplikace → Výchozí aplikace.
+456 Hotovo – vybrané aplikace jsou nainstalované a nastavené jako výchozí.
+457 Fotky Google
+458 V telefonu je otevřené nastavení zálohování Fotek: zapněte Zálohování a v části Kvalita zálohy zvolte Spořič úložiště.
+459 V telefonu jsou otevřené Fotky: profilový obrázek → Nastavení Fotek → Zálohování → zapnout, Kvalita zálohy → Spořič úložiště.
+460 V telefonu se otevřel Obchod Play. Pokud je tam tlačítko Aktualizovat, klepněte na něj; pokud jen Otevřít, aplikace je aktuální. Potom klikněte na Zkontrolovat.
+461 V telefonu se otevřel Obchod Play – klepněte na Instalovat a pak klikněte na Zkontrolovat.
+462 Načítání stavu oznámení…
+463 Načítání stavu oznámení…
+464 Načítání ikon aplikací…
+465 Vaše aplikace:
+466 · systémové:
+467 · s vypnutými oznámeními:
+468 Oznámení: načteno
+469 aplikací
+470 Oznámení se nepodařilo načíst:
+471 nechte televizor zapnutý.
+472 nechte kabel připojený.
+473 · chyby:
+474 (podrobnosti v protokolu, krok 4)
+475 Zapnout všechna oznámení?
+476 Tyto aplikace budou moci znovu posílat oznámení:
+477 Zapnout
+478 Zapínání oznámení:
+479 Oznámení zapnuta pro aplikace:
+480 Odstraňte reklamy a zbytečné aplikace přes ladění USB (ADB)
+481 Profesionální servisní nástroj: připojí se k telefonu kabelem přes ADB a odstraní systémové reklamní moduly, sledování a předinstalované aplikace. Žádné falešné „čištění paměti“, zdarma, bez instalace. Vše je vratné.
+482 1. Ladění přes USB
+483 2. Připojení
+484 3. Aplikace a oznámení
+485 4. Spuštění
+486 5. Aplikace Google
+487 Zapněte v telefonu ladění přes USB
+488 Ladění přes USB umožňuje počítači posílat telefonu příkazy (ADB). Nejprve odemkněte skryté „Možnosti pro vývojáře“ a pak v nich ladění zapněte.
+489 <li>Otevřete <b class="path">Nastavení → O telefonu</b>.</li><li><b>7krát</b> klepněte na číslo sestavení / verze, až uvidíte „Nyní jste vývojář“. Telefon může chtít PIN.</li><li>Přejděte do <b class="path">Možností pro vývojáře</b> (cesta závisí na značce – viz níže).</li><li>Zapněte <b>Ladění přes USB</b> a potvrďte varování.</li>
+490 <li><b class="path">Nastavení → O telefonu</b> → 7× klepněte na <b>Verze MIUI</b> (HyperOS: <b>Verze OS</b>).</li><li><b class="path">Nastavení → Další nastavení → Možnosti pro vývojáře</b>.</li><li>Zapněte <b>Ladění přes USB</b> – MIUI vás nechá čekat 10 s a několikrát potvrdit.</li><li>„Instalovat přes USB“ ani „Ladění přes USB (nastavení zabezpečení)“ nepotřebujete – k odstraňování aplikací nejsou nutné.</li>
+491 <li><b class="path">Nastavení → Informace o telefonu → Informace o softwaru</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Možnosti pro vývojáře</b> (úplně dole) → <b>Ladění přes USB</b>.</li><li>Pokud je zapnutá funkce <b>Auto Blocker</b> (One UI 6+), po dobu práce ji vypněte – blokuje příkazy přes USB.</li>
+492 <li><b class="path">Nastavení → O telefonu</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Systém a aktualizace → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li><li>Pokud je k dispozici, zapněte také <b>„Povolit ladění ADB v režimu pouze nabíjení“</b>.</li>
+493 <li><b class="path">Nastavení → O zařízení → Verze</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Další nastavení → Možnosti pro vývojáře</b> (OnePlus: <b class="path">Systém → Možnosti pro vývojáře</b>) → <b>Ladění přes USB</b>.</li>
+494 Motorola, Nokia, Google Pixel a další
+495 <li><b class="path">Nastavení → O telefonu</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Systém → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li>
+496 Odlehčete Android TV přes Wi-Fi (ADB) – bez kabelu
+497 Stejná stránka pro televizory s Android TV a Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). K televizoru se připojí po domácí síti pomocí malého programu pro Windows, Debloat Pro Connector, odstraní reklamy, sledování a zbytečné aplikace a místo domovské obrazovky plné reklam umí nastavit lehký launcher Projectivy. Vše je vratné.
+498 Telefon (USB)
+499 Televizor (Wi-Fi)
+500 1. Ladění na televizoru
+501 2. Connector a připojení
+502 5. Launcher
+503 6. Obnovení
+504 Nedávno odinstalované aplikace
+505 Levý panel (Google Discover)
+506 Beze změny
+507 Znovu zapnout
+508 Soubory: stažené a největší soubory
+509 Uvolněte místo: staré instalátory APK, archivy, zapomenutá videa v galerii nebo ve WhatsAppu. Složka <span class="mono">Android</span> (data her a aplikací) se přeskakuje. <b>Smazání souborů nelze vrátit</b> – nepřesouvají se do koše a fotky a videa zmizí i z galerie. Označte jen to, co určitě nepotřebujete; nejprve vytvořte zálohu (Phone Backup). Nic není označeno, dokud to neuděláte sami.
+510 Složka Stažené soubory
+511 Největší soubory (nad 20 MB)
+512 Označit viditelné
+513 Starší než 30 dní
+514 Instalační soubory (APK)
+515 Zrušit označení
+516 Vše
+517 Systémové
+518 Vypnout doporučená oznámení
+519 Zapnout zpět všechna oznámení
+520 Vysvětlivky – co znamenají sloupce
+521 <b>Oznámení.</b> Tři sloupce vpravo se týkají oznámení: aktuální stav, doporučení a přepínač pro stav <b>po spuštění změn</b> (zelená – zapnuto, šedá – vypnuto). Vypínání funguje přes ADB na Androidu 13 a novějším a lze ho vrátit (krok 6 → „Zapnout zpět všechna oznámení“). Před Androidem 13 to systém přes ADB nedovoluje – tlačítko „⚙ Vypnout“ pak otevře nastavení oznámení aplikace v telefonu. Telefon, SMS, budíky a kritické aplikace jsou zamčené a banky, zásilky a komunikátory nenavrhujeme, protože jejich oznámení bývají důležitá (platební kódy, zásilky, zprávy).<br><br><b>Vaše aplikace</b> (nainstalované vámi, včetně her) lze vypnout nebo odstranit. Odstranění odinstaluje aplikaci <b>i s jejími daty</b> – vrátí se jen novou instalací z Obchodu Play, proto vás před spuštěním požádáme o potvrzení. Systémové aplikace se odstraňují vratně.
+522 6. Aplikace a oznámení
+523 Vaše aplikace a oznámení
+524 Ztište oznámení otravných aplikací (hry, obchody, YouTube, Chrome) a odinstalujte aplikace, které už nepotřebujete. Aplikace jsou seskupené podle kategorií. Telefon, SMS a budíky jsou zamčené – nelze je ztišit. Banky, výdejní boxy a komunikátory nenavrhujeme, protože jejich oznámení bývají důležitá (platební kódy, zásilky, zprávy).
+525 <b>Přepínač</b> u aplikace ukazuje, jaká budou její oznámení <b>po odeslání do telefonu</b>: zelená – zapnuto, šedá – vypnuto. U každé aplikace je vidět aktuální stav (<b>teď</b>) a <b>doporučení</b>; přepínač <b>Po odeslání</b> ukazuje, co se stane. Změněné řádky jsou zvýrazněné. Nic se nezmění, dokud nekliknete na <b>Odeslat změny oznámení do zařízení</b>; „Zrušit změny“ vrátí přepínače do aktuálního stavu telefonu.<br><br><b>Vypínání oznámení</b> funguje přes ADB na Androidu 13 a novějším a lze ho kdykoli vrátit („Zapnout zpět všechna oznámení“). Na starším Androidu tlačítko „Nastavení“ otevře nastavení oznámení aplikace v zařízení – vypněte je tam.<br><br><b>Odinstalování</b> se týká jen aplikací, které jste sami nainstalovali; odstraní aplikaci i s jejími daty a vrátit ho lze jen novou instalací z Obchodu Play. Systémové aplikace se odstraňují v kroku 3.<br><br>Kategorie se rozpoznávají podle databáze známých aplikací a pravidel pro názvy balíčků – co není rozpoznáno, spadne do „Ostatní“.
+526 Zapněte ladění na televizoru
+527 Televizor musí mít zapnuté Možnosti pro vývojáře a ladění a počítač s Windows musí být ve stejné domácí síti (Wi-Fi nebo kabel). Kabel USB není potřeba.
+528 <li>Otevřete <b class="path">Nastavení → Systém → Informace</b> (starší: <b class="path">Nastavení → Předvolby zařízení → Informace</b>).</li><li>Najeďte na <b>Sestavení</b> (Google TV: <b>Sestavení Android TV OS</b>) a <b>7krát stiskněte OK na ovladači</b>, až uvidíte „Nyní jste vývojář“.</li><li>Vraťte se do <b class="path">Možností pro vývojáře</b> → zapněte <b>Ladění přes USB</b> (na některých zařízeních: <b>Ladění přes síť</b>). Navzdory názvu funguje i po síti.</li><li>Najděte IP adresu televizoru: <b class="path">Nastavení → Síť a internet → vaše síť → IP adresa</b>. Ideálně ji v routeru zarezervujte, aby se neměnila.</li>
+529 <li>Android TV (zhruba 2016–2021, Android 7–10): <b class="path">Nastavení → Všechna nastavení → Obecná nastavení → Nastavení systému Android</b> (u některých modelů rovnou <b class="path">Nastavení systému Android</b>) <b class="path">→ Předvolby zařízení → Informace</b> → 7× <b>Sestavení</b>.</li><li>Zpět do <b class="path">Předvolby zařízení → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>. Televizor pak naslouchá na portu <b>5555</b> – v kroku 2 stačí zadat IP adresu.</li><li>Philips s Google TV (2022+): viz část Google TV níže.</li>
+530 <li>Android TV (do roku 2020): <b class="path">Nastavení → Předvolby zařízení → Informace</b> → 7× <b>Sestavení</b>, pak <b class="path">Předvolby zařízení → Možnosti pro vývojáře → Ladění přes USB</b>.</li><li>Google TV (2021+): <b class="path">Nastavení → Systém → Informace</b> → 7× <b>Sestavení Android TV OS</b>, pak <b class="path">Systém → Možnosti pro vývojáře → Ladění přes USB</b>.</li><li>Neodstraňujte demo režim ani hotelový režim Sony – bez nich přestane fungovat nastavení. Debloat Pro je v seznamu skrývá.</li>
+531 Google TV: TCL, Hisense, Chromecast s Google TV, Google TV Streamer
+532 <li><b class="path">Nastavení → Systém → Informace</b> → 7× <b>Sestavení Android TV OS</b>.</li><li><b class="path">Nastavení → Systém → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li><li>Android 11 a novější: pokud se připojení na portu 5555 nezdaří, zapněte <b>Bezdrátové ladění</b>, zvolte <b>Spárovat zařízení pomocí párovacího kódu</b> a v kroku 2 použijte párování.</li>
+533 <li><b class="path">Nastavení → Předvolby zařízení → Informace</b> → 7× <b>Sestavení</b> (na Mi TV s PatchWall lze nastavení otevřít i tlačítkem nabídky na ovladači).</li><li><b class="path">Předvolby zařízení → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li><li>Novější Mi TV s Google TV: viz část Google TV.</li>
+534 Nvidia Shield a další boxy
+535 <li><b class="path">Nastavení → Předvolby zařízení → Informace</b> → 7× <b>Sestavení</b>.</li><li><b class="path">Předvolby zařízení → Možnosti pro vývojáře</b> → <b>Ladění přes síť</b> (Shield zobrazí IP a port) nebo <b>Ladění přes USB</b>.</li>
+536 Spusťte Connector a připojte se k televizoru
+537 Prohlížeč se sám k televizoru po síti připojit nemůže, proto je potřeba malý program pro Windows: <b>Debloat Pro Connector</b>. Stáhne oficiální ADB od Googlu, připojí se k televizoru a zpřístupní ho jen této stránce – pouze na tomto počítači (127.0.0.1). Bez instalace, bez reklam, bez sběru dat.
+538 <li>Stáhněte <b>Debloat Pro Connector</b> (ZIP) a kamkoli ho rozbalte.</li><li>Spusťte <b>DebloatProConnector.exe</b>. Pokud Windows zobrazí „Systém Windows ochránil váš počítač“, klikněte na <b>Další informace → Přesto spustit</b> (program nemá placený podpisový certifikát). Při prvním spuštění stáhne ADB od Googlu (asi 7 MB). Jeho okno nechte otevřené.</li><li>Pokud se Chrome zeptá, zda tento web smí přistupovat k <b>jiným aplikacím a službám v tomto zařízení</b> (nebo k místní síti), klikněte na <b>Povolit</b>.</li>
+539 Stáhnout Connector (Windows, ZIP)
+540 Znovu zkontrolovat
+541 Připojte se k televizoru
+542 IP adresa televizoru
+543 Připojit k televizoru
+544 Najít televizory v síti
+545 Zadat adresu ručně
+546 Adresu najdete na televizoru: Nastavení → Síť a internet → vaše síť → IP adresa. Port 5555 se doplní automaticky.
+547 Televizor musí být zapnutý a ve stejné síti. Po kliknutí na <b>Připojit</b> se televizor zeptá <b>„Povolit ladění?“</b> – ovladačem zaškrtněte <b>„Vždy povolit z tohoto počítače“</b> a zvolte <b>OK</b>.
+548 Android 11+: párovací kód (Bezdrátové ladění)
+549 Na televizoru: <b class="path">Možnosti pro vývojáře → Bezdrátové ladění → Spárovat zařízení pomocí párovacího kódu</b>. Opište adresu s portem a 6místný kód. Po spárování se připojte pomocí adresy z hlavní obrazovky Bezdrátové ladění (její port se liší od párovacího).
+550 Párovací adresa a port
+551 Kód
+552 k odstranění
+553 Launcher bez reklam (Projectivy)
+554 Původní domovská obrazovka Android TV / Google TV zobrazuje reklamy a „doporučený“ obsah a zabírá hodně paměti. <b>Projectivy Launcher</b> je bezplatná lehká domovská obrazovka z Obchodu Play. Její nastavení je vratné – předchozí launcher se uloží do protokolu a do tohoto prohlížeče a „Obnovit předchozí launcher“ změnu vrátí.
+555 <li>Klikněte na <b>Otevřít v Obchodu Play</b> – na televizoru se otevře stránka Projectivy Launcher. Ovladačem zvolte <b>Instalovat</b>.</li><li>Klikněte na <b>Zkontrolovat</b> a pak na <b>Nastavit Projectivy jako výchozí</b>.</li><li>Stiskněte <b>HOME</b> na ovladači. Pokud se stále objevuje stará obrazovka, zaškrtněte níže vypnutí původního launcheru nebo v nastavení Projectivy zapněte přepsání launcheru.</li>
+556 Otevřít v Obchodu Play
+557 Zkontrolovat
+558 Vypnout i původní launcher (opatrně – jen pokud HOME stále otevírá starou obrazovku; „Obnovit“ to vrátí)
+559 Nastavit Projectivy jako výchozí
+560 Obnovit předchozí launcher
+561 Připojte telefon
+562 Funguje v Chromu, Edgi nebo Opeře na počítači. Aplikace komunikuje s telefonem přímo přes USB – ADB není třeba instalovat.
+563 <li>Použijte <b>datový kabel</b> (ne jen nabíjecí), ideálně v zadním portu počítače a bez rozbočovače.</li><li>Zavřete programy, které se k telefonům připojují samy: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Pokud máte nainstalované ADB, spusťte v terminálu <span class="mono">adb kill-server</span>.</li><li>Klikněte na <b>Připojit telefon</b> a vyberte telefon v okně prohlížeče.</li><li>Telefon se zeptá <b>„Povolit ladění přes USB?“</b> – zaškrtněte <b>„Vždy povolit z tohoto počítače“</b> a klepněte na <b>Povolit</b>.</li>
+564 Připojit telefon
+565 Povolit ladění přes USB?
+566 Otisk klíče RSA počítače:<br>3A:9F:51:…:E4:C2
+567 Vždy povolit z tohoto počítače
+568 Povolit
+569 Povolit ladění?
+570 Skenujte a vybírejte: aplikace a oznámení
+571 Skenování jen čte data – v zařízení nic nemění. Aplikace načte model, verzi Androidu, paměť a seznam všech balíčků (<span class="mono">pm list packages</span>) a porovná je s databází známých aplikací. Zobrazí se jen to, co v zařízení skutečně je. Zrušte označení všeho, co chcete ponechat.
+572 Odstranit jen bezpečné
+573 Zrušit všechny změny
+574 Zobrazit popisy
+575 <span><span class="tag s">bezpečné</span> ve výchozím stavu nastaveno na „Odstraněná“ – neovlivní fungování zařízení</span><span><span class="tag c">opatrně</span> ve výchozím stavu se ponechá – odstraňte nebo vypněte, pokud nepoužíváte</span><span><span class="tag u">nepopsané</span> není v databázi – před odstraněním se zobrazí varování</span><span><span class="tag k">kritické</span> může poškodit zařízení – odstranění nebo vypnutí vyžaduje potvrzení rizika</span><span><span class="tag x">🔒 zamčeno</span> nutné pro chod zařízení – nelze odstranit ani vypnout</span>
+576 U každé aplikace zvolte, jaká má být <b>po spuštění změn</b> (krok 4). <b>Přepínač</b>: zelená – <b>zapnutá</b>, šedá – <b>vypnutá</b> (zůstává v telefonu, ale neběží – znovu ji zapnete zde nebo v Nastavení). Tlačítko <b>🗑 Odstranit</b> – <b>odstraněná</b> (pro uživatele zmizí, systémové aplikace obnovíte v kroku 6); <b>↶ Zpět</b> odstranění zruší. U každé aplikace je vidět aktuální stav (<b>Teď</b>) a <b>Doporučená</b> akce. Změněné řádky jsou zvýrazněné.
+577 <b>Hlášení (dobrovolné).</b> Stránka sama nic neodesílá. Chcete-li pomoci databázi rozšířit, klikněte pod seznamem na „Odeslat hlášení“: uvidíte přesně, co se odesílá – jen model, verze Androidu a názvy systémových balíčků, které v databázi nejsou. Žádné vaše aplikace, sériové číslo, IP adresa ani účet.
+578 Odeslat hlášení
+579 <b>Dobrovolné, ale velmi nám pomůže.</b> Hlášení pomáhá popsat balíčky vašeho zařízení, aby stránka příště věděla, co lze bezpečně odstranit. Před odesláním uvidíte přesně, co obsahuje.
+580 Po 1 hodině
+581 Po 2 hodinách
+582 Po 4 hodinách
+583 Nikdy
+584 Televizor se sám vypne, když se tak dlouho nikdo nedotkne ovladače. Některé modely se nejprve zeptají, zda se ještě díváte, a některé toto nastavení ignorují.
+585 Vymazat mezipaměť všech aplikací
+586 Odstraní jen dočasné soubory. Přihlášení, nastavení a vaše data zůstanou.
+587 Zapíná se televizor v noci sám, např. v 5 ráno?
+588 <p>Obvykle ho budí jedna z těchto věcí. Prověřujte je postupně, každou noc jednu:</p><ol class="how"><li><b>Časovač zapnutí</b>: v nastavení televizoru hledejte „Časovač“, „Budík“ nebo „Časovač zapnutí“ a vypněte ho.</li><li><b>Jiné zařízení HDMI</b> (set-top box, soundbar, konzole): vypněte ovládání HDMI-CEC, nazývané také Bravia Sync, EasyLink nebo T-Link.</li><li><b>Noční aktualizace</b>: zkontrolujte, zda nečeká aktualizace systému, a nainstalujte ji. Automatické aktualizace v nastavení vypněte, pokud tam taková možnost je.</li><li><b>Zapínání z telefonu nebo reproduktoru</b>: vypněte „Zapnout přes síť“, „Wake on LAN“ nebo „Vzdálené spuštění“.</li></ol><p>Aby televizor nezůstal zapnutý do rána, nastavte výše „Vypnutí při nečinnosti“.</p>
+589 Nastavení systému
+590 Blokování reklam (Soukromý DNS)
+591 AdGuard – reklamy a sledování
+592 AdGuard Family – i obsah pro dospělé
+593 Vypnout Soukromý DNS
+594 Blokuje reklamy v celém systému i v aplikacích, bez instalace čehokoli.
+595 Rychlejší (0,5×)
+596 Standardní (1×)
+597 Vypnuto
+598 Soukromý DNS vyžaduje Android 9 nebo novější – u tohoto zařízení nastavte blokování reklam v routeru (např. AdGuard Home).
+599 Kratší animace – telefon působí mnohem rychleji.
+600 Optimalizovat aplikace
+601 Zkompiluje aplikace na pozadí (<span class="mono">bg-dexopt-job</span>). Trvá několik až více než deset minut – nechte kabel připojený.
+602 Na konci restartovat
+603 Spustit
+604 <b>Nejprve zálohujte data.</b> Než cokoli změníte, uložte fotky, kontakty, SMS, historii hovorů, aplikace a WhatsApp na disk počítače – v nové kartě, stejným kabelem. Debloat Pro telefon na chvíli odpojí; po záloze ho znovu připojte.
+605 Zálohovat (Phone Backup) ↗
+606 Phone Backup by Paker – záloha telefonu přes USB
+607 <b>Poprvé?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Návod krok za krokem se snímky obrazovky (polsky) ↗</a>
+608 Návod pro začátečníky (polsky)
+609 Aplikace se odstraňují příkazem <span class="mono">pm uninstall -k --user 0</span>: pro uživatele zmizí, ale jejich soubory zůstanou v systému, takže každou lze obnovit v kroku 6 – i po restartu. Tovární nastavení vrátí vše.
+610 aplikací k odstranění
+611 Stáhnout protokol
+612 Kopírovat protokol
+613 Aplikace Google a výchozí aplikace
+614 Označte, které aplikace Google mají být v telefonu a nastavené jako výchozí. Pokud byla systémová aplikace dříve odstraněna nebo vypnuta, vrátí se okamžitě a offline. Pokud chybí, otevře se v telefonu její stránka v Obchodu Play (s účtem Google, který už v telefonu je) – stačí klepnout na <b>Instalovat</b> nebo <b>Aktualizovat</b> a znovu kliknout na <b>Nainstalovat a nastavit jako výchozí</b>.
+615 Nainstalovat a nastavit jako výchozí
+616 <li><b>Fotky Google – zálohování:</b> tlačítko „Záloha“ u Fotek otevře aplikaci v telefonu. Klepněte na <b>profilový obrázek</b> (vpravo nahoře) → <b>Nastavení Fotek</b> → <b>Zálohování</b> → zapněte <b>Zálohování</b> a v části <b>Kvalita zálohy</b> zvolte <b>Spořič úložiště</b> (nižší kvalita, víc místa v účtu).</li><li>Tato dvě nastavení Fotek nelze změnit přes ADB – jsou uložená v soukromých datech aplikace.</li><li>Xiaomi / Redmi / POCO: pokud nastavení výchozích aplikací selže, zapněte v Možnostech pro vývojáře <b>Ladění přes USB (nastavení zabezpečení)</b>.</li>
+617 Jak to funguje
+618 A. Program v počítači
+619 B. Výběr televizoru
+620 Systémové aplikace, které v zařízení stále jsou, ale byly pro uživatele odstraněny (touto aplikací nebo jiným nástrojem). Obnovení funguje offline (<span class="mono">cmd package install-existing</span>).
+621 Zobrazit odstraněné
+622 Obnovit vše
+623 Debloat Pro for Android by Paker. Zdarma – vše probíhá mezi vaším prohlížečem a zařízením (v režimu televizoru přes Connector ve vašem počítači). Klíč ADB je uložen v tomto prohlížeči (telefon) nebo ve vašem profilu Windows (televizor), takže příště se zařízení znovu nezeptá. Databáze zahrnuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolu, Google, partnerské aplikace a televizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+624 Telefon uzavřel datový proud
+625 Model
+626 Sériové číslo
+627 Telefon je zaneprázdněný – spojení USB drží jiná karta nebo program.
+628 <li><b>Jiná karta v tomto prohlížeči</b> s Debloat Pro nebo Phone Backup připojená k telefonu – klikněte tam na <b>Odpojit</b> nebo kartu zavřete.</li><li><b>Server ADB</b> (adb.exe – Debloat Pro Connector, Android Studio, scrcpy): stiskněte <b>Win+R</b>, napište <span class="mono">cmd</span> a spusťte <span class="mono">taskkill /IM adb.exe /F</span>.</li><li>Potom znovu připojte kabel a klikněte na <b>Připojit telefon</b>.</li>
+629 Připojeno. Zjišťuje se, co je v telefonu…
+630 Uvolnit telefon (zastavit ADB Connectoru)
+631 Nezabralo to – použijte příkaz výše.
+632 Připojeno. Vyberte, co chcete zkopírovat, a přejděte ke kroku 3.
+633 kontrola…
+634 Připojte telefon, aby se zobrazil jeho obsah.
+635 souborů
+636 bez přístupu
+637 žádné
+638 V úložišti telefonu nebyla nalezena složka WhatsApp.
+639 Poslední záloha chatů:
+640 Záloha je starší než jeden den – vytvořte novou ve WhatsAppu (Nastavení → Chaty → Záloha chatů → Zálohovat) a klikněte na „Znovu zkontrolovat telefon“.
+641 Záloha s koncovým šifrováním – k obnovení bude potřeba heslo nebo 64místný klíč.
+642 Chybí soubor msgstore – vytvořte ve WhatsAppu místní zálohu (Nastavení → Chaty → Záloha chatů → Zálohovat).
+643 Filtr změněn – skenuje se znovu.
+644 zbývá ~
+645 přeskočeno (už tam je):
+646 chyby:
+647 Zastavování…
+648 [model telefonu]
+649 Stažené soubory\Zálohy telefonů
+650 Změnit složku…
+651 Vybrat složku pro zálohu…
+652 Složka je zapamatovaná – další zálohy půjdou sem automaticky. Chrome může jednou požádat o povolení upravovat soubory – zvolte <b>Povolit při každé návštěvě</b>.
+653 Výchozí: <b>Stažené soubory → Zálohy telefonů</b>. Při první záloze se otevře okno ve Stažených souborech – klikněte na <b>Nová složka</b>, pojmenujte ji „Zálohy telefonů“, otevřete ji a klikněte na <b>Vybrat složku</b>. Stránka si ji zapamatuje (Chrome nedovoluje ukládat přímo do Stažených souborů). Funguje i jiná složka, např. na disku D:.
+654 Přidat k předchozí záloze tohoto telefonu
+655 – zkopírují se jen nové soubory. Zrušte označení, chcete-li vytvořit novou zálohu s dnešním datem.
+656 Do této složky nelze zapisovat – klikněte na „Změnit složku…“.
+657 Nic není vybráno.
+658 Kontakty…
+659 Kontakty:
+660 (zjednodušeně – bez fotek)
+661 Kontakty: chyba –
+662 SMS a hovory (pomocná aplikace)…
+663 SMS:
+664 , hovory:
+665 SMS a hovory: chyba –
+666 telefon odpojen
+667 Záloha dokončena.
+668 Zkopírováno
+669 souborů (
+670 , přeskočeno
+671 beze změny
+672 – viz protokol
+673 Složka:
+674 Zastaveno. Co se zkopírovalo, zůstává – další spuštění zálohu dokončí.
+675 Neplatná metadata aktualizace APK.
+676 pomocnou aplikaci se nepodařilo stáhnout nebo ověřit:
+677 instalace pomocné aplikace selhala:
+678 Xiaomi: v Možnostech pro vývojáře zapněte „Instalovat přes USB“.
+679 Nainstalovaná verze APK je starší, než je požadováno.
+680 aplikace v telefonu včas neodpověděla – zkontrolujte obrazovku telefonu.
+681 Pomocná aplikace exportuje SMS a hovory v telefonu…
+682 aplikace ohlásila chybu (zkontrolujte v nastavení aplikace oprávnění k SMS a historii hovorů)
+683 V telefonu potvrďte změnu výchozí aplikace pro SMS (systémové okno); aplikace pak data naimportuje sama…
+684 aplikace ohlásila chybu – podívejte se na aplikaci v telefonu
+685 V této složce není žádná záloha Phone Backup (soubor backup.json).
+686 Nalezeno více záloh – použije se nejnovější:
+687 Záloha:
+688 ze dne
+689 Je připojen stejný telefon, ze kterého byla záloha vytvořena.
+690 V záloze nejsou žádné soubory.
+691 hovorů
+692 v telefonu není
+693 WhatsApp je v tomto telefonu už nainstalovaný. Pokud už byl otevřen a zaregistrován, po zkopírování zálohy vymažte jeho data (Nastavení → Aplikace → WhatsApp → Vymazat data) nebo ho přeinstalujte – pak při ověřování čísla nabídne obnovení.
+694 Kontakty: soubor zkopírován do složky Download
+695 – v telefonu se otevřel import, vyberte účet a potvrďte.
+696 – otevřete Kontakty → Nastavení → Importovat a vyberte PhoneBackup_kontakty.vcf.
+697 SMS a hovory: obnoveny pomocnou aplikací.
+698 <b>Teď vraťte výchozí aplikaci pro SMS</b> (Phone Backup v telefonu → „Přepnout zpět na předchozí aplikaci pro SMS“).
+699 SMS a hovory:
+700 Soubory:
+701 zkopírováno
+702 už v telefonu
+703 Instalování
+704 Aplikace: nainstalováno
+705 Xiaomi: v Možnostech pro vývojáře zapněte „Instalovat přes USB“ a zkuste to znovu.
+706 Tato aplikace neodpovídá procesoru tohoto telefonu – stáhněte ji z Obchodu Play.
+707 WhatsApp: záloha zkopírována. Teď WhatsApp nainstalujte (nebo otevřete), ověřte stejné číslo a zvolte „Obnovit“.
+708 Pokud galerie hned nezobrazí všechny fotky, restartujte telefon.
+709 Obnovení dokončeno.
+710 Zastaveno. Další spuštění přeskočí to, co už v telefonu je.
+711 telefon odmítl spustit instalaci
+712 Probíhá zálohování – zastavit a vrátit se?
+713 Tento prohlížeč nepodporuje WebUSB nebo ukládání do složek na disku. Otevřete stránku v <b>Chromu</b>, <b>Edgi</b> nebo <b>Opeře</b> na počítači (Windows, macOS, Linux, ChromeOS).
+714 SMS a historie hovorů
+715 Pomocí malé pomocné aplikace <span class="mono">Phone Backup by Paker</span>, kterou stránka do telefonu nainstaluje sama. Vytvoří <span class="mono">sms.xml</span> a <span class="mono">calls.xml</span> (kompatibilní s „SMS Backup &amp; Restore“). Bez MMS.
+716 pomocná aplikace
+717 Odemkněte telefon – aplikace se na chvíli objeví na obrazovce. Napoprvé ji stránka nainstaluje po kabelu (Xiaomi: je nutné „Instalovat přes USB“).
+718 Stránka nainstaluje pomocnou aplikaci a spustí v ní import. <b>V telefonu potvrďte</b> dočasnou změnu výchozí aplikace pro SMS. Duplicity se přeskočí. Po dokončení vraťte výchozí aplikaci pro SMS (tlačítko v aplikaci).
+719 SMS a hovory kopíruje pomocná aplikace (<a href="android/" style="color:inherit">zdrojový kód</a>, <a href="PhoneBackupByPaker.apk" style="color:inherit">APK</a>) – funguje i samostatně, bez počítače.
+720 Záloha telefonu s Androidem přes ladění USB (ADB)
+721 Fotky, videa, soubory, kontakty, aplikace a WhatsApp – přímo na disk počítače, kabelem, bez cloudu a bez instalace. Obnovení do stejného nebo nového telefonu.
+722 3. Záloha
+723 4. Obnovení
+724 5. Co zkopírovat nelze
+725 Krok 1 ze 4
+726 Krok 2 ze 4
+727 Krok 3 ze 4
+728 Krok 4 ze 4
+729 <li>Otevřete <b class="path">Nastavení → O telefonu</b>.</li><li><b>7krát</b> klepněte na číslo sestavení / verze, až uvidíte „Nyní jste vývojář“.</li><li>Přejděte do <b class="path">Možností pro vývojáře</b> a zapněte <b>Ladění přes USB</b>.</li><li>Připojte telefon datovým kabelem (ne jen nabíjecím).</li>
+730 <li><b class="path">Nastavení → O telefonu</b> → 7× klepněte na <b>Verze MIUI</b> (HyperOS: <b>Verze OS</b>).</li><li><b class="path">Nastavení → Další nastavení → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li><li>Pro <b>obnovení aplikací</b> zapněte také <b>Instalovat přes USB</b> (MIUI vyžaduje přihlášený účet Mi a SIM kartu). Pro samotnou zálohu to není nutné.</li>
+731 <li><b class="path">Nastavení → Informace o telefonu → Informace o softwaru</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Možnosti pro vývojáře</b> → <b>Ladění přes USB</b>.</li><li>Po dobu práce vypněte <b>Auto Blocker</b> (One UI 6+) – blokuje příkazy přes USB.</li>
+732 Ostatní značky
+733 <li><b class="path">Nastavení → O telefonu</b> → 7× klepněte na <b>Číslo sestavení</b>.</li><li><b class="path">Nastavení → Systém → Možnosti pro vývojáře</b> (nebo <b class="path">Další nastavení</b>) → <b>Ladění přes USB</b>.</li>
+734 Poznámky
+735 Ladění přes USB umožňuje počítači číst a zapisovat soubory v telefonu a posílat mu příkazy (ADB). Stránka funguje v Chromu, Edgi nebo Opeře na počítači – nic se neinstaluje.
+736 Pokud už byl tento telefon v tomto prohlížeči připojen k <a href="https://jkusa87-art.github.io/debloat-pro/">Debloat Pro</a>, na povolení se znovu nezeptá – obě stránky používají stejný klíč ADB.
+737 Po kliknutí vyberte telefon ze seznamu. Telefon se zeptá „Povolit ladění přes USB?“ – zaškrtněte <b>Vždy povolit</b> a klepněte na <b>Povolit</b>.
+738 Pokud stránka hlásí, že je telefon zaneprázdněný, zavřete ostatní programy používající ADB (Android Studio, scrcpy, Debloat Pro Connector) nebo v příkazovém řádku spusťte <span class="mono">adb kill-server</span>.
+739 Po připojení stránka zjistí, co je v telefonu: složky s fotkami a soubory, kontakty, aplikace a WhatsApp. Jen čte – nic nemění.
+740 Zálohování na disk
+741 Záloha se uloží do:
+742 Fotky, videa a soubory
+743 Fotoaparát, snímky obrazovky, stažené soubory, dokumenty, hudba a nahrávky.
+744 přeskočit miniatury (.thumbnails)
+745 přeskočit soubory v koši
+746 Kontakty
+747 Uložené v telefonu a v účtech – do souboru <span class="mono">.vcf</span>, který otevře každý telefon, Gmail i Outlook.
+748 Aplikace (soubory APK)
+749 Instalační soubory stažených aplikací – pro instalaci do nového telefonu bez Obchodu Play.
+750 <b>Bez dat aplikací.</b> Kopírují se jen samotné aplikace – bez přihlášení, nastavení, historie a uloženého postupu. Android je bez rootu nedovoluje číst. Po obnovení se do aplikací znovu přihlaste (mnohé mají vlastní zálohu v cloudu).
+751 Vybrat aplikace
+752 Žádné
+753 Místní záloha chatů (složky <span class="mono">Databases</span> a <span class="mono">Backups</span>) a volitelně fotky, videa a hlasové zprávy z chatů.
+754 včetně médií z chatů (složka Media)
+755 Zálohovat
+756 Znovu zkontrolovat telefon
+757 Zastavit
+758 Vyberte složku na disku počítače nebo externí disk. Stránka vytvoří podsložku pojmenovanou podle telefonu a uloží do ní zálohu spolu s popisem <span class="mono">backup.json</span>.
+759 <b>Záloha je přírůstková:</b> příště se do stejné složky zkopírují jen nové a změněné soubory. Můžete ji také zastavit a dokončit později.
+760 WhatsApp: před zálohou otevřete v telefonu <b class="path">WhatsApp → Nastavení → Chaty → Záloha chatů</b> a klepněte na <b>Zálohovat</b> – záloha pak bude obsahovat nejnovější zprávy.
+761 Data putují jen mezi telefonem a vaším počítačem – na internet se nic neposílá.
+762 Obnovení do stejného nebo nového telefonu
+763 Nejprve připojte telefon, do kterého chcete obnovovat (krok 2).
+764 Vrátí se do stejných složek s původním datem. Soubory, které už v telefonu jsou, se přeskočí.
+765 Soubor .vcf se uloží do složky Download a telefon otevře import kontaktů – vyberte účet a potvrďte.
+766 Instalují se jedna po druhé. Už nainstalované aplikace se ve výchozím stavu přeskočí. Bez dat aplikací.
+767 Záloha chatů se vrátí do <span class="mono">Android/media/com.whatsapp</span>. Udělejte to <b>před prvním otevřením WhatsAppu</b> v novém telefonu – pak ho nainstalujte (nebo otevřete), ověřte stejné číslo a zvolte <b>Obnovit</b>.
+768 Obnovit vybrané
+769 ← Zpět do Debloat Pro
+770 Odpojte starý telefon, připojte nový, v kroku 2 se k němu připojte a vyberte složku se zálohou (tu se souborem <span class="mono">backup.json</span> nebo složku nad ní).
+771 Aplikace nainstalované ze zálohy jsou označené jako pocházející z Obchodu Play, takže se později budou normálně aktualizovat. Pokud má nový telefon jiný procesor, některé aplikace se nemusí nainstalovat – pak je stáhněte z Obchodu Play.
+772 Kontakty: pokud se import neotevře sám, otevřete v telefonu <b class="path">Kontakty → Nastavení → Importovat</b> a vyberte <span class="mono">PhoneBackup_kontakty.vcf</span> ze složky Download.
+773 Co tato verze zkopírovat neumí
+774 <li><b>Hesla</b> – Android je nedovoluje číst přes USB. Použijte synchronizaci Správce hesel Google (stejný účet v novém telefonu) nebo je exportujte ručně: <b class="path">Nastavení Google → Správce hesel → Nastavení → Exportovat hesla</b> (soubor CSV – uchovejte ho v bezpečí a po importu smažte).</li><li><b>Data aplikací</b> (přihlášení, nastavení, postup ve hrách) – bez rootu nedostupná. Kopírují se jen samotné aplikace.</li><li><b>MMS, RCS a přílohy zpráv</b> – pomocná aplikace kopíruje jen text SMS. Fotky z WhatsAppu jsou v záloze WhatsAppu, MMS a RCS (Zprávy Google) zůstávají v záloze Google (<b class="path">Nastavení → Google → Zálohování</b>).</li><li><b>WhatsApp s koncovým šifrováním</b> (soubory <span class="mono">.crypt15</span>) – záloha se přenese, ale při obnovení WhatsApp požaduje heslo nebo 64místný klíč. Bez něj nelze chaty přečíst. Obnovit ji lze jen na stejné telefonní číslo.</li><li><b>Data ve složkách <span class="mono">Android/data</span> jiných aplikací</b> – nekopírují se.</li>
+775 Protokol operací
+776 ← Úvodní obrazovka
+777 Phone Backup by Paker. Zdarma – vše probíhá mezi prohlížečem a telefonem. Klíč ADB je uložen v tomto prohlížeči (společný s Debloat Pro).
+778 Licence
+779 Zdrojový kód
+780 Poslat připomínky
+781 <b>Poprvé?</b> <a href="https://github.com/jkusa87-art/phone-backup/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Návod krok za krokem se snímky obrazovky (polsky) ↗</a>

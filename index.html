@@ -100,7 +100,7 @@ header h1{font-size:clamp(21px,2.4vw,28px);line-height:1.15}header h1 .by{font-s
   <p class="m-tv" data-t="tagTv">Ta sama strona dla telewizorów z Android TV i Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Łączy się z telewizorem przez sieć domową za pomocą małego programu Debloat Pro Connector na Windows, usuwa reklamy, śledzenie i zbędne aplikacje, i może ustawić lekki launcher Projectivy zamiast ekranu z reklamami. Wszystko jest odwracalne.</p>
   <p class="m-phone" data-t="tag">Profesjonalne narzędzie serwisowe: łączy się z telefonem kablem przez ADB i usuwa systemowe silniki reklam, śledzenie i preinstalowane aplikacje. Bez fałszywego „czyszczenia pamięci”, bez reklam, bez instalowania programów. Wszystko jest odwracalne.</p></div>
   <div class="hr"><span class="lang" role="group" aria-label="Urządzenie / Device" id="modeSw"><button data-mode="phone" aria-pressed="true" data-t="mPhone">Telefon (USB)</button><button data-mode="tv" aria-pressed="false" data-t="mTv">Telewizor (Wi-Fi)</button></span>
-  <span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button></span>
+  <span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" aria-pressed="true">PL</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="cs" aria-pressed="false">CS</button><button data-lang="sk" aria-pressed="false">SK</button></span>
   <span class="chip" id="chip"><i></i><span id="chipTxt"></span></span></div>
 </div></div>
 <nav class="steps"><div class="wrap">
@@ -623,10 +623,10 @@ input.sw:focus-visible{outline:3px solid var(--brand);outline-offset:2px}input.s
 <footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a> · <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" style="color:inherit" data-t="howtoF">Instrukcja dla początkujących</a></div></footer>
 
 <script>
-let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||(['pl','de'].find(c=>(navigator.language||'').toLowerCase().startsWith(c))||'en')}catch(e){}
-if(!['pl','en','de'].includes(lang))lang='en';
+let lang='pl';try{lang=localStorage.getItem('paker.debloat.lang')||(['pl','de','cs','sk'].find(c=>(navigator.language||'').toLowerCase().startsWith(c))||'en')}catch(e){}
+if(!['pl','en','de','cs','sk'].includes(lang))lang='en';
 /* Kolejne języki: jezyki/<kod>.js, słownik angielski → język. Przycisk języka dodajemy dopiero przy komplecie tekstów. */
-const LANGS=['pl','en','de'],LDICT={};window.PakerJezyk=(c,d)=>{LDICT[c]=d};
+const LANGS=['pl','en','de','cs','sk'],LDICT={};window.PakerJezyk=(c,d)=>{LDICT[c]=d};
 const LX=en=>{const d=LDICT[lang];if(lang==='en'||!d||en==null)return en;if(d[en]!=null)return d[en];
   const n=String(en).match(/\d+/g),v=n&&d[String(en).replace(/\d+/g,'#')];if(v){let i=0;return v.replace(/#/g,()=>n[i++])}return en};
 const LOC=()=>({pl:'pl-PL',en:'en-GB'})[lang]||lang;

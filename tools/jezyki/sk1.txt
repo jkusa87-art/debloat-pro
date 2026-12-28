@@ -1,0 +1,400 @@
+0 Rozhranie ADB sa nenašlo – je zapnuté ladenie cez USB?
+1 Potvrďte v telefóne: „Povoliť ladenie cez USB?“ – začiarknite „Vždy povoliť“ a ťuknite na Povoliť.
+2 Chyba čítania USB
+3 Najprv potvrďte kód relácie Connectora.
+4 na televízore nepovolené
+5 televízor neodpovedá
+6 Kód relácie z okna Connectora
+7 Potvrdiť kód
+8 Connector pripojený
+9 Zadajte 32-miestny kód z okna Connectora. Ak vypršal, spustite Connector znova.
+10 Aktualizujte Connector – je potrebná verzia s kódom relácie.
+11 Connector nebeží alebo prehliadač nepovoľuje prístup k miestnej sieti.
+12 Pripojenie k televízoru sa nepodarilo spustiť. Skontrolujte internet (prvýkrát sa musí stiahnuť ADB od Googlu) a kliknite na „Znova skontrolovať“.
+13 Pripravuje sa pripojenie… prvýkrát sa sťahuje ADB od Googlu (asi 7 MB).
+14 Pripravené na pripojenie
+15 Zadajte IP adresu televízora.
+16 Pripája sa… ak sa televízor opýta na povolenie ladenia, začiarknite „Vždy povoliť“ a zvoľte OK.
+17 Na televízore potvrďte „Povoliť ladenie?“ – začiarknite „Vždy povoliť z tohto počítača“ a zvoľte OK.
+18 skontrolujte IP adresu, či je zapnuté ladenie a či je počítač v tej istej sieti.
+19 Pripojené k
+20 Pokračujte skenovaním.
+21 Pripojené cez Wi-Fi:
+22 Connector neodpovedá.
+23 Zadajte adresu s portom (napr. 192.168.1.50:41234) a 6-miestny kód z obrazovky televízora.
+24 Páruje sa…
+25 Spárované. Teraz zadajte adresu s portom z hlavnej obrazovky Bezdrôtové ladenie a kliknite na Pripojiť.
+26 Hľadá sa… (môže trvať niekoľko sekúnd)
+27 Nájdené:
+28 Nič sa nenašlo. Skontrolujte, či je televízor zapnutý, má povolené ladenie a je v tej istej sieti – alebo zadajte adresu ručne.
+29 ADB v sieti (port 5555)
+30 Bezdrôtové ladenie
+31 čaká na spárovanie kódom
+32 už je pripojené k tomuto počítaču
+33 Zariadenie Android
+34 Spárovať
+35 Pripojiť
+36 hotovo ✓
+37 teraz
+38 podľa potreby
+39 neskôr
+40 Krok
+41 z
+42 bezpečné
+43 opatrne
+44 neopísané
+45 kritické
+46 zamknuté
+47 televízor
+48 telefón
+49 Pripojené
+50 Pripája sa…
+51 Odpojené
+52 Nepripojené
+53 kliknite a potom povoľte v telefóne
+54 Povoľte v telefóne ↑
+55 Odpojiť
+56 Spojenie s televízorom sa prerušilo
+57 Spojenie s telefónom sa prerušilo
+58 Hľadať názov alebo balík…
+59 odľahčite Android TV cez Wi-Fi (ADB)
+60 odstráňte reklamy a zbytočné aplikácie cez ladenie USB (ADB)
+61 Skenovať televízor
+62 Skenovať telefón
+63 Tu sa zobrazí protokol operácií.
+64 Použiť zmeny
+65 Pripojte sa k televízoru a kliknite na „Skenovať televízor“.
+66 Pripojte telefón a kliknite na „Skenovať telefón“.
+67 Ručne: stlačte <b>Win+R</b>, napíšte <span class="mono">cmd</span> a spustite <span class="mono">taskkill /IM adb.exe /F</span>. Potom znova pripojte kábel a kliknite na <b>Pripojiť telefón</b>.
+68 Zavrieť adb.exe a pripojiť
+69 Uvoľniť telefón (zastaviť ADB)
+70 ✔ Uvoľnené. Znova pripojte kábel a kliknite na „Pripojiť telefón“.
+71 Vaša verzia Connectora to nevie – zavrite jeho okno a použite príkaz nižšie (alebo stiahnite nový Connector v režime televízora).
+72 Tento prehliadač nepodporuje WebUSB. Otvorte stránku v prehliadači Chrome, Edge alebo Opera na počítači.
+73 Nebolo vybrané žiadne zariadenie. Ak bol zoznam prázdny: skontrolujte kábel a či je zapnuté ladenie cez USB.
+74 Pripája sa… ak je telefón zamknutý, odomknite ho.
+75 Telefón používa iný program – zvyčajne server ADB (adb.exe), spustený napr. cez Debloat Pro Connector, Android Studio alebo scrcpy.
+76 Pripojené. Pokračujte skenovaním.
+77 Pripojené:
+78 kábel odpojený
+79 dní
+80 Odstránené a vypnuté aplikácie: <b>
+81 – pred čistením mali <b>
+82 spustených procesov</b> a zaberali <b>
+83 RAM</b>.
+84 Voľné miesto: predtým <b>
+85 , potom <b>
+86 – uvoľnené <b>
+87 Zmerať znova
+88 Začať odznova
+89 Výsledok čistenia
+90 Po reštarte sa k televízoru pripojte znova – zobrazí sa tu porovnanie pred/po.
+91 Po reštarte telefón znova pripojte – zobrazí sa tu porovnanie pred/po.
+92 Pred
+93 Teraz
+94 Zmena
+95 Využitá RAM
+96 Procesy
+97 Využité úložisko
+98 „Pred“ zmerané:
+99 po spustení · „teraz“:
+100 po spustení.
+101 Zariadenie je zapnuté len pár minút – Android ešte spúšťa aplikácie na pozadí. O niekoľko minút kliknite na „Zmerať znova“.
+102 „Pred“ sa meralo po dlhom čase bez reštartu a „teraz“ krátko po ňom, takže časť rozdielu v RAM spôsobil samotný reštart.
+103 Odstránenie systémových aplikácií uvoľní najmä RAM a procesy – ich súbory zostávajú v systéme, takže úložisko sa zmení len málo (viac uvoľní odinštalovanie vlastných aplikácií).
+104 Vymazať uložené meranie „pred“? Ďalší sken uloží nové.
+105 vypnuté
+106 zapnuté
+107 Tento telefón nedovoľuje prepnutie cez ADB. Podržte prst na prázdnom mieste domovskej obrazovky → <b>Nastavenia domovskej obrazovky</b> → vypnite <b>Google Discover</b> / „Potiahnutím otvoriť Google“ alebo panel <b>Samsung Free</b>.
+108 Kanál správ, ktorý sa otvorí po potiahnutí domovskej obrazovky doprava. Aplikácia Google zostane (vyhľadávanie a Asistent fungujú ďalej).
+109 Teraz: <b>
+110 Panel App Vault odstráňte v zozname (kategória „Reklamy“).
+111 Telefón
+112 pripojené
+113 načítavajú sa údaje…
+114 nepripojené
+115 Procesor
+116 jadier
+117 , až
+118 · záplata
+119 RAM
+120 voľné
+121 Úložisko
+122 využité z
+123 Obrazovka
+124 dobrý
+125 prehriata
+126 chybná
+127 príliš vysoké napätie
+128 studená
+129 Batéria
+130 nabíja sa
+131 · nabitá
+132 stav:
+133 cyklov
+134 Čas prevádzky
+135 od posledného reštartu
+136 Balíky
+137 nainštalovaných,
+138 systémových
+139 Súkromný DNS
+140 Aplikácie
+141 kliknite na „Skenovať“ v kroku 3
+142 Pripojenie
+143 Skenuje sa…
+144 Sken:
+145 balíkov, rozpoznaných
+146 Chyba skenovania:
+147 V telefóne:
+148 V telefóne sú otvorené nastavenia upozornení tejto aplikácie.
+149 Ťuknite na <b>Zobrazovať upozornenia</b> a <b>vypnite</b> ich.
+150 Ťuknite na <b>Zobrazovať upozornenia</b> a <b>zapnite</b> ich.
+151 Potom kliknite na Ďalej.
+152 Nič sa neotvorilo? Odomknite obrazovku telefónu.
+153 Ďalej
+154 Hotovo
+155 Upozornenia (cez Nastavenia telefónu): skontrolované
+156 Stránka tieto upozornenia nemení (telefón, SMS, budíky, kritické aplikácie)
+157 vždy zapnuté
+158 bez zmeny
+159 Aplikácia nežiada o povolenie na upozornenia
+160 neposiela žiadne
+161 vypnúť
+162 ponechať – dôležité
+163 podľa vás
+164 Otvoriť v telefóne nastavenia upozornení tejto aplikácie
+165 Nastavenia upozornení v telefóne
+166 Vypnuté v Nastaveniach telefónu – zapnúť ich možno len tam (tlačidlo ⚙)
+167 v Nastaveniach
+168 Aplikácia bude vypnutá alebo odstránená
+169 Upozornenia po spustení zmien:
+170 Android nedovoľuje odstrániť túto aplikáciu bez rootu – možno ju len vypnúť
+171 Odinštaluje aplikáciu aj s jej údajmi
+172 Odstráni aplikáciu vratne – obnovíte ju v kroku 6
+173 Aplikácia po spustení zmien:
+174 Zrušiť odstránenie
+175 Späť
+176 Odstrániť
+177 Aplikácia – stav a voľba
+178 Upozornenia tejto aplikácie
+179 Aplikácia
+180 Odporúčame
+181 Po spustení zmien
+182 vypnúť:
+183 odstrániť:
+184 Ponechať všetko
+185 Vypnúť všetko
+186 Odstrániť všetko
+187 na odstránenie / spolu
+188 Stíšiť všetko
+189 Zapnúť upozornenia
+190 Znova ich nainštalujete z Obchodu Play – krok 6 → „Nedávno odinštalované aplikácie“.
+191 <b>Android
+192 :</b> pred Androidom 13 systém nedovoľuje meniť upozornenia cez ADB. Prepínačmi označte, čo chcete vypnúť (alebo kliknite na „Vypnúť odporúčané upozornenia“), a potom kliknite na <b>Vypnúť označené v telefóne</b> – stránka postupne otvorí nastavenia upozornení jednotlivých aplikácií v odomknutom telefóne; vy len ťuknete na prepínač a kliknete na <b>Ďalej</b>.
+193 Vypnúť označené v telefóne
+194 Obnoviť stav upozornení
+195 Systémové aplikácie
+196 Predinštalované výrobcom, operátorom a Googlom. Odstraňujú sa vratne – obnovíte ich v kroku 6.
+197 <b>Tento Android nedovoľuje odstrániť systémové aplikácie bez rootu</b> (blokované od Androidu 17). Namiesto odstránenia ich stránka <b>vypne</b> – nespúšťajú sa, nebežia na pozadí a nespotrebúvajú RAM ani batériu; v systémovom úložisku zostane len súbor. Aplikácie, ktoré ste nainštalovali (skupina „Vaše aplikácie“ nižšie), možno naďalej odinštalovať.
+198 Vaše aplikácie
+199 Nainštalované vami, vrátane hier. Môžete ich vypnúť, odstrániť alebo im stíšiť upozornenia. Odstránenie odinštaluje aplikáciu aj s jej údajmi – vráti sa len novou inštaláciou z Obchodu Play.
+200 Nič nezodpovedá.
+201 Vrátane vašich aplikácií (odinštalovanie aj s údajmi):
+202 Na vypnutie:
+203 , na zapnutie:
+204 Upozornenia na zmenu:
+205 Upozornenia na zmenu v telefóne:
+206 – kliknite na „Vypnúť označené v telefóne“ v kroku 3.
+207 Súbory na vymazanie:
+208 A k tomu zvolené nastavenia systému. Ak chcete aplikáciu ponechať, kliknite pri nej v kroku 3 na „↶ Späť“.
+209 Najprv naskenujte televízor.
+210 Najprv naskenujte telefón.
+211 systém ju nedovoľuje odstrániť ani vypnúť – zostáva pozastavená (nebeží a nedá sa otvoriť)
+212 systém nedovoľuje odstrániť túto aplikáciu bez rootu – zostáva vypnutá
+213 odstrániť, ak nepoužívate
+214 vypnúť
+215 odstrániť
+216 ponechať, ak používate
+217 ponechať – kritická
+218 ponechať – neopísaná
+219 odstránená
+220 vypnutá
+221 zapnutá
+222 Najväčšie súbory: <b>
+223 Stiahnuté súbory: <b>
+224 spolu <b>
+225 Žiadne súbory väčšie ako 20 MB.
+226 Priečinok Stiahnuté súbory je prázdny.
+227 označené na vymazanie (všetko): <b>
+228 Hľadajú sa najväčšie súbory v zariadení… (môže trvať až minútu)
+229 Načítava sa priečinok Stiahnuté súbory…
+230 Najväčšie súbory:
+231 Stiahnuté súbory, počet:
+232 Chyba:
+233 Posledné varovanie pred odstránením
+234 Pozor: môže to poškodiť zariadenie
+235 Neznáme balíky – buďte opatrní
+236 <p>Tieto balíky <b>nie sú v našej databáze</b> – nevieme naisto, čo robia. Môžu byť zbytočné, ale môžu zabezpečovať aj dôležité funkcie.</p><p>Odstraňujte ich po jednom a po každom overte, že všetko funguje. Každú odstránenú aplikáciu možno obnoviť v kroku 6, kým sa zariadenie spúšťa.</p>
+237 Napriek tomu odstrániť
+238 Zmeniť na vlastné riziko
+239 Zrušiť
+240 Dôležité upozornenia
+241 Táto aplikácia zvyčajne posiela dôležité upozornenia (napr. platobné kódy, informácie o zásielkach, správy). Napriek tomu ich vypnúť?
+242 Vypnúť
+243 Nastavenia sa nepodarilo otvoriť:
+244 V telefóne sú otvorené nastavenia upozornení:
+245 (ak ich nevidíte, odomknite obrazovku).
+246 V tejto kategórii sú aplikácie s dôležitými upozorneniami. Vypnúť všetky?
+247 Vypnúť všetky
+248 Hlásenie pre autora stránky (dobrovoľné)
+249 <p>Hlásenie pomáha doplniť balíky vášho zariadenia do databázy. Obsahuje <b>len</b> to, čo vidíte nižšie: model, verziu Androidu a názvy systémových balíkov. <b>Neobsahuje</b> vaše aplikácie, sériové číslo, IP adresu ani účet Google.</p><p>Môžete pripísať, čo ste odstránili a či niečo prestalo fungovať – to je najcennejšia informácia.</p>
+250 Napr. odstránená Alexa a Philips App Gallery – všetko funguje. Po odstránení X prestalo fungovať…
+251 Odoslať cez Gmail
+252 Kopírovať
+253 Stiahnuť súbor
+254 Zavrieť
+255 Hlásenie pred / po čistení
+256 <p>Hlásenie ukazuje, ktoré zmeny <b>skutočne</b> zabrali: čo sme požadovali a aký bol stav pred, hneď po a po reštarte – najmä pri upozorneniach (povolenie, AppOps, kanál, aktívne upozornenia). Obsahuje model, verziu Androidu a názvy balíkov. <b>Neobsahuje</b> vaše sériové číslo, IP adresu ani účet.</p>
+257 (Celé hlásenie je v stiahnutých súboroch – priložte ich k tejto správe.)
+258 Otvoril sa Gmail so začiatkom hlásenia. Celé hlásenie sa stiahlo ako súbory – priložte ich a odošlite.
+259 Otvoril sa Gmail s vyplneným hlásením – kliknite na „Odoslať“. Súbory hlásenia sa tiež stiahli.
+260 Čistenie dokončené – pošlite hlásenie
+261 Sken po čistení je hotový – pošlite hlásenie
+262 Už sa nepýtať
+263 Teraz nie
+264 Zobraziť hlásenie
+265 Skopírované do schránky.
+266 Kopírovanie zlyhalo – označte text ručne.
+267 Po
+268 Hneď po
+269 Nainštalované balíky
+270 Vypnuté balíky
+271 Aplikácie s vypnutými upozorneniami
+272 Aktívne upozornenia
+273 vypnúť upozornenia
+274 zapnúť upozornenia
+275 nastavenie:
+276 animácie
+277 ľavý panel
+278 vypnutie pri nečinnosti
+279 zapnúť
+280 Čo sa skutočne zmenilo
+281 Zobrazuje sa stav <b>hneď po zmenách</b>.
+282 Po reštarte sa znova pripojte a kliknite na „Skenovať“ – stránka načíta stav „po“ a overí, či zmeny vydržali (niektorým aplikáciám sa upozornenia po reštarte vrátia).
+283 z
+284 zmien zabralo
+285 vypnuté namiesto odstránenia
+286 vrátené po reštarte
+287 nezabralo
+288 aplikácií má aj napriek našej zmene upozornenia stále zapnuté. Podrobnosti (povolenie, AppOps, kanál, aktívne upozornenia) sú v hlásení.
+289 Výsledok
+290 vrátené späť
+291 nezabralo
+292 Mimo nášho zoznamu sa zmenilo aj: <b>
+293 položiek (v hlásení).
+294 Načítať stav znova
+295 Načítať stav „po“ teraz
+296 Hlásenie pred / po
+297 Stiahnuť údaje (JSON)
+298 Stav uložený: „
+299 po
+300 hneď po
+301 Stav sa nepodarilo načítať:
+302 Vymazať uložené stavy „pred“ a „po“? Ďalší sken uloží nový.
+303 Stav „pred“ sa nepodarilo uložiť:
+304 Odinštalovať vaše aplikácie?
+305 Tieto aplikácie, ktoré ste nainštalovali, budú <b>odinštalované aj s ich údajmi</b> (prihlásenia, uložené hry, nastavenia). Získate ich späť len novou inštaláciou z Obchodu Play.
+306 Odinštalovať a použiť
+307 Vymazať súbory?
+308 </b> súborov (
+309 ). <b>Túto akciu nemožno vrátiť</b> – súbory sa nepresúvajú do koša.
+310 Sú medzi nimi fotky alebo videá (<b>
+311 </b>) – zmiznú aj z galérie. Ak nemáte zálohu, kliknite na Zrušiť a vytvorte ju v Phone Backup.
+312 Vymazať súbory a použiť
+313 Naozaj? Kliknite znova (
+314 Pracuje sa na pozadí –
+315 Pracuje sa na pozadí – 0:00
+316 Nechajte televízor zapnutý a túto kartu otvorenú. Môže to chvíľu trvať – zariadenie nezamrzlo.
+317 Nechajte kábel pripojený a túto kartu otvorenú. Môže to chvíľu trvať – telefón nezamrzol.
+318 Ukladá sa stav telefónu pred zmenami…
+319 Stav „pred“ uložený (balíky, upozornenia, nastavenia).
+320 Meria sa pamäť pred čistením…
+321 Pred čistením: vybrané aplikácie (
+322 ) zaberajú
+323 MB RAM v
+324 procesoch.
+325 Stíšiť
+326 Zapnúť upozornenia
+327 Upozornenia:
+328 Upozornenia: zmenené
+329 Xiaomi: v Možnostiach pre vývojárov zapnite „Ladenie cez USB (nastavenia zabezpečenia)“, znova pripojte telefón, naskenujte ho a kliknite na „Použiť zmeny“.
+330 Odinštalovanie:
+331 Odinštalované vaše aplikácie:
+332 Vypínanie:
+333 Odstraňovanie:
+334 Zapínanie:
+335 Vypnuté
+336 , zapnuté
+337 Súbory: vymazané
+338 , uvoľnené
+339 Mazanie súborov
+340 Súkromný DNS:
+341 Ľavý panel (Google Discover):
+342 – overte potiahnutím domovskej obrazovky doprava. Ak tam panel stále je, vypnite ho v Nastavenia → Domovská obrazovka.
+343 Ľavý panel
+344 Animácie:
+345 Animácie
+346 Vypnutie pri nečinnosti:
+347 Vypnutie pri nečinnosti
+348 Zisťuje sa, čo sa skutočne zmenilo…
+349 Stav „hneď po“ uložený.
+350 Stav po zmenách sa nepodarilo načítať:
+351 Maže sa vyrovnávacia pamäť všetkých aplikácií…
+352 Vyrovnávacia pamäť aplikácií:
+353 uvoľnené
+354 nebolo čo mazať
+355 Vyrovnávacia pamäť vymazaná
+356 Voľné miesto: predtým
+357 , potom
+358 Optimalizácia aplikácií – trvá niekoľko až viac ako desať minút, nechajte televízor zapnutý…
+359 Optimalizácia aplikácií – trvá niekoľko až viac ako desať minút, nechajte kábel pripojený…
+360 optimalizácia aplikácií
+361 Optimalizácia:
+362 dokončená
+363 Optimalizácia dokončená
+364 Odstránené
+365 aplikácií.
+366 Vypnuté namiesto odstránenia (blokovanie systému):
+367 Zoznam odstránených balíkov uložený (krok 6 → „Vrátiť poslednú reláciu“ / „Záchranný režim“).
+368 Reštartuje sa televízor
+369 Reštartuje sa telefón
+370 Reštart
+371 reštart
+372 Hotovo – odstránené
+373 Zmenené upozornenia:
+374 Vypnuté namiesto odstránenia:
+375 (systém nedovoľuje odstránenie bez rootu).
+376 Televízor sa reštartuje – keď nabehne, znova sa pripojte.
+377 Telefón sa reštartuje.
+378 Prerušené:
+379 Obnovenie: adb shell cmd package install-existing <package>
+380 Vrátiť poslednú reláciu / záchranný režim
+381 Posledná relácia:
+382 odstránených balíkov
+383 Ak sa telefón po reštarte <b>nespustí</b> (nabehne do ponuky recovery), pripojte ho káblom a kliknite na „Záchranný režim“, potom v recovery zvoľte <b>Reboot → Reboot to System</b>. Stránka telefón zachytí pri spúšťaní a balíky obnoví – vaše údaje zostanú. Opakujte Reboot, kým sa ukazovateľ nedokončí.
+384 V tomto prehliadači nie je uložená žiadna relácia. Záchranný režim potom obnoví balíky, ktoré zadáte nižšie.
+385 Vrátiť poslednú reláciu
+386 Stiahnuť zoznam relácie
+387 Zastaviť záchranný režim
+388 Záchranný režim
+389 Vybrať telefón
+390 Tento prehliadač nepodporuje WebUSB (použite Chrome/Edge).
+391 Zadajte názvy balíkov na obnovenie (oddelené medzerou):
+392 Čaká sa na telefón… V recovery zvoľte <b>Reboot → Reboot to System</b>. Ak stránka telefón pri spúšťaní nezachytí, kliknite na „Vybrať telefón“, keď je vidieť úvodné logo.
+393 Obnovuje sa
+394 Záchranný režim: všetko obnovené – reštartuje sa.
+395 Zastavené. Zostáva:
+396 Obnoviť
+397 Žiadne odstránené systémové aplikácie.
+398 Po obnovení telefón znova naskenujte.
+399 Od predchádzajúceho skenu (

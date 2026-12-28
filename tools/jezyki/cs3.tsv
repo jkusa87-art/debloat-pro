@@ -1,0 +1,93 @@
+Tracking & telemetry	Sledování a telemetrie
+Services that collect and send data about how you use the device.	Služby, které shromažďují a odesílají údaje o tom, jak zařízení používáte.
+Ads	Reklamy
+System ad engines, lock screens with ads and apps that show ads.	Systémové reklamní moduly, zamykací obrazovky s reklamami a aplikace, které reklamy zobrazují.
+Games & game stores	Hry a obchody s hrami
+Preinstalled games, game centers and stores pushing games.	Předinstalované hry, herní centra a obchody vnucující hry.
+Manufacturer bloatware	Zbytečné aplikace výrobce
+Manufacturer extras that duplicate Google features or are rarely used.	Doplňky výrobce, které zdvojují funkce Googlu nebo se používají jen zřídka.
+Partner apps	Partnerské aplikace
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Z výroby nainstalované služby Facebooku, Amazonu, Netflixu, instalátory reklam apod.
+Unneeded Google apps	Nepotřebné aplikace Google
+Google apps the system works fine without.	Aplikace Google, bez kterých systém normálně funguje.
+TV: recommendations, screensavers, maker add-ons	Televizor: doporučení, spořiče, doplňky výrobce
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Řádky „Doporučené“, spořiče obrazovky, analytika a doplňky výrobce televizoru. Některé jsou potřeba – čtěte popisy.
+Carrier apps	Aplikace operátorů
+Carrier add-ons on phones bought from a mobile operator.	Doplňky operátorů v telefonech koupených u mobilního operátora.
+Diagnostic tools	Diagnostické nástroje
+Loggers and test tools needlessly running in the background.	Záznamníky a testovací nástroje zbytečně běžící na pozadí.
+Android system extras	Doplňky systému Android
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Součásti Androidu potřebné jen pro určité funkce: tisk, VPN, zálohy přes ADB, synchronizaci účtu Google. Čtěte popisy.
+Critical – may break the device	Kritické – mohou poškodit zařízení
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Součásti systému zodpovědné za obraz, tuner a kanály, ovladač, Wi-Fi, nastavení a aktualizace. Po jejich odstranění nemusí zařízení fungovat správně nebo se nemusí spustit. Označení vyžaduje potvrzení.
+Other packages (undescribed)	Ostatní balíčky (nepopsané)
+Everything else not in the database. Remove only if you know what you are doing.	Vše ostatní, co není v databázi. Odstraňujte, jen pokud víte, co děláte.
+Locked – cannot be removed	Zamčené – nelze odstranit
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Bez nich se zařízení nespustí nebo s ním ztratíte spojení: launcher, Obchod Play a služby Google, nastavení, instalátor, dálkové ovládání, vstupy televizoru, klávesnice. Stránka je nedovoluje odstranit.
+Phone by Google	Telefon od Googlu
+Default calling app (the handset icon), with spam blocking.	Výchozí aplikace pro volání (ikona sluchátka) s blokováním spamu.
+Google Contacts	Kontakty Google
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Kontakty synchronizované s účtem Google. „Výchozí“ znamená, že se v ní zobrazí kontakty otevřené z jiných aplikací.
+Google Messages	Zprávy Google
+Default app for SMS and RCS chat.	Výchozí aplikace pro SMS a chat RCS.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Výchozí prohlížeč – odkazy se otevírají v Chromu.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Galerie se zálohou v cloudu. Zálohování a kvalita se nastavují v telefonu (viz poznámky).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Vaše aplikace, které od předchozího skenu zmizely (#):</b>
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Tyto balíčky jsou <b>kritické pro televizor</b>. Jejich odstranění může způsobit: žádný obraz nebo kanály, nefunkční ovladač, ztrátu Wi-Fi, nefunkční nastavení, nebo dokonce zamrznutí na úvodním logu.</p><p>Pokud se zařízení přestane spouštět, <b>obnovení přes tuto stránku nemusí být možné</b> – pomůže jen obnovení továrního nastavení (všechna data a aplikace budou vymazány).</p><p><b>Děláte to na vlastní riziko.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Tyto balíčky jsou <b>kritické pro telefon</b>. Jejich odstranění může způsobit: žádný obraz, ztrátu Wi-Fi, nefunkční nastavení, nebo dokonce zamrznutí na úvodním logu.</p><p>Pokud se zařízení přestane spouštět, <b>obnovení přes tuto stránku nemusí být možné</b> – pomůže jen obnovení továrního nastavení (všechna data a aplikace budou vymazány).</p><p><b>Děláte to na vlastní riziko.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Rozumím, že televizor může přestat fungovat, a dělám to na vlastní riziko.
+I understand the phone may stop working and I do this at my own risk.	Rozumím, že telefon může přestat fungovat, a dělám to na vlastní riziko.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Všechny balíčky obnoveny (#). Telefon se restartuje – první spuštění může trvat #–# min.
+Cleaning finished	Čištění dokončeno
+The scan after cleaning is done	Sken po čištění je hotový
+waiting for the rescan	čeká se na nový sken
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Hlášení obsahuje celý průběh: stav <b>před</b> a <b>po</b>, protokol operací, co skutečně zabralo a co ne (s odpovědí systému), aby autor mohl program vylepšit. Je <b>anonymní</b>: model, verze Androidu a názvy balíčků – žádné sériové číslo, účet ani IP adresa. Před odesláním si ho můžete přečíst.</p>
+Messengers & email	Komunikátory a e-mail
+Social media	Sociální sítě
+Shopping	Nákupy
+Food & delivery	Jídlo a rozvoz
+Parcels & couriers	Zásilky a kurýři
+Banking & payments	Banky a platby
+Video, music & TV	Video, hudba a TV
+Games	Hry
+Maps, transport & travel	Mapy, doprava a cestování
+Work & office	Práce a kancelář
+Government & health	Úřady a zdraví
+Home, energy & network	Domácnost, energie a síť
+Phone & system	Telefon a systém
+Other	Ostatní
+Camera (DCIM)	Fotoaparát (DCIM)
+Pictures and screenshots	Obrázky a snímky obrazovky
+Movies	Filmy
+Downloads	Stažené soubory
+Documents	Dokumenty
+Music	Hudba
+Recordings	Nahrávky
+MIUI recordings (recorder and calls)	Nahrávky MIUI (diktafon a hovory)
+Sounds and recordings (older phones)	Zvuky a nahrávky (starší telefony)
+Ringtones	Vyzvánění
+Alarms	Budíky
+Notification sounds	Zvuky oznámení
+Podcasts	Podcasty
+Audiobooks	Audioknihy
+Books	Knihy
+Voice Recorder (Samsung)	Záznamník hlasu (Samsung)
+Call recordings	Nahrávky hovorů
+Telegram	Telegram
+Received via Bluetooth	Přijaté přes Bluetooth
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Profesionální servisní nástroj: připojí se k telefonu kabelem přes ADB a odstraní systémové reklamní moduly, sledování a předinstalované aplikace. Žádné falešné „čištění paměti“, zdarma. Vše je vratné.
+2. Connection	2. Připojení
+A. Network connection	A. Připojení k síti
+Back up the phone	Zálohovat telefon
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Nejprve zálohujte data.</b> Než cokoli změníte, uložte fotky, kontakty, SMS, historii hovorů, aplikace a WhatsApp na disk počítače. Záloha se otevře v tomto okně a po návratu se telefon připojí sám.
+The program talks to the phone directly over USB – no need to install ADB.	Program komunikuje s telefonem přímo přes USB – ADB není třeba instalovat.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Při prvním připojení k televizoru program stáhne oficiální ADB od Googlu (asi 7 MB). Připojení funguje jen na tomto počítači.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Fotky, videa, soubory, kontakty, aplikace a WhatsApp – přímo na disk počítače, kabelem, bez cloudu. Obnovení do stejného nebo nového telefonu.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	Ladění přes USB umožňuje počítači číst a zapisovat soubory v telefonu a posílat mu příkazy (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Telefon, který už byl povolen v Debloat Pro, se na povolení znovu nezeptá.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Zdarma – vše probíhá mezi tímto počítačem a telefonem.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Použijte <b>datový kabel</b> (ne jen nabíjecí), ideálně v zadním portu počítače a bez rozbočovače.</li><li>Zavřete programy, které se k telefonům připojují samy: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Pokud máte nainstalované ADB, spusťte v terminálu <span class="mono">adb kill-server</span>.</li><li>Klikněte na <b>Připojit telefon</b>.</li><li>Telefon se zeptá <b>„Povolit ladění přes USB?“</b> – zaškrtněte <b>„Vždy povolit z tohoto počítače“</b> a klepněte na <b>Povolit</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Zdarma – vše probíhá mezi tímto počítačem a zařízením. Klíč ADB je uložen v programu (telefon) nebo ve vašem profilu Windows (televizor), takže příště se zařízení znovu nezeptá. Databáze zahrnuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolu, Google, partnerské aplikace a televizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+Search…	Hledat…
+”.	“.
