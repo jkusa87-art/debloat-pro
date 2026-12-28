@@ -1,0 +1,382 @@
+400 ) ontbrekende eigen apps:
+401 De geschiedenis van de telefoon lezen…
+402 Verwijderingsgeschiedenis:
+403 Verwijderde apps in de geschiedenis van de telefoon:
+404 De geschiedenis komt uit het batterijlogboek van Android – meestal gaat die terug tot de laatste keer volledig opladen. Er staat niet in wie de app heeft verwijderd (u, een andere app of deze pagina). “Play Store” opent de pagina van de app op de telefoon – tik daar op “Installeren”. De volledige lijst staat ook in de Play Store: profiel → Apps beheren → Beheren → “Niet geïnstalleerd”.
+405 Play Store
+406 Geen geregistreerde verwijderingen.
+407 geopend op de telefoon
+408 Verbinding verbroken voor het tabblad Phone Backup. Sluit dat tabblad na de back-up en klik op “Telefoon verbinden”.
+409 Telefoon overgedragen aan Phone Backup.
+410 Verbinding verbroken.
+411 Ongeldige code of verlopen sessie.
+412 Gekopieerd
+413 geen standaard (het systeem vraagt het)
+414 Startscherm
+415 scan eerst de tv (stap 3)
+416 geïnstalleerd
+417 niet geïnstalleerd
+418 Vorige
+419 Play Store: Projectivy Launcher
+420 De Play Store is geopend op de tv – kies “Installeren” met de afstandsbediening en klik daarna op “Controleren”.
+421 Projectivy is geïnstalleerd.
+422 Projectivy is nog niet geïnstalleerd.
+423 Startscherm van Projectivy niet gevonden – is het geïnstalleerd?
+424 Vorige launcher:
+425 (handmatig ongedaan maken: cmd package set-home-activity
+426 Standaardlauncher:
+427 Fabriekslauncher uitgeschakeld:
+428 Klaar – Projectivy is het standaardstartscherm. Druk op HOME op de afstandsbediening om te controleren.
+429 Ingesteld, maar het systeem verwijst nog naar een ander startscherm. Vink “Ook de fabriekslauncher uitschakelen” aan en probeer het opnieuw, of schakel het vervangen van de launcher in via de instellingen van Projectivy.
+430 Ingeschakeld:
+431 Launcher teruggezet:
+432 Het vorige startscherm is terug. U kunt Projectivy verwijderen in de app-instellingen van de tv.
+433 bijgewerkt op
+434 Status
+435 verwijderd – komt offline terug
+436 ontbreekt – installeer uit de Play Store
+437 standaard
+438 niet standaard
+439 Opent de pagina van de app in de Play Store. ADB kan niet zien of er een nieuwere versie is – toont de Store “Updaten”, dan staat er een update klaar; staat er alleen “Openen”, dan is de app actueel.
+440 Opent de pagina van de app in de Play Store.
+441 Back-up
+442 Google-account
+443 aanwezig op de telefoon
+444 niet gevonden – nieuwere Android-versies kunnen dit voor ADB verbergen. Werkt de Play Store niet, meld u dan aan via Instellingen → Accounts.
+445 verbind de telefoon en klik op “Controleren”
+446 Play Store:
+447 Bezig…
+448 Ingeschakeld:
+449 kies Chrome op de telefoon (Standaard-apps)
+450 Standaard:
+451 De Play Store is geopend op de telefoon:
+452 – tik op “Installeren”, wacht tot het klaar is en klik hier opnieuw op “Installeren en als standaard instellen”.
+453 Nog te installeren:
+454 Kon niet als standaard worden ingesteld:
+455 – stel het handmatig in: Instellingen → Apps → Standaard-apps.
+456 Klaar – de gekozen apps zijn geïnstalleerd en als standaard ingesteld.
+457 Google Foto’s
+458 De back-upinstellingen van Foto’s zijn geopend op de telefoon: zet Back-up aan en kies “Opslagruimte besparen” onder “Back-upkwaliteit”.
+459 Foto’s is geopend op de telefoon: profielfoto → Instellingen voor Foto’s → Back-up → aanzetten, Back-upkwaliteit → Opslagruimte besparen.
+460 De Play Store is geopend op de telefoon. Is er een knop “Updaten”, tik erop; staat er alleen “Openen”, dan is de app actueel. Klik daarna op “Controleren”.
+461 De Play Store is geopend op de telefoon – tik op “Installeren” en klik daarna op “Controleren”.
+462 Meldingsstatus lezen…
+463 Meldingsstatus lezen…
+464 App-pictogrammen ophalen…
+465 Uw apps:
+466 · systeem:
+467 · met meldingen uit:
+468 Meldingen: gelezen van
+469 apps
+470 De meldingen konden niet worden gelezen:
+471 laat de tv aan.
+472 laat de kabel aangesloten.
+473 · fouten:
+474 (details in het logboek, stap 4)
+475 Alle meldingen aanzetten?
+476 Deze apps kunnen weer meldingen sturen:
+477 Aanzetten
+478 Meldingen aanzetten:
+479 Meldingen aangezet voor apps:
+480 Advertenties en overbodige apps verwijderen via USB-foutopsporing (ADB)
+481 Een professioneel servicehulpmiddel: het maakt via een kabel en ADB verbinding met de telefoon en verwijdert advertentiemodules van het systeem, tracking en vooraf geïnstalleerde apps. Geen nep-“geheugenopschoning”, gratis, niets te installeren. Alles is omkeerbaar.
+482 1. USB-foutopsporing
+483 2. Verbinden
+484 3. Apps en meldingen
+485 4. Uitvoeren
+486 5. Google-apps
+487 Zet USB-foutopsporing aan op de telefoon
+488 Met USB-foutopsporing kan een computer opdrachten naar de telefoon sturen (ADB). Ontgrendel eerst de verborgen “Ontwikkelaarsopties” en zet daar foutopsporing aan.
+489 <li>Open <b class="path">Instellingen → Over de telefoon</b>.</li><li>Tik <b>7 keer</b> op het build- / versienummer tot u “U bent nu ontwikkelaar” ziet. De telefoon kan om uw pincode vragen.</li><li>Ga naar <b class="path">Ontwikkelaarsopties</b> (het pad hangt af van het merk – zie hieronder).</li><li>Zet <b>USB-foutopsporing</b> aan en bevestig de waarschuwing.</li>
+490 <li><b class="path">Instellingen → Over de telefoon</b> → tik 7× op <b>MIUI-versie</b> (HyperOS: <b>OS-versie</b>).</li><li><b class="path">Instellingen → Extra instellingen → Ontwikkelaarsopties</b>.</li><li>Zet <b>USB-foutopsporing</b> aan – MIUI laat u 10 s wachten en meerdere keren bevestigen.</li><li>“Installeren via USB” en “USB-foutopsporing (beveiligingsinstellingen)” zijn niet nodig voor het verwijderen van apps.</li>
+491 <li><b class="path">Instellingen → Info telefoon → Software-informatie</b> → tik 7× op <b>Buildnummer</b>.</li><li><b class="path">Instellingen → Ontwikkelaarsopties</b> (helemaal onderaan) → <b>USB-foutopsporing</b>.</li><li>Staat <b>Auto Blocker</b> aan (One UI 6+), zet die dan tijdens het werk uit – hij blokkeert USB-opdrachten.</li>
+492 <li><b class="path">Instellingen → Over de telefoon</b> → tik 7× op <b>Build-nummer</b>.</li><li><b class="path">Instellingen → Systeem en updates → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li><li>Zet ook <b>“ADB-foutopsporing toestaan in de modus alleen opladen”</b> aan, als die optie er is.</li>
+493 <li><b class="path">Instellingen → Over het apparaat → Versie</b> → tik 7× op <b>Build-nummer</b>.</li><li><b class="path">Instellingen → Extra instellingen → Ontwikkelaarsopties</b> (OnePlus: <b class="path">Systeem → Ontwikkelaarsopties</b>) → <b>USB-foutopsporing</b>.</li>
+494 Motorola, Nokia, Google Pixel en andere
+495 <li><b class="path">Instellingen → Over de telefoon</b> → tik 7× op <b>Build-nummer</b>.</li><li><b class="path">Instellingen → Systeem → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li>
+496 Een Android-tv opschonen via wifi (ADB) – zonder kabel
+497 Dezelfde pagina voor tv’s met Android TV en Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Ze maakt via uw thuisnetwerk verbinding met de tv met behulp van een klein Windows-programma, Debloat Pro Connector, verwijdert advertenties, tracking en overbodige apps, en kan de lichte launcher Projectivy instellen in plaats van het startscherm vol advertenties. Alles is omkeerbaar.
+498 Telefoon (USB)
+499 Tv (wifi)
+500 1. Foutopsporing op de tv
+501 2. Connector en verbinding
+502 5. Launcher
+503 6. Herstellen
+504 Onlangs verwijderde apps
+505 Linkerpaneel (Google Discover)
+506 Geen wijziging
+507 Weer inschakelen
+508 Bestanden: Downloads en de grootste bestanden
+509 Maak ruimte vrij: oude APK-installatiebestanden, archieven, vergeten video’s in de galerij of WhatsApp. De map <span class="mono">Android</span> (gegevens van games en apps) wordt overgeslagen. <b>Bestanden verwijderen kan niet ongedaan worden gemaakt</b> – ze gaan niet naar een prullenbak, en foto’s en video’s verdwijnen ook uit de galerij. Vink alleen aan wat u zeker niet nodig hebt; maak eerst een back-up (Phone Backup). Er is niets aangevinkt totdat u dat zelf doet.
+510 Map Downloads
+511 Grootste bestanden (meer dan 20 MB)
+512 Zichtbare aanvinken
+513 Ouder dan 30 dagen
+514 Installatiebestanden (APK)
+515 Alles uitvinken
+516 Alle
+517 Systeem
+518 Voorgestelde meldingen uitzetten
+519 Alle meldingen weer aanzetten
+520 Uitleg – wat de kolommen betekenen
+521 <b>Meldingen.</b> De drie rechterkolommen gaan over meldingen: de huidige status, het advies en de schakelaar voor <b>na het uitvoeren</b> (groen – aan, grijs – uit). Uitzetten werkt via ADB op Android 13 en nieuwer en kan ongedaan worden gemaakt (stap 6 → “Alle meldingen weer aanzetten”). Vóór Android 13 staat het systeem dit niet toe via ADB – dan opent de knop “⚙ Uitzetten” de meldingsinstellingen van de app op de telefoon. Telefoon, sms, wekkers en kritieke apps zijn vergrendeld, en banken, pakketdiensten en berichten-apps worden niet voorgesteld, omdat hun meldingen vaak belangrijk zijn (betaalcodes, pakketten, berichten).<br><br><b>Uw apps</b> (door u geïnstalleerd, ook games) kunnen worden uitgeschakeld of verwijderd. Bij verwijderen verdwijnt de app <b>samen met de gegevens</b> – hij komt alleen terug door hem opnieuw te installeren uit de Play Store, dus vóór het uitvoeren wordt u om bevestiging gevraagd. Systeem-apps worden omkeerbaar verwijderd.
+522 6. Apps en meldingen
+523 Uw apps en meldingen
+524 Demp meldingen van vervelende apps (games, winkels, YouTube, Chrome) en verwijder apps die u niet meer nodig hebt. Apps zijn per categorie gegroepeerd. Telefoon, sms en wekkers zijn vergrendeld – die kunt u niet dempen. Banken, pakketautomaten en berichten-apps worden niet voorgesteld, omdat hun meldingen vaak belangrijk zijn (betaalcodes, pakketten, berichten).
+525 De <b>schakelaar</b> naast een app laat zien hoe de meldingen ervan zijn <b>na verzending naar de telefoon</b>: groen – aan, grijs – uit. Elke app toont de huidige status (<b>nu</b>) en het <b>advies</b>; de schakelaar <b>Na verzending</b> laat zien wat er gebeurt. Gewijzigde rijen zijn gemarkeerd. Er verandert niets totdat u op <b>Meldingswijzigingen naar het apparaat sturen</b> klikt; “Wijzigingen ongedaan maken” zet de schakelaars terug naar de huidige status van de telefoon.<br><br><b>Meldingen uitzetten</b> werkt via ADB op Android 13 en nieuwer en kan altijd ongedaan worden gemaakt (“Alle meldingen weer aanzetten”). Op oudere Android-versies opent de knop “Instellingen” de meldingsinstellingen van de app op het apparaat – zet ze daar uit.<br><br><b>Verwijderen</b> geldt alleen voor apps die u zelf hebt geïnstalleerd; de app verdwijnt samen met de gegevens en dit kan alleen ongedaan worden gemaakt door de app opnieuw te installeren uit de Play Store. Systeem-apps verwijdert u in stap 3.<br><br>Categorieën worden herkend met een database van bekende apps en regels voor pakketnamen – alles wat niet wordt herkend, komt onder “Overig”.
+526 Zet foutopsporing aan op de tv
+527 Op de tv moeten ontwikkelaarsopties en foutopsporing aanstaan, en de Windows-computer moet op hetzelfde thuisnetwerk zitten (wifi of kabel). Er is geen USB-kabel nodig.
+528 <li>Open <b class="path">Instellingen → Systeem → Over</b> (ouder: <b class="path">Instellingen → Apparaatvoorkeuren → Over</b>).</li><li>Selecteer <b>Build</b> (Google TV: <b>Build van Android TV-besturingssysteem</b>) en druk <b>7 keer op OK op de afstandsbediening</b> tot u “U bent nu ontwikkelaar” ziet.</li><li>Ga terug naar <b class="path">Ontwikkelaarsopties</b> → zet <b>USB-foutopsporing</b> aan (op sommige apparaten: <b>Netwerkfoutopsporing</b>). Ondanks de naam werkt dit ook via het netwerk.</li><li>Zoek het IP-adres van de tv op: <b class="path">Instellingen → Netwerk en internet → uw netwerk → IP-adres</b>. Reserveer het bij voorkeur in uw router, zodat het niet verandert.</li>
+529 <li>Android TV (ongeveer 2016–2021, Android 7–10): <b class="path">Instellingen → Alle instellingen → Algemene instellingen → Android-instellingen</b> (op sommige modellen direct <b class="path">Android-instellingen</b>) <b class="path">→ Apparaatvoorkeuren → Over</b> → <b>Build</b> 7×.</li><li>Terug naar <b class="path">Apparaatvoorkeuren → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>. De tv luistert dan op poort <b>5555</b> – typ gewoon het IP-adres in stap 2.</li><li>Philips met Google TV (2022+): zie het gedeelte over Google TV hieronder.</li>
+530 <li>Android TV (tot 2020): <b class="path">Instellingen → Apparaatvoorkeuren → Over</b> → <b>Build</b> 7×, daarna <b class="path">Apparaatvoorkeuren → Ontwikkelaarsopties → USB-foutopsporing</b>.</li><li>Google TV (2021+): <b class="path">Instellingen → Systeem → Over</b> → <b>Build van Android TV-besturingssysteem</b> 7×, daarna <b class="path">Systeem → Ontwikkelaarsopties → USB-foutopsporing</b>.</li><li>Verwijder de demomodus en de hotelmodus van Sony niet – zonder die modi werken de instellingen niet meer. Debloat Pro verbergt ze in de lijst.</li>
+531 Google TV: TCL, Hisense, Chromecast met Google TV, Google TV Streamer
+532 <li><b class="path">Instellingen → Systeem → Over</b> → <b>Build van Android TV-besturingssysteem</b> 7×.</li><li><b class="path">Instellingen → Systeem → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li><li>Android 11 en nieuwer: lukt verbinden via poort 5555 niet, zet dan <b>Draadloze foutopsporing</b> aan, kies <b>Apparaat koppelen met koppelingscode</b> en gebruik het koppelen in stap 2.</li>
+533 <li><b class="path">Instellingen → Apparaatvoorkeuren → Over</b> → <b>Build</b> 7× (op Mi TV’s met PatchWall kunt u de instellingen ook openen met de menuknop van de afstandsbediening).</li><li><b class="path">Apparaatvoorkeuren → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li><li>Nieuwere Mi TV’s met Google TV: zie het gedeelte over Google TV.</li>
+534 Nvidia Shield en andere kastjes
+535 <li><b class="path">Instellingen → Apparaatvoorkeuren → Over</b> → <b>Build</b> 7×.</li><li><b class="path">Apparaatvoorkeuren → Ontwikkelaarsopties</b> → <b>Netwerkfoutopsporing</b> (de Shield toont IP-adres en poort) of <b>USB-foutopsporing</b>.</li>
+536 Start de Connector en maak verbinding met de tv
+537 Een browser kan zelf geen netwerkverbinding met een tv maken, daarom is een klein Windows-programma nodig: <b>Debloat Pro Connector</b>. Het downloadt de officiële ADB van Google, maakt verbinding met de tv en deelt die alleen met deze pagina – alleen op deze computer (127.0.0.1). Niets te installeren, geen advertenties, geen gegevensverzameling.
+538 <li>Download <b>Debloat Pro Connector</b> (ZIP) en pak het ergens uit.</li><li>Start <b>DebloatProConnector.exe</b>. Meldt Windows “Uw pc is door Windows beveiligd”, klik dan op <b>Meer informatie → Toch uitvoeren</b> (het programma heeft geen betaald ondertekeningscertificaat). Bij de eerste start wordt ADB van Google gedownload (ongeveer 7 MB). Laat het venster open.</li><li>Vraagt Chrome of deze site toegang mag hebben tot <b>andere apps en services op dit apparaat</b> (of uw lokale netwerk), klik dan op <b>Toestaan</b>.</li>
+539 Connector downloaden (Windows, ZIP)
+540 Opnieuw controleren
+541 Maak verbinding met de tv
+542 IP-adres van de tv
+543 Verbinden met de tv
+544 Tv’s op het netwerk zoeken
+545 Adres handmatig typen
+546 Het adres vindt u op de tv: Instellingen → Netwerk en internet → uw netwerk → IP-adres. Poort 5555 wordt automatisch toegevoegd.
+547 De tv moet aanstaan en op hetzelfde netwerk zitten. Nadat u op <b>Verbinden</b> hebt geklikt, vraagt de tv <b>“Foutopsporing toestaan?”</b> – vink <b>“Altijd toestaan vanaf deze computer”</b> aan en kies <b>OK</b> met de afstandsbediening.
+548 Android 11+: koppelingscode (Draadloze foutopsporing)
+549 Op de tv: <b class="path">Ontwikkelaarsopties → Draadloze foutopsporing → Apparaat koppelen met koppelingscode</b>. Neem het adres met poort en de 6-cijferige code over. Maak na het koppelen verbinding met het adres van het hoofdscherm Draadloze foutopsporing (de poort is anders dan die voor het koppelen).
+550 Adres en poort voor koppelen
+551 Code
+552 te verwijderen
+553 Launcher zonder advertenties (Projectivy)
+554 Het standaardstartscherm van Android TV / Google TV toont advertenties en “aanbevolen” inhoud en gebruikt veel geheugen. <b>Projectivy Launcher</b> is een gratis, licht startscherm uit de Play Store. Het instellen is omkeerbaar – de vorige launcher wordt bewaard in het logboek en in deze browser, en “Vorige launcher terugzetten” maakt de wijziging ongedaan.
+555 <li>Klik op <b>Openen in de Play Store</b> – de pagina van Projectivy Launcher opent op de tv. Kies <b>Installeren</b> met de afstandsbediening.</li><li>Klik op <b>Controleren</b> en daarna op <b>Projectivy als standaard instellen</b>.</li><li>Druk op <b>HOME</b> op de afstandsbediening. Verschijnt het oude scherm nog, vink dan hieronder het uitschakelen van de fabriekslauncher aan of schakel het vervangen van de launcher in via de instellingen van Projectivy.</li>
+556 Openen in de Play Store
+557 Controleren
+558 Ook de fabriekslauncher uitschakelen (voorzichtig – alleen als HOME nog het oude scherm opent; “Vorige launcher terugzetten” maakt dit ongedaan)
+559 Projectivy als standaard instellen
+560 Vorige launcher terugzetten
+561 Verbind de telefoon
+562 Werkt in Chrome, Edge of Opera op een computer. De app communiceert rechtstreeks met de telefoon via USB – ADB installeren is niet nodig.
+563 <li>Gebruik een <b>datakabel</b> (niet een die alleen oplaadt), bij voorkeur in een poort aan de achterkant van de computer, zonder hub.</li><li>Sluit programma’s die zelf verbinding maken met telefoons: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Hebt u ADB geïnstalleerd, voer dan <span class="mono">adb kill-server</span> uit in een terminal.</li><li>Klik op <b>Telefoon verbinden</b> en kies de telefoon in het venster van de browser.</li><li>De telefoon vraagt <b>“USB-foutopsporing toestaan?”</b> – vink <b>“Altijd toestaan vanaf deze computer”</b> aan en tik op <b>Toestaan</b>.</li>
+564 Telefoon verbinden
+565 USB-foutopsporing toestaan?
+566 De vingerafdruk van de RSA-sleutel van de computer is:<br>3A:9F:51:…:E4:C2
+567 Altijd toestaan vanaf deze computer
+568 Toestaan
+569 Foutopsporing toestaan?
+570 Scan en kies: apps en meldingen
+571 Scannen leest alleen gegevens – het verandert niets op het apparaat. De app leest het model, de Android-versie, het geheugen en de lijst van alle pakketten (<span class="mono">pm list packages</span>) en vergelijkt die met een database van bekende apps. Alleen wat echt op het apparaat staat, wordt getoond. Vink alles uit wat u wilt behouden.
+572 Alleen veilige verwijderen
+573 Alle wijzigingen ongedaan maken
+574 Beschrijvingen tonen
+575 <span><span class="tag s">veilig</span> standaard ingesteld op “Verwijderd” – heeft geen invloed op de werking van het apparaat</span><span><span class="tag c">voorzichtig</span> blijft standaard behouden – verwijder of schakel uit als u het niet gebruikt</span><span><span class="tag u">niet beschreven</span> staat niet in de database – vóór het verwijderen verschijnt een waarschuwing</span><span><span class="tag k">kritiek</span> kan het apparaat beschadigen – voor verwijderen of uitschakelen moet u het risico bevestigen</span><span><span class="tag x">🔒 vergrendeld</span> nodig voor de werking van het apparaat – kan niet worden verwijderd of uitgeschakeld</span>
+576 Kies voor elke app hoe die moet zijn <b>na het uitvoeren</b> (stap 4). <b>Schakelaar</b>: groen – <b>ingeschakeld</b>, grijs – <b>uitgeschakeld</b> (blijft op de telefoon maar draait niet – schakel hem hier of in de instellingen weer in). De knop <b>🗑 Verwijderen</b> – <b>verwijderd</b> (verdwijnt voor de gebruiker, systeem-apps herstelt u in stap 6); <b>↶ Ongedaan maken</b> annuleert het verwijderen. Elke app toont de huidige status (<b>Nu</b>) en de <b>aanbevolen</b> actie. Gewijzigde rijen zijn gemarkeerd.
+577 <b>Rapport (vrijwillig).</b> De pagina verstuurt zelf niets. Wilt u helpen de database uit te breiden, klik dan onder de lijst op “Rapport verzenden”: u ziet precies wat er wordt verzonden – alleen het model, de Android-versie en namen van systeempakketten die niet in de database staan. Geen van uw apps, geen serienummer, IP-adres of account.
+578 Rapport verzenden
+579 <b>Vrijwillig, maar heel nuttig voor ons.</b> Het rapport helpt de pakketten van uw apparaat te beschrijven, zodat de pagina de volgende keer weet wat veilig kan worden verwijderd. Vóór het verzenden ziet u precies wat erin staat.
+580 Na 1 uur
+581 Na 2 uur
+582 Na 4 uur
+583 Nooit
+584 De tv gaat vanzelf uit als niemand de afstandsbediening zo lang aanraakt. Sommige modellen vragen eerst of u nog kijkt en sommige negeren deze instelling.
+585 De cache van alle apps wissen
+586 Verwijdert alleen tijdelijke bestanden. Aanmeldingen, instellingen en uw gegevens blijven.
+587 Gaat de tv ’s nachts vanzelf aan, bijv. om 5 uur?
+588 <p>Meestal wordt hij door een van deze dingen gewekt. Controleer ze om de beurt, één per nacht:</p><ol class="how"><li><b>Inschakeltimer</b>: zoek “Timer”, “Wekker” of “Inschakeltimer” in de tv-instellingen en zet die uit.</li><li><b>Een ander HDMI-apparaat</b> (decoder, soundbar, console): schakel HDMI-CEC-bediening uit, ook wel Bravia Sync, EasyLink of T-Link genoemd.</li><li><b>Nachtelijke updates</b>: kijk of er een systeemupdate klaarstaat en installeer die. Schakel automatische updates uit in de instellingen als die optie er is.</li><li><b>Inschakelen vanaf een telefoon of luidspreker</b>: schakel “Inschakelen via netwerk”, “Wake on LAN” of “Starten op afstand” uit.</li></ol><p>Stel hierboven “Uitschakelen bij inactiviteit” in, zodat de tv niet tot de ochtend aan blijft.</p>
+589 Systeeminstellingen
+590 Advertenties blokkeren (Privé-DNS)
+591 AdGuard – advertenties en trackers
+592 AdGuard Family – ook inhoud voor volwassenen
+593 Privé-DNS uitschakelen
+594 Blokkeert advertenties in het hele systeem en in apps, zonder iets te installeren.
+595 Sneller (0,5×)
+596 Standaard (1×)
+597 Uit
+598 Privé-DNS vereist Android 9 of nieuwer – stel voor dit apparaat het blokkeren van advertenties in uw router in (bijv. AdGuard Home).
+599 Kortere animaties – de telefoon voelt veel sneller aan.
+600 Apps optimaliseren
+601 Compileert apps op de achtergrond (<span class="mono">bg-dexopt-job</span>). Dit duurt enkele minuten tot meer dan tien – laat de kabel aangesloten.
+602 Aan het eind herstarten
+603 Uitvoeren
+604 <b>Maak eerst een back-up van uw gegevens.</b> Sla vóór elke wijziging foto’s, contacten, sms, oproeplogboek, apps en WhatsApp op de schijf van de computer op – in een nieuw tabblad, via dezelfde kabel. Debloat Pro verbreekt de verbinding met de telefoon even; verbind hem opnieuw na de back-up.
+605 Back-up maken (Phone Backup) ↗
+606 Phone Backup by Paker – een telefoon back-uppen via USB
+607 <b>Eerste keer?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Stapsgewijze handleiding met schermafbeeldingen (Pools) ↗</a>
+608 Handleiding voor beginners (Pools)
+609 Apps worden verwijderd met <span class="mono">pm uninstall -k --user 0</span>: ze verdwijnen voor de gebruiker, maar hun bestanden blijven in het systeem, dus elke app kan in stap 6 worden hersteld – ook na een herstart. Bij terugzetten naar de fabrieksinstellingen komt alles terug.
+610 apps te verwijderen
+611 Logboek downloaden
+612 Logboek kopiëren
+613 Google-apps en standaard-apps
+614 Vink aan welke Google-apps op de telefoon moeten staan en als standaard moeten worden ingesteld. Is een systeem-app eerder verwijderd of uitgeschakeld, dan komt die meteen offline terug. Ontbreekt de app, dan opent de Play Store-pagina ervan op de telefoon (met het Google-account dat al op de telefoon staat) – tik gewoon op <b>Installeren</b> of <b>Updaten</b> en klik daarna opnieuw op <b>Installeren en als standaard instellen</b>.
+615 Installeren en als standaard instellen
+616 <li><b>Google Foto’s – back-up:</b> de knop “Back-up” naast Foto’s opent de app op de telefoon. Tik op de <b>profielfoto</b> (rechtsboven) → <b>Instellingen voor Foto’s</b> → <b>Back-up</b> → zet <b>Back-up</b> aan en kies onder <b>Back-upkwaliteit</b> <b>Opslagruimte besparen</b> (lagere kwaliteit, meer ruimte in het account).</li><li>Deze twee instellingen van Foto’s kunnen niet via ADB worden gewijzigd – ze staan in de privégegevens van de app.</li><li>Xiaomi / Redmi / POCO: lukt het instellen van standaard-apps niet, zet dan <b>USB-foutopsporing (beveiligingsinstellingen)</b> aan in de ontwikkelaarsopties.</li>
+617 Zo werkt het
+618 A. Programma op de computer
+619 B. Kies de tv
+620 Systeem-apps die nog op het apparaat staan, maar voor de gebruiker zijn verwijderd (door dit programma of een ander hulpmiddel). Herstellen werkt offline (<span class="mono">cmd package install-existing</span>).
+621 Verwijderde tonen
+622 Alles herstellen
+623 Debloat Pro for Android by Paker. Gratis – alles gebeurt tussen uw browser en het apparaat (in de tv-modus via de Connector op uw computer). De ADB-sleutel wordt bewaard in deze browser (telefoon) of in uw Windows-profiel (tv), dus het apparaat vraagt het de volgende keer niet opnieuw. De database omvat Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner-apps en tv’s met Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+624 De telefoon heeft de gegevensstroom gesloten
+625 Model
+626 Serienummer
+627 De telefoon is in gebruik – een ander tabblad of programma houdt de USB-verbinding bezet.
+628 <li><b>Een ander tabblad in deze browser</b> met Debloat Pro of Phone Backup is verbonden met de telefoon – klik daar op <b>Verbinding verbreken</b> of sluit dat tabblad.</li><li><b>De ADB-server</b> (adb.exe – Debloat Pro Connector, Android Studio, scrcpy): druk op <b>Win+R</b>, typ <span class="mono">cmd</span> en voer <span class="mono">taskkill /IM adb.exe /F</span> uit.</li><li>Sluit daarna de kabel opnieuw aan en klik op <b>Telefoon verbinden</b>.</li>
+629 Verbonden. Controleren wat er op de telefoon staat…
+630 Telefoon vrijgeven (ADB van de Connector stoppen)
+631 Dat werkte niet – gebruik de opdracht hierboven.
+632 Verbonden. Kies wat u wilt kopiëren en ga naar stap 3.
+633 controleren…
+634 Verbind de telefoon om de inhoud te zien.
+635 bestanden
+636 geen toegang
+637 geen
+638 Geen WhatsApp-map gevonden in de telefoonopslag.
+639 Laatste chatback-up:
+640 De back-up is ouder dan een dag – maak een nieuwe in WhatsApp (Instellingen → Chats → Chatback-up → Back-up maken) en klik op “Telefoon opnieuw controleren”.
+641 End-to-end versleutelde back-up – voor het herstellen is het wachtwoord of de 64-cijferige sleutel nodig.
+642 Geen msgstore-bestand – maak een lokale back-up in WhatsApp (Instellingen → Chats → Chatback-up → Back-up maken).
+643 Filter gewijzigd – opnieuw scannen.
+644 resterend ~
+645 overgeslagen (al aanwezig):
+646 fouten:
+647 Stoppen…
+648 [telefoonmodel]
+649 Downloads\Telefoonback-ups
+650 Map wijzigen…
+651 Back-upmap kiezen…
+652 Map onthouden – volgende back-ups komen hier automatisch terecht. Chrome kan één keer toestemming vragen om bestanden te bewerken – kies <b>Toestaan bij elk bezoek</b>.
+653 Standaard: <b>Downloads → Telefoonback-ups</b>. Bij de eerste back-up opent een venster in Downloads – klik op <b>Nieuwe map</b>, noem die “Telefoonback-ups”, open de map en klik op <b>Map selecteren</b>. De pagina onthoudt de map (Chrome staat niet toe dat er rechtstreeks in Downloads wordt opgeslagen). Elke andere map kan ook, bijv. op station D:.
+654 Toevoegen aan de vorige back-up van deze telefoon
+655 – alleen nieuwe bestanden worden gekopieerd. Vink uit om een nieuwe back-up met de datum van vandaag te maken.
+656 Geen toestemming om in deze map te schrijven – klik op “Map wijzigen…”.
+657 Niets geselecteerd.
+658 Contacten…
+659 Contacten:
+660 (vereenvoudigd – zonder foto’s)
+661 Contacten: fout –
+662 Sms en oproepen (hulp-app)…
+663 Sms:
+664 , oproepen:
+665 Sms en oproepen: fout –
+666 telefoon losgekoppeld
+667 Back-up voltooid.
+668 Gekopieerd:
+669 bestanden (
+670 , overgeslagen:
+671 ongewijzigd
+672 – zie het logboek
+673 Map:
+674 Gestopt. Wat is gekopieerd, blijft – de volgende keer wordt de back-up afgemaakt.
+675 Ongeldige metagegevens voor de APK-update.
+676 de hulp-app kon niet worden gedownload of gecontroleerd:
+677 het installeren van de hulp-app is mislukt:
+678 Xiaomi: zet “Installeren via USB” aan in de ontwikkelaarsopties.
+679 De geïnstalleerde APK-versie is ouder dan vereist.
+680 de app op de telefoon heeft niet op tijd geantwoord – kijk op het scherm van de telefoon.
+681 De hulp-app exporteert sms en oproepen op de telefoon…
+682 de app meldde een fout (controleer de toestemmingen voor sms en oproeplogboek in de app-instellingen)
+683 Bevestig op de telefoon de wijziging van de standaard-sms-app (systeemvenster); daarna importeert de app de gegevens vanzelf…
+684 de app meldde een fout – kijk in de app op de telefoon
+685 Deze map bevat geen back-up van Phone Backup (bestand backup.json).
+686 Meerdere back-ups gevonden – de nieuwste wordt gebruikt:
+687 Back-up:
+688 van
+689 De verbonden telefoon is dezelfde als waarvan de back-up is gemaakt.
+690 Geen bestanden in de back-up.
+691 oproepen
+692 niet op de telefoon
+693 WhatsApp is al geïnstalleerd op deze telefoon. Is het al eens geopend en geregistreerd, wis dan na het kopiëren van de back-up de gegevens ervan (Instellingen → Apps → WhatsApp → Gegevens wissen) of installeer het opnieuw – dan biedt het herstellen aan bij het verifiëren van het nummer.
+694 Contacten: bestand gekopieerd naar Download
+695 – het importeren is geopend op de telefoon, kies het account en bevestig.
+696 – open Contacten → Instellingen → Importeren en kies PhoneBackup_kontakty.vcf.
+697 Sms en oproepen: hersteld door de hulp-app.
+698 <b>Zet nu de standaard-sms-app terug</b> (Phone Backup op de telefoon → “Terug naar de vorige sms-app”).
+699 Sms en oproepen:
+700 Bestanden:
+701 gekopieerd
+702 al op de telefoon
+703 Installeren van
+704 Apps geïnstalleerd:
+705 Xiaomi: zet “Installeren via USB” aan in de ontwikkelaarsopties en probeer het opnieuw.
+706 Deze app past niet bij de processor van deze telefoon – haal hem uit de Play Store.
+707 WhatsApp: back-up gekopieerd. Installeer (of open) nu WhatsApp, verifieer hetzelfde nummer en kies “Herstellen”.
+708 Toont de galerij niet meteen alle foto’s, herstart dan de telefoon.
+709 Herstellen voltooid.
+710 Gestopt. De volgende keer wordt overgeslagen wat al op de telefoon staat.
+711 de telefoon weigerde de installatie te starten
+712 Er loopt een back-up – stoppen en teruggaan?
+713 Deze browser ondersteunt geen WebUSB of opslaan in mappen op de schijf. Open de pagina in <b>Chrome</b>, <b>Edge</b> of <b>Opera</b> op een computer (Windows, macOS, Linux, ChromeOS).
+714 Sms en oproeplogboek
+715 Via een kleine hulp-app, <span class="mono">Phone Backup by Paker</span>, die de pagina zelf op de telefoon installeert. Die maakt <span class="mono">sms.xml</span> en <span class="mono">calls.xml</span> (compatibel met “SMS Backup &amp; Restore”). Geen mms.
+716 hulp-app
+717 Ontgrendel de telefoon – de app verschijnt kort op het scherm. De eerste keer installeert de pagina hem via de kabel (Xiaomi: “Installeren via USB” is vereist).
+718 De pagina installeert de hulp-app en laat die importeren. <b>Bevestig op de telefoon</b> de tijdelijke wijziging van de standaard-sms-app. Dubbele items worden overgeslagen. Zet na afloop de standaard-sms-app terug (knop in de app).
+719 Sms en oproepen worden gekopieerd door de hulp-app (<a href="android/" style="color:inherit">broncode</a>, <a href="PhoneBackupByPaker.apk" style="color:inherit">APK</a>) – die werkt ook zelfstandig, zonder computer.
+720 Een Android-telefoon back-uppen via USB-foutopsporing (ADB)
+721 Foto’s, video’s, bestanden, contacten, apps en WhatsApp – rechtstreeks naar de schijf van uw computer, via de kabel, zonder cloud en zonder iets te installeren. Herstel naar dezelfde of een nieuwe telefoon.
+722 3. Back-up
+723 4. Herstellen
+724 5. Wat niet kan worden gekopieerd
+725 Stap 1 van 4
+726 Stap 2 van 4
+727 Stap 3 van 4
+728 Stap 4 van 4
+729 <li>Open <b class="path">Instellingen → Over de telefoon</b>.</li><li>Tik <b>7 keer</b> op het build- / versienummer tot u “U bent nu ontwikkelaar” ziet.</li><li>Ga naar <b class="path">Ontwikkelaarsopties</b> en zet <b>USB-foutopsporing</b> aan.</li><li>Sluit de telefoon aan met een datakabel (niet een die alleen oplaadt).</li>
+730 <li><b class="path">Instellingen → Over de telefoon</b> → tik 7× op <b>MIUI-versie</b> (HyperOS: <b>OS-versie</b>).</li><li><b class="path">Instellingen → Extra instellingen → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li><li>Om <b>apps te herstellen</b> zet u ook <b>Installeren via USB</b> aan (MIUI vereist een aangemeld Mi-account en een simkaart). Voor de back-up zelf is dit niet nodig.</li>
+731 <li><b class="path">Instellingen → Info telefoon → Software-informatie</b> → tik 7× op <b>Buildnummer</b>.</li><li><b class="path">Instellingen → Ontwikkelaarsopties</b> → <b>USB-foutopsporing</b>.</li><li>Zet <b>Auto Blocker</b> (One UI 6+) uit tijdens het werk – hij blokkeert opdrachten via USB.</li>
+732 Andere merken
+733 <li><b class="path">Instellingen → Over de telefoon</b> → tik 7× op <b>Build-nummer</b>.</li><li><b class="path">Instellingen → Systeem → Ontwikkelaarsopties</b> (of <b class="path">Extra instellingen</b>) → <b>USB-foutopsporing</b>.</li>
+734 Opmerkingen
+735 Met USB-foutopsporing kan een computer bestanden op de telefoon lezen en schrijven en er opdrachten naartoe sturen (ADB). De pagina werkt in Chrome, Edge of Opera op een computer – niets te installeren.
+736 Is deze telefoon in deze browser al eens verbonden met <a href="https://jkusa87-art.github.io/debloat-pro/">Debloat Pro</a>, dan vraagt hij niet opnieuw om toestemming – beide pagina’s gebruiken dezelfde ADB-sleutel.
+737 Kies na het klikken de telefoon in de lijst. De telefoon vraagt “USB-foutopsporing toestaan?” – vink <b>Altijd toestaan</b> aan en tik op <b>Toestaan</b>.
+738 Meldt de pagina dat de telefoon in gebruik is, sluit dan andere ADB-programma’s (Android Studio, scrcpy, Debloat Pro Connector) of voer <span class="mono">adb kill-server</span> uit in een opdrachtprompt.
+739 Na het verbinden controleert de pagina wat er op de telefoon staat: mappen met foto’s en bestanden, contacten, apps en WhatsApp. Er wordt alleen gelezen – er verandert niets.
+740 Back-up naar schijf
+741 De back-up gaat naar:
+742 Foto’s, video’s en bestanden
+743 Camera, schermafbeeldingen, downloads, documenten, muziek en opnamen.
+744 miniaturen overslaan (.thumbnails)
+745 bestanden in de prullenbak overslaan
+746 Contacten
+747 Opgeslagen op de telefoon en in accounts – in een <span class="mono">.vcf</span>-bestand dat elke telefoon, Gmail of Outlook kan openen.
+748 Apps (APK-bestanden)
+749 Installatiebestanden van gedownloade apps – om ze zonder de Play Store op een nieuwe telefoon te installeren.
+750 <b>Zonder app-gegevens.</b> Alleen de apps zelf worden gekopieerd – geen aanmeldingen, instellingen, geschiedenis of opgeslagen voortgang. Android staat niet toe dat die zonder root worden gelezen. Meld u na het herstellen opnieuw aan bij de apps (veel apps hebben een eigen cloudback-up).
+751 Apps kiezen
+752 Geen
+753 Lokale chatback-up (de mappen <span class="mono">Databases</span> en <span class="mono">Backups</span>) en desgewenst foto’s, video’s en spraakberichten uit chats.
+754 inclusief chatmedia (map Media)
+755 Back-up maken
+756 Telefoon opnieuw controleren
+757 Stoppen
+758 Kies een map op de schijf van de computer of een externe schijf. De pagina maakt daarin een submap met de naam van de telefoon en slaat de back-up daar op, samen met een beschrijving <span class="mono">backup.json</span>.
+759 <b>De back-up is incrementeel:</b> de volgende keer worden in dezelfde map alleen nieuwe en gewijzigde bestanden gekopieerd. U kunt ook stoppen en later verdergaan.
+760 WhatsApp: open vóór de back-up op de telefoon <b class="path">WhatsApp → Instellingen → Chats → Chatback-up</b> en tik op <b>Back-up maken</b> – dan bevat de back-up de nieuwste berichten.
+761 Gegevens gaan alleen tussen de telefoon en uw computer – er wordt niets naar internet verzonden.
+762 Herstellen naar dezelfde of een nieuwe telefoon
+763 Verbind eerst de telefoon waarop u wilt herstellen (stap 2).
+764 Ze gaan terug naar dezelfde mappen met de oorspronkelijke datum. Bestanden die al op de telefoon staan, worden overgeslagen.
+765 Het .vcf-bestand gaat naar de map Download en de telefoon opent het importeren van contacten – kies het account en bevestig.
+766 Een voor een geïnstalleerd. Apps die al geïnstalleerd zijn, worden standaard overgeslagen. Zonder app-gegevens.
+767 De chatback-up gaat terug naar <span class="mono">Android/media/com.whatsapp</span>. Doe dit <b>voordat u WhatsApp voor het eerst opent</b> op de nieuwe telefoon – installeer (of open) het daarna, verifieer hetzelfde nummer en kies <b>Herstellen</b>.
+768 Selectie herstellen
+769 ← Terug naar Debloat Pro
+770 Koppel de oude telefoon los, sluit de nieuwe aan, verbind hem in stap 2 en kies de back-upmap (die met <span class="mono">backup.json</span> of de map erboven).
+771 Apps die vanuit de back-up zijn geïnstalleerd, worden gemarkeerd als afkomstig uit de Play Store, dus later worden ze gewoon bijgewerkt. Heeft de nieuwe telefoon een andere processor, dan kunnen sommige apps mogelijk niet worden geïnstalleerd – haal ze dan uit de Play Store.
+772 Contacten: opent het importeren niet vanzelf, open dan op de telefoon <b class="path">Contacten → Instellingen → Importeren</b> en kies <span class="mono">PhoneBackup_kontakty.vcf</span> in de map Download.
+773 Wat deze versie niet kan kopiëren
+774 <li><b>Wachtwoorden</b> – Android staat niet toe dat ze via USB worden gelezen. Gebruik de synchronisatie van Google Wachtwoordmanager (hetzelfde account op de nieuwe telefoon) of exporteer ze handmatig: <b class="path">Google-instellingen → Wachtwoordmanager → Instellingen → Wachtwoorden exporteren</b> (een CSV-bestand – bewaar het veilig en verwijder het na het importeren).</li><li><b>App-gegevens</b> (aanmeldingen, instellingen, voortgang in games) – niet toegankelijk zonder root. Alleen de apps zelf worden gekopieerd.</li><li><b>Mms, RCS en bijlagen bij berichten</b> – de hulp-app kopieert alleen de tekst van sms-berichten. Foto’s uit WhatsApp zitten in de WhatsApp-back-up, terwijl mms en RCS (Google Berichten) in de Google-back-up blijven (<b class="path">Instellingen → Google → Back-up</b>).</li><li><b>WhatsApp met end-to-end versleuteling</b> (<span class="mono">.crypt15</span>-bestanden) – de back-up wordt overgezet, maar bij het herstellen vraagt WhatsApp om het wachtwoord of de 64-cijferige sleutel. Zonder die sleutel zijn de chats niet leesbaar. Herstellen kan alleen naar hetzelfde telefoonnummer.</li><li><b>Gegevens in de mappen <span class="mono">Android/data</span> van andere apps</b> – worden niet gekopieerd.</li>
+775 Logboek van bewerkingen
+776 ← Startscherm
+777 Phone Backup by Paker. Gratis – alles gebeurt tussen de browser en de telefoon. De ADB-sleutel wordt bewaard in deze browser (gedeeld met Debloat Pro).
+778 Licentie
+779 Broncode
+780 Feedback verzenden
+781 <b>Eerste keer?</b> <a href="https://github.com/jkusa87-art/phone-backup/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Stapsgewijze handleiding met schermafbeeldingen (Pools) ↗</a>

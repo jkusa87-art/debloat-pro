@@ -1,0 +1,93 @@
+Tracking & telemetry	跟踪和遥测
+Services that collect and send data about how you use the device.	收集并发送您设备使用数据的服务。
+Ads	广告
+System ad engines, lock screens with ads and apps that show ads.	系统广告模块、带广告的锁屏以及显示广告的应用。
+Games & game stores	游戏和游戏商店
+Preinstalled games, game centers and stores pushing games.	预装游戏、游戏中心和推广游戏的商店。
+Manufacturer bloatware	制造商的多余应用
+Manufacturer extras that duplicate Google features or are rarely used.	与 Google 功能重复或很少使用的制造商附加应用。
+Partner apps	合作伙伴应用
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	出厂安装的 Facebook、Amazon、Netflix 服务、广告安装程序等。
+Unneeded Google apps	不需要的 Google 应用
+Google apps the system works fine without.	没有这些 Google 应用，系统也能正常运行。
+TV: recommendations, screensavers, maker add-ons	电视：推荐、屏保、制造商附加应用
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	“推荐”行、屏保、分析组件和电视制造商的附加应用。其中一些是必需的 – 请阅读说明。
+Carrier apps	运营商应用
+Carrier add-ons on phones bought from a mobile operator.	从移动运营商处购买的手机上的运营商附加应用。
+Diagnostic tools	诊断工具
+Loggers and test tools needlessly running in the background.	在后台不必要地运行的日志记录和测试工具。
+Android system extras	Android 系统附加组件
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	仅特定功能需要的 Android 组件：打印、VPN、ADB 备份、Google 账号同步。请阅读说明。
+Critical – may break the device	关键 – 可能损坏设备
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	负责画面、调谐器和频道、遥控器、Wi-Fi、设置和更新的系统组件。移除后设备可能无法正常工作或无法启动。选择时需要确认。
+Other packages (undescribed)	其他软件包（无说明）
+Everything else not in the database. Remove only if you know what you are doing.	数据库中没有的其他所有内容。仅在您清楚自己在做什么时才移除。
+Locked – cannot be removed	已锁定 – 无法移除
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	没有它们，设备将无法启动或与其失去联系：启动器、Play 商店和 Google 服务、设置、安装程序、遥控器、电视输入、键盘。页面不允许移除它们。
+Phone by Google	Google 电话
+Default calling app (the handset icon), with spam blocking.	默认通话应用（听筒图标），带骚扰电话拦截。
+Google Contacts	Google 通讯录
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	与 Google 账号同步的联系人。“默认”表示从其他应用打开的联系人会在其中显示。
+Google Messages	Google 信息
+Default app for SMS and RCS chat.	短信和 RCS 聊天的默认应用。
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	默认浏览器 – 链接会在 Chrome 中打开。
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	带云备份的图库。备份和画质在手机上设置（见备注）。
+<b>Your apps gone since the previous scan (#):</b> 	<b>自上次扫描以来消失的您的应用（#）：</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>这些软件包<b>对电视至关重要</b>。移除它们可能导致：没有画面或频道、遥控器失灵、Wi-Fi 丢失、设置损坏，甚至卡在开机标志。</p><p>如果设备无法启动，<b>可能无法通过本页面恢复</b> – 只能恢复出厂设置（所有数据和应用都会被清除）。</p><p><b>您需自行承担风险。</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>这些软件包<b>对手机至关重要</b>。移除它们可能导致：没有画面、Wi-Fi 丢失、设置损坏，甚至卡在开机标志。</p><p>如果设备无法启动，<b>可能无法通过本页面恢复</b> – 只能恢复出厂设置（所有数据和应用都会被清除）。</p><p><b>您需自行承担风险。</b></p>
+I understand the TV may stop working and I do this at my own risk.	我了解电视可能会停止工作，并自行承担风险。
+I understand the phone may stop working and I do this at my own risk.	我了解手机可能会停止工作，并自行承担风险。
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ 已恢复所有软件包（#）。手机正在重启 – 首次启动可能需要 #–# 分钟。
+Cleaning finished	清理完成
+The scan after cleaning is done	清理后的扫描已完成
+waiting for the rescan	等待重新扫描
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	。</p><p>报告包含整个过程：<b>之前</b>和<b>之后</b>的状态、操作日志、哪些真正生效、哪些没有生效（附系统回复），以便作者改进程序。报告是<b>匿名的</b>：型号、Android 版本和软件包名称 – 不含序列号、账号或 IP 地址。发送前您可以阅读。</p>
+Messengers & email	聊天和电子邮件
+Social media	社交媒体
+Shopping	购物
+Food & delivery	美食和外卖
+Parcels & couriers	包裹和快递
+Banking & payments	银行和支付
+Video, music & TV	视频、音乐和电视
+Games	游戏
+Maps, transport & travel	地图、交通和旅行
+Work & office	工作和办公
+Government & health	政务和健康
+Home, energy & network	家居、能源和网络
+Phone & system	电话和系统
+Other	其他
+Camera (DCIM)	相机（DCIM）
+Pictures and screenshots	图片和截图
+Movies	影片
+Downloads	下载
+Documents	文档
+Music	音乐
+Recordings	录音
+MIUI recordings (recorder and calls)	MIUI 录音（录音机和通话）
+Sounds and recordings (older phones)	声音和录音（旧手机）
+Ringtones	铃声
+Alarms	闹钟
+Notification sounds	通知提示音
+Podcasts	播客
+Audiobooks	有声读物
+Books	图书
+Voice Recorder (Samsung)	录音机（Samsung）
+Call recordings	通话录音
+Telegram	Telegram
+Received via Bluetooth	通过蓝牙接收
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	专业的维护工具：通过数据线和 ADB 连接手机，移除系统广告模块、跟踪组件和预装应用。没有虚假的“内存清理”，免费。一切均可恢复。
+2. Connection	2. 连接
+A. Network connection	A. 网络连接
+Back up the phone	备份手机
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>请先备份数据。</b>在进行任何更改之前，请将照片、联系人、短信、通话记录、应用和 WhatsApp 保存到电脑磁盘。备份会在此窗口中打开，返回后手机会自动重新连接。
+The program talks to the phone directly over USB – no need to install ADB.	程序通过 USB 直接与手机通信 – 无需安装 ADB。
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	首次连接电视时，程序会从 Google 下载官方 ADB（约 7 MB）。连接仅在这台电脑上有效。
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	照片、视频、文件、联系人、应用和 WhatsApp – 通过数据线直接保存到电脑磁盘，无需云端。可恢复到同一部或新手机。
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	USB 调试允许电脑读写手机上的文件并向其发送命令（ADB）。
+A phone already allowed in Debloat Pro will not ask for permission again.	已在 Debloat Pro 中允许过的手机不会再次请求权限。
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker。免费 – 一切都在这台电脑和手机之间进行。
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>请使用<b>数据线</b>（不要用仅支持充电的线），最好插在电脑后部的端口，不要使用集线器。</li><li>关闭会自动连接手机的程序：<b>adb.exe</b>、Android Studio、scrcpy、Mi PC Suite、Samsung Smart Switch。如果已安装 ADB，请在终端中运行 <span class="mono">adb kill-server</span>。</li><li>点击<b>连接手机</b>。</li><li>手机会询问<b>“允许 USB 调试吗？”</b> – 请勾选<b>“一律允许使用这台计算机进行调试”</b>并点按<b>允许</b>。</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker。免费 – 一切都在这台电脑和设备之间进行。ADB 密钥存储在程序中（手机）或您的 Windows 配置文件中（电视），因此设备下次不会再次询问。数据库涵盖 Xiaomi、Samsung、Huawei/Honor、OPPO/Realme/OnePlus、vivo、Motorola、Google、合作伙伴应用以及 Google TV / Android TV 电视（Philips、Sony、TCL、Xiaomi）。
+Search…	搜索…
+”.	”。

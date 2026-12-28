@@ -1,0 +1,93 @@
+Tracking & telemetry	İzleme ve telemetri
+Services that collect and send data about how you use the device.	Cihazı nasıl kullandığınıza dair veri toplayıp gönderen hizmetler.
+Ads	Reklamlar
+System ad engines, lock screens with ads and apps that show ads.	Sistemdeki reklam modülleri, reklamlı kilit ekranları ve reklam gösteren uygulamalar.
+Games & game stores	Oyunlar ve oyun mağazaları
+Preinstalled games, game centers and stores pushing games.	Önceden yüklenmiş oyunlar, oyun merkezleri ve oyun öneren mağazalar.
+Manufacturer bloatware	Üreticinin gereksiz uygulamaları
+Manufacturer extras that duplicate Google features or are rarely used.	Google işlevlerini tekrarlayan veya nadiren kullanılan üretici ekleri.
+Partner apps	İş ortağı uygulamaları
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	Fabrikada yüklenen Facebook, Amazon, Netflix hizmetleri, reklam yükleyicileri vb.
+Unneeded Google apps	Gereksiz Google uygulamaları
+Google apps the system works fine without.	Sistemin onlarsız da sorunsuz çalıştığı Google uygulamaları.
+TV: recommendations, screensavers, maker add-ons	Televizyon: öneriler, ekran koruyucular, üretici ekleri
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	“Önerilenler” satırları, ekran koruyucular, analiz ve televizyon üreticisinin ekleri. Bazıları gereklidir – açıklamaları okuyun.
+Carrier apps	Operatör uygulamaları
+Carrier add-ons on phones bought from a mobile operator.	Mobil operatörden alınan telefonlardaki operatör ekleri.
+Diagnostic tools	Tanılama araçları
+Loggers and test tools needlessly running in the background.	Arka planda gereksiz yere çalışan günlük ve test araçları.
+Android system extras	Android sistem ekleri
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Yalnızca belirli işlevler için gereken Android bileşenleri: yazdırma, VPN, ADB yedekleri, Google hesabı eşitlemesi. Açıklamaları okuyun.
+Critical – may break the device	Kritik – cihaza zarar verebilir
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Görüntü, tuner ve kanallar, kumanda, Wi-Fi, ayarlar ve güncellemelerden sorumlu sistem bileşenleri. Kaldırılırlarsa cihaz düzgün çalışmayabilir veya açılmayabilir. Seçmek için onay gerekir.
+Other packages (undescribed)	Diğer paketler (açıklamasız)
+Everything else not in the database. Remove only if you know what you are doing.	Veritabanında olmayan diğer her şey. Yalnızca ne yaptığınızı biliyorsanız kaldırın.
+Locked – cannot be removed	Kilitli – kaldırılamaz
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Bunlar olmadan cihaz açılmaz veya cihazla bağlantınız kopar: başlatıcı, Play Store ve Google hizmetleri, ayarlar, yükleyici, uzaktan kumanda, televizyon girişleri, klavye. Sayfa bunların kaldırılmasına izin vermez.
+Phone by Google	Google Telefon
+Default calling app (the handset icon), with spam blocking.	Spam engellemeli varsayılan arama uygulaması (ahize simgesi).
+Google Contacts	Google Kişiler
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Google hesabıyla eşitlenen kişiler. “Varsayılan”, diğer uygulamalardan açılan kişilerin burada gösterileceği anlamına gelir.
+Google Messages	Google Mesajlar
+Default app for SMS and RCS chat.	SMS ve RCS sohbetleri için varsayılan uygulama.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Varsayılan tarayıcı – bağlantılar Chrome’da açılır.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Bulut yedeklemeli galeri. Yedekleme ve kalite telefonda ayarlanır (notlara bakın).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Önceki taramadan beri kaybolan uygulamalarınız (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Bu paketler <b>televizyon için kritiktir</b>. Kaldırılmaları şunlara yol açabilir: görüntü veya kanal olmaması, çalışmayan kumanda, Wi-Fi kaybı, bozuk ayarlar, hatta açılış logosunda takılma.</p><p>Cihaz açılmaz hale gelirse <b>bu sayfa üzerinden geri yükleme mümkün olmayabilir</b> – yalnızca fabrika ayarlarına sıfırlama işe yarar (tüm veriler ve uygulamalar silinir).</p><p><b>Bunu kendi sorumluluğunuzda yaparsınız.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Bu paketler <b>telefon için kritiktir</b>. Kaldırılmaları şunlara yol açabilir: görüntü olmaması, Wi-Fi kaybı, bozuk ayarlar, hatta açılış logosunda takılma.</p><p>Cihaz açılmaz hale gelirse <b>bu sayfa üzerinden geri yükleme mümkün olmayabilir</b> – yalnızca fabrika ayarlarına sıfırlama işe yarar (tüm veriler ve uygulamalar silinir).</p><p><b>Bunu kendi sorumluluğunuzda yaparsınız.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Televizyonun çalışmaz hale gelebileceğini anlıyorum ve bunu kendi sorumluluğumda yapıyorum.
+I understand the phone may stop working and I do this at my own risk.	Telefonun çalışmaz hale gelebileceğini anlıyorum ve bunu kendi sorumluluğumda yapıyorum.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Tüm paketler geri yüklendi (#). Telefon yeniden başlatılıyor – ilk açılış #–# dk. sürebilir.
+Cleaning finished	Temizlik bitti
+The scan after cleaning is done	Temizlik sonrası tarama yapıldı
+waiting for the rescan	yeniden tarama bekleniyor
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Rapor tüm süreci içerir: <b>önceki</b> ve <b>sonraki</b> durum, işlem günlüğü, neyin gerçekten işe yarayıp neyin yaramadığı (sistemin yanıtıyla) – böylece yazar programı geliştirebilir. <b>Anonimdir</b>: model, Android sürümü ve paket adları – seri numarası, hesap veya IP adresi yok. Göndermeden önce okuyabilirsiniz.</p>
+Messengers & email	Mesajlaşma ve e-posta
+Social media	Sosyal medya
+Shopping	Alışveriş
+Food & delivery	Yemek ve teslimat
+Parcels & couriers	Kargo ve kuryeler
+Banking & payments	Bankacılık ve ödemeler
+Video, music & TV	Video, müzik ve TV
+Games	Oyunlar
+Maps, transport & travel	Haritalar, ulaşım ve seyahat
+Work & office	İş ve ofis
+Government & health	Kamu hizmetleri ve sağlık
+Home, energy & network	Ev, enerji ve ağ
+Phone & system	Telefon ve sistem
+Other	Diğer
+Camera (DCIM)	Kamera (DCIM)
+Pictures and screenshots	Resimler ve ekran görüntüleri
+Movies	Filmler
+Downloads	İndirilenler
+Documents	Belgeler
+Music	Müzik
+Recordings	Kayıtlar
+MIUI recordings (recorder and calls)	MIUI kayıtları (ses kaydedici ve aramalar)
+Sounds and recordings (older phones)	Sesler ve kayıtlar (eski telefonlar)
+Ringtones	Zil sesleri
+Alarms	Alarmlar
+Notification sounds	Bildirim sesleri
+Podcasts	Podcast’ler
+Audiobooks	Sesli kitaplar
+Books	Kitaplar
+Voice Recorder (Samsung)	Ses Kaydedici (Samsung)
+Call recordings	Arama kayıtları
+Telegram	Telegram
+Received via Bluetooth	Bluetooth ile alınanlar
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Profesyonel bir servis aracı: telefona kabloyla ADB üzerinden bağlanır; sistemdeki reklam modüllerini, izlemeyi ve önceden yüklenmiş uygulamaları kaldırır. Sahte “bellek temizliği” yok, ücretsiz. Her şey geri alınabilir.
+2. Connection	2. Bağlantı
+A. Network connection	A. Ağ bağlantısı
+Back up the phone	Telefonu yedekle
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Önce verilerinizi yedekleyin.</b> Herhangi bir değişiklik yapmadan önce fotoğrafları, kişileri, SMS’leri, arama kaydını, uygulamaları ve WhatsApp’ı bilgisayarın diskine kaydedin. Yedekleme bu pencerede açılır ve geri döndüğünüzde telefon kendiliğinden yeniden bağlanır.
+The program talks to the phone directly over USB – no need to install ADB.	Program telefonla doğrudan USB üzerinden iletişim kurar – ADB yüklemek gerekmez.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Televizyona ilk bağlantıda program, resmi ADB’yi Google’dan indirir (yaklaşık 7 MB). Bağlantı yalnızca bu bilgisayarda çalışır.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Fotoğraflar, videolar, dosyalar, kişiler, uygulamalar ve WhatsApp – kabloyla doğrudan bilgisayarınızın diskine, bulut olmadan. Aynı telefona veya yenisine geri yükleyin.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	USB hata ayıklama, bilgisayarın telefondaki dosyaları okuyup yazmasını ve ona komut göndermesini sağlar (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Debloat Pro’da daha önce izin verilmiş bir telefon yeniden izin istemez.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Ücretsiz – her şey bu bilgisayarla telefon arasında gerçekleşir.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li><b>Veri kablosu</b> kullanın (yalnızca şarj kablosu değil), tercihen bilgisayarın arka bağlantı noktasında ve hub olmadan.</li><li>Telefonlara kendiliğinden bağlanan programları kapatın: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. ADB yüklüyse terminalde <span class="mono">adb kill-server</span> komutunu çalıştırın.</li><li><b>Telefonu bağla</b>’ya tıklayın.</li><li>Telefon <b>“USB hata ayıklamasına izin verilsin mi?”</b> diye sorar – <b>“Bu bilgisayardan her zaman izin ver”</b>i işaretleyin ve <b>İzin ver</b>’e dokunun.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Ücretsiz – her şey bu bilgisayarla cihaz arasında gerçekleşir. ADB anahtarı programda (telefon) veya Windows profilinizde (televizyon) saklanır, bu yüzden cihaz bir dahaki sefere yeniden sormaz. Veritabanı Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, iş ortağı uygulamalarını ve Google TV / Android TV televizyonları (Philips, Sony, TCL, Xiaomi) kapsar.
+Search…	Ara…
+”.	”.

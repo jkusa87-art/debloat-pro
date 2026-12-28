@@ -1,0 +1,400 @@
+0 ADB arayüzü bulunamadı – USB hata ayıklama açık mı?
+1 Telefonda onaylayın: “USB hata ayıklamasına izin verilsin mi?” – “Her zaman izin ver”i işaretleyin ve İzin ver’e dokunun.
+2 USB okuma hatası
+3 Önce Connector oturum kodunu onaylayın.
+4 televizyonda izin verilmedi
+5 televizyon yanıt vermiyor
+6 Connector penceresindeki oturum kodu
+7 Kodu onayla
+8 Connector bağlandı
+9 Connector penceresindeki 32 karakterlik kodu girin. Süresi dolduysa Connector’ı yeniden başlatın.
+10 Connector’ı güncelleyin – oturum kodlu sürüm gerekiyor.
+11 Connector çalışmıyor veya tarayıcı yerel ağa erişimi engelliyor.
+12 Televizyon bağlantısı başlatılamadı. İnterneti kontrol edin (ilk seferde ADB’nin Google’dan indirilmesi gerekir) ve “Yeniden kontrol et”e tıklayın.
+13 Bağlantı hazırlanıyor… ilk seferde ADB Google’dan indirilir (yaklaşık 7 MB).
+14 Bağlanmaya hazır
+15 Televizyonun IP adresini yazın.
+16 Bağlanıyor… televizyon hata ayıklama izni isterse “Her zaman izin ver”i işaretleyip OK’i seçin.
+17 Televizyonda “Hata ayıklamaya izin verilsin mi?” sorusunu kabul edin – “Bu bilgisayardan her zaman izin ver”i işaretleyip OK’i seçin.
+18 IP adresini, hata ayıklamanın açık olduğunu ve bilgisayarın aynı ağda olduğunu kontrol edin.
+19 Bağlanılan cihaz:
+20 Taramaya geçin.
+21 Wi-Fi üzerinden bağlandı:
+22 Connector yanıt vermiyor.
+23 Adresi bağlantı noktasıyla birlikte (örn. 192.168.1.50:41234) ve televizyon ekranındaki 6 haneli kodu girin.
+24 Eşleniyor…
+25 Eşlendi. Şimdi Kablosuz hata ayıklama ana ekranındaki adresi bağlantı noktasıyla yazın ve “Bağlan”a tıklayın.
+26 Aranıyor… (birkaç saniye sürebilir)
+27 Bulundu:
+28 Hiçbir şey bulunamadı. Televizyonun ve hata ayıklamanın açık, cihazın da aynı ağda olduğunu kontrol edin – ya da adresi elle yazın.
+29 Ağda ADB (bağlantı noktası 5555)
+30 Kablosuz hata ayıklama
+31 kodla eşleme bekleniyor
+32 bu bilgisayara zaten bağlı
+33 Android cihaz
+34 Eşle
+35 Bağlan
+36 tamam ✓
+37 şimdi
+38 gerekirse
+39 sonra
+40 Adım
+41 /
+42 güvenli
+43 dikkat
+44 açıklamasız
+45 kritik
+46 kilitli
+47 Televizyon
+48 telefon
+49 Bağlı
+50 Bağlanıyor…
+51 Bağlantı kesildi
+52 Bağlı değil
+53 tıklayın, sonra telefonda izin verin
+54 Telefonda izin verin ↑
+55 Bağlantıyı kes
+56 Televizyonla bağlantı koptu
+57 Telefonla bağlantı koptu
+58 Ad veya paket ara…
+59 Android televizyonu Wi-Fi üzerinden hafifletin (ADB)
+60 USB hata ayıklama (ADB) ile reklamları ve gereksiz uygulamaları kaldırın
+61 Televizyonu tara
+62 Telefonu tara
+63 İşlem günlüğü burada görünecek.
+64 Değişiklikleri uygula
+65 Televizyona bağlanın ve “Televizyonu tara”ya tıklayın.
+66 Telefonu bağlayın ve “Telefonu tara”ya tıklayın.
+67 Elle: <b>Win+R</b>’ye basın, <span class="mono">cmd</span> yazın ve <span class="mono">taskkill /IM adb.exe /F</span> komutunu çalıştırın. Sonra kabloyu çıkarıp yeniden takın ve <b>Telefonu bağla</b>’ya tıklayın.
+68 adb.exe’yi kapat ve bağlan
+69 Telefonu serbest bırak (ADB’yi durdur)
+70 ✔ Serbest bırakıldı. Kabloyu çıkarıp yeniden takın, sonra “Telefonu bağla”ya tıklayın.
+71 Connector sürümünüz bunu yapamıyor – penceresini kapatın ve aşağıdaki komutu kullanın (veya televizyon modunda yeni Connector’ı indirin).
+72 Bu tarayıcı WebUSB’yi desteklemiyor. Bu sayfayı bir bilgisayarda Chrome, Edge veya Opera ile açın.
+73 Cihaz seçilmedi. Liste boşsa: kabloyu ve USB hata ayıklamanın açık olduğunu kontrol edin.
+74 Bağlanıyor… telefon kilitliyse kilidini açın.
+75 Telefonu başka bir program kullanıyor – genellikle örn. Debloat Pro Connector, Android Studio veya scrcpy tarafından başlatılan ADB sunucusu (adb.exe).
+76 Bağlandı. Taramaya geçin.
+77 Bağlandı:
+78 kablo çıkarıldı
+79 gün
+80 Kaldırılan ve devre dışı bırakılan uygulamalar: <b>
+81 – temizlikten önce çalışan işlem sayısı <b>
+82 </b>, kullandıkları bellek <b>
+83 RAM</b>.
+84 Boş alan: önce <b>
+85 , sonra <b>
+86 – kazanılan <b>
+87 Yeniden ölç
+88 Baştan başla
+89 Temizlik sonucu
+90 Yeniden başlatmadan sonra televizyona tekrar bağlanın – burada öncesi/sonrası karşılaştırması görünecek.
+91 Yeniden başlatmadan sonra telefonu tekrar bağlayın – burada öncesi/sonrası karşılaştırması görünecek.
+92 Önce
+93 Şimdi
+94 Fark
+95 Kullanılan RAM
+96 İşlemler
+97 Kullanılan depolama
+98 “Önce” ölçümü:
+99 (açılıştan sonra) · “şimdi”:
+100 (açılıştan sonra).
+101 Cihaz yalnızca birkaç dakikadır açık – Android hâlâ arka plan uygulamalarını başlatıyor. Birkaç dakika sonra “Yeniden ölç”e tıklayın.
+102 “Önce” uzun süre yeniden başlatılmadan, “şimdi” ise yeniden başlatmadan kısa süre sonra ölçüldü; bu yüzden RAM farkının bir kısmı yeniden başlatmanın kendisinden kaynaklanıyor.
+103 Sistem uygulamalarını kaldırmak esas olarak RAM ve işlem kazandırır – dosyaları sistemde kaldığından depolama az değişir (kendi uygulamalarınızı kaldırmak daha fazla yer açar).
+104 Kayıtlı “önce” ölçümü silinsin mi? Bir sonraki tarama yenisini kaydeder.
+105 kapalı
+106 açık
+107 Bu telefon bunun ADB ile değiştirilmesine izin vermiyor. Ana ekranda boş bir yere uzun basın → <b>Ana ekran ayarları</b> → <b>Google Discover</b> / “Google’a erişmek için kaydır” veya <b>Samsung Free</b> panelini kapatın.
+108 Ana ekranı sağa kaydırınca çıkan haber akışı. Google uygulaması kalır (arama ve Asistan çalışmaya devam eder).
+109 Şimdi: <b>
+110 Listedeki App Vault panelini kaldırın (“Reklamlar” kategorisi).
+111 Telefon
+112 bağlı
+113 bilgiler okunuyor…
+114 bağlı değil
+115 İşlemci
+116 çekirdek
+117 , en fazla
+118 · yama
+119 RAM
+120 boş:
+121 Depolama
+122 dolu, toplam
+123 Ekran
+124 iyi
+125 aşırı ısınmış
+126 arızalı
+127 aşırı voltaj
+128 soğuk
+129 Pil
+130 şarj oluyor
+131 · dolu
+132 durum:
+133 döngü
+134 Çalışma süresi
+135 son yeniden başlatmadan beri
+136 Paketler
+137 yüklü,
+138 sistem
+139 Özel DNS
+140 Uygulamalar
+141 3. adımda “Tara”ya tıklayın
+142 Bağlantı
+143 Taranıyor…
+144 Tarama:
+145 paket, tanınan:
+146 Tarama hatası:
+147 Telefonda:
+148 Uygulamanın bildirim ayarları telefonda açık.
+149 <b>Bildirimleri göster</b>’e dokunarak <b>kapatın</b>.
+150 <b>Bildirimleri göster</b>’e dokunarak <b>açın</b>.
+151 Sonra “İleri”ye tıklayın.
+152 Hiçbir şey açılmadı mı? Telefonun ekran kilidini açın.
+153 İleri
+154 Bitti
+155 Bildirimler (telefon ayarları üzerinden), kontrol edilen:
+156 Sayfa bu bildirimleri değiştirmez (telefon, SMS, alarmlar, kritik uygulamalar)
+157 her zaman açık
+158 değişiklik yok
+159 Uygulama bildirim izni istemiyor
+160 göndermiyor
+161 kapat
+162 kalsın – önemli
+163 size kalmış
+164 Bu uygulamanın bildirim ayarlarını telefonda aç
+165 Telefondaki bildirim ayarları
+166 Telefonun ayarlarında kapatılmış – yalnızca oradan açabilirsiniz (⚙ düğmesi)
+167 ayarlarda
+168 Uygulama devre dışı bırakılacak veya kaldırılacak
+169 Uygulandıktan sonra bildirimler:
+170 Android bu uygulamanın root olmadan kaldırılmasına izin vermiyor – yalnızca devre dışı bırakılabilir
+171 Uygulamayı verileriyle birlikte kaldırır
+172 Uygulamayı geri alınabilir şekilde kaldırır – 6. adımda geri yükleyebilirsiniz
+173 Uygulandıktan sonra uygulama:
+174 Kaldırmayı geri al
+175 Geri al
+176 Kaldır
+177 Uygulama – durum ve seçim
+178 Bu uygulamanın bildirimleri
+179 Uygulama
+180 Önerimiz
+181 Uygulandıktan sonra
+182 devre dışı:
+183 kaldır:
+184 Tümünü tut
+185 Tümünü devre dışı bırak
+186 Tümünü kaldır
+187 kaldırılacak / toplam
+188 Tümünü sessize al
+189 Bildirimleri aç
+190 Play Store’dan yeniden yükleyin – 6. adım → “Son kaldırılan uygulamalar”.
+191 <b>Android
+192 :</b> Android 13’ten önce sistem, bildirimlerin ADB ile değiştirilmesine izin vermez. Kapatılacakları anahtarlarla işaretleyin (veya “Önerilen bildirimleri kapat”a tıklayın), sonra <b>İşaretlenenleri telefonda kapat</b>’a tıklayın – sayfa, kilidi açık telefonda her uygulamanın bildirim ayarlarını sırayla açar; sizin yalnızca anahtara dokunup <b>İleri</b>’ye tıklamanız yeterlidir.
+193 İşaretlenenleri telefonda kapat
+194 Bildirim durumunu yenile
+195 Sistem uygulamaları
+196 Üretici, operatör ve Google tarafından önceden yüklenmiş. Geri alınabilir şekilde kaldırılır – 6. adımda geri yükleyin.
+197 <b>Bu Android, sistem uygulamalarının root olmadan kaldırılmasına izin vermiyor</b> (Android 17’den beri engelli). Sayfa bunları kaldırmak yerine <b>devre dışı bırakır</b> – başlamazlar, arka planda çalışmazlar, RAM veya pil harcamazlar; sistem depolamasında yalnızca dosya kalır. Sizin yüklediğiniz uygulamalar (aşağıdaki “Uygulamalarınız” grubu) yine de kaldırılabilir.
+198 Uygulamalarınız
+199 Oyunlar dahil sizin yükledikleriniz. Devre dışı bırakabilir, kaldırabilir veya bildirimlerini sessize alabilirsiniz. Kaldırma, uygulamayı verileriyle birlikte siler – yalnızca Play Store’dan yeniden yüklenerek geri gelir.
+200 Eşleşme yok.
+201 Bunların içinde sizin uygulamalarınız (verilerle birlikte kaldırma):
+202 Devre dışı bırakılacak:
+203 , etkinleştirilecek:
+204 Değiştirilecek bildirimler:
+205 Telefonda değiştirilecek bildirimler:
+206 – 3. adımda “İşaretlenenleri telefonda kapat”a tıklayın.
+207 Silinecek dosyalar:
+208 Ayrıca seçilen sistem ayarları. Bir uygulamayı tutmak için 3. adımda yanındaki “↶ Geri al”a tıklayın.
+209 Önce televizyonu tarayın.
+210 Önce telefonu tarayın.
+211 sistem kaldırılmasına veya devre dışı bırakılmasına izin vermiyor – askıda kalır (çalışmaz ve açılamaz)
+212 sistem bu uygulamanın root olmadan kaldırılmasına izin vermiyor – devre dışı kalır
+213 kullanmıyorsanız kaldırın
+214 devre dışı bırak
+215 kaldır
+216 kullanıyorsanız kalsın
+217 kalsın – kritik
+218 kalsın – açıklamasız
+219 kaldırıldı
+220 devre dışı
+221 etkin
+222 En büyük dosyalar: <b>
+223 İndirilenler: <b>
+224 toplam <b>
+225 20 MB’den büyük dosya yok.
+226 İndirilenler klasörü boş.
+227 silinmek üzere işaretlenen (tümü): <b>
+228 Cihazdaki en büyük dosyalar aranıyor… (bir dakika kadar sürebilir)
+229 İndirilenler klasörü okunuyor…
+230 En büyük dosyalar:
+231 İndirilenler, dosya sayısı:
+232 Hata:
+233 Kaldırmadan önce son uyarı
+234 Uyarı: bu, cihaza zarar verebilir
+235 Bilinmeyen paketler – dikkatli olun
+236 <p>Bu paketler <b>veritabanımızda yok</b> – ne yaptıklarını kesin olarak bilmiyoruz. Gereksiz olabilirler, ancak önemli işlevleri de yürütüyor olabilirler.</p><p>Bunları birer birer kaldırın ve her seferinde her şeyin çalıştığını kontrol edin. Cihaz açıldığı sürece kaldırılan her uygulama 6. adımda geri yüklenebilir.</p>
+237 Yine de kaldır
+238 Sorumluluk bende, değiştir
+239 İptal
+240 Önemli bildirimler
+241 Bu uygulama genellikle önemli bildirimler gönderir (örn. ödeme kodları, kargo bilgileri, mesajlar). Yine de kapatılsın mı?
+242 Kapat
+243 Ayarlar açılamadı:
+244 Telefonda bildirim ayarları açıldı:
+245 (görmüyorsanız ekran kilidini açın).
+246 Bu kategoride önemli bildirimleri olan uygulamalar var. Tümü kapatılsın mı?
+247 Tümünü kapat
+248 Sayfanın yazarı için rapor (isteğe bağlı)
+249 <p>Rapor, cihazınızın paketlerinin veritabanına eklenmesine yardımcı olur. <b>Yalnızca</b> aşağıda gördüklerinizi içerir: model, Android sürümü ve sistem paketlerinin adları. Uygulamalarınızı, seri numarasını, IP adresini veya Google hesabını <b>içermez</b>.</p><p>İsterseniz neyi kaldırdığınızı ve bir şeyin çalışmayı durdurup durdurmadığını yazın – en değerli bilgi budur.</p>
+250 Örn. Alexa ve Philips App Gallery kaldırıldı – her şey çalışıyor. X kaldırıldıktan sonra … çalışmaz oldu
+251 Gmail ile gönder
+252 Kopyala
+253 Dosyayı indir
+254 Kapat
+255 Temizlik öncesi / sonrası raporu
+256 <p>Rapor, hangi değişikliklerin <b>gerçekten</b> işe yaradığını gösterir: ne istediğimizi ve önceki, hemen sonraki ve yeniden başlatma sonrası durumu – özellikle bildirimler için (izin, AppOps, kanal, etkin bildirimler). Modeli, Android sürümünü ve paket adlarını içerir. Seri numaranızı, IP adresinizi veya hesabınızı <b>içermez</b>.</p>
+257 (Raporun tamamı indirilen dosyalarda – bu mesaja ekleyin.)
+258 Gmail raporun başıyla açıldı. Raporun tamamı dosya olarak indirildi – ekleyip gönderin.
+259 Gmail doldurulmuş raporla açıldı – “Gönder”e tıklayın. Rapor dosyaları da indirildi.
+260 Temizlik bitti – rapor gönderin
+261 Temizlik sonrası tarama hazır – rapor gönderin
+262 Bir daha sorma
+263 Şimdi değil
+264 Raporu görüntüle
+265 Panoya kopyalandı.
+266 Kopyalanamadı – metni elle seçin.
+267 Sonra
+268 Hemen sonra
+269 Yüklü paketler
+270 Devre dışı paketler
+271 Bildirimleri kapalı uygulamalar
+272 Etkin bildirimler
+273 bildirimleri kapat
+274 bildirimleri aç
+275 ayar:
+276 animasyonlar
+277 sol panel
+278 boştayken kapanma
+279 etkinleştir
+280 Gerçekte ne değişti
+281 Gösterilen durum: <b>değişikliklerden hemen sonra</b>.
+282 Yeniden başlatmadan sonra tekrar bağlanın ve “Tara”ya tıklayın – sayfa “sonra” durumunu okur ve değişikliklerin kalıcı olup olmadığını kontrol eder (bazı uygulamaların bildirimleri yeniden başlatmadan sonra geri gelir).
+283 /
+284 değişiklik işe yaradı
+285 kaldırılmak yerine devre dışı bırakıldı
+286 yeniden başlatmadan sonra geri döndü
+287 işe yaramadı
+288 uygulamanın bildirimleri değişikliğimize rağmen hâlâ açık. Ayrıntılar (izin, AppOps, kanal, etkin bildirimler) raporda.
+289 Sonuç
+290 geri döndü
+291 başarısız
+292 Listemizin dışında ayrıca değişen: <b>
+293 öğe (raporda).
+294 Durumu yeniden oku
+295 “Sonra” durumunu şimdi oku
+296 Öncesi / sonrası raporu
+297 Verileri indir (JSON)
+298 Kaydedilen durum: “
+299 sonra
+300 hemen sonra
+301 Durum okunamadı:
+302 Kayıtlı “önce” ve “sonra” durumları silinsin mi? Bir sonraki tarama yenisini kaydeder.
+303 “Önce” durumu kaydedilemedi:
+304 Uygulamalarınız kaldırılsın mı?
+305 Yüklediğiniz bu uygulamalar <b>verileriyle birlikte kaldırılacak</b> (oturumlar, oyun kayıtları, ayarlar). Yalnızca Play Store’dan yeniden yükleyerek geri alabilirsiniz.
+306 Kaldır ve uygula
+307 Dosyalar silinsin mi?
+308 </b> dosya (
+309 ). <b>Bu geri alınamaz</b> – dosyalar çöp kutusuna gitmez.
+310 Aralarında fotoğraf veya videolar var (<b>
+311 </b>) – bunlar galeriden de silinir. Yedeğiniz yoksa “İptal”e tıklayın ve Phone Backup’ta bir yedek alın.
+312 Dosyaları sil ve uygula
+313 Emin misiniz? Yeniden tıklayın (
+314 Arka planda çalışıyor –
+315 Arka planda çalışıyor – 0:00
+316 Televizyonu ve bu sekmeyi açık bırakın. Biraz sürebilir – cihaz donmadı.
+317 Kabloyu takılı, bu sekmeyi açık bırakın. Biraz sürebilir – telefon donmadı.
+318 Değişikliklerden önce telefonun durumu kaydediliyor…
+319 “Önce” durumu kaydedildi (paketler, bildirimler, ayarlar).
+320 Temizlikten önce bellek ölçülüyor…
+321 Temizlikten önce: seçilen uygulamaların (
+322 ) kullanımı
+323 MB RAM, çalışan
+324 işlem.
+325 Bildirimleri kapat:
+326 Bildirimleri aç:
+327 Bildirimler:
+328 Değiştirilen bildirimler:
+329 Xiaomi: Geliştirici seçeneklerinde “USB hata ayıklama (Güvenlik ayarları)”nı açın, telefonu yeniden bağlayın, tekrar tarayın ve “Değişiklikleri uygula”ya tıklayın.
+330 Kaldırılıyor:
+331 Kaldırılan uygulamalarınız:
+332 Devre dışı bırakılıyor:
+333 Kaldırılıyor:
+334 Etkinleştiriliyor:
+335 Devre dışı bırakılan:
+336 , etkinleştirilen:
+337 Silinen dosyalar:
+338 , kazanılan
+339 Dosyalar siliniyor
+340 Özel DNS:
+341 Sol panel (Google Discover):
+342 – ana ekranı sağa kaydırarak kontrol edin. Akış hâlâ oradaysa Ayarlar → Ana ekran bölümünden kapatın.
+343 Sol panel
+344 Animasyonlar:
+345 Animasyonlar
+346 Boştayken kapanma:
+347 Boştayken kapanma
+348 Gerçekte neyin değiştiği kontrol ediliyor…
+349 “Hemen sonra” durumu kaydedildi.
+350 Değişikliklerden sonraki durum okunamadı:
+351 Tüm uygulamaların önbelleği temizleniyor…
+352 Uygulama önbelleği:
+353 kazanılan
+354 temizlenecek bir şey yok
+355 Önbellek temizlendi
+356 Boş alan: önce
+357 , sonra
+358 Uygulamalar optimize ediliyor – birkaç dakikadan on dakikanın üzerine kadar sürebilir, televizyonu açık bırakın…
+359 Uygulamalar optimize ediliyor – birkaç dakikadan on dakikanın üzerine kadar sürebilir, kabloyu takılı bırakın…
+360 uygulamalar optimize ediliyor
+361 Optimizasyon:
+362 bitti
+363 Optimizasyon bitti
+364 Kaldırılan:
+365 uygulama.
+366 Kaldırılmak yerine devre dışı bırakılan (sistem engeli):
+367 Kaldırılan paketlerin listesi kaydedildi (6. adım → “Son oturumu geri al” / “Kurtarma modu”).
+368 Televizyon yeniden başlatılıyor
+369 Telefon yeniden başlatılıyor
+370 Yeniden başlatma
+371 yeniden başlatma
+372 Bitti – kaldırılan:
+373 Değiştirilen bildirimler:
+374 Kaldırılmak yerine devre dışı bırakılan:
+375 (sistem root olmadan kaldırmayı engelliyor).
+376 Televizyon yeniden başlatılıyor – açılınca tekrar bağlanın.
+377 Telefon yeniden başlatılıyor.
+378 Yarıda kesildi:
+379 Geri yükleme: adb shell cmd package install-existing <package>
+380 Son oturumu geri al / kurtarma modu
+381 Son oturum:
+382 kaldırılan paket
+383 Telefon yeniden başlatmadan sonra <b>açılmıyorsa</b> (kurtarma menüsüne dönüyorsa) kabloyu takın ve “Kurtarma modu”na tıklayın, sonra recovery menüsünde <b>Reboot → Reboot to System</b>’i seçin. Sayfa telefonu açılırken yakalar ve paketleri geri yükler – verileriniz kalır. Çubuk dolana kadar Reboot’u tekrarlayın.
+384 Bu tarayıcıda kayıtlı oturum yok. Kurtarma modu, aşağıya yazdığınız paketleri geri yükler.
+385 Son oturumu geri al
+386 Oturum listesini indir
+387 Kurtarma modunu durdur
+388 Kurtarma modu
+389 Telefonu seç
+390 Bu tarayıcı WebUSB’yi desteklemiyor (Chrome/Edge kullanın).
+391 Geri yüklenecek paket adlarını girin (boşlukla ayırın):
+392 Telefon bekleniyor… Recovery menüsünde <b>Reboot → Reboot to System</b>’i seçin. Sayfa telefonu açılırken hiç görmezse, açılış logosu görünürken “Telefonu seç”e tıklayın.
+393 Geri yükleniyor
+394 Kurtarma modu: her şey geri yüklendi – yeniden başlatılıyor.
+395 Durduruldu. Kalan:
+396 Geri yükle
+397 Kaldırılmış sistem uygulaması yok.
+398 Geri yüklemeden sonra telefonu yeniden tarayın.
+399 Önceki taramadan (

@@ -1,0 +1,400 @@
+0 ADB-interface niet gevonden – staat USB-foutopsporing aan?
+1 Bevestig op de telefoon: “USB-foutopsporing toestaan?” – vink “Altijd toestaan” aan en tik op Toestaan.
+2 USB-leesfout
+3 Bevestig eerst de sessiecode van de Connector.
+4 geen toestemming op de tv
+5 de tv reageert niet
+6 Sessiecode uit het venster van de Connector
+7 Code bevestigen
+8 Connector verbonden
+9 Voer de code van 32 tekens uit het venster van de Connector in. Is de code verlopen, start de Connector dan opnieuw.
+10 Werk de Connector bij – een versie met sessiecode is vereist.
+11 De Connector is niet gestart of de browser blokkeert toegang tot het lokale netwerk.
+12 De tv-verbinding kon niet worden gestart. Controleer het internet (ADB van Google moet de eerste keer worden gedownload) en klik op “Opnieuw controleren”.
+13 Verbinding voorbereiden… de eerste keer wordt ADB gedownload van Google (ongeveer 7 MB).
+14 Klaar om te verbinden
+15 Typ het IP-adres van de tv.
+16 Verbinden… als de tv vraagt om foutopsporing toe te staan, vink dan “Altijd toestaan” aan en kies OK.
+17 Accepteer op de tv “Foutopsporing toestaan?” – vink “Altijd toestaan vanaf deze computer” aan en kies OK.
+18 controleer het IP-adres, of foutopsporing aanstaat en of de computer op hetzelfde netwerk zit.
+19 Verbonden met
+20 Ga verder met scannen.
+21 Verbonden via wifi:
+22 Geen reactie van de Connector.
+23 Voer het adres met poort in (bijv. 192.168.1.50:41234) en de 6-cijferige code van het tv-scherm.
+24 Koppelen…
+25 Gekoppeld. Typ nu het adres met poort van het hoofdscherm Draadloze foutopsporing en klik op “Verbinden”.
+26 Zoeken… (tot enkele seconden)
+27 Gevonden:
+28 Niets gevonden. Controleer of de tv aanstaat, of foutopsporing aanstaat en of hij op hetzelfde netwerk zit – of typ het adres handmatig.
+29 ADB op het netwerk (poort 5555)
+30 Draadloze foutopsporing
+31 wacht op koppeling met code
+32 al verbonden met deze computer
+33 Android-apparaat
+34 Koppelen
+35 Verbinden
+36 klaar ✓
+37 nu
+38 indien nodig
+39 later
+40 Stap
+41 van
+42 veilig
+43 voorzichtig
+44 niet beschreven
+45 kritiek
+46 vergrendeld
+47 Tv
+48 telefoon
+49 Verbonden
+50 Verbinden…
+51 Verbroken
+52 Niet verbonden
+53 klik en sta het daarna toe op de telefoon
+54 Sta toe op de telefoon ↑
+55 Verbinding verbreken
+56 De verbinding met de tv is verbroken
+57 De verbinding met de telefoon is verbroken
+58 Zoek op naam of pakket…
+59 een Android-tv opschonen via wifi (ADB)
+60 advertenties en overbodige apps verwijderen via USB-foutopsporing (ADB)
+61 Tv scannen
+62 Telefoon scannen
+63 Hier verschijnt het logboek van de bewerkingen.
+64 Wijzigingen toepassen
+65 Maak verbinding met de tv en klik op “Tv scannen”.
+66 Verbind de telefoon en klik op “Telefoon scannen”.
+67 Handmatig: druk op <b>Win+R</b>, typ <span class="mono">cmd</span> en voer <span class="mono">taskkill /IM adb.exe /F</span> uit. Sluit daarna de kabel opnieuw aan en klik op <b>Telefoon verbinden</b>.
+68 adb.exe sluiten en verbinden
+69 Telefoon vrijgeven (ADB stoppen)
+70 ✔ Vrijgegeven. Sluit de kabel opnieuw aan en klik op “Telefoon verbinden”.
+71 Uw versie van de Connector kan dit niet – sluit het venster en gebruik de opdracht hieronder (of download de nieuwe Connector in de tv-modus).
+72 Deze browser ondersteunt geen WebUSB. Open deze pagina in Chrome, Edge of Opera op een computer.
+73 Geen apparaat geselecteerd. Als de lijst leeg was: controleer de kabel en of USB-foutopsporing aanstaat.
+74 Verbinden… ontgrendel de telefoon als die vergrendeld is.
+75 De telefoon is in gebruik door een ander programma – meestal de ADB-server (adb.exe), gestart door bijv. Debloat Pro Connector, Android Studio of scrcpy.
+76 Verbonden. Ga verder met scannen.
+77 Verbonden:
+78 kabel losgekoppeld
+79 dagen
+80 Verwijderde en uitgeschakelde apps: <b>
+81 – vóór het opschonen hadden ze <b>
+82 processen</b> actief en gebruikten ze <b>
+83 RAM</b>.
+84 Vrije ruimte: vóór <b>
+85 , na <b>
+86 – vrijgemaakt <b>
+87 Opnieuw meten
+88 Opnieuw beginnen
+89 Resultaat van het opschonen
+90 Maak na het herstarten opnieuw verbinding met de tv – hier verschijnt een vergelijking voor/na.
+91 Verbind na het herstarten de telefoon opnieuw – hier verschijnt een vergelijking voor/na.
+92 Vóór
+93 Nu
+94 Verschil
+95 Gebruikt RAM
+96 Processen
+97 Gebruikte opslag
+98 “Vóór” gemeten:
+99 na het opstarten · “nu”:
+100 na het opstarten.
+101 Het apparaat staat pas enkele minuten aan – Android start nog apps op de achtergrond. Klik over een paar minuten op “Opnieuw meten”.
+102 “Vóór” is gemeten lang na de laatste herstart en “nu” kort erna, dus een deel van het RAM-verschil komt door de herstart zelf.
+103 Systeem-apps verwijderen maakt vooral RAM en processen vrij – hun bestanden blijven in het systeem, dus de opslag verandert weinig (uw eigen apps verwijderen levert meer op).
+104 De opgeslagen meting “vóór” verwijderen? De volgende scan slaat een nieuwe op.
+105 uit
+106 aan
+107 Op deze telefoon kan dit niet via ADB worden omgezet. Houd een lege plek op het startscherm ingedrukt → <b>Instellingen startscherm</b> → schakel <b>Google Discover</b> / “Swipen voor toegang tot Google” of het paneel <b>Samsung Free</b> uit.
+108 De nieuwsfeed die verschijnt als u het startscherm naar rechts swipet. De Google-app blijft (zoeken en de Assistent blijven werken).
+109 Nu: <b>
+110 Verwijder het paneel App Vault in de lijst (categorie “Advertenties”).
+111 Telefoon
+112 verbonden
+113 gegevens lezen…
+114 niet verbonden
+115 Processor
+116 kernen
+117 , tot
+118 · patch
+119 RAM
+120 vrij
+121 Opslag
+122 gebruikt van
+123 Scherm
+124 goed
+125 oververhit
+126 defect
+127 overspanning
+128 koud
+129 Batterij
+130 laadt op
+131 · vol
+132 conditie:
+133 cycli
+134 Tijd ingeschakeld
+135 sinds de laatste herstart
+136 Pakketten
+137 geïnstalleerd,
+138 systeem
+139 Privé-DNS
+140 Apps
+141 klik op “Scannen” in stap 3
+142 Verbinding
+143 Scannen…
+144 Scan:
+145 pakketten, herkend:
+146 Scanfout:
+147 Op de telefoon:
+148 De meldingsinstellingen van de app zijn geopend op de telefoon.
+149 Tik op <b>Meldingen tonen</b> om ze <b>uit</b> te zetten.
+150 Tik op <b>Meldingen tonen</b> om ze <b>aan</b> te zetten.
+151 Klik daarna op “Volgende”.
+152 Niets geopend? Ontgrendel het scherm van de telefoon.
+153 Volgende
+154 Klaar
+155 Meldingen (via de telefooninstellingen): gecontroleerd
+156 De pagina wijzigt deze meldingen niet (telefoon, sms, wekkers, kritieke apps)
+157 altijd aan
+158 geen wijziging
+159 De app vraagt geen toestemming voor meldingen
+160 stuurt er geen
+161 uitzetten
+162 behouden – belangrijk
+163 uw keuze
+164 De meldingsinstellingen van deze app openen op de telefoon
+165 Meldingsinstellingen op de telefoon
+166 Uitgezet in de instellingen van de telefoon – u kunt ze alleen daar weer aanzetten (knop ⚙)
+167 in de instellingen
+168 De app wordt uitgeschakeld of verwijderd
+169 Meldingen na uitvoeren:
+170 Android staat niet toe dat deze app zonder root wordt verwijderd – alleen uitschakelen kan
+171 Verwijdert de app samen met de gegevens
+172 Verwijdert de app omkeerbaar – u kunt hem herstellen in stap 6
+173 App na uitvoeren:
+174 Verwijderen ongedaan maken
+175 Ongedaan maken
+176 Verwijderen
+177 App – status en keuze
+178 Meldingen van deze app
+179 App
+180 Ons advies
+181 Na uitvoeren
+182 uitschakelen:
+183 verwijderen:
+184 Alles behouden
+185 Alles uitschakelen
+186 Alles verwijderen
+187 te verwijderen / totaal
+188 Alles dempen
+189 Meldingen aanzetten
+190 Installeer ze opnieuw uit de Play Store – stap 6 → “Onlangs verwijderde apps”.
+191 <b>Android
+192 :</b> vóór Android 13 staat het systeem niet toe dat meldingen via ADB worden gewijzigd. Geef met de schakelaars aan wat uit moet (of klik op “Voorgestelde meldingen uitzetten”) en klik dan op <b>Gemarkeerde uitzetten op de telefoon</b> – de pagina opent op de ontgrendelde telefoon een voor een de meldingsinstellingen van elke app; u hoeft alleen op de schakelaar te tikken en op <b>Volgende</b> te klikken.
+193 Gemarkeerde uitzetten op de telefoon
+194 Meldingsstatus vernieuwen
+195 Systeem-apps
+196 Vooraf geïnstalleerd door de fabrikant, de provider en Google. Omkeerbaar verwijderd – herstel ze in stap 6.
+197 <b>Deze Android staat niet toe dat systeem-apps zonder root worden verwijderd</b> (geblokkeerd sinds Android 17). In plaats daarvan <b>schakelt de pagina ze uit</b> – ze starten niet, draaien niet op de achtergrond en gebruiken geen RAM of batterij; alleen het bestand blijft in de systeemopslag. Apps die u zelf hebt geïnstalleerd (de groep “Uw apps” hieronder) kunnen nog wel worden verwijderd.
+198 Uw apps
+199 Door u geïnstalleerd, ook games. U kunt ze uitschakelen, verwijderen of hun meldingen dempen. Bij verwijderen verdwijnt de app samen met de gegevens – hij komt alleen terug door hem opnieuw te installeren uit de Play Store.
+200 Geen resultaten.
+201 Waaronder uw apps (verwijderen met gegevens):
+202 Uit te schakelen:
+203 , in te schakelen:
+204 Te wijzigen meldingen:
+205 Te wijzigen meldingen op de telefoon:
+206 – klik op “Gemarkeerde uitzetten op de telefoon” in stap 3.
+207 Te verwijderen bestanden:
+208 Plus de gekozen systeeminstellingen. Wilt u een app behouden, klik dan ernaast op “↶ Ongedaan maken” in stap 3.
+209 Scan eerst de tv.
+210 Scan eerst de telefoon.
+211 het systeem staat verwijderen of uitschakelen niet toe – de app blijft opgeschort (hij draait niet en kan niet worden geopend)
+212 het systeem staat niet toe dat deze app zonder root wordt verwijderd – hij blijft uitgeschakeld
+213 verwijderen als u hem niet gebruikt
+214 uitschakelen
+215 verwijderen
+216 behouden als u hem gebruikt
+217 behouden – kritiek
+218 behouden – niet beschreven
+219 verwijderd
+220 uitgeschakeld
+221 ingeschakeld
+222 Grootste bestanden: <b>
+223 Downloads: <b>
+224 totaal <b>
+225 Geen bestanden groter dan 20 MB.
+226 De map Downloads is leeg.
+227 aangevinkt om te verwijderen (alles): <b>
+228 De grootste bestanden op het apparaat zoeken… (kan tot een minuut duren)
+229 De map Downloads lezen…
+230 Grootste bestanden:
+231 Downloads, bestanden:
+232 Fout:
+233 Laatste waarschuwing vóór het verwijderen
+234 Let op: dit kan het apparaat beschadigen
+235 Onbekende pakketten – wees voorzichtig
+236 <p>Deze pakketten staan <b>niet in onze database</b> – we weten niet zeker wat ze doen. Misschien zijn ze overbodig, maar ze kunnen ook belangrijke functies regelen.</p><p>Verwijder ze een voor een en controleer telkens of alles werkt. Elke verwijderde app kan in stap 6 worden hersteld, zolang het apparaat opstart.</p>
+237 Toch verwijderen
+238 Wijzigen op eigen risico
+239 Annuleren
+240 Belangrijke meldingen
+241 Deze app stuurt meestal belangrijke meldingen (bijv. betaalcodes, pakketupdates, berichten). Toch uitzetten?
+242 Uitzetten
+243 De instellingen konden niet worden geopend:
+244 Meldingsinstellingen geopend op de telefoon:
+245 (ontgrendel het scherm als u ze niet ziet).
+246 Deze categorie bevat apps met belangrijke meldingen. Alles uitzetten?
+247 Alles uitzetten
+248 Rapport voor de maker van de pagina (vrijwillig)
+249 <p>Het rapport helpt om de pakketten van uw apparaat aan de database toe te voegen. Het bevat <b>alleen</b> wat u hieronder ziet: model, Android-versie en namen van systeempakketten. Het bevat <b>niet</b> uw apps, serienummer, IP-adres of Google-account.</p><p>Schrijf er desgewenst bij wat u hebt verwijderd en of er iets niet meer werkt – dat is de waardevolste informatie.</p>
+250 Bijv. Alexa en Philips App Gallery verwijderd – alles werkt. Na het verwijderen van X werkt … niet meer
+251 Verzenden via Gmail
+252 Kopiëren
+253 Bestand downloaden
+254 Sluiten
+255 Rapport voor / na het opschonen
+256 <p>Het rapport laat zien welke wijzigingen <b>echt</b> hebben gewerkt: wat we hebben gevraagd en de status ervoor, direct erna en na de herstart – vooral voor meldingen (toestemming, AppOps, kanaal, actieve meldingen). Het bevat het model, de Android-versie en pakketnamen. Het bevat <b>niet</b> uw serienummer, IP-adres of account.</p>
+257 (Het volledige rapport staat in de gedownloade bestanden – voeg ze toe aan dit bericht.)
+258 Gmail is geopend met het begin van het rapport. Het volledige rapport is als bestanden gedownload – voeg ze toe en verzend.
+259 Gmail is geopend met het ingevulde rapport – klik op “Verzenden”. De rapportbestanden zijn ook gedownload.
+260 Opschonen klaar – stuur een rapport
+261 De scan na het opschonen is klaar – stuur een rapport
+262 Niet meer vragen
+263 Niet nu
+264 Rapport bekijken
+265 Gekopieerd naar het klembord.
+266 Kopiëren mislukt – selecteer de tekst handmatig.
+267 Na
+268 Direct erna
+269 Geïnstalleerde pakketten
+270 Uitgeschakelde pakketten
+271 Apps met meldingen uit
+272 Actieve meldingen
+273 meldingen uitzetten
+274 meldingen aanzetten
+275 instelling:
+276 animaties
+277 linkerpaneel
+278 uitschakelen bij inactiviteit
+279 inschakelen
+280 Wat er echt is veranderd
+281 U ziet de status <b>direct na de wijzigingen</b>.
+282 Maak na het herstarten opnieuw verbinding en klik op “Scannen” – de pagina leest de status “na” en controleert of de wijzigingen zijn gebleven (bij sommige apps komen meldingen na een herstart terug).
+283 van
+284 wijzigingen hebben gewerkt
+285 uitgeschakeld in plaats van verwijderd
+286 teruggedraaid na herstart
+287 werkte niet
+288 apps hebben hun meldingen ondanks onze wijziging nog aan. Details (toestemming, AppOps, kanaal, actieve meldingen) staan in het rapport.
+289 Resultaat
+290 teruggedraaid
+291 mislukt
+292 Buiten onze lijst is ook gewijzigd: <b>
+293 onderdelen (in het rapport).
+294 Status opnieuw lezen
+295 Nu de status “na” lezen
+296 Rapport voor / na
+297 Gegevens downloaden (JSON)
+298 Status opgeslagen: “
+299 na
+300 direct erna
+301 De status kon niet worden gelezen:
+302 De opgeslagen statussen “vóór” en “na” verwijderen? De volgende scan slaat een nieuwe op.
+303 De status “vóór” kon niet worden opgeslagen:
+304 Uw apps verwijderen?
+305 Deze door u geïnstalleerde apps worden <b>verwijderd samen met hun gegevens</b> (aanmeldingen, opgeslagen games, instellingen). U krijgt ze alleen terug door ze opnieuw te installeren uit de Play Store.
+306 Verwijderen en toepassen
+307 Bestanden verwijderen?
+308 </b> bestanden (
+309 ). <b>Dit kan niet ongedaan worden gemaakt</b> – bestanden gaan niet naar een prullenbak.
+310 Daaronder zijn foto’s of video’s (<b>
+311 </b>) – die verdwijnen ook uit de galerij. Hebt u geen back-up, klik dan op “Annuleren” en maak er een in Phone Backup.
+312 Bestanden verwijderen en toepassen
+313 Zeker weten? Klik nogmaals (
+314 Bezig op de achtergrond –
+315 Bezig op de achtergrond – 0:00
+316 Laat de tv aan en dit tabblad open. Dit kan even duren – het apparaat is niet vastgelopen.
+317 Laat de kabel aangesloten en dit tabblad open. Dit kan even duren – de telefoon is niet vastgelopen.
+318 De telefoonstatus vóór de wijzigingen opslaan…
+319 Status “vóór” opgeslagen (pakketten, meldingen, instellingen).
+320 Geheugen meten vóór het opschonen…
+321 Vóór het opschonen: de gekozen apps (
+322 ) gebruiken
+323 MB RAM in
+324 processen.
+325 Dempen:
+326 Meldingen aanzetten:
+327 Meldingen:
+328 Meldingen: gewijzigd
+329 Xiaomi: zet “USB-foutopsporing (beveiligingsinstellingen)” aan in de ontwikkelaarsopties, verbind de telefoon opnieuw, scan opnieuw en klik op “Wijzigingen toepassen”.
+330 Apps verwijderen:
+331 Uw verwijderde apps:
+332 Uitschakelen:
+333 Verwijderen:
+334 Inschakelen:
+335 Uitgeschakeld:
+336 , ingeschakeld:
+337 Bestanden verwijderd:
+338 , vrijgemaakt
+339 Bestanden verwijderen
+340 Privé-DNS:
+341 Linkerpaneel (Google Discover):
+342 – controleer dit door het startscherm naar rechts te swipen. Staat de feed er nog, zet hem dan uit via Instellingen → Startscherm.
+343 Linkerpaneel
+344 Animaties:
+345 Animaties
+346 Uitschakelen bij inactiviteit:
+347 Uitschakelen bij inactiviteit
+348 Controleren wat er echt is veranderd…
+349 Status “direct erna” opgeslagen.
+350 De status na de wijzigingen kon niet worden gelezen:
+351 De cache van alle apps wissen…
+352 App-cache:
+353 vrijgemaakt
+354 niets te wissen
+355 Cache gewist
+356 Vrije ruimte: vóór
+357 , na
+358 Apps optimaliseren – dit duurt enkele minuten tot meer dan tien, laat de tv aan…
+359 Apps optimaliseren – dit duurt enkele minuten tot meer dan tien, laat de kabel aangesloten…
+360 apps optimaliseren
+361 Optimalisatie:
+362 klaar
+363 Optimalisatie klaar
+364 Verwijderd:
+365 apps.
+366 Uitgeschakeld in plaats van verwijderd (systeemblokkade):
+367 Lijst van verwijderde pakketten opgeslagen (stap 6 → “Laatste sessie ongedaan maken” / “Reddingsmodus”).
+368 Tv herstarten
+369 Telefoon herstarten
+370 Herstarten
+371 herstart
+372 Klaar – verwijderd:
+373 Gewijzigde meldingen:
+374 Uitgeschakeld in plaats van verwijderd:
+375 (het systeem blokkeert verwijderen zonder root).
+376 De tv start opnieuw op – maak opnieuw verbinding zodra hij weer aan is.
+377 De telefoon start opnieuw op.
+378 Afgebroken:
+379 Herstellen: adb shell cmd package install-existing <package>
+380 Laatste sessie ongedaan maken / reddingsmodus
+381 Laatste sessie:
+382 verwijderde pakketten
+383 Als de telefoon na de herstart <b>niet opstart</b> (hij keert terug naar het herstelmenu), sluit hem dan aan, klik op “Reddingsmodus” en kies in het recovery-menu <b>Reboot → Reboot to System</b>. De pagina vangt de telefoon op tijdens het opstarten en herstelt de pakketten – uw gegevens blijven. Herhaal Reboot tot de balk vol is.
+384 Geen sessie opgeslagen in deze browser. De reddingsmodus herstelt dan de pakketten die u hieronder typt.
+385 Laatste sessie ongedaan maken
+386 Sessielijst downloaden
+387 Reddingsmodus stoppen
+388 Reddingsmodus
+389 Telefoon kiezen
+390 Deze browser ondersteunt geen WebUSB (gebruik Chrome/Edge).
+391 Typ de namen van de te herstellen pakketten (gescheiden door spaties):
+392 Wachten op de telefoon… Kies in het recovery-menu <b>Reboot → Reboot to System</b>. Ziet de pagina de telefoon tijdens het opstarten niet, klik dan op “Telefoon kiezen” terwijl het opstartlogo zichtbaar is.
+393 Herstellen
+394 Reddingsmodus: alles hersteld – herstarten.
+395 Gestopt. Resterend:
+396 Herstellen
+397 Geen verwijderde systeem-apps.
+398 Scan de telefoon opnieuw na het herstellen.
+399 Sinds de vorige scan (

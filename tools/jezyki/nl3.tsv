@@ -1,0 +1,93 @@
+Tracking & telemetry	Tracking en telemetrie
+Services that collect and send data about how you use the device.	Services die gegevens verzamelen en versturen over hoe u het apparaat gebruikt.
+Ads	Advertenties
+System ad engines, lock screens with ads and apps that show ads.	Advertentiemodules van het systeem, vergrendelschermen met advertenties en apps die advertenties tonen.
+Games & game stores	Games en gamewinkels
+Preinstalled games, game centers and stores pushing games.	Vooraf geïnstalleerde games, gamecentra en winkels die games aanprijzen.
+Manufacturer bloatware	Overbodige apps van de fabrikant
+Manufacturer extras that duplicate Google features or are rarely used.	Extra’s van de fabrikant die Google-functies dubbel uitvoeren of zelden worden gebruikt.
+Partner apps	Partner-apps
+Factory-installed Facebook, Amazon, Netflix services, ad installers etc.	In de fabriek geïnstalleerde services van Facebook, Amazon, Netflix, advertentie-installers enz.
+Unneeded Google apps	Overbodige Google-apps
+Google apps the system works fine without.	Google-apps waar het systeem prima zonder kan.
+TV: recommendations, screensavers, maker add-ons	Tv: aanbevelingen, screensavers, extra’s van de fabrikant
+“Recommended” rows, screensavers, analytics and TV-maker add-ons. Some are needed – read the descriptions.	Rijen “Aanbevolen”, screensavers, analyse en extra’s van de tv-fabrikant. Sommige zijn nodig – lees de beschrijvingen.
+Carrier apps	Apps van providers
+Carrier add-ons on phones bought from a mobile operator.	Extra’s van providers op telefoons die bij een mobiele provider zijn gekocht.
+Diagnostic tools	Diagnosehulpmiddelen
+Loggers and test tools needlessly running in the background.	Logprogramma’s en testhulpmiddelen die onnodig op de achtergrond draaien.
+Android system extras	Extra’s van het Android-systeem
+Android components needed only for specific features: printing, VPN, ADB backups, Google account sync. Read the descriptions.	Android-onderdelen die alleen nodig zijn voor bepaalde functies: afdrukken, VPN, ADB-back-ups, synchronisatie van het Google-account. Lees de beschrijvingen.
+Critical – may break the device	Kritiek – kan het apparaat beschadigen
+System components responsible for picture, tuner and channels, remote, Wi-Fi, settings and updates. Removing them may stop the device working properly or prevent it from booting. Selecting requires confirmation.	Systeemonderdelen voor beeld, tuner en zenders, afstandsbediening, wifi, instellingen en updates. Zonder deze onderdelen werkt het apparaat mogelijk niet goed of start het niet op. Selecteren vereist bevestiging.
+Other packages (undescribed)	Overige pakketten (niet beschreven)
+Everything else not in the database. Remove only if you know what you are doing.	Al het andere dat niet in de database staat. Verwijder alleen als u weet wat u doet.
+Locked – cannot be removed	Vergrendeld – kan niet worden verwijderd
+Without these the device will not boot or you lose contact with it: launcher, Play Store and Google services, settings, installer, remote control, TV inputs, keyboard. The page does not allow removing them.	Zonder deze pakketten start het apparaat niet op of verliest u er het contact mee: launcher, Play Store en Google-services, instellingen, installatieprogramma, afstandsbediening, tv-ingangen, toetsenbord. De pagina staat niet toe dat ze worden verwijderd.
+Phone by Google	Telefoon van Google
+Default calling app (the handset icon), with spam blocking.	Standaardapp om te bellen (het pictogram van de hoorn), met spamblokkering.
+Google Contacts	Google Contacten
+Contacts synced with the Google account. “Default” means contacts opened from other apps show up in it.	Contacten gesynchroniseerd met het Google-account. “Standaard” betekent dat contacten die vanuit andere apps worden geopend, hierin verschijnen.
+Google Messages	Google Berichten
+Default app for SMS and RCS chat.	Standaardapp voor sms en RCS-chats.
+Google Chrome	Google Chrome
+Default browser – links open in Chrome.	Standaardbrowser – links worden geopend in Chrome.
+Gallery with cloud backup. Backup and quality are set on the phone (see the notes).	Galerij met cloudback-up. Back-up en kwaliteit stelt u in op de telefoon (zie de opmerkingen).
+<b>Your apps gone since the previous scan (#):</b> 	<b>Uw apps die sinds de vorige scan zijn verdwenen (#):</b> 
+<p>These packages are <b>critical for the TV</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Deze pakketten zijn <b>kritiek voor de tv</b>. Verwijderen kan leiden tot: geen beeld of zenders, een afstandsbediening die niet werkt, verlies van wifi, defecte instellingen of zelfs vastlopen op het opstartlogo.</p><p>Als het apparaat niet meer opstart, <b>is herstellen via deze pagina mogelijk niet mogelijk</b> – dan helpt alleen terugzetten naar de fabrieksinstellingen (alle gegevens en apps worden gewist).</p><p><b>U doet dit op eigen risico.</b></p>
+<p>These packages are <b>critical for the phone</b>. Removing them may cause: no picture or channels, a dead remote, lost Wi-Fi, broken settings, or even hanging on the boot logo.</p><p>If the device stops booting, <b>restoring via this page may be impossible</b> – only a factory reset will help (all data and apps will be erased).</p><p><b>You do this at your own risk.</b></p>	<p>Deze pakketten zijn <b>kritiek voor de telefoon</b>. Verwijderen kan leiden tot: geen beeld, verlies van wifi, defecte instellingen of zelfs vastlopen op het opstartlogo.</p><p>Als het apparaat niet meer opstart, <b>is herstellen via deze pagina mogelijk niet mogelijk</b> – dan helpt alleen terugzetten naar de fabrieksinstellingen (alle gegevens en apps worden gewist).</p><p><b>U doet dit op eigen risico.</b></p>
+I understand the TV may stop working and I do this at my own risk.	Ik begrijp dat de tv kan stoppen met werken en doe dit op eigen risico.
+I understand the phone may stop working and I do this at my own risk.	Ik begrijp dat de telefoon kan stoppen met werken en doe dit op eigen risico.
+✔ All packages restored (#). The phone is rebooting – the first boot can take #–# min.	✔ Alle pakketten hersteld (#). De telefoon start opnieuw op – de eerste keer opstarten kan #–# min. duren.
+Cleaning finished	Opschonen klaar
+The scan after cleaning is done	De scan na het opschonen is klaar
+waiting for the rescan	wacht op de nieuwe scan
+.</p><p>The report contains the whole process: the state <b>before</b> and <b>after</b>, the operation log, what actually worked and what did not (with the system’s reply), so the author can improve the program. It is <b>anonymous</b>: model, Android version and package names – no serial number, account or IP address. You can read it before sending.</p>	.</p><p>Het rapport bevat het hele verloop: de status <b>vóór</b> en <b>na</b>, het logboek van de bewerkingen, wat echt heeft gewerkt en wat niet (met het antwoord van het systeem), zodat de maker het programma kan verbeteren. Het is <b>anoniem</b>: model, Android-versie en pakketnamen – geen serienummer, account of IP-adres. U kunt het lezen voordat u het verzendt.</p>
+Messengers & email	Berichten-apps en e-mail
+Social media	Sociale media
+Shopping	Winkelen
+Food & delivery	Eten en bezorging
+Parcels & couriers	Pakketten en koeriers
+Banking & payments	Banken en betalen
+Video, music & TV	Video, muziek en tv
+Games	Games
+Maps, transport & travel	Kaarten, vervoer en reizen
+Work & office	Werk en kantoor
+Government & health	Overheid en gezondheid
+Home, energy & network	Huis, energie en netwerk
+Phone & system	Telefoon en systeem
+Other	Overig
+Camera (DCIM)	Camera (DCIM)
+Pictures and screenshots	Afbeeldingen en schermafbeeldingen
+Movies	Films
+Downloads	Downloads
+Documents	Documenten
+Music	Muziek
+Recordings	Opnamen
+MIUI recordings (recorder and calls)	MIUI-opnamen (recorder en gesprekken)
+Sounds and recordings (older phones)	Geluiden en opnamen (oudere telefoons)
+Ringtones	Beltonen
+Alarms	Wekkers
+Notification sounds	Meldingsgeluiden
+Podcasts	Podcasts
+Audiobooks	Luisterboeken
+Books	Boeken
+Voice Recorder (Samsung)	Spraakrecorder (Samsung)
+Call recordings	Gespreksopnamen
+Telegram	Telegram
+Received via Bluetooth	Ontvangen via bluetooth
+A professional service tool: connects to the phone by cable over ADB and removes system ad engines, tracking and preinstalled apps. No fake “memory cleaning”, free. Everything is reversible.	Een professioneel servicehulpmiddel: het maakt via een kabel en ADB verbinding met de telefoon en verwijdert advertentiemodules van het systeem, tracking en vooraf geïnstalleerde apps. Geen nep-“geheugenopschoning”, gratis. Alles is omkeerbaar.
+2. Connection	2. Verbinding
+A. Network connection	A. Netwerkverbinding
+Back up the phone	Back-up van de telefoon maken
+<b>Back up your data first.</b> Before changing anything, save photos, contacts, SMS, call log, apps and WhatsApp to the computer’s disk. The backup opens in this window, and the phone reconnects by itself when you come back.	<b>Maak eerst een back-up van uw gegevens.</b> Sla vóór elke wijziging foto’s, contacten, sms, oproeplogboek, apps en WhatsApp op de schijf van de computer op. De back-up opent in dit venster en de telefoon maakt vanzelf weer verbinding als u terugkomt.
+The program talks to the phone directly over USB – no need to install ADB.	Het programma communiceert rechtstreeks met de telefoon via USB – ADB installeren is niet nodig.
+On the first TV connection the program downloads the official ADB from Google (about 7 MB). The connection works only on this computer.	Bij de eerste verbinding met de tv downloadt het programma de officiële ADB van Google (ongeveer 7 MB). De verbinding werkt alleen op deze computer.
+Photos, videos, files, contacts, apps and WhatsApp – straight to your computer’s disk, by cable, without the cloud. Restore to the same or a new phone.	Foto’s, video’s, bestanden, contacten, apps en WhatsApp – rechtstreeks naar de schijf van uw computer, via de kabel, zonder cloud. Herstel naar dezelfde of een nieuwe telefoon.
+USB debugging lets a computer read and write files on the phone and send it commands (ADB).	Met USB-foutopsporing kan een computer bestanden op de telefoon lezen en schrijven en er opdrachten naartoe sturen (ADB).
+A phone already allowed in Debloat Pro will not ask for permission again.	Een telefoon die al is toegestaan in Debloat Pro, vraagt niet opnieuw om toestemming.
+Phone Backup by Paker. Free – everything happens between this computer and the phone.	Phone Backup by Paker. Gratis – alles gebeurt tussen deze computer en de telefoon.
+<li>Use a <b>data cable</b> (not a charge-only one), ideally in a rear port of the computer, without a hub.</li><li>Close programs that connect to phones on their own: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. If you have ADB installed, run <span class="mono">adb kill-server</span> in a terminal.</li><li>Click <b>Connect phone</b>.</li><li>The phone will ask <b>“Allow USB debugging?”</b> – tick <b>“Always allow from this computer”</b> and tap <b>Allow</b>.</li>	<li>Gebruik een <b>datakabel</b> (niet een die alleen oplaadt), bij voorkeur in een poort aan de achterkant van de computer, zonder hub.</li><li>Sluit programma’s die zelf verbinding maken met telefoons: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Hebt u ADB geïnstalleerd, voer dan <span class="mono">adb kill-server</span> uit in een terminal.</li><li>Klik op <b>Telefoon verbinden</b>.</li><li>De telefoon vraagt <b>“USB-foutopsporing toestaan?”</b> – vink <b>“Altijd toestaan vanaf deze computer”</b> aan en tik op <b>Toestaan</b>.</li>
+Debloat Pro for Android by Paker. Free – everything happens between this computer and the device. The ADB key is stored in the program (phone) or in your Windows profile (TV), so the device won’t ask again next time. The database covers Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner apps and Google TV / Android TV sets (Philips, Sony, TCL, Xiaomi).	Debloat Pro for Android by Paker. Gratis – alles gebeurt tussen deze computer en het apparaat. De ADB-sleutel wordt bewaard in het programma (telefoon) of in uw Windows-profiel (tv), dus het apparaat vraagt het de volgende keer niet opnieuw. De database omvat Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, partner-apps en tv’s met Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+Search…	Zoeken…
+”.	”.

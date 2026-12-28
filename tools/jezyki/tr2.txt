@@ -1,0 +1,382 @@
+400 ) beri eksilen uygulamalarınız:
+401 Telefondaki geçmiş okunuyor…
+402 Kaldırma geçmişi:
+403 Telefonun geçmişinde kayıtlı kaldırılan uygulamalar:
+404 Geçmiş, Android’in pil günlüğünden gelir – genellikle son tam şarja kadar uzanır. Uygulamayı kimin kaldırdığını (siz, başka bir uygulama veya bu sayfa) göstermez. “Play Store”, uygulamanın sayfasını telefonda açar – orada “Yükle”ye dokunun. Tam liste Play Store’da da bulunur: profil → Uygulamaları yönet → Yönet → “Yüklü değil”.
+405 Play Store
+406 Kayıtlı kaldırma yok.
+407 telefonda açıldı
+408 Phone Backup sekmesi için bağlantı kesildi. Yedeklemeden sonra o sekmeyi kapatın ve “Telefonu bağla”ya tıklayın.
+409 Telefon Phone Backup’a devredildi.
+410 Bağlantı kesildi.
+411 Geçersiz kod veya süresi dolmuş oturum.
+412 Kopyalandı
+413 varsayılan yok (sistem soruyor)
+414 Ana ekran
+415 önce televizyonu tarayın (3. adım)
+416 yüklü
+417 yüklü değil
+418 Geri
+419 Play Store: Projectivy Launcher
+420 Televizyonda Play Store açıldı – kumandayla “Yükle”yi seçin, sonra “Kontrol et”e tıklayın.
+421 Projectivy yüklü.
+422 Projectivy henüz yüklü değil.
+423 Projectivy ana ekranı bulunamadı – yüklü mü?
+424 Önceki başlatıcı:
+425 (elle geri almak için: cmd package set-home-activity
+426 Varsayılan başlatıcı:
+427 Devre dışı bırakılan fabrika başlatıcısı:
+428 Bitti – Projectivy varsayılan ana ekran. Kontrol etmek için kumandada HOME’a basın.
+429 Ayarlandı, ancak sistem hâlâ başka bir ana ekranı gösteriyor. “Fabrika başlatıcısını da devre dışı bırak”ı işaretleyip yeniden deneyin veya Projectivy ayarlarında başlatıcı değiştirmeyi etkinleştirin.
+430 Etkinleştirildi:
+431 Geri getirilen başlatıcı:
+432 Önceki ana ekran geri geldi. Projectivy’yi televizyonun uygulama ayarlarından kaldırabilirsiniz.
+433 güncelleme:
+434 Durum
+435 kaldırılmış – çevrimdışı geri gelir
+436 yok – Play Store’dan yükleyin
+437 varsayılan
+438 varsayılan değil
+439 Uygulamanın Play Store sayfasını açar. ADB daha yeni bir sürüm olup olmadığını bilemez – Store “Güncelle” gösteriyorsa bekleyen bir güncelleme vardır; yalnızca “Aç” gösteriyorsa uygulama günceldir.
+440 Uygulamanın Play Store sayfasını açar.
+441 Yedekleme
+442 Google hesabı
+443 telefonda mevcut
+444 algılanmadı – yeni Android sürümleri bunu ADB’den gizleyebilir. Play Store çalışmıyorsa Ayarlar → Hesaplar bölümünden oturum açın.
+445 telefonu bağlayın ve “Kontrol et”e tıklayın
+446 Play Store:
+447 Çalışıyor…
+448 Etkinleştirilen:
+449 telefonda Chrome’u seçin (Varsayılan uygulamalar)
+450 Varsayılan:
+451 Telefonda Play Store açıldı:
+452 – “Yükle”ye dokunun, bitmesini bekleyin ve burada yeniden “Yükle ve varsayılan yap”a tıklayın.
+453 Hâlâ yüklenecek:
+454 Varsayılan yapılamadı:
+455 – elle ayarlayın: Ayarlar → Uygulamalar → Varsayılan uygulamalar.
+456 Bitti – seçilen uygulamalar yüklendi ve varsayılan yapıldı.
+457 Google Fotoğraflar
+458 Telefonda Fotoğraflar’ın yedekleme ayarları açıldı: Yedekleme’yi açın ve “Yedekleme kalitesi” altında “Depolama alanı tasarrufu”nu seçin.
+459 Telefonda Fotoğraflar açıldı: profil resmi → Fotoğraflar ayarları → Yedekleme → açın, Yedekleme kalitesi → Depolama alanı tasarrufu.
+460 Telefonda Play Store açıldı. “Güncelle” düğmesi varsa dokunun; yalnızca “Aç” varsa uygulama günceldir. Sonra “Kontrol et”e tıklayın.
+461 Telefonda Play Store açıldı – “Yükle”ye dokunun, sonra “Kontrol et”e tıklayın.
+462 Bildirim durumu okunuyor…
+463 Bildirim durumu okunuyor…
+464 Uygulama simgeleri alınıyor…
+465 Uygulamalarınız:
+466 · sistem:
+467 · bildirimleri kapalı:
+468 Bildirimler, okunan:
+469 uygulama
+470 Bildirimler okunamadı:
+471 televizyonu açık bırakın.
+472 kabloyu takılı bırakın.
+473 · hatalar:
+474 (ayrıntılar günlükte, 4. adım)
+475 Tüm bildirimler açılsın mı?
+476 Bu uygulamalar yeniden bildirim gönderebilecek:
+477 Aç
+478 Bildirimler açılıyor:
+479 Bildirimleri açılan uygulamalar:
+480 USB hata ayıklama (ADB) ile reklamları ve gereksiz uygulamaları kaldırın
+481 Profesyonel bir servis aracı: telefona kabloyla ADB üzerinden bağlanır; sistemdeki reklam modüllerini, izlemeyi ve önceden yüklenmiş uygulamaları kaldırır. Sahte “bellek temizliği” yok, ücretsiz, yüklenecek bir şey yok. Her şey geri alınabilir.
+482 1. USB hata ayıklama
+483 2. Bağlantı
+484 3. Uygulamalar ve bildirimler
+485 4. Uygula
+486 5. Google uygulamaları
+487 Telefonda USB hata ayıklamayı açın
+488 USB hata ayıklama, bilgisayarın telefona komut göndermesini sağlar (ADB). Önce gizli “Geliştirici seçenekleri”nin kilidini açın, sonra hata ayıklamayı oradan etkinleştirin.
+489 <li><b class="path">Ayarlar → Telefon hakkında</b> bölümünü açın.</li><li>“Artık geliştiricisiniz” yazısını görene kadar derleme / sürüm numarasına <b>7 kez</b> dokunun. Telefon PIN’inizi isteyebilir.</li><li><b class="path">Geliştirici seçenekleri</b> bölümüne gidin (yol markaya göre değişir – aşağıya bakın).</li><li><b>USB hata ayıklama</b>’yı açın ve uyarıyı onaylayın.</li>
+490 <li><b class="path">Ayarlar → Telefon hakkında</b> → <b>MIUI sürümü</b>’ne 7× dokunun (HyperOS: <b>OS sürümü</b>).</li><li><b class="path">Ayarlar → Ek ayarlar → Geliştirici seçenekleri</b>.</li><li><b>USB hata ayıklama</b>’yı açın – MIUI 10 sn bekletir ve birkaç kez onay ister.</li><li>“USB üzerinden yükle” ve “USB hata ayıklama (Güvenlik ayarları)” gerekmez – uygulama kaldırmak için gerekli değildir.</li>
+491 <li><b class="path">Ayarlar → Telefon hakkında → Yazılım bilgisi</b> → <b>Yapım numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Geliştirici seçenekleri</b> (en altta) → <b>USB hata ayıklama</b>.</li><li><b>Auto Blocker</b> açıksa (One UI 6+) çalışırken kapatın – USB komutlarını engeller.</li>
+492 <li><b class="path">Ayarlar → Telefon hakkında</b> → <b>Derleme numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Sistem ve güncellemeler → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li><li>Varsa <b>“Yalnızca şarj modunda ADB hata ayıklamasına izin ver”</b> seçeneğini de açın.</li>
+493 <li><b class="path">Ayarlar → Cihaz hakkında → Sürüm</b> → <b>Derleme numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Ek ayarlar → Geliştirici seçenekleri</b> (OnePlus: <b class="path">Sistem → Geliştirici seçenekleri</b>) → <b>USB hata ayıklama</b>.</li>
+494 Motorola, Nokia, Google Pixel ve diğerleri
+495 <li><b class="path">Ayarlar → Telefon hakkında</b> → <b>Derleme numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Sistem → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li>
+496 Android televizyonu Wi-Fi üzerinden hafifletin (ADB) – kablo gerekmez
+497 Android TV ve Google TV televizyonlar (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast) için aynı sayfa. Küçük bir Windows programı olan Debloat Pro Connector aracılığıyla ev ağınız üzerinden televizyona bağlanır; reklamları, izlemeyi ve gereksiz uygulamaları kaldırır, reklam dolu ana ekran yerine hafif Projectivy başlatıcısını ayarlayabilir. Her şey geri alınabilir.
+498 Telefon (USB)
+499 Televizyon (Wi-Fi)
+500 1. Televizyonda hata ayıklama
+501 2. Connector ve bağlantı
+502 5. Başlatıcı
+503 6. Geri yükleme
+504 Son kaldırılan uygulamalar
+505 Sol panel (Google Discover)
+506 Değişiklik yok
+507 Yeniden aç
+508 Dosyalar: İndirilenler ve en büyük dosyalar
+509 Yer açın: eski APK yükleyicileri, arşivler, galeride veya WhatsApp’ta unutulmuş videolar. <span class="mono">Android</span> klasörü (oyun ve uygulama verileri) atlanır. <b>Dosya silme geri alınamaz</b> – dosyalar çöp kutusuna gitmez, fotoğraf ve videolar galeriden de kaybolur. Yalnızca kesinlikle ihtiyacınız olmayanları işaretleyin; önce yedek alın (Phone Backup). Siz işaretleyene kadar hiçbir şey işaretli değildir.
+510 İndirilenler klasörü
+511 En büyük dosyalar (20 MB’den büyük)
+512 Görünenleri işaretle
+513 30 günden eski
+514 Yükleme dosyaları (APK)
+515 Tüm işaretleri kaldır
+516 Tümü
+517 Sistem
+518 Önerilen bildirimleri kapat
+519 Tüm bildirimleri yeniden aç
+520 Açıklamalar – sütunlar ne anlama geliyor
+521 <b>Bildirimler.</b> Sağdaki üç sütun bildirimlerle ilgilidir: geçerli durum, öneri ve <b>uygulandıktan sonrası</b> için anahtar (yeşil – açık, gri – kapalı). Kapatma, Android 13 ve sonrasında ADB ile çalışır ve geri alınabilir (6. adım → “Tüm bildirimleri yeniden aç”). Android 13’ten önce sistem buna ADB ile izin vermez – bu durumda “⚙ Kapat” düğmesi, uygulamanın bildirim ayarlarını telefonda açar. Telefon, SMS, alarmlar ve kritik uygulamalar kilitlidir; bankalar, kargolar ve mesajlaşma uygulamaları önerilmez, çünkü bildirimleri çoğu zaman önemlidir (ödeme kodları, kargolar, mesajlar).<br><br><b>Uygulamalarınız</b> (oyunlar dahil sizin yükledikleriniz) devre dışı bırakılabilir veya kaldırılabilir. Kaldırma, uygulamayı <b>verileriyle birlikte</b> siler – yalnızca Play Store’dan yeniden yüklenerek geri gelir, bu yüzden uygulamadan önce onayınız istenir. Sistem uygulamaları geri alınabilir şekilde kaldırılır.
+522 6. Uygulamalar ve bildirimler
+523 Uygulamalarınız ve bildirimler
+524 Rahatsız eden uygulamaların (oyunlar, mağazalar, YouTube, Chrome) bildirimlerini sessize alın ve artık ihtiyacınız olmayan uygulamaları kaldırın. Uygulamalar kategorilere göre gruplanır. Telefon, SMS ve alarmlar kilitlidir – bunları sessize alamazsınız. Bankalar, kargo dolapları ve mesajlaşma uygulamaları önerilmez, çünkü bildirimleri çoğu zaman önemlidir (ödeme kodları, kargolar, mesajlar).
+525 Bir uygulamanın yanındaki <b>anahtar</b>, bildirimlerinin <b>telefona gönderildikten sonra</b> nasıl olacağını gösterir: yeşil – açık, gri – kapalı. Her uygulamada geçerli durum (<b>şimdi</b>) ve <b>öneri</b> görünür; <b>Gönderdikten sonra</b> anahtarı ne olacağını gösterir. Değişen satırlar vurgulanır. <b>Bildirim değişikliklerini cihaza gönder</b>’e tıklayana kadar hiçbir şey değişmez; “Değişiklikleri geri al” anahtarları telefonun geçerli durumuna döndürür.<br><br><b>Bildirimleri kapatma</b>, Android 13 ve sonrasında ADB ile çalışır ve istediğiniz zaman geri alınabilir (“Tüm bildirimleri yeniden aç”). Daha eski Android’de “Ayarlar” düğmesi uygulamanın bildirim ayarlarını cihazda açar – oradan kapatın.<br><br><b>Kaldırma</b> yalnızca sizin yüklediğiniz uygulamalar için geçerlidir; uygulamayı verileriyle birlikte siler ve yalnızca Play Store’dan yeniden yüklenerek geri alınabilir. Sistem uygulamaları 3. adımda kaldırılır.<br><br>Kategoriler, bilinen uygulamalar veritabanı ve paket adı kurallarıyla tanınır – tanınmayan her şey “Diğer”e gider.
+526 Televizyonda hata ayıklamayı açın
+527 Televizyonda geliştirici seçenekleri ve hata ayıklama açık olmalı, Windows bilgisayar da aynı ev ağında (Wi-Fi veya kablo) bulunmalıdır. USB kablosu gerekmez.
+528 <li><b class="path">Ayarlar → Sistem → Hakkında</b> bölümünü açın (daha eski: <b class="path">Ayarlar → Cihaz Tercihleri → Hakkında</b>).</li><li><b>Derleme</b>’yi (Google TV: <b>Android TV OS derlemesi</b>) vurgulayın ve “Artık geliştiricisiniz” yazısını görene kadar <b>kumandada 7 kez OK’e</b> basın.</li><li><b class="path">Geliştirici seçenekleri</b>’ne dönün → <b>USB hata ayıklama</b>’yı açın (bazı cihazlarda: <b>Ağ hata ayıklama</b>). Adına rağmen ağ üzerinden de çalışır.</li><li>Televizyonun IP adresini bulun: <b class="path">Ayarlar → Ağ ve İnternet → ağınız → IP adresi</b>. Değişmemesi için ideal olarak yönlendiricinizde sabitleyin.</li>
+529 <li>Android TV (yaklaşık 2016–2021, Android 7–10): <b class="path">Ayarlar → Tüm ayarlar → Genel ayarlar → Android ayarları</b> (bazı modellerde doğrudan <b class="path">Android ayarları</b>) <b class="path">→ Cihaz Tercihleri → Hakkında</b> → <b>Derleme</b> 7×.</li><li><b class="path">Cihaz Tercihleri → Geliştirici seçenekleri</b>’ne dönün → <b>USB hata ayıklama</b>. Televizyon bundan sonra <b>5555</b> bağlantı noktasını dinler – 2. adımda yalnızca IP adresini yazın.</li><li>Google TV’li Philips (2022+): aşağıdaki Google TV bölümüne bakın.</li>
+530 <li>Android TV (2020’ye kadar): <b class="path">Ayarlar → Cihaz Tercihleri → Hakkında</b> → <b>Derleme</b> 7×, sonra <b class="path">Cihaz Tercihleri → Geliştirici seçenekleri → USB hata ayıklama</b>.</li><li>Google TV (2021+): <b class="path">Ayarlar → Sistem → Hakkında</b> → <b>Android TV OS derlemesi</b> 7×, sonra <b class="path">Sistem → Geliştirici seçenekleri → USB hata ayıklama</b>.</li><li>Sony’nin demo modunu veya otel modunu kaldırmayın – bunlar olmadan ayarlar çalışmaz olur. Debloat Pro bunları listeden gizler.</li>
+531 Google TV: TCL, Hisense, Google TV’li Chromecast, Google TV Streamer
+532 <li><b class="path">Ayarlar → Sistem → Hakkında</b> → <b>Android TV OS derlemesi</b> 7×.</li><li><b class="path">Ayarlar → Sistem → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li><li>Android 11 ve sonrası: 5555 bağlantı noktasından bağlanılamazsa <b>Kablosuz hata ayıklama</b>’yı açın, <b>Cihazı eşleme koduyla eşle</b>’yi seçin ve 2. adımda eşlemeyi kullanın.</li>
+533 <li><b class="path">Ayarlar → Cihaz Tercihleri → Hakkında</b> → <b>Derleme</b> 7× (PatchWall’lu Mi TV’lerde ayarları kumandanın menü düğmesiyle de açabilirsiniz).</li><li><b class="path">Cihaz Tercihleri → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li><li>Google TV’li daha yeni Mi TV’ler: Google TV bölümüne bakın.</li>
+534 Nvidia Shield ve diğer kutular
+535 <li><b class="path">Ayarlar → Cihaz Tercihleri → Hakkında</b> → <b>Derleme</b> 7×.</li><li><b class="path">Cihaz Tercihleri → Geliştirici seçenekleri</b> → <b>Ağ hata ayıklama</b> (Shield IP adresini ve bağlantı noktasını gösterir) veya <b>USB hata ayıklama</b>.</li>
+536 Connector’ı başlatın ve televizyona bağlanın
+537 Tarayıcı bir televizyona ağ üzerinden kendi başına bağlanamaz, bu yüzden küçük bir Windows programı gerekir: <b>Debloat Pro Connector</b>. Google’dan resmi ADB’yi indirir, televizyona bağlanır ve bunu yalnızca bu sayfayla paylaşır – yalnızca bu bilgisayarda (127.0.0.1). Kurulum yok, reklam yok, veri toplama yok.
+538 <li><b>Debloat Pro Connector</b>’ı (ZIP) indirin ve istediğiniz yere çıkarın.</li><li><b>DebloatProConnector.exe</b>’yi çalıştırın. Windows “Windows kişisel bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>’a tıklayın (programın ücretli imza sertifikası yoktur). İlk çalıştırmada ADB’yi Google’dan indirir (yaklaşık 7 MB). Penceresini açık tutun.</li><li>Chrome bu sitenin <b>bu cihazdaki diğer uygulamalara ve hizmetlere</b> (veya yerel ağınıza) erişip erişemeyeceğini sorarsa <b>İzin ver</b>’e tıklayın.</li>
+539 Connector’ı indir (Windows, ZIP)
+540 Yeniden kontrol et
+541 Televizyona bağlanın
+542 Televizyonun IP adresi
+543 Televizyona bağlan
+544 Ağdaki televizyonları bul
+545 Adresi elle yaz
+546 Adresi televizyonda bulursunuz: Ayarlar → Ağ ve İnternet → ağınız → IP adresi. 5555 bağlantı noktası otomatik eklenir.
+547 Televizyon açık ve aynı ağda olmalıdır. <b>Bağlan</b>’a tıkladıktan sonra televizyon <b>“Hata ayıklamaya izin verilsin mi?”</b> diye sorar – <b>“Bu bilgisayardan her zaman izin ver”</b>i işaretleyin ve kumandayla <b>OK</b>’i seçin.
+548 Android 11+: eşleme kodu (Kablosuz hata ayıklama)
+549 Televizyonda: <b class="path">Geliştirici seçenekleri → Kablosuz hata ayıklama → Cihazı eşleme koduyla eşle</b>. Bağlantı noktasıyla birlikte adresi ve 6 haneli kodu buraya yazın. Eşledikten sonra Kablosuz hata ayıklama ana ekranındaki adresle bağlanın (bağlantı noktası eşlemedekinden farklıdır).
+550 Eşleme adresi ve bağlantı noktası
+551 Kod
+552 kaldırılacak
+553 Reklamsız başlatıcı (Projectivy)
+554 Android TV / Google TV’nin fabrika ana ekranı reklam ve “önerilen” içerik gösterir ve çok bellek kullanır. <b>Projectivy Launcher</b>, Play Store’da bulunan ücretsiz ve hafif bir ana ekrandır. Ayarlanması geri alınabilir – önceki başlatıcı günlüğe ve bu tarayıcıya kaydedilir, “Önceki başlatıcıyı geri getir” değişikliği geri alır.
+555 <li><b>Play Store’da aç</b>’a tıklayın – televizyonda Projectivy Launcher sayfası açılır. Kumandayla <b>Yükle</b>’yi seçin.</li><li><b>Kontrol et</b>’e, sonra <b>Projectivy’yi varsayılan yap</b>’a tıklayın.</li><li>Kumandada <b>HOME</b>’a basın. Eski ekran hâlâ görünüyorsa aşağıda fabrika başlatıcısını devre dışı bırakmayı işaretleyin veya Projectivy ayarlarında başlatıcı değiştirmeyi etkinleştirin.</li>
+556 Play Store’da aç
+557 Kontrol et
+558 Fabrika başlatıcısını da devre dışı bırak (dikkat – yalnızca HOME hâlâ eski ekranı açıyorsa; “Önceki başlatıcıyı geri getir” bunu geri alır)
+559 Projectivy’yi varsayılan yap
+560 Önceki başlatıcıyı geri getir
+561 Telefonu bağlayın
+562 Bilgisayarda Chrome, Edge veya Opera’da çalışır. Uygulama telefonla doğrudan USB üzerinden iletişim kurar – ADB yüklemek gerekmez.
+563 <li><b>Veri kablosu</b> kullanın (yalnızca şarj kablosu değil), tercihen bilgisayarın arka bağlantı noktasında ve hub olmadan.</li><li>Telefonlara kendiliğinden bağlanan programları kapatın: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. ADB yüklüyse terminalde <span class="mono">adb kill-server</span> komutunu çalıştırın.</li><li><b>Telefonu bağla</b>’ya tıklayın ve tarayıcı penceresinde telefonu seçin.</li><li>Telefon <b>“USB hata ayıklamasına izin verilsin mi?”</b> diye sorar – <b>“Bu bilgisayardan her zaman izin ver”</b>i işaretleyin ve <b>İzin ver</b>’e dokunun.</li>
+564 Telefonu bağla
+565 USB hata ayıklamasına izin verilsin mi?
+566 Bilgisayarın RSA anahtarı parmak izi:<br>3A:9F:51:…:E4:C2
+567 Bu bilgisayardan her zaman izin ver
+568 İzin ver
+569 Hata ayıklamaya izin verilsin mi?
+570 Tarayın ve seçin: uygulamalar ve bildirimler
+571 Tarama yalnızca veri okur – cihazda hiçbir şeyi değiştirmez. Uygulama modeli, Android sürümünü, belleği ve tüm paketlerin listesini (<span class="mono">pm list packages</span>) okur ve bilinen uygulamalar veritabanıyla karşılaştırır. Yalnızca cihazda gerçekten bulunanlar gösterilir. Tutmak istediğiniz her şeyin işaretini kaldırın.
+572 Yalnızca güvenlileri kaldır
+573 Tüm değişiklikleri geri al
+574 Açıklamaları göster
+575 <span><span class="tag s">güvenli</span> varsayılan olarak “Kaldırıldı” – cihazın çalışmasını etkilemez</span><span><span class="tag c">dikkat</span> varsayılan olarak kalır – kullanmıyorsanız kaldırın veya devre dışı bırakın</span><span><span class="tag u">açıklamasız</span> veritabanında yok – kaldırmadan önce bir uyarı görünür</span><span><span class="tag k">kritik</span> cihaza zarar verebilir – kaldırmak veya devre dışı bırakmak için riski onaylamanız gerekir</span><span><span class="tag x">🔒 kilitli</span> cihazın çalışması için gerekli – kaldırılamaz veya devre dışı bırakılamaz</span>
+576 Her uygulama için <b>uygulandıktan sonra</b> (4. adım) nasıl olacağını seçin. <b>Anahtar</b>: yeşil – <b>etkin</b>, gri – <b>devre dışı</b> (telefonda kalır ama çalışmaz – buradan veya ayarlardan yeniden etkinleştirin). <b>🗑 Kaldır</b> düğmesi – <b>kaldırıldı</b> (kullanıcı için kaybolur, sistem uygulamaları 6. adımda geri yüklenir); <b>↶ Geri al</b> kaldırmayı iptal eder. Her uygulamada geçerli durum (<b>Şimdi</b>) ve <b>önerilen</b> işlem görünür. Değişen satırlar vurgulanır.
+577 <b>Rapor (isteğe bağlı).</b> Sayfa kendiliğinden hiçbir şey göndermez. Veritabanının büyümesine yardım etmek isterseniz listenin altındaki “Rapor gönder”e tıklayın: tam olarak neyin gönderildiğini görürsünüz – yalnızca model, Android sürümü ve veritabanında olmayan sistem paketlerinin adları. Uygulamalarınız, seri numarası, IP adresi veya hesap gönderilmez.
+578 Rapor gönder
+579 <b>İsteğe bağlı, ama bizim için çok yararlı.</b> Rapor, cihazınızın paketlerini açıklamaya yardımcı olur; böylece sayfa bir dahaki sefere neyin güvenle kaldırılabileceğini bilir. Göndermeden önce tam olarak ne içerdiğini görürsünüz.
+580 1 saat sonra
+581 2 saat sonra
+582 4 saat sonra
+583 Hiçbir zaman
+584 Bu süre boyunca kimse kumandaya dokunmazsa televizyon kendiliğinden kapanır. Bazı modeller önce hâlâ izleyip izlemediğinizi sorar, bazıları bu ayarı dikkate almaz.
+585 Tüm uygulamaların önbelleğini temizle
+586 Yalnızca geçici dosyaları siler. Oturumlar, ayarlar ve verileriniz kalır.
+587 Televizyon gece kendiliğinden mi açılıyor, örn. sabah 5’te?
+588 <p>Onu genellikle bunlardan biri uyandırır. Her gece birini olmak üzere sırayla kontrol edin:</p><ol class="how"><li><b>Açılma zamanlayıcısı</b>: televizyon ayarlarında “Zamanlayıcı”, “Alarm” veya “Açılma zamanlayıcısı”nı bulun ve kapatın.</li><li><b>Başka bir HDMI cihazı</b> (uydu alıcısı, soundbar, konsol): Bravia Sync, EasyLink veya T-Link olarak da adlandırılan HDMI-CEC denetimini kapatın.</li><li><b>Gece güncellemeleri</b>: bekleyen bir sistem güncellemesi olup olmadığına bakın ve yükleyin. Böyle bir seçenek varsa ayarlardan otomatik güncellemeleri kapatın.</li><li><b>Telefondan veya hoparlörden açma</b>: “Ağ üzerinden açma”, “Wake on LAN” veya “Uzaktan başlatma”yı kapatın.</li></ol><p>Televizyonun sabaha kadar açık kalmaması için yukarıdan “Boştayken kapanma”yı ayarlayın.</p>
+589 Sistem ayarları
+590 Reklam engelleme (Özel DNS)
+591 AdGuard – reklamlar ve izleyiciler
+592 AdGuard Family – ayrıca yetişkinlere yönelik içerik
+593 Özel DNS’yi kapat
+594 Hiçbir şey yüklemeden, sistem genelinde ve uygulamalarda reklamları engeller.
+595 Daha hızlı (0,5×)
+596 Standart (1×)
+597 Kapalı
+598 Özel DNS için Android 9 veya üzeri gerekir – bu cihaz için reklam engellemeyi yönlendiricinizde ayarlayın (örn. AdGuard Home).
+599 Daha kısa animasyonlar – telefon çok daha hızlı hissettirir.
+600 Uygulamaları optimize et
+601 Uygulamaları arka planda derler (<span class="mono">bg-dexopt-job</span>). Birkaç dakikadan on dakikanın üzerine kadar sürebilir – kabloyu takılı bırakın.
+602 Sonunda yeniden başlat
+603 Uygula
+604 <b>Önce verilerinizi yedekleyin.</b> Herhangi bir değişiklik yapmadan önce fotoğrafları, kişileri, SMS’leri, arama kaydını, uygulamaları ve WhatsApp’ı bilgisayarın diskine kaydedin – yeni bir sekmede, aynı kabloyla. Debloat Pro telefonun bağlantısını kısa süreliğine keser; yedeklemeden sonra yeniden bağlayın.
+605 Yedekle (Phone Backup) ↗
+606 Phone Backup by Paker – telefonu USB ile yedekleyin
+607 <b>İlk kez mi?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Ekran görüntüleriyle adım adım kılavuz (Lehçe) ↗</a>
+608 Yeni başlayanlar için kılavuz (Lehçe)
+609 Uygulamalar <span class="mono">pm uninstall -k --user 0</span> ile kaldırılır: kullanıcı için kaybolurlar ama dosyaları sistemde kalır, bu yüzden her biri 6. adımda geri yüklenebilir – yeniden başlatmadan sonra bile. Fabrika ayarlarına sıfırlama her şeyi geri getirir.
+610 kaldırılacak uygulama
+611 Günlüğü indir
+612 Günlüğü kopyala
+613 Google uygulamaları ve varsayılan uygulamalar
+614 Telefonda bulunması ve varsayılan yapılması gereken Google uygulamalarını işaretleyin. Bir sistem uygulaması daha önce kaldırıldıysa veya devre dışı bırakıldıysa hemen, çevrimdışı geri gelir. Yoksa telefonda Play Store sayfası açılır (telefondaki mevcut Google hesabıyla) – yalnızca <b>Yükle</b> veya <b>Güncelle</b>’ye dokunun, sonra yeniden <b>Yükle ve varsayılan yap</b>’a tıklayın.
+615 Yükle ve varsayılan yap
+616 <li><b>Google Fotoğraflar – yedekleme:</b> Fotoğraflar’ın yanındaki “Yedekleme” düğmesi uygulamayı telefonda açar. <b>Profil resmi</b>ne (sağ üst) → <b>Fotoğraflar ayarları</b> → <b>Yedekleme</b>’ye dokunun → <b>Yedekleme</b>’yi açın ve <b>Yedekleme kalitesi</b> altında <b>Depolama alanı tasarrufu</b>nu seçin (daha düşük kalite, hesapta daha çok yer).</li><li>Bu iki Fotoğraflar ayarı ADB ile değiştirilemez – uygulamanın özel verilerinde saklanır.</li><li>Xiaomi / Redmi / POCO: varsayılanlar ayarlanamazsa Geliştirici seçeneklerinde <b>USB hata ayıklama (Güvenlik ayarları)</b>’nı açın.</li>
+617 Nasıl çalışır
+618 A. Bilgisayardaki program
+619 B. Televizyonu seçin
+620 Hâlâ cihazda bulunan ama kullanıcı için kaldırılmış (bu program veya başka bir araçla) sistem uygulamaları. Geri yükleme çevrimdışı çalışır (<span class="mono">cmd package install-existing</span>).
+621 Kaldırılanları göster
+622 Tümünü geri yükle
+623 Debloat Pro for Android by Paker. Ücretsiz – her şey tarayıcınızla cihaz arasında gerçekleşir (televizyon modunda bilgisayarınızdaki Connector aracılığıyla). ADB anahtarı bu tarayıcıda (telefon) veya Windows profilinizde (televizyon) saklanır, bu yüzden cihaz bir dahaki sefere yeniden sormaz. Veritabanı Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, iş ortağı uygulamalarını ve Google TV / Android TV televizyonları (Philips, Sony, TCL, Xiaomi) kapsar.
+624 Telefon veri akışını kapattı
+625 Model
+626 Seri numarası
+627 Telefon meşgul – USB bağlantısını başka bir sekme veya program kullanıyor.
+628 <li>Debloat Pro veya Phone Backup açık olan <b>bu tarayıcıdaki başka bir sekme</b> telefona bağlı – orada <b>Bağlantıyı kes</b>’e tıklayın veya o sekmeyi kapatın.</li><li><b>ADB sunucusu</b> (adb.exe – Debloat Pro Connector, Android Studio, scrcpy): <b>Win+R</b>’ye basın, <span class="mono">cmd</span> yazın ve <span class="mono">taskkill /IM adb.exe /F</span> komutunu çalıştırın.</li><li>Sonra kabloyu çıkarıp yeniden takın ve <b>Telefonu bağla</b>’ya tıklayın.</li>
+629 Bağlandı. Telefonda neler olduğu kontrol ediliyor…
+630 Telefonu serbest bırak (Connector’ın ADB’sini durdur)
+631 İşe yaramadı – yukarıdaki komutu kullanın.
+632 Bağlandı. Neyin kopyalanacağını seçin ve 3. adıma geçin.
+633 kontrol ediliyor…
+634 İçeriğini görmek için telefonu bağlayın.
+635 dosya
+636 erişim yok
+637 yok
+638 Telefonun depolamasında WhatsApp klasörü bulunamadı.
+639 En son sohbet yedeği:
+640 Yedek bir günden eski – WhatsApp’ta yeni bir yedek alın (Ayarlar → Sohbetler → Sohbet yedeği → Yedekle) ve “Telefonu yeniden kontrol et”e tıklayın.
+641 Uçtan uca şifreli yedek – geri yüklemek için şifre veya 64 haneli anahtar gerekecek.
+642 msgstore dosyası yok – WhatsApp’ta yerel yedek alın (Ayarlar → Sohbetler → Sohbet yedeği → Yedekle).
+643 Filtre değişti – yeniden taranıyor.
+644 kalan ~
+645 atlanan (zaten var):
+646 hata:
+647 Durduruluyor…
+648 [telefon modeli]
+649 İndirilenler\Telefon yedekleri
+650 Klasörü değiştir…
+651 Yedek klasörünü seç…
+652 Klasör hatırlandı – sonraki yedekler otomatik olarak buraya gider. Chrome bir kez dosya düzenleme izni isteyebilir – <b>Her ziyarette izin ver</b>’i seçin.
+653 Varsayılan: <b>İndirilenler → Telefon yedekleri</b>. İlk yedeklemede İndirilenler’de bir pencere açılır – <b>Yeni klasör</b>’e tıklayın, adını “Telefon yedekleri” koyun, açın ve <b>Klasör Seç</b>’e tıklayın. Sayfa bunu hatırlar (Chrome doğrudan İndirilenler’e kaydetmeye izin vermez). Başka herhangi bir klasör de olur, örn. D: sürücüsünde.
+654 Bu telefonun önceki yedeğine ekle
+655 – yalnızca yeni dosyalar kopyalanır. Bugünün tarihiyle yeni yedek almak için işareti kaldırın.
+656 Bu klasöre yazma izni yok – “Klasörü değiştir…”e tıklayın.
+657 Hiçbir şey seçilmedi.
+658 Kişiler…
+659 Kişiler:
+660 (basitleştirilmiş – fotoğrafsız)
+661 Kişiler: hata –
+662 SMS ve aramalar (yardımcı uygulama)…
+663 SMS:
+664 , arama:
+665 SMS ve aramalar: hata –
+666 telefonun bağlantısı kesildi
+667 Yedekleme tamamlandı.
+668 Kopyalanan:
+669 dosya (
+670 , atlanan:
+671 değişmemiş
+672 – günlüğe bakın
+673 Klasör:
+674 Durduruldu. Kopyalananlar kalır – bir sonraki çalıştırma yedeği tamamlar.
+675 Geçersiz APK güncelleme bilgisi.
+676 yardımcı uygulama indirilemedi veya doğrulanamadı:
+677 yardımcı uygulama yüklenemedi:
+678 Xiaomi: Geliştirici seçeneklerinde “USB üzerinden yükle”yi açın.
+679 Yüklü APK sürümü gerekenden eski.
+680 telefondaki uygulama zamanında yanıt vermedi – telefonun ekranını kontrol edin.
+681 Yardımcı uygulama telefondaki SMS ve aramaları dışa aktarıyor…
+682 uygulama hata bildirdi (uygulama ayarlarında SMS ve arama kaydı izinlerini kontrol edin)
+683 Telefonda varsayılan SMS uygulamasının değişmesini onaylayın (sistem penceresi); ardından uygulama verileri kendisi içe aktarır…
+684 uygulama hata bildirdi – telefondaki uygulamaya bakın
+685 Bu klasörde Phone Backup yedeği yok (backup.json dosyası).
+686 Birden çok yedek bulundu – en yenisi kullanılıyor:
+687 Yedek:
+688 tarih:
+689 Bağlı telefon, yedeğin alındığı telefonla aynı.
+690 Yedekte dosya yok.
+691 arama
+692 telefonda yok
+693 WhatsApp bu telefonda zaten yüklü. Daha önce açılıp kaydedildiyse yedeği kopyaladıktan sonra verilerini temizleyin (Ayarlar → Uygulamalar → WhatsApp → Verileri temizle) veya yeniden yükleyin – böylece numarayı doğrularken geri yüklemeyi önerir.
+694 Kişiler: dosya Download klasörüne kopyalandı
+695 – telefonda içe aktarma açıldı, hesabı seçin ve onaylayın.
+696 – Kişiler → Ayarlar → İçe aktar’ı açın ve PhoneBackup_kontakty.vcf dosyasını seçin.
+697 SMS ve aramalar: yardımcı uygulama tarafından geri yüklendi.
+698 <b>Şimdi varsayılan SMS uygulamasını geri getirin</b> (telefonda Phone Backup → “Önceki SMS uygulamasına dön”).
+699 SMS ve aramalar:
+700 Dosyalar:
+701 kopyalandı
+702 zaten telefonda
+703 Yükleniyor:
+704 Yüklenen uygulamalar:
+705 Xiaomi: Geliştirici seçeneklerinde “USB üzerinden yükle”yi açın ve yeniden deneyin.
+706 Bu uygulama bu telefonun işlemcisine uygun değil – Play Store’dan yükleyin.
+707 WhatsApp: yedek kopyalandı. Şimdi WhatsApp’ı yükleyin (veya açın), aynı numarayı doğrulayın ve “Geri yükle”yi seçin.
+708 Galeri tüm fotoğrafları hemen göstermezse telefonu yeniden başlatın.
+709 Geri yükleme tamamlandı.
+710 Durduruldu. Bir sonraki çalıştırma telefonda zaten bulunanları atlar.
+711 telefon yüklemeyi başlatmayı reddetti
+712 Yedekleme sürüyor – durdurup geri dönülsün mü?
+713 Bu tarayıcı WebUSB’yi veya diskteki klasörlere kaydetmeyi desteklemiyor. Sayfayı bir bilgisayarda (Windows, macOS, Linux, ChromeOS) <b>Chrome</b>, <b>Edge</b> veya <b>Opera</b> ile açın.
+714 SMS ve arama kaydı
+715 Sayfanın telefona kendisinin yüklediği küçük bir yardımcı uygulama olan <span class="mono">Phone Backup by Paker</span> aracılığıyla. <span class="mono">sms.xml</span> ve <span class="mono">calls.xml</span> oluşturur (“SMS Backup &amp; Restore” ile uyumlu). MMS yok.
+716 yardımcı uygulama
+717 Telefonun kilidini açın – uygulama ekranda kısa süre görünür. İlk seferde sayfa onu kabloyla yükler (Xiaomi: “USB üzerinden yükle” gerekir).
+718 Sayfa yardımcı uygulamayı yükler ve içe aktarmasını ister. Varsayılan SMS uygulamasının geçici olarak değişmesini <b>telefonda onaylayın</b>. Yinelenenler atlanır. Bitince varsayılan SMS uygulamasını geri getirin (uygulamadaki düğme).
+719 SMS ve aramaları yardımcı uygulama kopyalar (<a href="android/" style="color:inherit">kaynak</a>, <a href="PhoneBackupByPaker.apk" style="color:inherit">APK</a>) – bilgisayar olmadan kendi başına da çalışır.
+720 Android telefonu USB hata ayıklama (ADB) ile yedekleyin
+721 Fotoğraflar, videolar, dosyalar, kişiler, uygulamalar ve WhatsApp – kabloyla doğrudan bilgisayarınızın diskine, bulut olmadan ve hiçbir şey yüklemeden. Aynı telefona veya yenisine geri yükleyin.
+722 3. Yedekleme
+723 4. Geri yükleme
+724 5. Kopyalanamayanlar
+725 Adım 1 / 4
+726 Adım 2 / 4
+727 Adım 3 / 4
+728 Adım 4 / 4
+729 <li><b class="path">Ayarlar → Telefon hakkında</b> bölümünü açın.</li><li>“Artık geliştiricisiniz” yazısını görene kadar derleme / sürüm numarasına <b>7 kez</b> dokunun.</li><li><b class="path">Geliştirici seçenekleri</b> bölümüne gidin ve <b>USB hata ayıklama</b>’yı açın.</li><li>Telefonu veri kablosuyla bağlayın (yalnızca şarj kablosu değil).</li>
+730 <li><b class="path">Ayarlar → Telefon hakkında</b> → <b>MIUI sürümü</b>’ne 7× dokunun (HyperOS: <b>OS sürümü</b>).</li><li><b class="path">Ayarlar → Ek ayarlar → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li><li><b>Uygulamaları geri yüklemek</b> için <b>USB üzerinden yükle</b>’yi de açın (MIUI, oturum açılmış bir Mi hesabı ve SIM kart ister). Yedeklemenin kendisi için gerekmez.</li>
+731 <li><b class="path">Ayarlar → Telefon hakkında → Yazılım bilgisi</b> → <b>Yapım numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Geliştirici seçenekleri</b> → <b>USB hata ayıklama</b>.</li><li>Çalışırken <b>Auto Blocker</b>’ı (One UI 6+) kapatın – USB üzerinden gelen komutları engeller.</li>
+732 Diğer markalar
+733 <li><b class="path">Ayarlar → Telefon hakkında</b> → <b>Derleme numarası</b>’na 7× dokunun.</li><li><b class="path">Ayarlar → Sistem → Geliştirici seçenekleri</b> (veya <b class="path">Ek ayarlar</b>) → <b>USB hata ayıklama</b>.</li>
+734 Notlar
+735 USB hata ayıklama, bilgisayarın telefondaki dosyaları okuyup yazmasını ve ona komut göndermesini sağlar (ADB). Sayfa bilgisayarda Chrome, Edge veya Opera’da çalışır – yüklenecek bir şey yok.
+736 Bu telefon bu tarayıcıda daha önce <a href="https://jkusa87-art.github.io/debloat-pro/">Debloat Pro</a>’ya bağlandıysa yeniden izin istemez – iki sayfa da aynı ADB anahtarını kullanır.
+737 Tıkladıktan sonra listeden telefonu seçin. Telefon “USB hata ayıklamasına izin verilsin mi?” diye sorar – <b>Her zaman izin ver</b>’i işaretleyin ve <b>İzin ver</b>’e dokunun.
+738 Sayfa telefonun meşgul olduğunu söylerse diğer ADB programlarını (Android Studio, scrcpy, Debloat Pro Connector) kapatın veya komut isteminde <span class="mono">adb kill-server</span> komutunu çalıştırın.
+739 Bağlandıktan sonra sayfa telefonda neler olduğunu kontrol eder: fotoğraf ve dosya klasörleri, kişiler, uygulamalar ve WhatsApp. Yalnızca okur – hiçbir şey değişmez.
+740 Diske yedekleme
+741 Yedeğin konumu:
+742 Fotoğraflar, videolar ve dosyalar
+743 Kamera, ekran görüntüleri, indirilenler, belgeler, müzik ve kayıtlar.
+744 küçük resimleri atla (.thumbnails)
+745 çöp kutusundaki dosyaları atla
+746 Kişiler
+747 Telefonda ve hesaplarda saklananlar – her telefonun, Gmail’in veya Outlook’un açabileceği bir <span class="mono">.vcf</span> dosyasına.
+748 Uygulamalar (APK dosyaları)
+749 İndirilen uygulamaların yükleme dosyaları – yeni telefona Play Store olmadan yüklemek için.
+750 <b>Uygulama verileri olmadan.</b> Yalnızca uygulamaların kendisi kopyalanır – oturumlar, ayarlar, geçmiş veya kayıtlı ilerleme kopyalanmaz. Android bunların root olmadan okunmasına izin vermez. Geri yükledikten sonra uygulamalarda yeniden oturum açın (birçoğunun kendi bulut yedeği vardır).
+751 Uygulamaları seç
+752 Hiçbiri
+753 Yerel sohbet yedeği (<span class="mono">Databases</span> ve <span class="mono">Backups</span> klasörleri) ve isteğe bağlı olarak sohbetlerdeki fotoğraflar, videolar ve sesli mesajlar.
+754 sohbet medyası dahil (Media klasörü)
+755 Yedekle
+756 Telefonu yeniden kontrol et
+757 Durdur
+758 Bilgisayarın diskinde veya harici bir diskte bir klasör seçin. Sayfa içinde telefonun adıyla bir alt klasör oluşturur ve yedeği <span class="mono">backup.json</span> açıklamasıyla birlikte oraya kaydeder.
+759 <b>Yedek artımlıdır:</b> bir dahaki sefere aynı klasörde yalnızca yeni ve değişen dosyalar kopyalanır. Durdurup daha sonra da devam edebilirsiniz.
+760 WhatsApp: yedeklemeden önce telefonda <b class="path">WhatsApp → Ayarlar → Sohbetler → Sohbet yedeği</b> bölümünü açın ve <b>Yedekle</b>’ye dokunun – böylece yedek en son mesajları içerir.
+761 Veriler yalnızca telefonla bilgisayarınız arasında gider gelir – internete hiçbir şey gönderilmez.
+762 Aynı telefona veya yenisine geri yükleyin
+763 Önce geri yükleme yapmak istediğiniz telefonu bağlayın (2. adım).
+764 Özgün tarihleriyle aynı klasörlere geri döner. Telefonda zaten bulunan dosyalar atlanır.
+765 .vcf dosyası Download klasörüne gider ve telefon kişileri içe aktarmayı açar – hesabı seçin ve onaylayın.
+766 Birer birer yüklenir. Zaten yüklü uygulamalar varsayılan olarak atlanır. Uygulama verileri olmadan.
+767 Sohbet yedeği <span class="mono">Android/media/com.whatsapp</span> klasörüne geri döner. Bunu yeni telefonda <b>WhatsApp’ı ilk kez açmadan önce</b> yapın – sonra yükleyin (veya açın), aynı numarayı doğrulayın ve <b>Geri yükle</b>’yi seçin.
+768 Seçilenleri geri yükle
+769 ← Debloat Pro’ya dön
+770 Eski telefonu çıkarın, yenisini takın, 2. adımda bağlayın ve yedek klasörünü (<span class="mono">backup.json</span> dosyasının bulunduğu klasörü veya bir üstünü) seçin.
+771 Yedekten yüklenen uygulamalar Play Store’dan gelmiş olarak işaretlenir, bu yüzden sonrasında normal şekilde güncellenir. Yeni telefonun işlemcisi farklıysa bazı uygulamalar yüklenemeyebilir – bu durumda Play Store’dan yükleyin.
+772 Kişiler: içe aktarma kendiliğinden açılmazsa telefonda <b class="path">Kişiler → Ayarlar → İçe aktar</b>’ı açın ve Download klasöründen <span class="mono">PhoneBackup_kontakty.vcf</span> dosyasını seçin.
+773 Bu sürümün kopyalayamadıkları
+774 <li><b>Şifreler</b> – Android bunların USB üzerinden okunmasına izin vermez. Google Şifre Yöneticisi eşitlemesini kullanın (yeni telefonda aynı hesap) veya elle dışa aktarın: <b class="path">Google ayarları → Şifre Yöneticisi → Ayarlar → Şifreleri dışa aktar</b> (bir CSV dosyası – güvenli yerde saklayın ve içe aktardıktan sonra silin).</li><li><b>Uygulama verileri</b> (oturumlar, ayarlar, oyun ilerlemesi) – root olmadan erişilemez. Yalnızca uygulamaların kendisi kopyalanır.</li><li><b>MMS, RCS ve mesaj ekleri</b> – yardımcı uygulama yalnızca SMS metnini kopyalar. WhatsApp fotoğrafları WhatsApp yedeğindedir; MMS ve RCS (Google Mesajlar) ise Google yedeğinde kalır (<b class="path">Ayarlar → Google → Yedekleme</b>).</li><li><b>Uçtan uca şifreli WhatsApp</b> (<span class="mono">.crypt15</span> dosyaları) – yedek aktarılır, ancak geri yüklerken WhatsApp şifreyi veya 64 haneli anahtarı ister. Bunlar olmadan sohbetler okunamaz. Yalnızca aynı telefon numarasına geri yüklenebilir.</li><li><b>Diğer uygulamaların <span class="mono">Android/data</span> klasörlerindeki veriler</b> – kopyalanmaz.</li>
+775 İşlem günlüğü
+776 ← Başlangıç ekranı
+777 Phone Backup by Paker. Ücretsiz – her şey tarayıcıyla telefon arasında gerçekleşir. ADB anahtarı bu tarayıcıda saklanır (Debloat Pro ile ortaktır).
+778 Lisans
+779 Kaynak kodu
+780 Geri bildirim gönder
+781 <b>İlk kez mi?</b> <a href="https://github.com/jkusa87-art/phone-backup/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Ekran görüntüleriyle adım adım kılavuz (Lehçe) ↗</a>
