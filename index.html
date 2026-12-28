@@ -462,9 +462,13 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
       <div class="m-phone"><label for="oFeed" data-t="feedL">Panel po lewej (Google Discover)</label><select id="oFeed">
         <option value="off" data-t="feed1">Wyłącz</option><option value="" data-t="nochg3">Bez zmian</option><option value="on" data-t="feed2">Włącz z powrotem</option></select>
         <div class="hint" id="feedH"></div></div>
-      <div><label class="chk"><input type="checkbox" id="oDex" checked><span data-t="dexL">Optymalizuj aplikacje</span></label><div class="hint" data-t="dexH">Kompiluje aplikacje w tle (<span class="mono">bg-dexopt-job</span>). Trwa kilka–kilkanaście minut, nie odłączaj kabla.</div>
+      <div class="m-tv"><label for="oSleep" data-t="slpL">Wyłączanie po bezczynności</label><select id="oSleep">
+        <option value="" data-t="nochg4">Bez zmian</option><option value="3600000" data-t="slp1">Po 1 godzinie</option><option value="7200000" data-t="slp2">Po 2 godzinach</option><option value="14400000" data-t="slp4">Po 4 godzinach</option><option value="-1" data-t="slp0">Nigdy</option></select>
+        <div class="hint" data-t="slpH">Telewizor sam zgaśnie, gdy przez ten czas nikt nie dotknie pilota. Część modeli pyta wcześniej, czy nadal oglądasz, a niektóre pomijają to ustawienie.</div></div>
+      <div><label class="chk"><input type="checkbox" id="oCache" checked><span data-t="cacheL">Wyczyść pamięć podręczną wszystkich aplikacji</span></label><div class="hint" style="margin-bottom:10px" data-t="cacheH">Usuwa tylko pliki tymczasowe. Zalogowanie, ustawienia i Twoje dane zostają.</div><label class="chk"><input type="checkbox" id="oDex" checked><span data-t="dexL">Optymalizuj aplikacje</span></label><div class="hint" data-t="dexH">Kompiluje aplikacje w tle (<span class="mono">bg-dexopt-job</span>). Trwa kilka–kilkanaście minut, nie odłączaj kabla.</div>
         <label class="chk" style="margin-top:10px"><input type="checkbox" id="oReboot" checked><span data-t="rebL">Uruchom ponownie na końcu</span></label></div>
     </div></div>
+<details class="info m-tv" style="margin-top:16px" id="wakeTip"><summary class="infoh" data-t="wakeS">Telewizor sam włącza się w nocy, np. o 5 rano?</summary><div class="lead" data-t="wakeB"><p>Zwykle budzi go jedna z tych rzeczy. Sprawdzaj po kolei, po jednej na noc:</p><ol class="how"><li><b>Zegar włączenia</b>: w ustawieniach telewizora poszukaj „Zegar”, „Budzik” albo „Włącznik czasowy” i wyłącz go.</li><li><b>Inne urządzenie na HDMI</b> (dekoder, soundbar, konsola): wyłącz sterowanie HDMI-CEC, w telewizorach nazywane też Bravia Sync, EasyLink albo T-Link.</li><li><b>Aktualizacje w nocy</b>: sprawdź, czy czeka aktualizacja systemu, i zainstaluj ją. W ustawieniach wyłącz automatyczne aktualizacje, jeśli jest taka opcja.</li><li><b>Włączanie z telefonu lub głośnika</b>: wyłącz „Włączanie przez sieć”, „Wake on LAN” albo „Zdalne uruchamianie”.</li></ol><p>Żeby po takim włączeniu telewizor nie świecił do rana, ustaw wyżej „Wyłączanie po bezczynności”.</p></div></details>
 <div class="card" style="margin-top:16px" id="dlCard"><h3 style="font-size:19px;margin-bottom:6px" data-t="dlH">Pliki: folder Pobrane i największe pliki</h3>
 <p class="lead" style="margin:0 0 12px" data-t="dlL">Zwolnij miejsce: stare instalatory APK, archiwa, zapomniane filmy z galerii albo z WhatsAppa. Folder <span class="mono">Android</span> (dane gier i aplikacji) jest pomijany. <b>Usunięcia plików nie da się cofnąć</b> – pliki nie trafiają do kosza, a zdjęcia i filmy znikają też z galerii. Zaznacz tylko to, czego na pewno nie potrzebujesz; najpierw zrób kopię (Phone Backup). Nic nie jest zaznaczone, dopóki sam tego nie zrobisz.</p>
 <div class="toolbar" style="margin-bottom:10px"><button class="btn" id="bDlRead" disabled data-dlm="dl" data-t="bDlRead">Folder Pobrane</button><button class="btn" id="bBigRead" disabled data-dlm="big" data-t="bBigRead">Największe pliki (ponad 20 MB)</button><span id="dlQuick" hidden><button class="btn mini" data-dlq="all" data-t="dlAll">Zaznacz widoczne</button> <button class="btn mini" data-dlq="old" data-t="dlOld">Starsze niż 30 dni</button> <button class="btn mini" data-dlq="apk" data-t="dlApk">Pliki instalacyjne (APK)</button> <button class="btn mini" data-dlq="none" data-t="dlNone">Odznacz wszystkie</button></span></div>
@@ -675,6 +679,9 @@ legend:'<span><span class="tag s">safe</span> set to “Removed” by default �
 repInfo:'<b>Report (voluntary).</b> The page sends nothing by itself. If you want to help grow the database, click “Send report” below the list: you will see exactly what is sent – only the model, Android version and names of system packages not in the database. None of your apps, no serial number, IP address or account.',
 bRep:'Send report',
 repNote:'<b>Voluntary, but very useful to us.</b> The report helps describe your device’s packages so next time the page knows what can be safely removed. Before sending you will see exactly what it contains.',
+slpL:'Turn off when idle',nochg4:'No change',slp1:'After 1 hour',slp2:'After 2 hours',slp4:'After 4 hours',slp0:'Never',slpH:'The TV turns itself off when nobody touches the remote for this long. Some models first ask whether you are still watching, and some ignore this setting.',
+cacheL:'Clear the cache of all apps',cacheH:'Removes temporary files only. Sign-ins, settings and your data stay.',
+wakeS:'Does the TV turn itself on at night, e.g. at 5 am?',wakeB:'<p>Usually one of these wakes it. Check them in turn, one per night:</p><ol class="how"><li><b>On timer</b>: look for “Timer”, “Alarm” or “On timer” in the TV settings and turn it off.</li><li><b>Another HDMI device</b> (set-top box, soundbar, console): turn off HDMI-CEC control, also called Bravia Sync, EasyLink or T-Link.</li><li><b>Night updates</b>: check for a waiting system update and install it. Turn automatic updates off in settings if there is such an option.</li><li><b>Turning on from a phone or speaker</b>: turn off “Turn on via network”, “Wake on LAN” or “Remote start”.</li></ol><p>So that the TV does not stay on until morning, set “Turn off when idle” above.</p>',
 sysH:'System settings',dnsL:'Ad blocking (Private DNS)',dns1:'AdGuard – ads and trackers',dns2:'AdGuard Family – also adult content',nochg:'No change',dnsOff:'Turn Private DNS off',
 dnsH:'Blocks ads system-wide and in apps, without installing anything.',animL:'Animations',an1:'Faster (0.5×)',nochg2:'No change',an2:'Standard (1×)',an3:'Off',
 dnsNa:'Private DNS needs Android 9 or newer – on this device set up ad blocking in your router (e.g. AdGuard Home).',
@@ -1560,6 +1567,7 @@ const DB=[
 /* Pakiety, których nie pokazujemy na liście – po usunięciu urządzenie przestaje działać (launchery obsługuje krok „Launcher”). */
 const PROTECT=new Set(['android','com.google.android.apps.nexuslauncher','com.sec.android.app.launcher','com.miui.home','com.mi.android.globallauncher','com.android.launcher3','com.huawei.android.launcher','com.oppo.launcher','com.motorola.launcher3','net.oneplus.launcher','com.bbk.launcher2','com.android.systemui','com.android.settings','com.android.phone','com.android.vending','com.google.android.gms','com.google.android.gsf','com.android.location.fused','com.android.providers.settings','com.android.providers.tv','com.android.tv.settings','com.android.packageinstaller','com.google.android.packageinstaller','com.android.shell','com.android.permissioncontroller','com.google.android.permissioncontroller',
  'com.google.android.tvlauncher','com.google.android.apps.tv.launcherx','com.google.android.leanbacklauncher','com.google.android.tv.remote.service','com.google.android.tungsten.setupwraith','com.google.android.apps.tv.oobe','com.spocky.projengmenu',
+ 'com.xiaomi.android.tvsetup.partnercustomizer',
  'com.sony.dtv.tvlaunchercustomizer','com.sony.dtv.demomode','com.sony.dtv.b2b.hotelmode','com.sony.rvu',
  'com.tcl.suspension','com.tcl.ttvs','com.tcl.tv','com.tcl.tvinput','com.tcl.tcl_bt_rcu_service','com.tcl.autopair']);
 const CRIT=/^(com\.android\.(providers\.|bluetooth|inputdevices|externalstorage|defcontainer|keychain|networkstack|wifi|server\.|se$|nfc|ims|mtp|certinstaller|captiveportallogin|pacprocessor|proxyhandler|webview|tv\.|systemui|managedprovisioning|emergency|cellbroadcast|phone|telephony|stk)|com\.google\.android\.(webview|ext\.|gsf|onetimeinitializer|configupdater|backuptransport|tv\.frameworkpackagestubs|sss)|android\.ext\.|com\.mediatek\.|mtktvapi\.|com\.(amlogic|droidlogic|realtek|rtk|novatek|qualcomm|qti|mstar|hisilicon|hisense)\.|vendor\.|org\.droidtv\.(?!.*(market|nettvapps|nettvbrowser|contentexplorer|dlna|eum$))|com\.sony\.dtv\.|com\.tcl\.|com\.mitv\.|com\.xiaomi\.mitv\.|com\.android\.tv)/;
@@ -1568,7 +1576,10 @@ const isCrit=p=>CRIT.test(p);
 const OVL=/\.auto_generated_(rro|characteristics_rro)|overlay(\.|\d|$)|^com\.android\.internal\.(display\.cutout|systemui\.navbar)\.|^com\.android\.theme\./;
 const isOvl=p=>OVL.test(p);
 const ovl=p=>[p,'Nakładka systemowa (zasoby)','crit','Pakiet bez kodu – zawiera tylko ustawienia i grafiki dla innego elementu systemu. Nie działa w tle i nie zużywa baterii, więc usunięcie nic nie daje, a może zmienić wygląd albo wyłączyć funkcję (np. gesty, Wi-Fi, NFC). Zostaw.','k','System overlay (resources)','A package with no code – only settings and graphics for another system component. It does not run in the background or use battery, so removing it gains nothing and may change the look or disable a feature (e.g. gestures, Wi-Fi, NFC). Keep it.'];
-const isProtected=p=>PROTECT.has(p)||(mode==='tv'&&(/inputmethod|\.tvinput|tvsettings|droidlogic|\.tv\.settings/.test(p)));
+/* opis przy wybranych zablokowanych pakietach */
+const LOCKD={'com.xiaomi.android.tvsetup.partnercustomizer':['Wybór wejścia HDMI (przycisk Input)','Bez tego pakietu przestaje działać przycisk wyboru źródła HDMI na pilocie. Zostaje.','HDMI input picker (Input button)','Without this package the HDMI source button on the remote stops working. It stays.']};
+const lockItem=p=>{const d=LOCKD[p];return d?[p,d[0],'lock',d[1],'x',d[2],d[3]]:[p,'','lock','','x']};
+const isProtected=p=>PROTECT.has(p)||(mode==='tv'&&(/inputmethod|\.tvinput|\.tvsetup\b|partnercustomizer|tvsettings|droidlogic|\.tv\.settings/.test(p)));
 
 /* ===== ADB przez WebUSB ===== */
 const C={CNXN:0x4e584e43,AUTH:0x48545541,OPEN:0x4e45504f,OKAY:0x59414b4f,CLSE:0x45534c43,WRTE:0x45545257};
@@ -1859,7 +1870,7 @@ function effPut(r){const k=effKey();if(!k)return;const a=effAll();if(r)a[k]=r;el
 async function measure(){if(!adb)return null;
   const o=(await adb.shell('cat /proc/meminfo;echo @@;(ps -A 2>/dev/null||ps)|wc -l;echo @@;df -k /data 2>/dev/null|tail -1;echo @@;cat /proc/uptime',60)).split('@@\n');
   const kb=k=>+((o[0]||'').match(new RegExp(k+':\\s+(\\d+)'))||[])[1]||0,df=(o[2]||'').trim().split(/\s+/);
-  return {at:Date.now(),memT:kb('MemTotal'),memA:kb('MemAvailable'),procs:Math.max(0,(+(o[1]||'').trim()||1)-1),dfT:df.length>=4?+df[1]:0,dfU:df.length>=4?+df[2]:0,up:+(o[3]||'').split(' ')[0]||0}}
+  return {at:Date.now(),memT:kb('MemTotal'),memA:kb('MemAvailable'),procs:Math.max(0,(+(o[1]||'').trim()||1)-1),dfT:df.length>=4?+df[1]:0,dfU:df.length>=4?+df[2]:0,dfA:df.length>=4?+df[3]:0,up:+(o[3]||'').split(' ')[0]||0}}
 /* RAM (PSS) zajmowany teraz przez procesy wybranych pakietów */
 async function pssOf(pk){if(!adb||!pk.length)return {kb:0,n:0};const set=new Set(pk);let kb=0,n=0;
   try{const o=await adb.shell('dumpsys meminfo 2>/dev/null',120),a=o.indexOf('Total PSS by process'),b=o.indexOf('Total PSS by OOM',a);
@@ -1874,9 +1885,10 @@ function effRender(){const r=adb?effGet():null,boxes=[$('eff'),$('effTv')];
   const ago=s=>s<3600?Math.round(s/60)+' min':s<172800?Math.round(s/3600)+' h':Math.round(s/86400)+tr(' dni',' days');
   const B=r.before,A=r.after,dt=new Date(r.run.at).toLocaleString(lang==='en'?'en-GB':'pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
   const app=r.run.n?'<p>'+tr('Usunięte i wyłączone aplikacje: <b>','Removed and disabled apps: <b>')+r.run.n+'</b>'+(r.run.pss?tr(' – przed czyszczeniem miały uruchomionych <b>',' – before cleaning they had <b>')+r.run.procs+tr(' procesów</b> i zajmowały <b>',' processes</b> running, using <b>')+mb(r.run.pss)+tr(' RAM-u</b>.',' of RAM</b>.'):'.')+'</p>':'';
+  const fr=r.run.f0&&r.run.f1?'<p>💾 '+tr('Wolne miejsce: przed <b>','Free space: before <b>')+num(r.run.f0/1048576,2)+' GB</b>'+tr(', po <b>',', after <b>')+num(r.run.f1/1048576,2)+' GB</b>'+(r.run.f1-r.run.f0>=1024?tr(' – zwolniono <b>',' – freed <b>')+mb(r.run.f1-r.run.f0)+'</b>':'')+'.</p>':'';
   const btn='<div class="row"><button type="button" class="btn" data-eff="m">'+tr('Zmierz ponownie','Measure again')+'</button><button type="button" class="btn" data-eff="x">'+tr('Zacznij od nowa','Start over')+'</button></div>';
   const h4='<h4>✨ '+tr('Efekt czyszczenia','Cleaning result')+' <small style="color:var(--mute);font-weight:400">· '+dt+'</small></h4>';
-  if(!A||A.at<r.run.at){put(h4+app+'<p>'+(isTv()?tr('Po restarcie połącz się z telewizorem ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect to the TV again – a before/after comparison will appear here.'):tr('Po restarcie połącz telefon ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect the phone again – a before/after comparison will appear here.'))+'</p>'+btn,true);return}
+  if(!A||A.at<r.run.at){put(h4+fr+app+'<p>'+(isTv()?tr('Po restarcie połącz się z telewizorem ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect to the TV again – a before/after comparison will appear here.'):tr('Po restarcie połącz telefon ponownie – tu pojawi się porównanie „przed” i „po”.','After the reboot connect the phone again – a before/after comparison will appear here.'))+'</p>'+btn,true);return}
   const row=(l,b,a,f,neg)=>{const d=a-b;return '<tr><td>'+l+'</td><td>'+f(b)+'</td><td>'+f(a)+'</td><td class="'+(d<0?'dn':d>0?'up':'')+'">'+sg(d,f)+'</td></tr>'};
   let t='<table><tr><th></th><th>'+tr('Przed','Before')+'</th><th>'+tr('Teraz','Now')+'</th><th>'+tr('Różnica','Change')+'</th></tr>';
   if(B.memT&&A.memT)t+=row(tr('RAM zajęty','RAM used'),B.memT-B.memA,A.memT-A.memA,gb);
@@ -1887,7 +1899,7 @@ function effRender(){const r=adb?effGet():null,boxes=[$('eff'),$('effTv')];
   if(A.up<300)note+=' <b>'+tr('Telefon działa dopiero kilka minut – Android jeszcze uruchamia aplikacje w tle. Kliknij „Zmierz ponownie” za kilka minut.','The device has only been on for a few minutes – Android is still starting background apps. Click “Measure again” in a few minutes.')+'</b>';
   else if(B.up>4*A.up&&B.up>21600)note+=' '+tr('„Przed” było mierzone po długiej pracy bez restartu, „teraz” – niedługo po restarcie, więc część różnicy RAM-u to efekt samego restartu.','“Before” was measured after a long time without a reboot and “now” shortly after one, so part of the RAM difference comes from the reboot itself.');
   note+=' '+tr('Usuwanie aplikacji systemowych zwalnia głównie RAM i procesy – ich pliki zostają w systemie, więc pamięć wewnętrzna zmienia się niewiele (więcej zwalnia odinstalowanie Twoich aplikacji).','Removing system apps mainly frees RAM and processes – their files stay in the system, so storage changes little (uninstalling your own apps frees more).')+'</p>';
-  put(h4+t+app+note+btn)}
+  put(h4+fr+t+app+note+btn)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-eff]');if(!b)return;
   if(b.dataset.eff==='x'){if(confirm(tr('Usunąć zapisany pomiar „przed”? Kolejny skan zapisze nowy.','Delete the saved “before” measurement? The next scan saves a new one.'))){effPut(null);effRender()}return}
   if(busy||!adb)return;b.disabled=true;b.textContent='…';await effAfter()});
@@ -1930,18 +1942,18 @@ async function doScan(){
   busy=true;setConn();$('cats').innerHTML='<div class="empty">'+tr('Skanowanie…','Scanning…')+'</div>';
   try{
     const S='echo @@;';
-    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier;'+S+'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1;'+S+'settings get system open_personal_assistant;settings get secure assistant_screen_type;settings get secure assistant_screen_type_left_enable',300);
-    const [pr,inst,all,sys,dis,mem,set,home,feed]=out.split('@@\n');
+    const out=await adb.shell('getprop;'+S+'pm list packages;'+S+'pm list packages -u;'+S+'pm list packages -s;'+S+'pm list packages -d;'+S+'cat /proc/meminfo;'+S+'settings get global private_dns_mode;settings get global private_dns_specifier;'+S+'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME 2>&1;'+S+'settings get system open_personal_assistant;settings get secure assistant_screen_type;settings get secure assistant_screen_type_left_enable;'+S+SUSPQ,300);
+    const [pr,inst,all,sys,dis,mem,set,home,feed,sus]=out.split('@@\n');
     const props={};pr.replace(/\[([^\]]+)\]: \[([^\]]*)\]/g,(_,k,v)=>props[k]=v);
     const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
-    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home),feed:(feed||'').trim().split('\n').map(x=>x.trim())};
+    scan={props,inst:pk(inst),all:pk(all),sys:pk(sys),dis:pk(dis),mem:mem||'',set:(set||'').trim().split('\n'),home:lastComp(home),feed:(feed||'').trim().split('\n').map(x=>x.trim())};scan.susp=suspOf(sus,scan.sys);scan.susp.forEach(p=>scan.dis.add(p));
     sel=new Set(items().filter(i=>i[4]==='s').map(i=>i[0]));act=new Map();
     ast=null;aMute=new Set();renderSpec();render();renderHome();updateSteps();log(tr('Skan: ','Scan: ')+scan.inst.size+tr(' pakietów, rozpoznano ',' packages, recognised ')+items().filter(i=>i[2]!=='other').length);
   }catch(e){scan=null;$('cats').innerHTML='<div class="empty err">'+tr('Błąd skanowania: ','Scan error: ')+esc(e.message||e)+'</div>'}
   busy=false;setConn();$('bAllSafe').disabled=$('bNone').disabled=$('bRep').disabled=$('bRep2').disabled=$('bRep3').disabled=!scan;
   if(scan&&adb){appSnap();await effBefore();await nRead();await snAfterScan()}
 }
-function items(){const out=[];for(const p of scan.inst){if(!scan.sys.has(p))continue;if(isProtected(p)){if(scan.sys.has(p))out.push([p,'','lock','','x']);continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
+function items(){const out=[];for(const p of scan.inst){if(!scan.sys.has(p))continue;if(isProtected(p)){if(scan.sys.has(p))out.push(lockItem(p));continue}const r=lookup(p);if(r)out.push(r);else if(scan.sys.has(p))out.push(isOvl(p)?ovl(p):isCrit(p)?[p,'','crit','','k']:[p,'','other','','u'])}return out}
 /* Twoje aplikacje (zainstalowane przez użytkownika): [pakiet, nazwa, kategoria ACATS, opis, 'y' (lub 'x' zablokowana), nazwa EN, opis EN, ocena z bazy] */
 function uItems(){if(!scan)return [];const out=[];for(const p of scan.inst){if(scan.sys.has(p))continue;const r=lookup(p),a=AMAP.get(p);
   out.push([p,r?r[1]:a?a[1]:'',aCat(p),r?r[3]:'',isProtected(p)?'x':'y',r?r[5]:'',r?r[6]:'',r?r[4]:''])}return out}
@@ -2023,6 +2035,18 @@ function rmBlocked(){return rmBlk||+((scan&&scan.props&&scan.props['ro.build.ver
 function gone(p){return sel.has(p)||(rmBlocked()&&scan.sys.has(p)&&pTgt(p)==='off')}
 function fixSel(){if(!scan||!rmBlocked())return;for(const p of [...sel])if(scan.sys.has(p)){sel.delete(p);if(scan.dis.has(p))act.delete(p);else act.set(p,'off')}}
 function pTgt(p){return sel.has(p)?'rm':act.get(p)||(scan&&scan.dis.has(p)?'off':'on')}
+/* Plan awaryjny, gdy system blokuje usuwanie (np. Nokia 8000, nowsze Androidy): najpierw wyłączenie, potem wstrzymanie aplikacji. Oba stany cofa przełącznik „włączona” w kroku 3. */
+const SUSPQ="dumpsys package packages 2>/dev/null | grep -E '^  Package \\[|^ +User 0:.*suspended=true'";
+function suspOf(t,sys){const out=new Set();let cur=null;for(const l of String(t||'').split('\n')){const m=/^  Package \[([^\]]+)\]/.exec(l);if(m)cur=m[1];else if(cur&&/suspended=true/.test(l)&&sys.has(cur))out.add(cur)}return out}
+async function offPkg(p){const a=(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();
+  if(/disabled/i.test(a)&&!/Exception|Error/.test(a))return {ok:true,how:'dis',o:a};
+  if(!scan.sys.has(p)||isCrit(p)||/Unknown package/i.test(a))return {ok:false,o:a};
+  const b=(await adb.shell('pm suspend --user 0 '+p+' 2>&1')).trim(),ok=/suspended state: true/i.test(b);
+  if(ok){scan.susp.add(p);await adb.shell('am force-stop '+p+' 2>&1').catch(()=>{})}
+  return {ok,how:'susp',o:a.split('\n')[0]+' | '+b.split('\n')[0]}}
+async function onPkg(p){let o='';if(scan.susp.has(p)){o=(await adb.shell('pm unsuspend --user 0 '+p+' 2>&1')).trim();if(!/suspended state: false/i.test(o))return {ok:false,o};scan.susp.delete(p)}
+  const r=(await adb.shell('pm enable '+p+' 2>&1')).trim();return {ok:/enabled/i.test(r)&&!/Exception|Error/.test(r)||!!o,o:(o?o+' | ':'')+r.split('\n')[0]}}
+const howT=h=>h==='susp'?tr('system nie pozwala jej usunąć ani wyłączyć – zostaje wstrzymana (nie działa i nie da się jej otworzyć)','the system does not allow removing or disabling it – it stays suspended (it does not run and cannot be opened)'):tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled');
 /* zalecenie dla aplikacji na podstawie oceny ryzyka z bazy */
 function recHtml(i,noRm){const r=i[4];
   const t=r==='y'?(i[7]==='s'?['warn',tr('usuń, jeśli nie używasz','remove if unused')]:['no',tr('według uznania','your choice')]):r==='s'?(noRm?['rm',tr('wyłączyć','disable')]:['rm',tr('usunąć','remove')]):r==='c'?['warn',tr('zostaw, jeśli używasz','keep if you use it')]:r==='k'?['keep',tr('zostaw – krytyczna','keep – critical')]:r==='x'?['no','🔒 '+tr('zablokowana','locked')]:['no',tr('zostaw – brak opisu','keep – undescribed')];
@@ -2169,13 +2193,13 @@ function sn2Put(r){const k=effKey();if(!k)return;const a=sn2All();if(r){r.at=Dat
 /* Jedna migawka: pakiety (zainstalowane / systemowe / wyłączone), powiadomienia z 3 źródeł (uprawnienie, AppOps, kanał powiadomień), aktywne powiadomienia, ustawienia i zasoby */
 async function snapRead(label){
   const o=(await adb.shell("pm list packages;echo @@;pm list packages -u;echo @@;pm list packages -s;echo @@;pm list packages -d;echo @@;"+
-    "dumpsys package packages 2>/dev/null | grep -E '^  Package \\[|android.permission.POST_NOTIFICATIONS: granted=';echo @@;"+
+    "dumpsys package packages 2>/dev/null | grep -E '^  Package \\[|^ +User 0:.*suspended=true|android.permission.POST_NOTIFICATIONS: granted=';echo @@;"+
     "dumpsys appops 2>/dev/null | grep -E '^ *Package |POST_NOTIFICATION';echo @@;"+
     "dumpsys notification 2>/dev/null | grep -E 'AppSettings: |Notification List|NotificationRecord\\(|Snoozed|Ranking|Archive';echo @@;"+
-    "settings get global private_dns_mode;settings get global private_dns_specifier;settings get global window_animation_scale;settings get global transition_animation_scale;settings get global animator_duration_scale;settings get system open_personal_assistant;settings get secure assistant_screen_type;echo @@;"+
+    "settings get global private_dns_mode;settings get global private_dns_specifier;settings get global window_animation_scale;settings get global transition_animation_scale;settings get global animator_duration_scale;settings get system open_personal_assistant;settings get secure assistant_screen_type;settings get secure sleep_timeout;echo @@;"+
     "dumpsys battery 2>/dev/null | grep -E '^ *level'",300)).split('@@\n');
   const pk=t=>new Set((t||'').split('\n').map(l=>l.trim().replace(/^package:/,'')).filter(Boolean));
-  const inst=pk(o[0]),all=pk(o[1]),sys=pk(o[2]),dis=pk(o[3]),P={};
+  const inst=pk(o[0]),all=pk(o[1]),sys=pk(o[2]),dis=pk(o[3]),P={};suspOf(o[4],sys).forEach(p=>dis.add(p));
   const row=p=>P[p]||(P[p]=[inst.has(p)?1:0,sys.has(p)?1:0,dis.has(p)?1:0,'','','','',0]);
   all.forEach(p=>row(p));inst.forEach(p=>row(p));
   let cur=null;for(const l of (o[4]||'').split('\n')){const m=/^  Package \[([^\]]+)\]/.exec(l);if(m){cur=m[1];continue}
@@ -2187,7 +2211,7 @@ async function snapRead(label){
     let m=/AppSettings: ([\w.]+) \(\d+\)(.*)/.exec(l);if(m){const im=/importance=(\w+)/.exec(m[2]);if(P[m[1]]&&im)P[m[1]][6]=im[1];continue}
     if(inList&&/NotificationRecord\(/.test(l)){m=/pkg=([\w.]+) user=/.exec(l);if(m&&P[m[1]])P[m[1]][7]++}}
   const st=(o[7]||'').split('\n').map(x=>x.trim()),bat=+((/level:\s*(\d+)/.exec(o[8]||''))||[])[1]||0,ms=await measure();
-  return {at:Date.now(),label,bat,ms,set:{dnsM:st[0]||'',dnsH:st[1]||'',an:[st[2]||'',st[3]||'',st[4]||''],feed:[st[5]||'',st[6]||'']},p:P}}
+  return {at:Date.now(),label,bat,ms,set:{dnsM:st[0]||'',dnsH:st[1]||'',an:[st[2]||'',st[3]||'',st[4]||''],feed:[st[5]||'',st[6]||''],sleep:st[7]||''},p:P}}
 /* Faktyczny stan powiadomień aplikacji: wyłączone, jeśli którekolwiek z trzech źródeł mówi „nie” */
 function nEff(r){if(!r||!r[0])return 'na';const perm=r[3],op=r[5],imp=r[6];
   if(perm==='0'||/^(ignore|deny|errored)$/.test(op)||imp==='NONE')return 'off';if(perm==='1'||op||imp)return 'on';return 'na'}
@@ -2197,6 +2221,7 @@ const sT=v=>tr(...(sTxt[v]||[v,v]));
 function sSet(S,it){if(!S)return null;const s=S.set;
   if(it.n==='dns'){return it.w==='off'?(s.dnsM==='off'?'ok':'no'):(s.dnsM==='hostname'&&s.dnsH===it.w?'ok':'no')}
   if(it.n==='anim'){return s.an.every(x=>+x===+it.w)?'ok':'no'}
+  if(it.n==='sleep')return s.sleep===undefined?null:s.sleep===it.w?'ok':'no';
   if(it.n==='feed'){const off=it.w==='off';return it.kd==='mi'?(s.feed[0]===(off?'0':'1')?'ok':'no'):(s.feed[1]===(off?'0':'2')?'ok':'no')}
   return null}
 /* Porównanie: dla każdej zamówionej zmiany – co zamówiliśmy, co było zaraz po i co jest teraz */
@@ -2229,7 +2254,7 @@ function snRes(s){const B=s.before,T=s.after||s.mid;if(!T||!B)return '';const g=
   t+=row(tr('Aktywne powiadomienia','Active notifications'),cnt(B,r=>r[7]>0),cnt(T,r=>r[7]>0),x=>String(x));
   return t+'</table>'}
 const vIcon={ok:'✔',part:'◐',back:'↩',fail:'✘',wait:'…'};
-function vText(r){const it=r.it,w=it.k==='n'?(it.w==='off'?tr('wyłączyć powiadomienia','turn notifications off'):tr('włączyć powiadomienia','turn notifications on')):it.k==='s'?tr('ustawienie: ','setting: ')+({dns:tr('Prywatny DNS','Private DNS'),anim:tr('animacje','animations'),feed:tr('panel po lewej','left panel')})[it.n]:it.w==='rm'?tr('usunąć','remove'):it.w==='off'?tr('wyłączyć','disable'):tr('włączyć','enable');return w}
+function vText(r){const it=r.it,w=it.k==='n'?(it.w==='off'?tr('wyłączyć powiadomienia','turn notifications off'):tr('włączyć powiadomienia','turn notifications on')):it.k==='s'?tr('ustawienie: ','setting: ')+({dns:tr('Prywatny DNS','Private DNS'),anim:tr('animacje','animations'),feed:tr('panel po lewej','left panel'),sleep:tr('wyłączanie po bezczynności','turn off when idle')})[it.n]:it.w==='rm'?tr('usunąć','remove'):it.w==='off'?tr('wyłączyć','disable'):tr('włączyć','enable');return w}
 function snRender(){const b=$('snc');if(!b)return;const s=adb?sn2Get():null;
   if(!s||!s.plan||!s.before){b.innerHTML='';b.classList.remove('wait');return}
   const R=cmpSnap(s),dt=new Date(s.plan.at).toLocaleString(lang==='en'?'en-GB':'pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -2299,10 +2324,10 @@ async function run(){
   if(asked)armed=true;
   if(!armed){armed=true;$('bRun').textContent=tr('Na pewno? Kliknij ponownie (','Sure? Click again (')+(pa.length+dlf.length)+')';setTimeout(()=>{armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes')},5000);return}
   armed=false;$('bRun').textContent=tr('Zastosuj zmiany','Apply changes');busy=true;setConn();$('bRun').disabled=true;
-  const dns=$('oDns').value,feed=isTv()||$('oFeed').disabled?'':$('oFeed').value,anim=$('oAnim').value,dex=$('oDex').checked,reb=$('oReboot').checked;
-  const steps=(dlf.length?1:0)+nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(feed?1:0)+(anim?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
+  const dns=$('oDns').value,feed=isTv()||$('oFeed').disabled?'':$('oFeed').value,anim=$('oAnim').value,dex=$('oDex').checked,cache=$('oCache').checked,slp=isTv()?$('oSleep').value:'',reb=$('oReboot').checked;
+  const steps=(dlf.length?1:0)+nl.length+usr.length+pk.length+dl.length+el.length+(dns?1:0)+(feed?1:0)+(anim?1:0)+(slp?1:0)+(cache?1:0)+(dex?1:0)+(reb?1:0);let k=0,ok=0;
   const plan=[];nl.forEach(([p,off])=>plan.push({k:'n',p,w:off?'off':'on'}));usr.concat(pk).forEach(p=>plan.push({k:'p',p,w:'rm'}));dl.forEach(p=>plan.push({k:'p',p,w:'off'}));el.forEach(p=>plan.push({k:'p',p,w:'on'}));
-  if(dns)plan.push({k:'s',n:'dns',w:dns});if(feed)plan.push({k:'s',n:'feed',w:feed,kd:feedKind()});if(anim)plan.push({k:'s',n:'anim',w:anim});
+  if(dns)plan.push({k:'s',n:'dns',w:dns});if(feed)plan.push({k:'s',n:'feed',w:feed,kd:feedKind()});if(anim)plan.push({k:'s',n:'anim',w:anim});if(slp)plan.push({k:'s',n:'sleep',w:slp});
   const rec=(p,k,o)=>{const it=plan.find(x=>x.p===p&&(k?x.k===k:x.k!=='n'));if(it)it.o=String(o).replace(/\s+/g,' ').trim().slice(0,140)};
   const t0=Date.now(),wk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('workT').textContent=tr('Trwa praca w tle – ','Working in the background – ')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},1000);
   $('workT').textContent=tr('Trwa praca w tle – 0:00','Working in the background – 0:00');$('workS').textContent=isTv()?tr('Nie wyłączaj telewizora i nie zamykaj tej karty. To może chwilę potrwać – urządzenie się nie zawiesiło.','Keep the TV on and this tab open. This may take a while – the device has not frozen.'):tr('Nie odłączaj kabla i nie zamykaj tej karty. To może chwilę potrwać – telefon się nie zawiesił.','Keep the cable connected and this tab open. This may take a while – the phone has not frozen.');
@@ -2314,8 +2339,8 @@ async function run(){
   try{
     if(plan.length){$('progTxt').textContent=tr('Zapisuję stan telefonu przed zmianami…','Saving the phone state before the changes…');
       try{const b=await snapRead('before');sn2Put({before:b,plan:{at:Date.now(),items:plan,reboot:reb}});log('📸 '+tr('Zapisano stan „przed” (pakiety, powiadomienia, ustawienia).','Saved the “before” state (packages, notifications, settings).'))}catch(e){log(tr('Nie udało się zapisać stanu „przed”: ','Could not save the “before” state: ')+(e.message||e))}}
-    const tgt=pa.concat(dl);if(tgt.length){$('progTxt').textContent=tr('Mierzę pamięć przed czyszczeniem…','Measuring memory before cleaning…');
-      try{const m=await measure(),ps=await pssOf(tgt),old=effGet();effPut({before:old&&old.run&&!old.after?old.before:m,run:{at:Date.now(),n:tgt.length,pss:ps.kb,procs:ps.n}});
+    const tgt=pa.concat(dl);if(tgt.length||cache||dlf.length){$('progTxt').textContent=tr('Mierzę pamięć przed czyszczeniem…','Measuring memory before cleaning…');
+      try{const m=await measure(),ps=await pssOf(tgt),old=effGet();effPut({before:old&&old.run&&!old.after?old.before:m,run:{at:Date.now(),n:tgt.length,pss:ps.kb,procs:ps.n,f0:m?m.dfA:0}});if(tgt.length)
         log('ℹ '+tr('Przed czyszczeniem: wybrane aplikacje (','Before cleaning: the chosen apps (')+tgt.length+tr(') zajmują ',') use ')+Math.round(ps.kb/1024)+tr(' MB RAM-u w ',' MB of RAM in ')+ps.n+tr(' procesach.',' processes.'))}catch(e){}}
     if(nl.length){let nok=0;for(const [p,off] of nl){const o=await adb.shell(nCmd(p,off),30),bad=/Exception|Error|not (?:a changeable|requested)|Unknown/i.test(o);
         rec(p,'n',o);if(bad)log('✘ '+(off?tr('Wycisz ','Silence '):tr('Włącz powiadomienia ','Enable notifications '))+p+': '+o.trim());else{nok++;ast[p]=off?'off':'on';log((off?'🔕 ':'🔔 ')+p)}tick(tr('Powiadomienia: ','Notifications: ')+p)}
@@ -2324,11 +2349,12 @@ async function run(){
     for(const p of usr){const r=(await adb.shell('pm uninstall '+p+' 2>&1',60)).trim(),good=/Success/.test(r);rec(p,'p',r);if(good){uok++;scan.inst.delete(p);sel.delete(p);act.delete(p);aMute.delete(p)}log((good?'🗑 ':'✘ ')+p+'  '+r);tick(tr('Odinstalowywanie: ','Uninstalling: ')+p)}
     if(usr.length)log(tr('Odinstalowano Twoich aplikacji: ','Your apps uninstalled: ')+uok+'/'+usr.length+'.');
     let fb=0;for(const p of pk){const r=(await adb.shell('pm uninstall -k --user 0 '+p+' 2>&1')).trim(),good=/Success/.test(r);rec(p,'p',r);if(good){ok++;scan.inst.delete(p);if(ses)sessAdd(ses,p)}
-      else if(/only root can delete/i.test(r)){/* nowsze Androidy (np. Pixel, Android 16) blokują usuwanie części aplikacji systemowych bez roota – wtedy wyłączamy */
-        rmBlk=true;const d=scan.dis.has(p)?'disabled':(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim();rec(p,'p',r+' | '+d);if(/disabled/i.test(d)&&!/Exception|Error/.test(d)){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+tr('system nie pozwala usunąć tej aplikacji bez roota – zostaje wyłączona','the system does not allow removing this app without root – it stays disabled'));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
+      else if(!/not installed for|Unknown package/i.test(r)){/* blokada systemu – wyłączamy, a gdy i to zablokowane, wstrzymujemy */
+        if(/only root can delete/i.test(r))rmBlk=true;const d=scan.dis.has(p)?{ok:true,how:'dis',o:'disabled'}:await offPkg(p);rec(p,'p',r+' | '+d.o);
+        if(d.ok){fb++;scan.dis.add(p);sel.delete(p);log('⏸ '+p+'  '+howT(d.how));tick(tr('Wyłączanie: ','Disabling: ')+p);continue}}
       log((good?'✔ ':'✘ ')+p+'  '+r);tick(tr('Usuwanie: ','Removing: ')+p)}
-    let dok=0;for(const p of dl){const r=(await adb.shell('pm disable-user --user 0 '+p+' 2>&1')).trim(),good=/disabled/i.test(r)&&!/Exception|Error/.test(r);rec(p,'p',r);if(good){dok++;scan.dis.add(p);act.delete(p)}log((good?'⏸ ':'✘ ')+p+'  '+r);tick(tr('Wyłączanie: ','Disabling: ')+p)}
-    let eok=0;for(const p of el){const r=(await adb.shell('pm enable '+p+' 2>&1')).trim(),good=/enabled/i.test(r)&&!/Exception|Error/.test(r);rec(p,'p',r);if(good){eok++;scan.dis.delete(p);act.delete(p)}log((good?'▶ ':'✘ ')+p+'  '+r);tick(tr('Włączanie: ','Enabling: ')+p)}
+    let dok=0;for(const p of dl){const d=await offPkg(p),r=d.how==='susp'&&d.ok?howT('susp'):d.o,good=d.ok;rec(p,'p',d.o);if(good){dok++;scan.dis.add(p);act.delete(p)}log((good?'⏸ ':'✘ ')+p+'  '+r);tick(tr('Wyłączanie: ','Disabling: ')+p)}
+    let eok=0;for(const p of el){const {ok:good,o:r}=await onPkg(p);rec(p,'p',r);if(good){eok++;scan.dis.delete(p);act.delete(p)}log((good?'▶ ':'✘ ')+p+'  '+r);tick(tr('Włączanie: ','Enabling: ')+p)}
     if(dl.length||el.length)log(tr('Wyłączono ','Disabled ')+dok+'/'+dl.length+tr(', włączono ',', enabled ')+eok+'/'+el.length+'.');
     if(dlf.length){let fok=0,fb=0;for(let i=0;i<dlf.length;i+=40){const ch=dlf.slice(i,i+40);
         const o=await adb.shell(ch.map(f=>'rm -f -- '+shq(SDC+'/'+f.p)+' && echo "OK '+f.s+'"').join(';')+' 2>&1',120);
@@ -2344,7 +2370,14 @@ async function run(){
       if(scan.feed)scan.feed[k==='mi'?0:1]=off?'0':k==='mi'?'1':'2';
       log('✔ '+tr('Panel po lewej (Google Discover): ','Left panel (Google Discover): ')+(off?tr('wyłączony','off'):tr('włączony','on'))+tr(' – sprawdź, przesuwając ekran główny w prawo. Jeśli kanał nadal jest, wyłącz go w Ustawienia → Ekran główny.',' – check by swiping the home screen right. If the feed is still there, turn it off in Settings → Home screen.'));tick(tr('Panel po lewej','Left panel'));feedUi()}
     if(anim){await adb.shell('settings put global window_animation_scale '+anim+';settings put global transition_animation_scale '+anim+';settings put global animator_duration_scale '+anim);log('✔ '+tr('Animacje: ','Animations: ')+anim+'×');tick(tr('Animacje','Animations'))}
+    if(slp){const o=(await adb.shell('settings put secure sleep_timeout '+slp+' 2>&1;settings get secure sleep_timeout')).trim().split('\n').pop().trim(),good=o===slp;log((good?'✔ ':'✘ ')+tr('Wyłączanie po bezczynności: ','Turn off when idle: ')+(good?$('oSleep').selectedOptions[0].textContent:o));tick(tr('Wyłączanie po bezczynności','Turn off when idle'))}
     if(plan.length&&sn2Get()&&sn2Get().plan){$('progTxt').textContent=tr('Sprawdzam, co się faktycznie zmieniło…','Checking what actually changed…');try{const m=await snapRead('mid'),s=sn2Get();s.mid=m;sn2Put(s);log('📸 '+tr('Zapisano stan „zaraz po zmianach”.','Saved the “right after” state.'))}catch(e){log(tr('Nie udało się odczytać stanu po zmianach: ','Could not read the state after the changes: ')+(e.message||e))}}
+    if(cache){$('progTxt').textContent=tr('Czyszczę pamięć podręczną wszystkich aplikacji…','Clearing the cache of all apps…');
+      /* cel większy niż dysk: system czyści wszystko, co może, a na końcu może zgłosić „Failed to free” – liczy się faktycznie zwolnione miejsce */
+      let a=0,b=0,o='';try{a=(await measure()).dfA;o=(await adb.shell('pm trim-caches 1000000M 2>&1',600)).trim();b=(await measure()).dfA}catch(e){o=String(e.message||e)}
+      const bad=/SecurityException|Unknown command|not allowed|timeout/i.test(o)&&b-a<1024;
+      log((bad?'✘ ':'✔ ')+tr('Pamięć podręczna aplikacji: ','App cache: ')+(bad?o.split('\n')[0].slice(0,140):b-a>=1024?tr('zwolniono ','freed ')+fsz((b-a)*1024):tr('nie było czego czyścić','nothing to clear')));tick(tr('Pamięć podręczna wyczyszczona','Cache cleared'))}
+    {const e=effGet();if(e&&e.run&&e.run.f0)try{e.run.f1=(await measure()).dfA;if(pa.length+dl.length)e.run.n=ok+uok+fb+dok;effPut(e);log('💾 '+tr('Wolne miejsce: przed ','Free space: before ')+fsz(e.run.f0*1024)+tr(', po ',', after ')+fsz(e.run.f1*1024))}catch(x){}}
     if(dex){$('progTxt').textContent=isTv()?tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie wyłączaj telewizora…','Optimizing apps – this takes a few to over ten minutes, keep the TV on…'):tr('Optymalizacja aplikacji – to potrwa kilka–kilkanaście minut, nie odłączaj kabla…','Optimizing apps – this takes a few to over ten minutes, keep the cable connected…');log('… '+tr('optymalizacja aplikacji','optimizing apps')+' (bg-dexopt-job)');const r=await adb.shell('cmd package bg-dexopt-job',3600);log('✔ '+tr('Optymalizacja: ','Optimization: ')+(r.trim()||tr('zakończona','done')));tick(tr('Optymalizacja zakończona','Optimization done'))}
     log(tr('Usunięto ','Removed ')+ok+tr(' z ',' of ')+pk.length+tr(' aplikacji.',' apps.')+(fb?tr(' Wyłączono zamiast usunięcia (blokada systemu): ',' Disabled instead of removed (system block): ')+fb+'.':''));
     if(reb&&ses&&ses.pkgs.length){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sessTxt(ses)],{type:'text/plain'}));a.download='debloat-sesja-'+ses.at.slice(0,10)+'.txt';a.click()}catch(e){}log(tr('Lista usuniętych pakietów zapisana (krok 6 → „Cofnij ostatnią sesję” / „Tryb ratunkowy”).','Removed package list saved (step 6 → “Undo last session” / “Rescue mode”).'))}

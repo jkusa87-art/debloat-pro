@@ -126,6 +126,9 @@ Kliknij **Usuń tylko bezpieczne**. Strona zaznaczy wyłącznie zielone pozycje.
 - **Panel po lewej (Google Discover)** – wyłącza kanał z wiadomościami, który pojawia się po przesunięciu ekranu głównego w prawo. Aplikacja Google zostaje, więc wyszukiwarka i Asystent działają. Przez ADB działa na Xiaomi/Redmi/POCO oraz OPPO/OnePlus/realme; na innych telefonach strona podpowie, gdzie to wyłączyć ręcznie. Panel Xiaomi App Vault i Samsung Free usuniesz na liście (kategoria „Reklamy”).
 - **Uruchom ponownie na końcu** – telefon sam się zrestartuje po zmianach. Zalecane.
 
+- **Wyczyść pamięć podręczną wszystkich aplikacji** usuwa tylko pliki tymczasowe. Zalogowanie, ustawienia i Twoje dane zostają. Po wykonaniu zobaczysz, ile miejsca było przed i ile jest po.
+- **Wyłączanie po bezczynności** (tylko telewizor): telewizor sam zgaśnie, gdy przez wybrany czas nikt nie dotknie pilota. Pod ustawieniami jest też podpowiedź, co sprawdzić, gdy telewizor sam włącza się w nocy.
+
 ### Pliki: folder Pobrane i największe pliki (pod ustawieniami systemu)
 
 - **Folder Pobrane** pokazuje wszystkie pobrane pliki, od największego.
@@ -151,6 +154,8 @@ Jeśli na liście jest dużo pozycji **nieopisanych**, możesz pomóc rozbudowa�
 ![Krok 4 – wykonanie zmian](docs/img/06-wykonaj.webp)
 
 W czarnym oknie (dzienniku) widać każdą zmianę. Przycisk **Pobierz dziennik** zapisuje go do pliku. Przyda się, gdy będziesz potrzebować pomocy.
+
+**Gdy urządzenie nie pozwala usunąć aplikacji**, strona sama próbuje dalej: najpierw ją wyłącza, a jeśli i to jest zablokowane, wstrzymuje (aplikacja nie działa i nie da się jej otworzyć). W dzienniku zobaczysz, co się udało. Cofniesz to w kroku 3, przełączając aplikację z powrotem na „włączona”.
 
 ### Ile pamięci zwolniło czyszczenie?
 
