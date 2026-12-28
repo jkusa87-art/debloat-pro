@@ -1,0 +1,400 @@
+0 Interface ADB introuvable – le débogage USB est-il activé ?
+1 Confirmez sur le téléphone : « Autoriser le débogage USB ? » – cochez « Toujours autoriser » et appuyez sur Autoriser.
+2 Erreur de lecture USB
+3 Confirmez d’abord le code de session du Connector.
+4 non autorisé sur le téléviseur
+5 le téléviseur ne répond pas
+6 Code de session de la fenêtre du Connector
+7 Confirmer le code
+8 Connector connecté
+9 Saisissez le code à 32 caractères de la fenêtre du Connector. S’il a expiré, relancez le Connector.
+10 Mettez à jour le Connector – une version avec code de session est requise.
+11 Le Connector n’est pas lancé ou le navigateur bloque l’accès au réseau local.
+12 Impossible de démarrer la connexion au téléviseur. Vérifiez l’accès à Internet (ADB de Google doit être téléchargé la première fois) et cliquez sur « Vérifier à nouveau ».
+13 Préparation de la connexion… la première fois, ADB est téléchargé depuis Google (environ 7 Mo).
+14 Prêt à connecter
+15 Saisissez l’adresse IP du téléviseur.
+16 Connexion… si le téléviseur demande d’autoriser le débogage, cochez « Toujours autoriser » et choisissez OK.
+17 Sur le téléviseur, acceptez « Autoriser le débogage ? » – cochez « Toujours autoriser sur cet ordinateur » et choisissez OK.
+18 vérifiez l’adresse IP, que le débogage est activé et que l’ordinateur est sur le même réseau.
+19 Connecté à
+20 Passez à l’analyse.
+21 Connecté en Wi-Fi :
+22 Aucune réponse du Connector.
+23 Saisissez l’adresse avec le port (p. ex. 192.168.1.50:41234) et le code à 6 chiffres affiché sur le téléviseur.
+24 Association…
+25 Association réussie. Saisissez maintenant l’adresse avec le port de l’écran principal du débogage sans fil et cliquez sur « Connecter ».
+26 Recherche… (jusqu’à quelques secondes)
+27 Trouvé :
+28 Rien trouvé. Vérifiez que le téléviseur est allumé, que le débogage est activé et qu’il est sur le même réseau – ou saisissez l’adresse à la main.
+29 ADB sur le réseau (port 5555)
+30 Débogage sans fil
+31 en attente d’association par code
+32 déjà connecté à cet ordinateur
+33 Appareil Android
+34 Associer
+35 Connecter
+36 terminé ✓
+37 maintenant
+38 si nécessaire
+39 plus tard
+40 Étape
+41 sur
+42 sûr
+43 prudence
+44 non décrit
+45 critique
+46 verrouillé
+47 Téléviseur
+48 téléphone
+49 Connecté
+50 Connexion…
+51 Déconnecté
+52 Non connecté
+53 cliquez, puis autorisez sur le téléphone
+54 Autorisez sur le téléphone ↑
+55 Déconnecter
+56 La connexion au téléviseur a été perdue
+57 La connexion au téléphone a été perdue
+58 Rechercher un nom ou un paquet…
+59 alléger un téléviseur Android en Wi-Fi (ADB)
+60 supprimer les publicités et les applis superflues via le débogage USB (ADB)
+61 Analyser le téléviseur
+62 Analyser le téléphone
+63 Le journal des opérations s’affichera ici.
+64 Appliquer les modifications
+65 Connectez-vous au téléviseur et cliquez sur « Analyser le téléviseur ».
+66 Connectez le téléphone et cliquez sur « Analyser le téléphone ».
+67 Manuellement : appuyez sur <b>Win+R</b>, saisissez <span class="mono">cmd</span> et exécutez <span class="mono">taskkill /IM adb.exe /F</span>. Rebranchez ensuite le câble et cliquez sur <b>Connecter le téléphone</b>.
+68 Fermer adb.exe et connecter
+69 Libérer le téléphone (arrêter ADB)
+70 ✔ Libéré. Rebranchez le câble, puis cliquez sur « Connecter le téléphone ».
+71 Votre version du Connector ne sait pas le faire – fermez sa fenêtre et utilisez la commande ci-dessous (ou téléchargez le nouveau Connector en mode téléviseur).
+72 Ce navigateur ne prend pas en charge WebUSB. Ouvrez cette page dans Chrome, Edge ou Opera sur un ordinateur.
+73 Aucun appareil sélectionné. Si la liste était vide : vérifiez le câble et que le débogage USB est activé.
+74 Connexion… déverrouillez le téléphone s’il est verrouillé.
+75 Le téléphone est occupé par un autre programme – en général le serveur ADB (adb.exe), lancé p. ex. par Debloat Pro Connector, Android Studio ou scrcpy.
+76 Connecté. Passez à l’analyse.
+77 Connecté :
+78 câble débranché
+79 jours
+80 Applis supprimées et désactivées : <b>
+81 – avant le nettoyage, elles avaient <b>
+82 processus</b> en cours et utilisaient <b>
+83 de RAM</b>.
+84 Espace libre : avant <b>
+85 , après <b>
+86 – libéré <b>
+87 Mesurer à nouveau
+88 Recommencer
+89 Résultat du nettoyage
+90 Après le redémarrage, reconnectez-vous au téléviseur – une comparaison avant/après s’affichera ici.
+91 Après le redémarrage, reconnectez le téléphone – une comparaison avant/après s’affichera ici.
+92 Avant
+93 Maintenant
+94 Différence
+95 RAM utilisée
+96 Processus
+97 Stockage utilisé
+98 « Avant » mesuré :
+99 après le démarrage · « maintenant » :
+100 après le démarrage.
+101 L’appareil n’est allumé que depuis quelques minutes – Android lance encore des applis en arrière-plan. Cliquez sur « Mesurer à nouveau » dans quelques minutes.
+102 « Avant » a été mesuré longtemps après le dernier redémarrage et « maintenant » peu après, une partie de la différence de RAM vient donc du redémarrage lui-même.
+103 La suppression des applis système libère surtout de la RAM et des processus – leurs fichiers restent dans le système, le stockage change donc peu (désinstaller vos propres applis en libère davantage).
+104 Supprimer la mesure « avant » enregistrée ? La prochaine analyse en enregistrera une nouvelle.
+105 désactivé
+106 activé
+107 Ce téléphone ne permet pas ce réglage via ADB. Appuyez longuement sur un espace vide de l’écran d’accueil → <b>Paramètres de l’écran d’accueil</b> → désactivez <b>Google Discover</b> / « Balayer pour accéder à Google » ou le panneau <b>Samsung Free</b>.
+108 Le fil d’actualités qui s’affiche en balayant l’écran d’accueil vers la droite. L’appli Google reste (la recherche et l’Assistant continuent de fonctionner).
+109 Actuellement : <b>
+110 Supprimez le panneau App Vault dans la liste (catégorie « Publicités »).
+111 Téléphone
+112 connecté
+113 lecture des informations…
+114 non connecté
+115 Processeur
+116 cœurs
+117 , jusqu’à
+118 · correctif
+119 RAM
+120 libres
+121 Stockage
+122 utilisés sur
+123 Écran
+124 bon
+125 surchauffe
+126 hors service
+127 surtension
+128 froide
+129 Batterie
+130 en charge
+131 · pleine
+132 état :
+133 cycles
+134 Temps de fonctionnement
+135 depuis le dernier redémarrage
+136 Paquets
+137 installés,
+138 système
+139 DNS privé
+140 Applis
+141 cliquez sur « Analyser » à l’étape 3
+142 Connexion
+143 Analyse…
+144 Analyse :
+145 paquets, reconnus :
+146 Erreur d’analyse :
+147 Sur le téléphone :
+148 Les paramètres de notification de l’appli sont ouverts sur le téléphone.
+149 Appuyez sur <b>Afficher les notifications</b> pour les <b>désactiver</b>.
+150 Appuyez sur <b>Afficher les notifications</b> pour les <b>activer</b>.
+151 Cliquez ensuite sur « Suivant ».
+152 Rien ne s’est ouvert ? Déverrouillez l’écran du téléphone.
+153 Suivant
+154 Terminé
+155 Notifications (via les paramètres du téléphone) : vérifiées
+156 La page ne modifie pas ces notifications (téléphone, SMS, alarmes, applis critiques)
+157 toujours activé
+158 aucun changement
+159 L’appli ne demande pas l’autorisation d’envoyer des notifications
+160 n’en envoie pas
+161 désactiver
+162 garder – important
+163 à vous de choisir
+164 Ouvrir les paramètres de notification de cette appli sur le téléphone
+165 Paramètres de notification sur le téléphone
+166 Désactivé dans les paramètres du téléphone – vous ne pouvez l’activer que là (bouton ⚙)
+167 dans les paramètres
+168 L’appli sera désactivée ou supprimée
+169 Notifications après l’exécution :
+170 Android ne permet pas de supprimer cette appli sans root – elle peut seulement être désactivée
+171 Désinstalle l’appli avec ses données
+172 Supprime l’appli de façon réversible – vous pouvez la restaurer à l’étape 6
+173 Appli après l’exécution :
+174 Annuler la suppression
+175 Annuler
+176 Supprimer
+177 Appli – état et choix
+178 Notifications de cette appli
+179 Appli
+180 Nous conseillons
+181 Après l’exécution
+182 désactiver :
+183 supprimer :
+184 Tout garder
+185 Tout désactiver
+186 Tout supprimer
+187 à supprimer / total
+188 Couper toutes les notifications
+189 Activer les notifications
+190 Réinstallez-les depuis le Play Store – étape 6 → « Applis récemment désinstallées ».
+191 <b>Android
+192 :</b> avant Android 13, le système ne permet pas de modifier les notifications via ADB. Marquez avec les interrupteurs ce qu’il faut désactiver (ou cliquez sur « Désactiver les notifications suggérées »), puis cliquez sur <b>Désactiver la sélection sur le téléphone</b> – la page ouvre tour à tour les paramètres de notification de chaque appli sur le téléphone déverrouillé ; il vous suffit d’appuyer sur l’interrupteur et de cliquer sur <b>Suivant</b>.
+193 Désactiver la sélection sur le téléphone
+194 Actualiser l’état des notifications
+195 Applis système
+196 Préinstallées par le fabricant, l’opérateur et Google. Supprimées de façon réversible – restaurez-les à l’étape 6.
+197 <b>Cet Android ne permet pas de supprimer les applis système sans root</b> (bloqué depuis Android 17). Au lieu de les supprimer, la page les <b>désactivera</b> – elles ne démarrent pas, ne tournent pas en arrière-plan et n’utilisent ni RAM ni batterie ; seul le fichier reste dans le stockage système. Les applis que vous avez installées (le groupe « Vos applis » ci-dessous) peuvent toujours être désinstallées.
+198 Vos applis
+199 Installées par vous, jeux compris. Vous pouvez les désactiver, les supprimer ou couper leurs notifications. La suppression désinstalle l’appli avec ses données – elle ne revient qu’en la réinstallant depuis le Play Store.
+200 Aucun résultat.
+201 Dont vos applis (désinstallation avec les données) :
+202 À désactiver :
+203 , à activer :
+204 Notifications à modifier :
+205 Notifications à modifier sur le téléphone :
+206 – cliquez sur « Désactiver la sélection sur le téléphone » à l’étape 3.
+207 Fichiers à supprimer :
+208 Ainsi que les réglages système choisis. Pour garder une appli, cliquez sur « ↶ Annuler » à côté d’elle à l’étape 3.
+209 Analysez d’abord le téléviseur.
+210 Analysez d’abord le téléphone.
+211 le système ne permet ni de la supprimer ni de la désactiver – elle reste suspendue (elle ne tourne pas et ne peut pas être ouverte)
+212 le système ne permet pas de supprimer cette appli sans root – elle reste désactivée
+213 supprimer si inutilisée
+214 désactiver
+215 supprimer
+216 garder si vous l’utilisez
+217 garder – critique
+218 garder – non décrite
+219 supprimée
+220 désactivée
+221 activée
+222 Plus gros fichiers : <b>
+223 Téléchargements : <b>
+224 total <b>
+225 Aucun fichier de plus de 20 Mo.
+226 Le dossier Téléchargements est vide.
+227 cochés pour suppression (tous) : <b>
+228 Recherche des plus gros fichiers de l’appareil… (jusqu’à une minute)
+229 Lecture du dossier Téléchargements…
+230 Plus gros fichiers :
+231 Téléchargements, fichiers :
+232 Erreur :
+233 Dernier avertissement avant la suppression
+234 Attention : cela peut endommager l’appareil
+235 Paquets inconnus – soyez prudent
+236 <p>Ces paquets ne sont <b>pas dans notre base</b> – nous ne savons pas avec certitude ce qu’ils font. Ils sont peut-être inutiles, mais ils peuvent aussi gérer des fonctions importantes.</p><p>Supprimez-les un par un et vérifiez à chaque fois que tout fonctionne. Toute appli supprimée peut être restaurée à l’étape 6 tant que l’appareil démarre.</p>
+237 Supprimer quand même
+238 Modifier à mes risques
+239 Annuler
+240 Notifications importantes
+241 Cette appli envoie généralement des notifications importantes (p. ex. codes de paiement, suivi de colis, messages). Les désactiver quand même ?
+242 Désactiver
+243 Impossible d’ouvrir les paramètres :
+244 Paramètres de notification ouverts sur le téléphone :
+245 (déverrouillez l’écran si vous ne les voyez pas).
+246 Cette catégorie contient des applis aux notifications importantes. Toutes les désactiver ?
+247 Tout désactiver
+248 Rapport pour l’auteur de la page (facultatif)
+249 <p>Le rapport aide à ajouter les paquets de votre appareil à la base. Il contient <b>uniquement</b> ce que vous voyez ci-dessous : modèle, version d’Android et noms des paquets système. Il ne contient <b>pas</b> vos applis, ni le numéro de série, l’adresse IP ou le compte Google.</p><p>Si vous le souhaitez, indiquez ce que vous avez supprimé et si quelque chose a cessé de fonctionner – c’est l’information la plus précieuse.</p>
+250 P. ex. Alexa et Philips App Gallery supprimés – tout fonctionne. Après la suppression de X, … ne fonctionne plus
+251 Envoyer via Gmail
+252 Copier
+253 Télécharger le fichier
+254 Fermer
+255 Rapport avant / après nettoyage
+256 <p>Le rapport montre quelles modifications ont <b>réellement</b> fonctionné : ce que nous avons demandé et l’état avant, juste après et après le redémarrage – surtout pour les notifications (autorisation, AppOps, canal, notifications actives). Il contient le modèle, la version d’Android et les noms des paquets. Il ne contient <b>pas</b> votre numéro de série, votre adresse IP ni votre compte.</p>
+257 (Le rapport complet se trouve dans les fichiers téléchargés – joignez-les à ce message.)
+258 Gmail s’est ouvert avec le début du rapport. Le rapport complet a été téléchargé sous forme de fichiers – joignez-les et envoyez.
+259 Gmail s’est ouvert avec le rapport rempli – cliquez sur « Envoyer ». Les fichiers du rapport ont aussi été téléchargés.
+260 Nettoyage terminé – envoyez un rapport
+261 L’analyse après nettoyage est prête – envoyez un rapport
+262 Ne plus demander
+263 Pas maintenant
+264 Voir le rapport
+265 Copié dans le presse-papiers.
+266 Échec de la copie – sélectionnez le texte à la main.
+267 Après
+268 Juste après
+269 Paquets installés
+270 Paquets désactivés
+271 Applis aux notifications désactivées
+272 Notifications actives
+273 désactiver les notifications
+274 activer les notifications
+275 réglage :
+276 animations
+277 panneau gauche
+278 extinction en cas d’inactivité
+279 activer
+280 Ce qui a réellement changé
+281 État affiché : <b>juste après les modifications</b>.
+282 Après le redémarrage, reconnectez-vous et cliquez sur « Analyser » – la page lira l’état « après » et vérifiera si les modifications ont tenu (certaines applis récupèrent leurs notifications après un redémarrage).
+283 sur
+284 modifications ont fonctionné
+285 désactivé au lieu de supprimé
+286 annulé après le redémarrage
+287 sans effet
+288 applis ont toujours leurs notifications activées malgré notre modification. Les détails (autorisation, AppOps, canal, notifications actives) sont dans le rapport.
+289 Résultat
+290 annulé
+291 échec
+292 En dehors de notre liste, ont aussi changé : <b>
+293 éléments (dans le rapport).
+294 Relire l’état
+295 Lire l’état « après » maintenant
+296 Rapport avant / après
+297 Télécharger les données (JSON)
+298 État enregistré : “
+299 après
+300 juste après
+301 Impossible de lire l’état :
+302 Supprimer les états « avant » et « après » enregistrés ? La prochaine analyse en enregistrera un nouveau.
+303 Impossible d’enregistrer l’état « avant » :
+304 Désinstaller vos applis ?
+305 Ces applis que vous avez installées seront <b>désinstallées avec leurs données</b> (connexions, sauvegardes de jeux, réglages). Vous ne pourrez les récupérer qu’en les réinstallant depuis le Play Store.
+306 Désinstaller et appliquer
+307 Supprimer les fichiers ?
+308 </b> fichiers (
+309 ). <b>Cette action est irréversible</b> – les fichiers ne vont pas dans une corbeille.
+310 Parmi eux se trouvent des photos ou des vidéos (<b>
+311 </b>) – elles disparaîtront aussi de la galerie. Si vous n’avez pas de copie, cliquez sur « Annuler » et faites-en une dans Phone Backup.
+312 Supprimer les fichiers et appliquer
+313 Vous êtes sûr ? Cliquez à nouveau (
+314 Travail en arrière-plan –
+315 Travail en arrière-plan – 0:00
+316 Laissez le téléviseur allumé et cet onglet ouvert. Cela peut prendre un moment – l’appareil n’est pas bloqué.
+317 Laissez le câble branché et cet onglet ouvert. Cela peut prendre un moment – le téléphone n’est pas bloqué.
+318 Enregistrement de l’état du téléphone avant les modifications…
+319 État « avant » enregistré (paquets, notifications, réglages).
+320 Mesure de la mémoire avant le nettoyage…
+321 Avant le nettoyage : les applis choisies (
+322 ) utilisent
+323 Mo de RAM dans
+324 processus.
+325 Désactiver les notifications
+326 Activer les notifications
+327 Notifications :
+328 Notifications : modifiées
+329 Xiaomi : activez « Débogage USB (paramètres de sécurité) » dans les options pour les développeurs, reconnectez le téléphone, relancez l’analyse et cliquez sur « Appliquer les modifications ».
+330 Désinstallation :
+331 Vos applis désinstallées :
+332 Désactivation :
+333 Suppression :
+334 Activation :
+335 Désactivées :
+336 , activées :
+337 Fichiers supprimés :
+338 , libéré
+339 Suppression des fichiers
+340 DNS privé :
+341 Panneau gauche (Google Discover) :
+342 – vérifiez en balayant l’écran d’accueil vers la droite. Si le fil est toujours là, désactivez-le dans Paramètres → Écran d’accueil.
+343 Panneau gauche
+344 Animations :
+345 Animations
+346 Extinction en cas d’inactivité :
+347 Extinction en cas d’inactivité
+348 Vérification de ce qui a réellement changé…
+349 État « juste après » enregistré.
+350 Impossible de lire l’état après les modifications :
+351 Vidage du cache de toutes les applis…
+352 Cache des applis :
+353 libéré
+354 rien à vider
+355 Cache vidé
+356 Espace libre : avant
+357 , après
+358 Optimisation des applis – cela prend de quelques minutes à plus de dix, laissez le téléviseur allumé…
+359 Optimisation des applis – cela prend de quelques minutes à plus de dix, laissez le câble branché…
+360 optimisation des applis
+361 Optimisation :
+362 terminée
+363 Optimisation terminée
+364 Supprimé :
+365 applis.
+366 Désactivées au lieu d’être supprimées (blocage du système) :
+367 Liste des paquets supprimés enregistrée (étape 6 → « Annuler la dernière session » / « Mode secours »).
+368 Redémarrage du téléviseur
+369 Redémarrage du téléphone
+370 Redémarrage
+371 redémarrage
+372 Terminé – supprimé :
+373 Notifications modifiées :
+374 Désactivées au lieu d’être supprimées :
+375 (le système bloque leur suppression sans root).
+376 Le téléviseur redémarre – reconnectez-vous quand il sera rallumé.
+377 Le téléphone redémarre.
+378 Interrompu :
+379 Restauration : adb shell cmd package install-existing <package>
+380 Annuler la dernière session / mode secours
+381 Dernière session :
+382 paquets supprimés
+383 Si le téléphone <b>ne démarre pas</b> après le redémarrage (il revient au menu de récupération), branchez-le et cliquez sur « Mode secours », puis choisissez <b>Reboot → Reboot to System</b> dans le menu recovery. La page intercepte le téléphone pendant son démarrage et restaure les paquets – vos données restent. Répétez Reboot jusqu’à ce que la barre soit complète.
+384 Aucune session enregistrée dans ce navigateur. Le mode secours restaurera alors les paquets que vous saisissez ci-dessous.
+385 Annuler la dernière session
+386 Télécharger la liste de la session
+387 Arrêter le mode secours
+388 Mode secours
+389 Choisir le téléphone
+390 Ce navigateur ne prend pas en charge WebUSB (utilisez Chrome/Edge).
+391 Saisissez les noms des paquets à restaurer (séparés par des espaces) :
+392 En attente du téléphone… Dans le menu recovery, choisissez <b>Reboot → Reboot to System</b>. Si la page ne voit jamais le téléphone pendant son démarrage, cliquez sur « Choisir le téléphone » pendant l’affichage du logo.
+393 Restauration
+394 Mode secours : tout est restauré – redémarrage.
+395 Arrêté. Restants :
+396 Restaurer
+397 Aucune appli système supprimée.
+398 Analysez à nouveau le téléphone après la restauration.
+399 Depuis l’analyse précédente (

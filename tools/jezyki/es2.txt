@@ -1,0 +1,382 @@
+400 ) faltan apps tuyas:
+401 Leyendo el historial del teléfono…
+402 Historial de desinstalaciones:
+403 Apps desinstaladas registradas en el historial del teléfono:
+404 El historial procede del registro de batería de Android y suele llegar hasta la última carga completa. No muestra quién desinstaló la app (tú, otra app o esta página). «Play Store» abre la página de la app en el teléfono; toca allí «Instalar». La lista completa también está en Play Store: perfil → Gestionar apps → Gestionar → «No instaladas».
+405 Play Store
+406 No hay desinstalaciones registradas.
+407 abierto en el teléfono
+408 Desconectado para la pestaña de Phone Backup. Después de la copia, cierra esa pestaña y haz clic en «Conectar teléfono».
+409 Teléfono cedido a Phone Backup.
+410 Desconectado.
+411 Código incorrecto o sesión caducada.
+412 Copiado
+413 ninguna predeterminada (el sistema pregunta)
+414 Pantalla de inicio
+415 escanea primero el televisor (paso 3)
+416 instalado
+417 no instalado
+418 Anterior
+419 Play Store: Projectivy Launcher
+420 Play Store se abrió en el televisor: elige «Instalar» con el mando y luego haz clic en «Comprobar».
+421 Projectivy está instalado.
+422 Projectivy aún no está instalado.
+423 No se encontró la pantalla de inicio de Projectivy: ¿está instalado?
+424 Launcher anterior:
+425 (para deshacerlo a mano: cmd package set-home-activity
+426 Launcher predeterminado:
+427 Launcher de fábrica desactivado:
+428 Listo: Projectivy es la pantalla de inicio predeterminada. Pulsa HOME en el mando para comprobarlo.
+429 Configurado, pero el sistema sigue indicando otra pantalla de inicio. Marca «Desactivar también el launcher de fábrica» e inténtalo de nuevo, o activa la sustitución del launcher en los ajustes de Projectivy.
+430 Activado:
+431 Launcher restaurado:
+432 Ha vuelto la pantalla de inicio anterior. Puedes desinstalar Projectivy en los ajustes de apps del televisor.
+433 actualizada el
+434 Estado
+435 eliminada; vuelve sin conexión
+436 no está; instálala desde Play Store
+437 predeterminada
+438 no predeterminada
+439 Abre la página de la app en Play Store. ADB no puede saber si hay una versión más nueva: si la tienda muestra «Actualizar», hay una actualización pendiente; si solo muestra «Abrir», la app está al día.
+440 Abre la página de la app en Play Store.
+441 Copia de seguridad
+442 Cuenta de Google
+443 presente en el teléfono
+444 no detectada: las versiones recientes de Android pueden ocultarlo a ADB. Si Play Store no funciona, inicia sesión en Ajustes → Cuentas.
+445 conecta el teléfono y haz clic en «Comprobar»
+446 Play Store:
+447 En curso…
+448 Activadas:
+449 elige Chrome en el teléfono (Apps predeterminadas)
+450 Predeterminada:
+451 Play Store se abrió en el teléfono:
+452 – toca «Instalar», espera a que termine y vuelve a hacer clic aquí en «Instalar y establecer como predeterminadas».
+453 Falta instalar:
+454 No se pudo establecer como predeterminada:
+455 – configúrala a mano: Ajustes → Aplicaciones → Aplicaciones predeterminadas.
+456 Listo: las apps elegidas están instaladas y son las predeterminadas.
+457 Google Fotos
+458 Los ajustes de copia de seguridad de Fotos están abiertos en el teléfono: activa la copia de seguridad y elige «Ahorro de almacenamiento» en «Calidad de la copia de seguridad».
+459 Fotos se abrió en el teléfono: foto de perfil → Ajustes de Fotos → Copia de seguridad → activar, Calidad de la copia de seguridad → Ahorro de almacenamiento.
+460 Play Store se abrió en el teléfono. Si hay un botón «Actualizar», tócalo; si solo aparece «Abrir», la app está al día. Después haz clic en «Comprobar».
+461 Play Store se abrió en el teléfono: toca «Instalar» y luego haz clic en «Comprobar».
+462 Leyendo el estado de las notificaciones…
+463 Leyendo el estado de las notificaciones…
+464 Obteniendo los iconos de las apps…
+465 Tus apps:
+466 · del sistema:
+467 · con notificaciones desactivadas:
+468 Notificaciones: leídas de
+469 apps
+470 No se pudieron leer las notificaciones:
+471 deja el televisor encendido.
+472 deja el cable conectado.
+473 · errores:
+474 (detalles en el registro, paso 4)
+475 ¿Activar todas las notificaciones?
+476 Estas apps podrán volver a enviar notificaciones:
+477 Activar
+478 Activando notificaciones:
+479 Notificaciones activadas para estas apps:
+480 Quitar anuncios y apps innecesarias mediante depuración USB (ADB)
+481 Una herramienta de servicio profesional: se conecta al teléfono por cable mediante ADB y elimina los módulos publicitarios del sistema, el rastreo y las apps preinstaladas. Sin falsas «limpiezas de memoria», gratis y sin instalar nada. Todo es reversible.
+482 1. Depuración USB
+483 2. Conexión
+484 3. Apps y notificaciones
+485 4. Ejecutar
+486 5. Apps de Google
+487 Activa la depuración USB en el teléfono
+488 La depuración USB permite que un ordenador envíe comandos al teléfono (ADB). Primero desbloquea las «Opciones para desarrolladores», que están ocultas, y activa allí la depuración.
+489 <li>Abre <b class="path">Ajustes → Información del teléfono</b>.</li><li>Toca <b>7 veces</b> el número de compilación / versión hasta ver «Ahora eres desarrollador». El teléfono puede pedirte el PIN.</li><li>Ve a <b class="path">Opciones para desarrolladores</b> (la ruta depende de la marca; mira abajo).</li><li>Activa <b>Depuración por USB</b> y confirma el aviso.</li>
+490 <li><b class="path">Ajustes → Sobre el teléfono</b> → toca 7× <b>Versión de MIUI</b> (HyperOS: <b>Versión del SO</b>).</li><li><b class="path">Ajustes → Ajustes adicionales → Opciones de desarrollador</b>.</li><li>Activa <b>Depuración USB</b>: MIUI te hace esperar 10 s y confirmar varias veces.</li><li>No necesitas «Instalar vía USB» ni «Depuración USB (Ajustes de seguridad)»: no hacen falta para quitar apps.</li>
+491 <li><b class="path">Ajustes → Acerca del teléfono → Información de software</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Opciones de desarrollador</b> (al final del todo) → <b>Depuración de USB</b>.</li><li>Si <b>Auto Blocker</b> está activado (One UI 6+), desactívalo mientras trabajas: bloquea los comandos por USB.</li>
+492 <li><b class="path">Ajustes → Acerca del teléfono</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Sistema y actualizaciones → Opciones de desarrollador</b> → <b>Depuración USB</b>.</li><li>Activa también <b>«Permitir depuración ADB en modo solo carga»</b> si está disponible.</li>
+493 <li><b class="path">Ajustes → Acerca del dispositivo → Versión</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Ajustes adicionales → Opciones de desarrollador</b> (OnePlus: <b class="path">Sistema → Opciones de desarrollador</b>) → <b>Depuración USB</b>.</li>
+494 Motorola, Nokia, Google Pixel y otros
+495 <li><b class="path">Ajustes → Información del teléfono</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Sistema → Opciones para desarrolladores</b> → <b>Depuración por USB</b>.</li>
+496 Aligerar un televisor Android por Wi-Fi (ADB), sin cable
+497 La misma página para televisores Android TV y Google TV (Philips, Sony, TCL, Xiaomi, Hisense, Chromecast). Se conecta al televisor por la red doméstica mediante un pequeño programa para Windows, Debloat Pro Connector, elimina anuncios, rastreo y apps innecesarias, y puede poner el ligero launcher Projectivy en lugar de la pantalla de inicio llena de anuncios. Todo es reversible.
+498 Teléfono (USB)
+499 Televisor (Wi-Fi)
+500 1. Depuración en el televisor
+501 2. Connector y conexión
+502 5. Launcher
+503 6. Restaurar
+504 Apps desinstaladas recientemente
+505 Panel izquierdo (Google Discover)
+506 Sin cambios
+507 Volver a activar
+508 Archivos: Descargas y los archivos más grandes
+509 Libera espacio: instaladores APK antiguos, archivos comprimidos, vídeos olvidados en la galería o en WhatsApp. La carpeta <span class="mono">Android</span> (datos de juegos y apps) se omite. <b>Eliminar archivos no se puede deshacer</b>: no van a la papelera, y las fotos y los vídeos desaparecen también de la galería. Marca solo lo que seguro que no necesitas; haz antes una copia de seguridad (Phone Backup). No hay nada marcado hasta que lo hagas tú.
+510 Carpeta Descargas
+511 Archivos más grandes (más de 20 MB)
+512 Marcar los visibles
+513 De hace más de 30 días
+514 Archivos de instalación (APK)
+515 Desmarcar todo
+516 Todas
+517 Del sistema
+518 Desactivar notificaciones sugeridas
+519 Volver a activar todas las notificaciones
+520 Explicaciones: qué significan las columnas
+521 <b>Notificaciones.</b> Las tres columnas de la derecha tratan de las notificaciones: el estado actual, la recomendación y el interruptor para <b>después de ejecutar</b> (verde: activadas, gris: desactivadas). Desactivarlas funciona por ADB en Android 13 y posteriores y se puede deshacer (paso 6 → «Volver a activar todas las notificaciones»). Antes de Android 13 el sistema no lo permite por ADB; entonces el botón «⚙ Desactivar» abre en el teléfono los ajustes de notificaciones de la app. El teléfono, los SMS, las alarmas y las apps críticas están bloqueados, y los bancos, los paquetes y la mensajería no se sugieren porque sus notificaciones suelen ser importantes (códigos de pago, paquetes, mensajes).<br><br><b>Tus apps</b> (instaladas por ti, juegos incluidos) se pueden desactivar o quitar. Al quitarlas se desinstala la app <b>junto con sus datos</b>; solo vuelve si la instalas de nuevo desde Play Store, así que se te pedirá confirmación antes de ejecutar. Las apps del sistema se quitan de forma reversible.
+522 6. Apps y notificaciones
+523 Tus apps y notificaciones
+524 Silencia las notificaciones de apps molestas (juegos, tiendas, YouTube, Chrome) y desinstala las que ya no necesites. Las apps están agrupadas por categorías. El teléfono, los SMS y las alarmas están bloqueados: no puedes silenciarlos. Los bancos, las taquillas de paquetes y la mensajería no se sugieren porque sus notificaciones suelen ser importantes (códigos de pago, paquetes, mensajes).
+525 El <b>interruptor</b> junto a una app muestra cómo quedarán sus notificaciones <b>tras enviarlas al teléfono</b>: verde, activadas; gris, desactivadas. Cada app muestra el estado actual (<b>ahora</b>) y la <b>recomendación</b>; el interruptor <b>Tras enviar</b> muestra qué ocurrirá. Las filas modificadas aparecen resaltadas. Nada cambia hasta que hagas clic en <b>Enviar los cambios de notificaciones al dispositivo</b>; «Deshacer cambios» devuelve los interruptores al estado actual del teléfono.<br><br><b>Desactivar notificaciones</b> funciona por ADB en Android 13 y posteriores y se puede deshacer en cualquier momento («Volver a activar todas las notificaciones»). En Android anteriores, el botón «Ajustes» abre los ajustes de notificaciones de la app en el dispositivo; desactívalas allí.<br><br><b>Desinstalar</b> solo afecta a las apps que has instalado tú; elimina la app junto con sus datos y solo se puede deshacer instalándola de nuevo desde Play Store. Las apps del sistema se quitan en el paso 3.<br><br>Las categorías se reconocen con una base de datos de apps conocidas y reglas sobre los nombres de los paquetes; todo lo no reconocido va a «Otras».
+526 Activa la depuración en el televisor
+527 El televisor debe tener activadas las opciones para desarrolladores y la depuración, y el ordenador con Windows debe estar en la misma red doméstica (Wi-Fi o cable). No hace falta cable USB.
+528 <li>Abre <b class="path">Ajustes → Sistema → Información</b> (más antiguos: <b class="path">Ajustes → Preferencias del dispositivo → Información</b>).</li><li>Sitúate en <b>Compilación</b> (Google TV: <b>Compilación del SO Android TV</b>) y pulsa <b>OK en el mando 7 veces</b> hasta ver «Ahora eres desarrollador».</li><li>Vuelve a <b class="path">Opciones para desarrolladores</b> → activa <b>Depuración por USB</b> (en algunos dispositivos: <b>Depuración de red</b>). A pesar del nombre, también funciona por la red.</li><li>Busca la dirección IP del televisor: <b class="path">Ajustes → Red e Internet → tu red → Dirección IP</b>. Lo ideal es reservarla en el router para que no cambie.</li>
+529 <li>Android TV (aprox. 2016–2021, Android 7–10): <b class="path">Ajustes → Todos los ajustes → Ajustes generales → Ajustes de Android</b> (en algunos modelos directamente <b class="path">Ajustes de Android</b>) <b class="path">→ Preferencias del dispositivo → Información</b> → <b>Compilación</b> 7×.</li><li>De vuelta en <b class="path">Preferencias del dispositivo → Opciones para desarrolladores</b> → <b>Depuración por USB</b>. El televisor escucha entonces en el puerto <b>5555</b>; solo tienes que escribir la dirección IP en el paso 2.</li><li>Philips con Google TV (2022+): mira la sección de Google TV más abajo.</li>
+530 <li>Android TV (hasta 2020): <b class="path">Ajustes → Preferencias del dispositivo → Información</b> → <b>Compilación</b> 7×, luego <b class="path">Preferencias del dispositivo → Opciones para desarrolladores → Depuración por USB</b>.</li><li>Google TV (2021+): <b class="path">Ajustes → Sistema → Información</b> → <b>Compilación del SO Android TV</b> 7×, luego <b class="path">Sistema → Opciones para desarrolladores → Depuración por USB</b>.</li><li>No quites el modo demostración ni el modo hotel de Sony: sin ellos dejan de funcionar los ajustes. Debloat Pro los oculta de la lista.</li>
+531 Google TV: TCL, Hisense, Chromecast con Google TV, Google TV Streamer
+532 <li><b class="path">Ajustes → Sistema → Información</b> → <b>Compilación del SO Android TV</b> 7×.</li><li><b class="path">Ajustes → Sistema → Opciones para desarrolladores</b> → <b>Depuración por USB</b>.</li><li>Android 11 y posteriores: si falla la conexión por el puerto 5555, activa <b>Depuración inalámbrica</b>, elige <b>Vincular dispositivo con código de vinculación</b> y usa la vinculación en el paso 2.</li>
+533 <li><b class="path">Ajustes → Preferencias del dispositivo → Información</b> → <b>Compilación</b> 7× (en los Mi TV con PatchWall también puedes abrir los ajustes con el botón de menú del mando).</li><li><b class="path">Preferencias del dispositivo → Opciones para desarrolladores</b> → <b>Depuración por USB</b>.</li><li>Mi TV más nuevos con Google TV: mira la sección de Google TV.</li>
+534 Nvidia Shield y otros reproductores
+535 <li><b class="path">Ajustes → Preferencias del dispositivo → Información</b> → <b>Compilación</b> 7×.</li><li><b class="path">Preferencias del dispositivo → Opciones para desarrolladores</b> → <b>Depuración de red</b> (el Shield muestra la IP y el puerto) o <b>Depuración por USB</b>.</li>
+536 Inicia el Connector y conéctate al televisor
+537 Un navegador no puede conectarse por sí solo a un televisor a través de la red, así que hace falta un pequeño programa para Windows: <b>Debloat Pro Connector</b>. Descarga el ADB oficial de Google, se conecta al televisor y lo comparte solo con esta página, únicamente en este ordenador (127.0.0.1). Sin instalación, sin anuncios y sin recopilar datos.
+538 <li>Descarga <b>Debloat Pro Connector</b> (ZIP) y descomprímelo donde quieras.</li><li>Ejecuta <b>DebloatProConnector.exe</b>. Si Windows dice «Windows protegió su PC», haz clic en <b>Más información → Ejecutar de todas formas</b> (el programa no tiene un certificado de firma de pago). La primera vez descarga ADB de Google (unos 7 MB). Deja su ventana abierta.</li><li>Si Chrome pregunta si este sitio puede acceder a <b>otras apps y servicios de este dispositivo</b> (o a tu red local), haz clic en <b>Permitir</b>.</li>
+539 Descargar Connector (Windows, ZIP)
+540 Comprobar de nuevo
+541 Conéctate al televisor
+542 Dirección IP del televisor
+543 Conectar con el televisor
+544 Buscar televisores en la red
+545 Escribir la dirección a mano
+546 Encontrarás la dirección en el televisor: Ajustes → Red e Internet → tu red → Dirección IP. El puerto 5555 se añade automáticamente.
+547 El televisor debe estar encendido y en la misma red. Al hacer clic en <b>Conectar</b>, preguntará <b>«¿Permitir depuración?»</b>; marca <b>«Permitir siempre desde este ordenador»</b> y elige <b>OK</b> con el mando.
+548 Android 11+: código de vinculación (Depuración inalámbrica)
+549 En el televisor: <b class="path">Opciones para desarrolladores → Depuración inalámbrica → Vincular dispositivo con código de vinculación</b>. Copia la dirección con el puerto y el código de 6 dígitos. Después de vincular, conéctate con la dirección de la pantalla principal de Depuración inalámbrica (su puerto es distinto del de vinculación).
+550 Dirección y puerto de vinculación
+551 Código
+552 por quitar
+553 Launcher sin anuncios (Projectivy)
+554 La pantalla de inicio de fábrica de Android TV / Google TV muestra anuncios y contenido «recomendado» y usa mucha memoria. <b>Projectivy Launcher</b> es una pantalla de inicio gratuita y ligera de Play Store. Ponerla es reversible: el launcher anterior queda guardado en el registro y en este navegador, y «Restaurar el launcher anterior» deshace el cambio.
+555 <li>Haz clic en <b>Abrir en Play Store</b>: en el televisor se abre la página de Projectivy Launcher. Elige <b>Instalar</b> con el mando.</li><li>Haz clic en <b>Comprobar</b> y luego en <b>Establecer Projectivy como predeterminado</b>.</li><li>Pulsa <b>HOME</b> en el mando. Si sigue apareciendo la pantalla antigua, marca abajo la desactivación del launcher de fábrica o activa la sustitución del launcher en los ajustes de Projectivy.</li>
+556 Abrir en Play Store
+557 Comprobar
+558 Desactivar también el launcher de fábrica (precaución: solo si HOME sigue abriendo la pantalla antigua; «Restaurar el launcher anterior» lo deshace)
+559 Establecer Projectivy como predeterminado
+560 Restaurar el launcher anterior
+561 Conecta el teléfono
+562 Funciona en Chrome, Edge u Opera en un ordenador. La app se comunica directamente con el teléfono por USB; no hace falta instalar ADB.
+563 <li>Usa un <b>cable de datos</b> (no uno solo de carga), a ser posible en un puerto trasero del ordenador y sin concentrador.</li><li>Cierra los programas que se conectan solos a los teléfonos: <b>adb.exe</b>, Android Studio, scrcpy, Mi PC Suite, Samsung Smart Switch. Si tienes ADB instalado, ejecuta <span class="mono">adb kill-server</span> en un terminal.</li><li>Haz clic en <b>Conectar teléfono</b> y elige el teléfono en la ventana del navegador.</li><li>El teléfono preguntará <b>«¿Permitir depuración por USB?»</b>; marca <b>«Permitir siempre desde este ordenador»</b> y toca <b>Permitir</b>.</li>
+564 Conectar teléfono
+565 ¿Permitir depuración por USB?
+566 La huella digital de la clave RSA del ordenador es:<br>3A:9F:51:…:E4:C2
+567 Permitir siempre desde este ordenador
+568 Permitir
+569 ¿Permitir depuración?
+570 Escanea y elige: apps y notificaciones
+571 El escaneo solo lee datos: no cambia nada en el dispositivo. La app lee el modelo, la versión de Android, la memoria y la lista de todos los paquetes (<span class="mono">pm list packages</span>) y la compara con una base de datos de apps conocidas. Solo se muestra lo que hay realmente en el dispositivo. Desmarca todo lo que quieras conservar.
+572 Quitar solo las seguras
+573 Deshacer todos los cambios
+574 Mostrar descripciones
+575 <span><span class="tag s">seguro</span> marcado como «Eliminada» por defecto; no afecta al funcionamiento del dispositivo</span><span><span class="tag c">precaución</span> se conserva por defecto; quítala o desactívala si no la usas</span><span><span class="tag u">sin descripción</span> no está en la base de datos; antes de quitarla aparece un aviso</span><span><span class="tag k">crítico</span> puede dañar el dispositivo; quitarla o desactivarla exige confirmar el riesgo</span><span><span class="tag x">🔒 bloqueado</span> necesario para que el dispositivo funcione; no se puede quitar ni desactivar</span>
+576 Para cada app elige cómo debe quedar <b>tras ejecutar</b> (paso 4). <b>Interruptor</b>: verde, <b>activada</b>; gris, <b>desactivada</b> (sigue en el teléfono pero no funciona; vuelve a activarla aquí o en los ajustes). Botón <b>🗑 Quitar</b>: <b>eliminada</b> (desaparece para el usuario; las apps del sistema se restauran en el paso 6); <b>↶ Deshacer</b> cancela la eliminación. Cada app muestra su estado actual (<b>Ahora</b>) y la acción <b>recomendada</b>. Las filas modificadas aparecen resaltadas.
+577 <b>Informe (voluntario).</b> La página no envía nada por sí sola. Si quieres ayudar a ampliar la base de datos, haz clic en «Enviar informe» debajo de la lista: verás exactamente qué se envía, solo el modelo, la versión de Android y los nombres de los paquetes del sistema que no están en la base. Ninguna de tus apps, ni número de serie, dirección IP o cuenta.
+578 Enviar informe
+579 <b>Voluntario, pero nos ayuda mucho.</b> El informe ayuda a describir los paquetes de tu dispositivo para que la próxima vez la página sepa qué se puede quitar sin riesgo. Antes de enviarlo verás exactamente qué contiene.
+580 Tras 1 hora
+581 Tras 2 horas
+582 Tras 4 horas
+583 Nunca
+584 El televisor se apaga solo cuando nadie toca el mando durante ese tiempo. Algunos modelos preguntan antes si sigues viendo la tele y otros ignoran este ajuste.
+585 Borrar la caché de todas las apps
+586 Solo elimina archivos temporales. Tus inicios de sesión, ajustes y datos se conservan.
+587 ¿El televisor se enciende solo por la noche, p. ej. a las 5 de la mañana?
+588 <p>Normalmente lo despierta una de estas cosas. Compruébalas por turnos, una por noche:</p><ol class="how"><li><b>Temporizador de encendido</b>: busca «Temporizador», «Alarma» o «Temporizador de encendido» en los ajustes del televisor y desactívalo.</li><li><b>Otro dispositivo HDMI</b> (decodificador, barra de sonido, consola): desactiva el control HDMI-CEC, también llamado Bravia Sync, EasyLink o T-Link.</li><li><b>Actualizaciones nocturnas</b>: comprueba si hay una actualización del sistema pendiente e instálala. Desactiva las actualizaciones automáticas en los ajustes si existe la opción.</li><li><b>Encendido desde un teléfono o altavoz</b>: desactiva «Encendido por red», «Wake on LAN» o «Inicio remoto».</li></ol><p>Para que el televisor no se quede encendido hasta la mañana, configura arriba «Apagado por inactividad».</p>
+589 Ajustes del sistema
+590 Bloqueo de anuncios (DNS privado)
+591 AdGuard: anuncios y rastreadores
+592 AdGuard Family: también contenido para adultos
+593 Desactivar DNS privado
+594 Bloquea los anuncios en todo el sistema y en las apps, sin instalar nada.
+595 Más rápidas (0,5×)
+596 Estándar (1×)
+597 Desactivadas
+598 El DNS privado requiere Android 9 o posterior; para este dispositivo, configura el bloqueo de anuncios en el router (p. ej. AdGuard Home).
+599 Animaciones más cortas: el teléfono parece mucho más rápido.
+600 Optimizar apps
+601 Compila las apps en segundo plano (<span class="mono">bg-dexopt-job</span>). Tarda desde unos minutos hasta más de diez; deja el cable conectado.
+602 Reiniciar al final
+603 Ejecutar
+604 <b>Haz antes una copia de tus datos.</b> Antes de cambiar nada, guarda fotos, contactos, SMS, registro de llamadas, apps y WhatsApp en el disco del ordenador, en una pestaña nueva y con el mismo cable. Debloat Pro desconecta el teléfono un momento; vuelve a conectarlo después de la copia.
+605 Hacer copia (Phone Backup) ↗
+606 Phone Backup by Paker: copia de seguridad de un teléfono por USB
+607 <b>¿Es la primera vez?</b> <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Guía paso a paso con capturas de pantalla (en polaco) ↗</a>
+608 Guía para principiantes (en polaco)
+609 Las apps se quitan con <span class="mono">pm uninstall -k --user 0</span>: desaparecen para el usuario, pero sus archivos se quedan en el sistema, así que cada una se puede restaurar en el paso 6, también después de reiniciar. El restablecimiento de fábrica lo recupera todo.
+610 apps por quitar
+611 Descargar registro
+612 Copiar registro
+613 Apps de Google y apps predeterminadas
+614 Marca qué apps de Google deben estar en el teléfono y ser las predeterminadas. Si antes se quitó o desactivó una app del sistema, vuelve al instante y sin conexión. Si no está, se abre su página de Play Store en el teléfono (con la cuenta de Google que ya tiene); solo toca <b>Instalar</b> o <b>Actualizar</b> y vuelve a hacer clic en <b>Instalar y establecer como predeterminadas</b>.
+615 Instalar y establecer como predeterminadas
+616 <li><b>Google Fotos, copia de seguridad:</b> el botón «Copia de seguridad» junto a Fotos abre la app en el teléfono. Toca la <b>foto de perfil</b> (arriba a la derecha) → <b>Ajustes de Fotos</b> → <b>Copia de seguridad</b> → activa <b>Copia de seguridad</b> y, en <b>Calidad de la copia de seguridad</b>, elige <b>Ahorro de almacenamiento</b> (menor calidad, más espacio en la cuenta).</li><li>Estos dos ajustes de Fotos no se pueden cambiar por ADB: se guardan en los datos privados de la app.</li><li>Xiaomi / Redmi / POCO: si no se pueden establecer las predeterminadas, activa <b>Depuración USB (Ajustes de seguridad)</b> en las opciones de desarrollador.</li>
+617 Cómo funciona
+618 A. Programa en el ordenador
+619 B. Elige el televisor
+620 Apps del sistema que siguen en el dispositivo pero se quitaron para el usuario (con este programa u otra herramienta). La restauración funciona sin conexión (<span class="mono">cmd package install-existing</span>).
+621 Mostrar las eliminadas
+622 Restaurar todas
+623 Debloat Pro for Android by Paker. Gratis: todo ocurre entre tu navegador y el dispositivo (en el modo televisor, a través del Connector de tu ordenador). La clave ADB se guarda en este navegador (teléfono) o en tu perfil de Windows (televisor), así que el dispositivo no volverá a preguntar. La base de datos abarca Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorola, Google, apps de socios y televisores Google TV / Android TV (Philips, Sony, TCL, Xiaomi).
+624 El teléfono cerró la transmisión de datos
+625 Modelo
+626 Número de serie
+627 El teléfono está ocupado: otra pestaña o programa usa la conexión USB.
+628 <li><b>Otra pestaña de este navegador</b> con Debloat Pro o Phone Backup conectada al teléfono: haz clic allí en <b>Desconectar</b> o ciérrala.</li><li><b>El servidor ADB</b> (adb.exe: Debloat Pro Connector, Android Studio, scrcpy): pulsa <b>Win+R</b>, escribe <span class="mono">cmd</span> y ejecuta <span class="mono">taskkill /IM adb.exe /F</span>.</li><li>Después vuelve a conectar el cable y haz clic en <b>Conectar teléfono</b>.</li>
+629 Conectado. Comprobando qué hay en el teléfono…
+630 Liberar el teléfono (detener el ADB del Connector)
+631 No ha funcionado: usa el comando de arriba.
+632 Conectado. Elige qué copiar y pasa al paso 3.
+633 comprobando…
+634 Conecta el teléfono para ver su contenido.
+635 archivos
+636 sin acceso
+637 ninguno
+638 No se encontró ninguna carpeta de WhatsApp en el almacenamiento del teléfono.
+639 Última copia de los chats:
+640 La copia tiene más de un día: haz una nueva en WhatsApp (Ajustes → Chats → Copia de seguridad → Guardar) y haz clic en «Comprobar el teléfono de nuevo».
+641 Copia cifrada de extremo a extremo: para restaurarla hará falta la contraseña o la clave de 64 dígitos.
+642 No hay archivo msgstore: haz una copia local en WhatsApp (Ajustes → Chats → Copia de seguridad → Guardar).
+643 Filtro cambiado: escaneando de nuevo.
+644 quedan ~
+645 omitidos (ya estaban):
+646 errores:
+647 Deteniendo…
+648 [modelo del teléfono]
+649 Descargas\Copias de teléfonos
+650 Cambiar carpeta…
+651 Elegir carpeta para la copia…
+652 Carpeta recordada: las próximas copias irán ahí automáticamente. Chrome puede pedir una vez permiso para editar archivos; elige <b>Permitir en cada visita</b>.
+653 Por defecto: <b>Descargas → Copias de teléfonos</b>. En la primera copia se abre una ventana en Descargas: haz clic en <b>Nueva carpeta</b>, llámala «Copias de teléfonos», ábrela y haz clic en <b>Seleccionar carpeta</b>. La página la recordará (Chrome no permite guardar directamente en Descargas). También sirve cualquier otra carpeta, p. ej. en la unidad D:.
+654 Añadir a la copia anterior de este teléfono
+655 – solo se copian los archivos nuevos. Desmárcalo para hacer una copia nueva con la fecha de hoy.
+656 Sin permiso para escribir en esta carpeta: haz clic en «Cambiar carpeta…».
+657 No hay nada seleccionado.
+658 Contactos…
+659 Contactos:
+660 (versión simplificada, sin fotos)
+661 Contactos: error –
+662 SMS y llamadas (app auxiliar)…
+663 SMS:
+664 , llamadas:
+665 SMS y llamadas: error –
+666 teléfono desconectado
+667 Copia de seguridad completada.
+668 Copiados
+669 archivos (
+670 , omitidos
+671 sin cambios
+672 – mira el registro
+673 Carpeta:
+674 Detenido. Lo copiado se conserva; la próxima vez se terminará la copia.
+675 Metadatos de actualización del APK no válidos.
+676 no se pudo descargar o verificar la app auxiliar:
+677 no se pudo instalar la app auxiliar:
+678 Xiaomi: activa «Instalar vía USB» en las opciones de desarrollador.
+679 La versión del APK instalada es más antigua que la necesaria.
+680 la app del teléfono no respondió a tiempo: mira la pantalla del teléfono.
+681 La app auxiliar está exportando los SMS y las llamadas en el teléfono…
+682 la app informó de un error (comprueba los permisos de SMS y registro de llamadas en sus ajustes)
+683 Confirma en el teléfono el cambio de la app de SMS predeterminada (ventana del sistema); después la app importa los datos por sí sola…
+684 la app informó de un error; mírala en el teléfono
+685 Esta carpeta no contiene ninguna copia de Phone Backup (archivo backup.json).
+686 Se encontraron varias copias; se usa la más reciente:
+687 Copia:
+688 del
+689 El teléfono conectado es el mismo del que se hizo la copia.
+690 No hay archivos en la copia.
+691 llamadas
+692 no está en el teléfono
+693 WhatsApp ya está instalado en este teléfono. Si ya se ha abierto y registrado, después de copiar la copia de seguridad borra sus datos (Ajustes → Aplicaciones → WhatsApp → Borrar datos) o reinstálalo; entonces ofrecerá restaurar al verificar el número.
+694 Contactos: archivo copiado en Download
+695 – la importación se abrió en el teléfono, elige la cuenta y confirma.
+696 – abre Contactos → Ajustes → Importar y elige PhoneBackup_kontakty.vcf.
+697 SMS y llamadas: restaurados por la app auxiliar.
+698 <b>Ahora vuelve a poner la app de SMS predeterminada</b> (Phone Backup en el teléfono → «Volver a la app de SMS anterior»).
+699 SMS y llamadas:
+700 Archivos:
+701 copiados
+702 ya estaban en el teléfono
+703 Instalando
+704 Apps instaladas:
+705 Xiaomi: activa «Instalar vía USB» en las opciones de desarrollador e inténtalo de nuevo.
+706 Esta app no es compatible con el procesador de este teléfono: consíguela en Play Store.
+707 WhatsApp: copia transferida. Ahora instala (o abre) WhatsApp, verifica el mismo número y elige «Restaurar».
+708 Si la galería no muestra todas las fotos enseguida, reinicia el teléfono.
+709 Restauración completada.
+710 Detenido. La próxima vez se omitirá lo que ya está en el teléfono.
+711 el teléfono rechazó iniciar la instalación
+712 Hay una copia en curso: ¿detenerla y volver?
+713 Este navegador no es compatible con WebUSB o con guardar en carpetas del disco. Abre la página en <b>Chrome</b>, <b>Edge</b> u <b>Opera</b> en un ordenador (Windows, macOS, Linux, ChromeOS).
+714 SMS y registro de llamadas
+715 Mediante una pequeña app auxiliar, <span class="mono">Phone Backup by Paker</span>, que la propia página instala en el teléfono. Crea <span class="mono">sms.xml</span> y <span class="mono">calls.xml</span> (compatibles con «SMS Backup &amp; Restore»). Sin MMS.
+716 app auxiliar
+717 Desbloquea el teléfono: la app aparece un momento en la pantalla. La primera vez la página la instala por el cable (Xiaomi: hace falta «Instalar vía USB»).
+718 La página instala la app auxiliar y le pide que importe. <b>Confirma en el teléfono</b> el cambio temporal de la app de SMS predeterminada. Los duplicados se omiten. Al terminar, vuelve a poner la app de SMS predeterminada (botón en la app).
+719 Los SMS y las llamadas los copia la app auxiliar (<a href="android/" style="color:inherit">código</a>, <a href="PhoneBackupByPaker.apk" style="color:inherit">APK</a>); también funciona por sí sola, sin ordenador.
+720 Copia de seguridad de un teléfono Android por depuración USB (ADB)
+721 Fotos, vídeos, archivos, contactos, apps y WhatsApp, directamente al disco de tu ordenador, por cable, sin nube y sin instalar nada. Restáuralos en el mismo teléfono o en uno nuevo.
+722 3. Copia
+723 4. Restaurar
+724 5. Lo que no se puede copiar
+725 Paso 1 de 4
+726 Paso 2 de 4
+727 Paso 3 de 4
+728 Paso 4 de 4
+729 <li>Abre <b class="path">Ajustes → Información del teléfono</b>.</li><li>Toca <b>7 veces</b> el número de compilación / versión hasta ver «Ahora eres desarrollador».</li><li>Ve a <b class="path">Opciones para desarrolladores</b> y activa <b>Depuración por USB</b>.</li><li>Conecta el teléfono con un cable de datos (no uno solo de carga).</li>
+730 <li><b class="path">Ajustes → Sobre el teléfono</b> → toca 7× <b>Versión de MIUI</b> (HyperOS: <b>Versión del SO</b>).</li><li><b class="path">Ajustes → Ajustes adicionales → Opciones de desarrollador</b> → <b>Depuración USB</b>.</li><li>Para <b>restaurar apps</b> activa también <b>Instalar vía USB</b> (MIUI exige haber iniciado sesión en una cuenta Mi y tener una tarjeta SIM). Para la copia en sí no hace falta.</li>
+731 <li><b class="path">Ajustes → Acerca del teléfono → Información de software</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Opciones de desarrollador</b> → <b>Depuración de USB</b>.</li><li>Desactiva <b>Auto Blocker</b> (One UI 6+) mientras trabajas: bloquea los comandos por USB.</li>
+732 Otras marcas
+733 <li><b class="path">Ajustes → Información del teléfono</b> → toca 7× <b>Número de compilación</b>.</li><li><b class="path">Ajustes → Sistema → Opciones para desarrolladores</b> (o <b class="path">Ajustes adicionales</b>) → <b>Depuración por USB</b>.</li>
+734 Notas
+735 La depuración USB permite que un ordenador lea y escriba archivos en el teléfono y le envíe comandos (ADB). La página funciona en Chrome, Edge u Opera en un ordenador, sin instalar nada.
+736 Si este teléfono ya se conectó a <a href="https://jkusa87-art.github.io/debloat-pro/">Debloat Pro</a> en este navegador, no volverá a pedir permiso: ambas páginas usan la misma clave ADB.
+737 Tras hacer clic, elige el teléfono en la lista. El teléfono preguntará «¿Permitir depuración por USB?»; marca <b>Permitir siempre</b> y toca <b>Permitir</b>.
+738 Si la página dice que el teléfono está ocupado, cierra otros programas ADB (Android Studio, scrcpy, Debloat Pro Connector) o ejecuta <span class="mono">adb kill-server</span> en un símbolo del sistema.
+739 Una vez conectado, la página comprueba qué hay en el teléfono: carpetas con fotos y archivos, contactos, apps y WhatsApp. Solo lee; no se cambia nada.
+740 Copia al disco
+741 La copia se guarda en:
+742 Fotos, vídeos y archivos
+743 Cámara, capturas de pantalla, descargas, documentos, música y grabaciones.
+744 omitir miniaturas (.thumbnails)
+745 omitir archivos de la papelera
+746 Contactos
+747 Guardados en el teléfono y en las cuentas, en un archivo <span class="mono">.vcf</span> que puede abrir cualquier teléfono, Gmail u Outlook.
+748 Apps (archivos APK)
+749 Archivos de instalación de las apps descargadas, para instalarlas en un teléfono nuevo sin Play Store.
+750 <b>Sin los datos de las apps.</b> Solo se copian las propias apps, sin inicios de sesión, ajustes, historial ni progreso guardado. Android no permite leerlos sin root. Después de restaurar, vuelve a iniciar sesión en las apps (muchas tienen su propia copia en la nube).
+751 Elegir apps
+752 Ninguna
+753 Copia local de los chats (carpetas <span class="mono">Databases</span> y <span class="mono">Backups</span>) y, si quieres, fotos, vídeos y notas de voz de los chats.
+754 con los archivos multimedia de los chats (carpeta Media)
+755 Hacer copia
+756 Comprobar el teléfono de nuevo
+757 Detener
+758 Elige una carpeta en el disco del ordenador o en un disco externo. La página crea dentro una subcarpeta con el nombre del teléfono y guarda allí la copia junto con una descripción <span class="mono">backup.json</span>.
+759 <b>La copia es incremental:</b> la próxima vez, en la misma carpeta solo se copian los archivos nuevos y modificados. También puedes detenerla y continuar más tarde.
+760 WhatsApp: antes de la copia abre en el teléfono <b class="path">WhatsApp → Ajustes → Chats → Copia de seguridad</b> y toca <b>Guardar</b>; así la copia incluirá los últimos mensajes.
+761 Los datos solo viajan entre el teléfono y tu ordenador; no se envía nada a Internet.
+762 Restaurar en el mismo teléfono o en uno nuevo
+763 Conecta primero el teléfono en el que quieres restaurar (paso 2).
+764 Vuelven a las mismas carpetas con su fecha original. Los archivos que ya están en el teléfono se omiten.
+765 El archivo .vcf va a la carpeta Download y el teléfono abre la importación de contactos: elige la cuenta y confirma.
+766 Se instalan de una en una. Las apps ya instaladas se omiten por defecto. Sin los datos de las apps.
+767 La copia de los chats vuelve a <span class="mono">Android/media/com.whatsapp</span>. Hazlo <b>antes de abrir WhatsApp por primera vez</b> en el teléfono nuevo; después instálalo (o ábrelo), verifica el mismo número y elige <b>Restaurar</b>.
+768 Restaurar lo seleccionado
+769 ← Volver a Debloat Pro
+770 Desconecta el teléfono antiguo, conecta el nuevo por cable, conéctalo en el paso 2 y elige la carpeta de la copia (la que contiene <span class="mono">backup.json</span> o la carpeta superior).
+771 Las apps instaladas desde la copia se marcan como procedentes de Play Store, así que después se actualizarán con normalidad. Si el teléfono nuevo tiene otro procesador, puede que algunas apps no se instalen; en ese caso, consíguelas en Play Store.
+772 Contactos: si la importación no se abre sola, abre <b class="path">Contactos → Ajustes → Importar</b> en el teléfono y elige <span class="mono">PhoneBackup_kontakty.vcf</span> en la carpeta Download.
+773 Lo que esta versión no puede copiar
+774 <li><b>Contraseñas</b>: Android no permite leerlas por USB. Usa la sincronización del Gestor de contraseñas de Google (la misma cuenta en el teléfono nuevo) o expórtalas a mano: <b class="path">Ajustes de Google → Gestor de contraseñas → Ajustes → Exportar contraseñas</b> (un archivo CSV; guárdalo en un lugar seguro y elimínalo después de importarlo).</li><li><b>Datos de las apps</b> (inicios de sesión, ajustes, progreso de los juegos): no son accesibles sin root. Solo se copian las propias apps.</li><li><b>MMS, RCS y adjuntos de mensajes</b>: la app auxiliar solo copia el texto de los SMS. Las fotos de WhatsApp están en la copia de WhatsApp, mientras que los MMS y RCS (Mensajes de Google) se quedan en la copia de Google (<b class="path">Ajustes → Google → Copia de seguridad</b>).</li><li><b>WhatsApp con cifrado de extremo a extremo</b> (archivos <span class="mono">.crypt15</span>): la copia se transfiere, pero al restaurarla WhatsApp pide la contraseña o la clave de 64 dígitos. Sin ella no se pueden leer los chats. Solo se puede restaurar en el mismo número de teléfono.</li><li><b>Datos de las carpetas <span class="mono">Android/data</span> de otras apps</b>: no se copian.</li>
+775 Registro de operaciones
+776 ← Pantalla de inicio
+777 Phone Backup by Paker. Gratis: todo ocurre entre el navegador y el teléfono. La clave ADB se guarda en este navegador (compartida con Debloat Pro).
+778 Licencia
+779 Código fuente
+780 Enviar comentarios
+781 <b>¿Es la primera vez?</b> <a href="https://github.com/jkusa87-art/phone-backup/blob/main/INSTRUKCJA.md" target="_blank" rel="noopener">Guía paso a paso con capturas de pantalla (en polaco) ↗</a>
