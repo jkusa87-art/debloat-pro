@@ -121,6 +121,6 @@ Kod tego projektu jest udostępniony na licencji **GNU GPL v3.0** (plik [`LICENS
 The code is released under the **GNU GPL v3.0** (see [`LICENSE.txt`](LICENSE.txt)). Copies and modified versions must stay open under the same licence and credit the author: **pakersoft.com**. The name “Debloat Pro for Android by Paker”, “Paker” and the promotional graphics (`assets/`) are not covered by the GPL: forks must use a different name and must not present themselves as the official version.
 
 ## Ikony aplikacji
-Ikony konturowe pochodzą z projektu [Lawnicons](https://github.com/LawnchairLauncher/lawnicons) (licencja Apache 2.0). Prawdziwe ikony strona odczytuje z aplikacji na podłączonym urządzeniu i nigdzie ich nie wysyła.
+Prawdziwe ikony strona odczytuje z aplikacji na podłączonym urządzeniu i nigdzie ich nie wysyła.
 
-Ikony ze Sklepu Play (64 px, `icons/<pakiet>.webp`) pobiera raz w tygodniu GitHub Action `Ikony ze Sklepu Play` (`tools/play_icons.py`) dla pakietów z bazy strony i z pliku `icons/extra.txt`. Kolejność na stronie: ikona z urządzenia → ze Sklepu Play → Lawnicons → pierwsza litera nazwy. Ikony aplikacji należą do ich twórców i służą tu wyłącznie do rozpoznania aplikacji na liście.
+Ikony ze Sklepu Play (64 px, `icons/<pakiet>.webp`) pobiera raz w tygodniu GitHub Action `Ikony ze Sklepu Play` (`tools/play_icons.py`) dla pakietów z bazy strony i z pliku `icons/extra.txt`. Kolejność na stronie: ikona z urządzenia → ze Sklepu Play → ikona konturowa → pierwsza litera nazwy. Ikony aplikacji należą do ich twórców i służą tu wyłącznie do rozpoznania aplikacji na liście. [Składniki](NOTICE.md).
