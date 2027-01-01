@@ -66,7 +66,7 @@ function guard(wc, home) {
 function openBackup(url) {
   if (kopia || !win) return;
   const lang = /lang=en/.test(url) || !/from=debloat/.test(url) && !pl() ? 'en' : 'pl';
-  kopia = new WebContentsView({ webPreferences: web() }); kopia.setBackgroundColor('#0f1420'); const wc = kopia.webContents;
+  kopia = new WebContentsView({ webPreferences: web() }); kopia.setBackgroundColor('#0b101b'); const wc = kopia.webContents;
   guard(wc, false); win.contentView.addChildView(kopia); fit();
   wc.once('did-finish-load', () => setTimeout(() => { if (!wc.isDestroyed()) js(wc, CONNECT); }, 600)); // Debloat Pro najpierw oddaje telefon
   wc.loadURL(BACKUP + '?from=debloat&lang=' + lang); wc.focus();
@@ -77,7 +77,7 @@ function closeBackup() {
   if (win) { win.webContents.focus(); setTimeout(() => { if (win) js(win.webContents, CONNECT); }, 800); }
 }
 function createWindow() {
-  win = new BrowserWindow({ width: 1280, height: 860, minWidth: 720, minHeight: 560, backgroundColor: '#0f1420', icon: path.join(__dirname, 'icon.png'), title: 'Debloat Pro by Paker', webPreferences: web() });
+  win = new BrowserWindow({ width: 1280, height: 860, minWidth: 720, minHeight: 560, backgroundColor: '#0b101b', icon: path.join(__dirname, 'icon.png'), title: 'Debloat Pro by Paker', webPreferences: web() });
   guard(win.webContents, true); win.loadURL(HOME); win.on('resize', fit);
   win.on('close', async (e) => {
     if (closing) return; e.preventDefault(); if (win.asking) return; win.asking = true;

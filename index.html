@@ -18,34 +18,34 @@
 /* VOICE: warsztatowy, rzeczowy – narzędzie serwisanta GSM
    IDEA: karta zlecenia serwisowego – kolejne kroki odhaczane po kolei
    PICTURE: karta telefonu z odczytem z ADB + wielka liczba zaznaczonych pakietów
-   COLOUR/TYPE: wspólny wygląd rodziny Paker (jak jkusa87-art.github.io): kremowe tło, pomarańcz #f08a24, czcionka systemowa; czerwień tylko dla „usuń/błąd”
+   COLOUR/TYPE: wspólny wygląd rodziny Paker (jak jkusa87-art.github.io): jasne tło, pomarańcz #f97316, czcionka systemowa; czerwień tylko dla „usuń/błąd”
    LAYOUT: kroki 1–5 w jednej kolumnie, sticky pasek kroków */
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f2,#17171a);--panel:light-dark(#fff,#222226);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#5d5d63,#a6a6ad);--line:light-dark(#e6e2dc,#34343a);--brand:light-dark(#f08a24,#f39a3f);--brand-ink:light-dark(#a85a0b,#f6a95a);--soft:light-dark(#fbfaf8,#1d1d20);--acc:light-dark(#c8371e,#ff7a63);--ok:light-dark(#2f6b3a,#7fc28b);--warn:light-dark(#9a5b00,#e9b15c)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fa,#0b101b);--panel:light-dark(#fff,#141b2a);--ink:light-dark(#101828,#f3f6fb);--mute:light-dark(#4b5870,#b3bfd3);--line:light-dark(#e1e6ee,#263147);--brand:#f97316;--brand-ink:light-dark(#9a3412,#fdba74);--soft:light-dark(#eef1f7,#1f283a);--acc:light-dark(#c8371e,#ff7a63);--ok:light-dark(#2f6b3a,#7fc28b);--warn:light-dark(#9a5b00,#e9b15c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px);font-weight:800}
-a:not(.btn):not(.steps a){color:light-dark(#b85f0c,#f6a95a)}
+a:not(.btn):not(.steps a){color:light-dark(#9a3412,#fdba74)}
 code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
 button,select,input{font:inherit;font-size:16px}
 .btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#101828}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.repbox{margin-top:14px;padding:12px 14px;border:2px solid var(--brand);border-radius:10px;background:light-dark(#fdf0e2,#3a2a18);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.repbox p{margin:0;flex:1 1 260px;font-size:15px}.repbox b{color:var(--brand-ink)}
+.repbox{margin-top:14px;padding:12px 14px;border:2px solid var(--brand);border-radius:10px;background:light-dark(#fff1e6,#3a2a20);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.repbox p{margin:0;flex:1 1 260px;font-size:15px}.repbox b{color:var(--brand-ink)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
 .sg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
-.info{position:sticky;top:64px;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:18px 20px;font-size:15px}
+.info{position:sticky;top:64px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:18px 20px;font-size:15px}
 .info .lead{margin:0 0 12px;color:var(--ink);max-width:none}
 .info ol.how{padding-left:20px}.info details.brand{background:var(--panel)}
 .infoh{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
 .substep{margin:0 0 12px;font-weight:800;font-size:17px}
 .kicker{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--mute);display:flex;gap:10px;align-items:center}
 .kicker .pill{padding:2px 10px;border-radius:99px;border:1.5px solid currentColor;font-size:13px}
-.kicker .pill.cur{color:#fff;background:var(--brand);border-color:var(--brand)}.kicker .pill.done{color:var(--ok)}
-section.cur{background:light-dark(#f1eee9,#1d1d20)}
-nav.steps a.cur{background:var(--brand);color:#fff}nav.steps a.done::before{content:"✓ ";color:var(--ok)}
+.kicker .pill.cur{color:#101828;background:var(--brand);border-color:var(--brand)}.kicker .pill.done{color:var(--ok)}
+section.cur{background:light-dark(#eef1f7,#1f283a)}
+nav.steps a.cur{background:var(--brand);color:#101828}nav.steps a.done::before{content:"✓ ";color:var(--ok)}
 @media (min-width:901px){.wrap{max-width:1340px}.sg{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}}
 @media (max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}.info{position:static}}
 html.desk [data-t=bDlCon],html.desk [data-t=cTv]{display:none!important}
@@ -74,7 +74,7 @@ header h1 .by{font-weight:500;font-size:.4em;color:var(--mute);white-space:nowra
 .chip.on i{background:#4cc35f}
 .lang{display:inline-flex;gap:6px}
 .lang button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;padding:8px 14px;min-height:40px;border-radius:99px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.lang button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#101828}
 nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
 @media(min-width:900px){nav.steps .wrap{flex-wrap:wrap;justify-content:center;overflow-x:visible}}
@@ -109,7 +109,7 @@ header h1{font-size:clamp(21px,2.4vw,28px);line-height:1.15}header h1 .by{font-s
 
 <style>
 section{padding:clamp(28px,4vw,48px) 0;border-bottom:1.5px solid var(--line)}
-.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;margin-right:12px;vertical-align:middle;font-size:18px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#101828;font-weight:800;margin-right:12px;vertical-align:middle;font-size:18px}
 .lead{color:var(--mute);max-width:70ch;margin:10px 0 18px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -117,7 +117,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 details.brand{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:10px}
 details.brand summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
 details.brand>div{padding:0 18px 16px}
-b.path{font-weight:700;background:light-dark(#f1eee9,#2c2c31);padding:1px 6px;border-radius:4px}
+b.path{font-weight:700;background:light-dark(#eef1f7,#1f283a);padding:1px 6px;border-radius:4px}
 </style>
 <section id="krok1" class="m-phone"><div class="wrap">
   <p class="kicker" data-step="krok1"></p>
@@ -207,7 +207,7 @@ b.path{font-weight:700;background:light-dark(#f1eee9,#2c2c31);padding:1px 6px;bo
 <style>
 .devcard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
 @media (max-width:560px){.devcard{grid-template-columns:1fr}.devcard>.phone{justify-self:center}}
-.phone{width:150px;height:270px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a)}
+.phone{width:150px;height:270px;border-radius:22px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#eef1f7,#1f283a),light-dark(#e1e6ee,#0b101b));position:relative;box-shadow:6px 8px 0 light-dark(#c3cbd9,#060910)}
 .phone::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:6px;margin-left:-18px;border-radius:3px;background:var(--ink)}
 .phone b{position:absolute;inset:auto 0 40%;text-align:center;font-size:34px;font-weight:800;color:var(--brand-ink)}
 .phone small{position:absolute;inset:auto 0 28%;text-align:center;font-size:12px;color:var(--mute)}
@@ -229,7 +229,7 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 .err{color:var(--acc);font-weight:600}
 /* okno „Zezwolić na debugowanie USB?” na obrazku – znika po połączeniu */
 .adbdlg{position:absolute;inset:22px 6px 8px;border-radius:14px;background:rgb(0 0 0/.55);display:flex;align-items:center;padding:0 5px;z-index:1}
-.adbdlg>div{background:light-dark(#fff,#2f2b27);color:var(--ink);border-radius:12px;padding:9px 8px 7px;font-size:10px;line-height:1.3;box-shadow:0 4px 14px rgb(0 0 0/.35);width:100%;text-align:left}
+.adbdlg>div{background:light-dark(#fff,#1f283a);color:var(--ink);border-radius:12px;padding:9px 8px 7px;font-size:10px;line-height:1.3;box-shadow:0 4px 14px rgb(0 0 0/.35);width:100%;text-align:left}
 .adbdlg p{margin:0}
 .adbdlg .dt{font-weight:800;font-size:11.5px;margin-bottom:4px}
 .adbdlg .dk{color:var(--mute);font-size:8.5px;margin-bottom:6px}
@@ -243,14 +243,14 @@ dl.spec dt{color:var(--mute)}dl.spec dd{margin:0;font-weight:600}
 html.conn .adbdlg{display:none}
 .phone.tap{cursor:pointer;transition:transform .12s}.phone.tap:hover{transform:translateY(-2px)}.phone.tap:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
 .phone.tap .adbdlg{display:none;inset:22px 6px 42px}html.wait .phone.tap .adbdlg{display:flex}
-.pbig{position:absolute;inset:24px 9px 11px;border-radius:15px;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;transition:filter .15s}
+.pbig{position:absolute;inset:24px 9px 11px;border-radius:15px;background:var(--brand);color:#101828;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;transition:filter .15s}
 .phone.tap:hover .pbig{filter:brightness(1.1)}.pbig .pl{font-size:24px;font-weight:800;line-height:1}.pbig .ps{font-size:11px;line-height:1.3;opacity:.92}
 html.conn .pbig,html.wait .pbig{display:none}
 .pmod{position:absolute;left:8px;right:8px;top:55%;transform:translateY(-50%);text-align:center;display:none}html.conn .pmod{display:block}
 .pmod .pb{display:block;font-size:12px;color:var(--mute)}.pmod .pm{display:block;font-size:20px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 .ptap{position:absolute;left:22px;right:22px;bottom:11px;z-index:2;padding:5px 4px;border-radius:999px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.2;display:none}
-html.conn .ptap{display:block;background:light-dark(#fff,#2f2b27);color:var(--ink);border:1.5px solid var(--line)}
-html.wait .ptap{display:block;background:var(--brand);color:#fff;left:8px;right:8px}
+html.conn .ptap{display:block;background:light-dark(#fff,#1f283a);color:var(--ink);border:1.5px solid var(--line)}
+html.wait .ptap{display:block;background:var(--brand);color:#101828;left:8px;right:8px}
 .go{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
 .tvbox .adbdlg{inset:6px;border-radius:5px;padding:0 14px}
 .tvbox .adbdlg>div{padding:6px 8px 5px;font-size:8.5px;border-radius:8px}
@@ -280,7 +280,7 @@ html.wait .ptap{display:block;background:var(--brand);color:#fff;left:8px;right:
 </div></section>
 
 <style>
-.tvbox{width:200px;height:122px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#fbfaf8,#2b2723),light-dark(#ddd8d1,#151311));position:relative;box-shadow:6px 8px 0 light-dark(#cfcac3,#0c0b0a);margin-bottom:22px}
+.tvbox{width:200px;height:122px;border-radius:8px;border:3px solid var(--ink);background:linear-gradient(160deg,light-dark(#eef1f7,#1f283a),light-dark(#e1e6ee,#0b101b));position:relative;box-shadow:6px 8px 0 light-dark(#c3cbd9,#060910);margin-bottom:22px}
 .tvbox::after{content:"";position:absolute;left:50%;bottom:-17px;width:50px;height:10px;margin-left:-25px;border-radius:0 0 6px 6px;background:var(--ink)}
 .tvbox b{position:absolute;inset:14px 0 auto;text-align:center;font-size:32px;font-weight:800;color:var(--brand-ink)}
 .tvbox small{position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:var(--mute)}
@@ -342,7 +342,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .cat>summary .cnt{font-weight:700;color:var(--mute);white-space:nowrap}
 .cat>p{margin:0;padding:0 18px 10px;color:var(--mute);font-size:15px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 18px;border-top:1px solid var(--line);align-items:center}
-.item.changed{background:light-dark(#fff4e8,#33281d)}
+.item.changed{background:light-dark(#fff1e6,#3a2a20)}
 .item>.tag{justify-self:end}
 /* widok tabeli: jedna aplikacja = jeden wiersz (Aplikacja | Teraz | Zalecamy | Po wykonaniu) */
 .cat{container-type:inline-size}
@@ -351,7 +351,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #info3{position:static;margin-bottom:4px}#info3>summary{cursor:pointer;list-style:none;margin:0}#info3>summary::-webkit-details-marker{display:none}
 #info3>summary::before{content:'▸ ';color:var(--brand-ink)}#info3[open]>summary::before{content:'▾ '}#info3[open]>summary{margin-bottom:8px}
 .nmsg{margin:-4px 0 12px;min-height:1.4em}
-.grp input:checked+span{background:var(--brand);color:#fff}.grp{justify-self:auto}
+.grp input:checked+span{background:var(--brand);color:#101828}.grp{justify-self:auto}
 .grph{font-size:22px;margin:22px 0 2px;display:flex;gap:10px;align-items:baseline}.grph .cnt{color:var(--mute);font-size:16px;font-weight:700}
 .grpd{color:var(--mute);margin:0 0 12px;font-size:15px;max-width:90ch}
 #cats .item,#cats .ihead{grid-template-columns:minmax(170px,1fr) 84px 168px 240px 118px 128px 150px!important}
@@ -377,7 +377,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @container (max-width:520px){#cats .item{grid-template-columns:auto minmax(0,1fr)!important}#cats .item .aact,#cats .item .naft,#cats .item .nna{grid-column:1/-1;justify-self:start}}
 .rmblk{border:1.5px solid var(--warn);border-left-width:5px;border-radius:10px;padding:10px 14px;margin-bottom:12px;background:light-dark(#fff8e6,#2e2716);font-size:15px}
 .item,.ihead{grid-template-columns:minmax(150px,1fr) 80px 158px auto!important;gap:0 12px!important;padding:5px 18px!important;align-items:center}
-.ihead{display:grid;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);background:light-dark(#f6efe6,#2a2520)}
+.ihead{display:grid;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);background:light-dark(#eef1f7,#1f283a)}
 .ihead>span:last-child{text-align:right}
 .item .an{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
 .item .an .nm{flex:0 0 auto;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis}.item .an .mono{flex:0 100 auto;min-width:0;font-size:12.5px;color:var(--mute);margin-left:8px;overflow:hidden;text-overflow:ellipsis;word-break:normal}
@@ -390,7 +390,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg label span{display:block;padding:5px 10px;font-size:13.5px;font-weight:600;color:var(--mute);white-space:nowrap}
 .seg label+label span{border-left:1.5px solid var(--line)}
-.seg .s-on input:checked+span{background:#2e9e4f;color:#fff}.seg .s-off input:checked+span{background:#8a8178;color:#fff}.seg .s-rm input:checked+span{background:var(--acc);color:#fff}
+.seg .s-on input:checked+span{background:#2e9e4f;color:#fff}.seg .s-off input:checked+span{background:#64748b;color:#fff}.seg .s-rm input:checked+span{background:var(--acc);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:-3px}.seg input:disabled+span{cursor:not-allowed;opacity:.45;text-decoration:line-through}
 .btn.mini{min-height:32px;padding:3px 10px;font-size:13.5px;margin-left:auto}
 @media (max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
@@ -419,8 +419,8 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}.chk input{width:22px;height:22px;accent-color:var(--brand);flex:none}
 .dlrow{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 100px;gap:0 12px;align-items:center;padding:5px 4px;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}
 .dlrow:first-child{border-top:0}.dlrow input{width:20px;height:20px;accent-color:var(--brand);margin:0}.dlrow .fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlrow .fn small{color:var(--mute);font-size:12.5px}.dlrow .fs{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.dlrow .fd{color:var(--mute);text-align:right}
-.dlrow.on{background:light-dark(#fff4e8,#33281d)}#dlList{max-height:380px;overflow:auto;border:1.5px solid var(--line);border-radius:8px;padding:0 8px}#dlList:empty{display:none}
-#dlCard .btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.dlrow.on{background:light-dark(#fff1e6,#3a2a20)}#dlList{max-height:380px;overflow:auto;border:1.5px solid var(--line);border-radius:8px;padding:0 8px}#dlList:empty{display:none}
+#dlCard .btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#101828}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:10px}
 .empty .hero-ico{display:block;width:120px;height:120px;margin:0 auto 10px}
 </style>
@@ -484,13 +484,13 @@ dialog.dlg pre{max-height:220px;overflow:auto;background:var(--bg);border-radius
 /* praca w tle: przesuwające się paski + kręciołek + licznik czasu */
 .bar.working i{background-image:repeating-linear-gradient(-45deg,rgb(255 255 255/.28) 0 10px,transparent 10px 20px);background-size:28px 28px;animation:barmove .8s linear infinite}
 @keyframes barmove{to{background-position:28px 0}}
-.workbox{display:none;align-items:center;gap:12px;padding:10px 14px;border:1.5px solid var(--brand);border-radius:10px;background:light-dark(#fff4e8,#33281d);font-size:15px;margin-top:10px}
+.workbox{display:none;align-items:center;gap:12px;padding:10px 14px;border:1.5px solid var(--brand);border-radius:10px;background:light-dark(#fff1e6,#3a2a20);font-size:15px;margin-top:10px}
 .workbox.on{display:flex}.workbox b{display:block}
 #aWork .bar{margin:12px 0 0}.donebox{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--ok);border-radius:10px;background:light-dark(#eef7ef,#1d2a1f);font-size:15px;margin-top:12px}.donebox>i{flex:none;font-style:normal;font-weight:800;color:var(--ok);font-size:20px}.donebox.bad{border-color:var(--warn);background:light-dark(#fff6e6,#2e2618)}.donebox.bad>i{color:var(--warn)}
 .spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.bar.working i{animation:none}}
-pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:0}
+pre.log{background:#0b101b;color:#f3f6fb;border-radius:10px;padding:14px;max-height:340px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:0}
 .big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;color:var(--brand-ink)}
 </style>
 <section id="krok4"><div class="wrap">
@@ -515,7 +515,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 <style>
 .gapp{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 250px;gap:0 12px;padding:6px 18px;border-top:1px solid var(--line);align-items:center}
 #gList{container-type:inline-size}
-.ghead{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 250px;gap:0 12px;padding:6px 18px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520);border-radius:10px 10px 0 0}
+.ghead{display:grid;grid-template-columns:24px minmax(150px,1fr) minmax(0,1.2fr) 250px;gap:0 12px;padding:6px 18px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#eef1f7,#1f283a);border-radius:10px 10px 0 0}
 .gapp .an{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.gapp .an .nm{flex:0 0 auto;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;font-weight:700}.gapp .an .mono{flex:0 100 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--mute);margin-left:8px}
 .gapp .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.gapp .ico svg{width:19px;height:19px}.gapp .ico.l{font-size:13px}
 @container (max-width:620px){.ghead{display:none}.gapp{grid-template-columns:24px minmax(0,1fr)!important;gap:3px 10px}.gapp .st,.gapp .ac{grid-column:2/3!important}}
@@ -571,7 +571,7 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 
 <style>
 .arow{display:grid;grid-template-columns:minmax(150px,1fr) 128px 150px 150px 110px;gap:6px 14px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
-.ico{width:34px;height:34px;flex:none;border-radius:9px;display:inline-grid;place-items:center;background:light-dark(#f1eeea,#2b2723);color:var(--ink);overflow:hidden;vertical-align:middle;margin-right:10px}
+.ico{width:34px;height:34px;flex:none;border-radius:9px;display:inline-grid;place-items:center;background:light-dark(#eef1f7,#1f283a);color:var(--ink);overflow:hidden;vertical-align:middle;margin-right:10px}
 .ico svg{width:24px;height:24px}.ico img{width:100%;height:100%;object-fit:cover}.ico.l{color:#fff;font-weight:800;font-size:16px}
 .item .ico{width:26px;height:26px;border-radius:7px;margin-right:8px}.item .ico svg{width:19px;height:19px}.item .ico.l{font-size:13px}
 .arow>div:first-child{display:flex;align-items:center}.arow>div:first-child>div{min-width:0}
@@ -580,18 +580,18 @@ pre.log{background:#161412;color:#e7e4df;border-radius:10px;padding:14px;max-hei
 .arow label{display:flex;gap:6px;align-items:center;font-size:15px;white-space:nowrap;cursor:pointer}
 .arow .sysl{font-size:14px;color:var(--mute);white-space:nowrap}.arow .imp{color:var(--warn);font-size:14px}.arow b.r-rm{color:var(--acc)}.arow b.r-keep{color:var(--ok)}.arow .swl{flex-direction:column;align-items:flex-end;gap:2px}.arow .swl .segl{font-size:12px;color:var(--mute);font-weight:400}
 /* przełącznik powiadomień: pokazuje stan, jaki będzie po wysłaniu do urządzenia */
-input.sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:13px;background:light-dark(#b9b3ab,#5a544d);position:relative;cursor:pointer;margin:0;transition:background .15s}
+input.sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:13px;background:light-dark(#a9b4c6,#4b5870);position:relative;cursor:pointer;margin:0;transition:background .15s}
 input.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.35);transition:left .15s}
 input.sw:checked{background:#2e9e4f}input.sw:checked::after{left:23px}
 input.sw:focus-visible{outline:3px solid var(--brand);outline-offset:2px}input.sw:disabled{opacity:.45;cursor:default}
 .arow .swl{min-width:118px}.arow .swl b{font-size:14px}
 .arow .chg{color:var(--acc);font-weight:700}
-.arow.changed{background:light-dark(#fff4e8,#33281d)}
+.arow.changed{background:light-dark(#fff1e6,#3a2a20)}
 .cat summary input.sw{width:46px;height:26px;margin:0 10px 0 0}
 @container (max-width:720px){.arow{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 14px}.arow>div:first-child{grid-column:1/-1}.ahead{display:none!important}}
 .arow{padding:5px 18px}.arow .cnow{font-size:14.5px;font-weight:600;white-space:nowrap}.arow .aft{white-space:nowrap}.arow .aft b,.arow .aft{font-size:14px}.arow .crec{font-size:14.5px;font-weight:700}
 .arow>div:first-child{white-space:nowrap;overflow:hidden}.arow>div:first-child>div{overflow:hidden;text-overflow:ellipsis}.arow>div:first-child .mono{margin-left:4px}.arow .mono{word-break:normal}
-.ahead{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#f6efe6,#2a2520)}
+.ahead{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:light-dark(#eef1f7,#1f283a)}
 .arow .aft{font-size:14px;font-weight:600}
 </style>
 <section id="krok5"><div class="wrap">
@@ -614,11 +614,11 @@ input.sw:focus-visible{outline:3px solid var(--brand);outline-offset:2px}input.s
 <style>footer{padding:28px 0 60px;color:var(--mute);font-size:14px}
 /* PakerSoft: kontrast i czytelność sterowania */
 .btn.pri, .kicker .pill.cur, nav.steps a.cur, .lang button[aria-pressed=true],
-.num, .pbig, html.wait .ptap, .grp input:checked+span, #dlCard .btn[aria-pressed="true"] { color:#110b04 !important; }
-:root { --brand-ink:light-dark(#93390a,#fdba74); }
-.tag.k, #cats .trash.on, .seg .s-rm input:checked+span, dialog.dlg.crit .dh { color:light-dark(white,#110b04) !important; }
+.num, .pbig, html.wait .ptap, .grp input:checked+span, #dlCard .btn[aria-pressed="true"] { color:#101828 !important; }
+:root { --brand-ink:light-dark(#9a3412,#fdba74); }
+.tag.k, #cats .trash.on, .seg .s-rm input:checked+span, dialog.dlg.crit .dh { color:light-dark(white,#101828) !important; }
 .lead a { color:var(--brand-ink); }
-.lead a { color:light-dark(#93390a,#fdba74) !important; }
+.lead a { color:light-dark(#9a3412,#fdba74) !important; }
 </style>
 <footer><div class="wrap" data-t="foot">Debloat Pro for Android by Paker. Darmowy – wszystko dzieje się między przeglądarką a urządzeniem (w trybie telewizora przez Connector na Twoim komputerze). Klucz ADB jest zapisany w tej przeglądarce (telefon) lub w profilu Windows (telewizor), więc przy kolejnym połączeniu urządzenie nie zapyta ponownie. Baza opisów obejmuje Xiaomi, Samsung, Huawei/Honor, OPPO/Realme/OnePlus, vivo, Motorolę, Google, aplikacje partnerów oraz telewizory Google TV / Android TV (Philips, Sony, TCL, Xiaomi).</div><div class="wrap" style="margin-top:8px"><a href="https://jkusa87-art.github.io/phone-backup/" style="color:inherit" data-t="pbFoot">Phone Backup by Paker – kopia zapasowa telefonu przez USB</a> · <a href="https://github.com/jkusa87-art/debloat-pro/blob/main/INSTRUKCJA.md" style="color:inherit" data-t="howtoF">Instrukcja dla początkujących</a></div></footer>
 
@@ -2034,7 +2034,7 @@ function render(){fixSel();
   const head=(t,n,d)=>'<h3 class="grph">'+t+' <span class="cnt">'+n+'</span></h3><p class="grpd">'+d+'</p>';
   let html='';
   if(snapGone.length&&g!=='sys')html+='<div class="rmblk">'+tr('<b>Od poprzedniego skanu zniknęły Twoje aplikacje ('+snapGone.length+'):</b> ','<b>Your apps gone since the previous scan ('+snapGone.length+'):</b> ')+snapGone.map(p=>'<span class="mono">'+esc(p)+'</span>').join(', ')+'. '+tr('Przywrócisz je ze Sklepu Play – krok 6 → „Ostatnio odinstalowane aplikacje”.','Reinstall them from the Play Store – step 6 → “Recently uninstalled apps”.')+'</div>';
-  if(ast&&aOld()&&scan){const ng=nChanges().length;html+='<div class="rmblk">'+tr('<b>Android ','<b>Android ')+esc(scan.props['ro.build.version.release']||'')+tr(':</b> przed Androidem 13 system nie pozwala zmieniać powiadomień przez ADB. Zaznacz suwakami, co wyłączyć (albo kliknij „Wyłącz sugerowane powiadomienia”), a potem kliknij <b>Wyłącz zaznaczone na telefonie</b> – strona otworzy po kolei ustawienia powiadomień każdej aplikacji na odblokowanym telefonie, a Ty tylko stukniesz przełącznik i klikniesz <b>Dalej</b>.',':</b> before Android 13 the system does not allow changing notifications over ADB. Use the switches to mark what to turn off (or click “Turn off suggested notifications”), then click <b>Turn off marked on the phone</b> – the page opens each app’s notification settings on the unlocked phone in turn; you just tap the switch and click <b>Next</b>.')+'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button type="button" class="btn mini" data-nguide="1"'+(ng?'':' disabled')+' style="'+(ng?'background:var(--brand);border-color:var(--brand);color:#fff':'')+'">'+tr('Wyłącz zaznaczone na telefonie','Turn off marked on the phone')+(ng?' ('+ng+')':'')+'</button><button type="button" class="btn mini" data-nref="1">'+tr('Odśwież stan powiadomień','Refresh notification state')+'</button></div></div>'}
+  if(ast&&aOld()&&scan){const ng=nChanges().length;html+='<div class="rmblk">'+tr('<b>Android ','<b>Android ')+esc(scan.props['ro.build.version.release']||'')+tr(':</b> przed Androidem 13 system nie pozwala zmieniać powiadomień przez ADB. Zaznacz suwakami, co wyłączyć (albo kliknij „Wyłącz sugerowane powiadomienia”), a potem kliknij <b>Wyłącz zaznaczone na telefonie</b> – strona otworzy po kolei ustawienia powiadomień każdej aplikacji na odblokowanym telefonie, a Ty tylko stukniesz przełącznik i klikniesz <b>Dalej</b>.',':</b> before Android 13 the system does not allow changing notifications over ADB. Use the switches to mark what to turn off (or click “Turn off suggested notifications”), then click <b>Turn off marked on the phone</b> – the page opens each app’s notification settings on the unlocked phone in turn; you just tap the switch and click <b>Next</b>.')+'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button type="button" class="btn mini" data-nguide="1"'+(ng?'':' disabled')+' style="'+(ng?'background:var(--brand);border-color:var(--brand);color:#101828':'')+'">'+tr('Wyłącz zaznaczone na telefonie','Turn off marked on the phone')+(ng?' ('+ng+')':'')+'</button><button type="button" class="btn mini" data-nref="1">'+tr('Odśwież stan powiadomień','Refresh notification state')+'</button></div></div>'}
   if(g!=='usr'&&ns)html+=head(tr('Aplikacje systemowe','System apps'),ns,tr('Wgrane fabrycznie przez producenta, operatora i Google. Usuwane odwracalnie – przywrócisz je w kroku 6.','Preinstalled by the maker, the carrier and Google. Removed reversibly – restore them in step 6.'))+(rmBlocked()?'<div class="rmblk">'+tr('<b>Ten Android nie pozwala usuwać aplikacji systemowych bez roota</b> (blokada od Androida 17). Zamiast usuwać, strona je <b>wyłączy</b> – nie uruchamiają się, nie działają w tle i nie zużywają RAM-u ani baterii; zostaje tylko plik w pamięci systemowej. Aplikacje zainstalowane przez Ciebie (grupa „Twoje aplikacje” poniżej) nadal można odinstalować.','<b>This Android does not allow removing system apps without root</b> (blocked since Android 17). Instead of removing them, the page will <b>disable</b> them – they don’t start, don’t run in the background and use no RAM or battery; only the file stays in system storage. Apps you installed (the “Your apps” group below) can still be uninstalled.')+'</div>':'')+sysHtml;
   if(g!=='sys'&&nu)html+=head(tr('Twoje aplikacje','Your apps'),nu,tr('Zainstalowane przez Ciebie, także gry. Możesz je wyłączyć, usunąć albo wyciszyć ich powiadomienia. Usunięcie odinstalowuje aplikację razem z danymi – wróci tylko po ponownej instalacji ze Sklepu Play.','Installed by you, games included. You can disable or remove them, or silence their notifications. Removing uninstalls the app together with its data – it only comes back by reinstalling from the Play Store.'))+usrHtml;
   $('cats').innerHTML=html||'<div class="empty">'+tr('Nic nie pasuje.','Nothing matches.')+'</div>';updSum();aBtns();

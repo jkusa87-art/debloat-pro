@@ -4,7 +4,7 @@ ManifestDPIAware true
 !define APPNAME "Debloat Pro by Paker"
 !define EXE "Debloat Pro by Paker.exe"
 !ifndef VERSION
-  !define VERSION "1.0.1"
+  !define VERSION "1.0.2"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "dist\win-unpacked"
